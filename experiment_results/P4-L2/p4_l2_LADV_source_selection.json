@@ -1,0 +1,136 @@
+{
+ "created": "2026-11-28 19:30:40",
+ "code": {
+  "commit": "9036cec7a68cc72468c87b531d7782c925d74d35",
+  "dirty": true
+ },
+ "prereg": "RESULTS.md §3ay",
+ "dataset": "LADV",
+ "target_info_present": false,
+ "selection": {
+  "mean_aug_acc": {
+   "0.5": 92.60692926016982,
+   "1": 92.50056668584678,
+   "2": 92.13963139265225,
+   "4": 91.58689473592439
+  },
+  "clean_acc": {
+   "0.5": 94.04369583791042,
+   "1": 93.86061271817404,
+   "2": 93.40900768949103,
+   "4": 92.94519711949226
+  },
+  "score_joint": {
+   "0.5": 93.32531254904012,
+   "1": 93.18058970201041,
+   "2": 92.77431954107163,
+   "4": 92.26604592770832
+  },
+  "R_aug": "0.5",
+  "R_joint": "0.5",
+  "per_seed": {
+   "R_aug": [
+    "0.5",
+    "0.5",
+    "0.5"
+   ],
+   "R_joint": [
+    "0.5",
+    "0.5",
+    "0.5"
+   ]
+  },
+  "alphas": {
+   "0.5": 0.36710853270254423,
+   "1": 0.7342170654050885,
+   "2": 1.468434130810177,
+   "4": 2.936868261620354
+  }
+ },
+ "runs": {
+  "LADV_p4_l2_a0p5_seed1": {
+   "tag": "p4_l2_a0p5",
+   "seed": 1,
+   "alpha": 0.36710853270254423,
+   "head_sha256": "e8540916b7eb3778937932a4d0864484441c65eac268469d5f2a7b9f22e1d8e9",
+   "result_sha256": "b17e3b75a290536b8090169bc9f2bfdc9d4ea41803223366a31693eb6ecf953c"
+  },
+  "LADV_p4_l2_a0p5_seed2": {
+   "tag": "p4_l2_a0p5",
+   "seed": 2,
+   "alpha": 0.36710853270254423,
+   "head_sha256": "e7169860c6ccf382495ed493494ac8d7205a7ad5720761377ea3b71a7113979c",
+   "result_sha256": "62f47a759159a6f078fae400ac86eafbc55fc1972a1da13a5bd770e46dee830b"
+  },
+  "LADV_p4_l2_a0p5_seed3": {
+   "tag": "p4_l2_a0p5",
+   "seed": 3,
+   "alpha": 0.36710853270254423,
+   "head_sha256": "27e2efc6fea8b4667aca5513242c8125e20b9e769dc455e5f54a3a705f98b9d3",
+   "result_sha256": "3147fc2b617a3e12cb540f44c3a8bc2b1afa2eea7c06dd6a5b5b782909b0bdb5"
+  },
+  "LADV_p4_l2_a1_seed1": {
+   "tag": "p4_l2_a1",
+   "seed": 1,
+   "alpha": 0.7342170654050885,
+   "head_sha256": "7a6807763cd71ca832e84ac672265688e5295a5ad288d929fa39ec5039895b75",
+   "result_sha256": "aa82d5d032ccafe6e5b27fac7d48b9dcfd79f3161593e93e49610846cab353b6"
+  },
+  "LADV_p4_l2_a1_seed2": {
+   "tag": "p4_l2_a1",
+   "seed": 2,
+   "alpha": 0.7342170654050885,
+   "head_sha256": "b5833ae8b309f57a26d4e25220cabbbbca20535bc893e5e584bff0042ced1ab8",
+   "result_sha256": "0d83c08d4aba069b9a4ed52316262c83f62fbc4c728658089dfffd237e836157"
+  },
+  "LADV_p4_l2_a1_seed3": {
+   "tag": "p4_l2_a1",
+   "seed": 3,
+   "alpha": 0.7342170654050885,
+   "head_sha256": "04efa768d9caf7e6c1920fca1719c17f1bb4aa06b4050967b2150fb90d67b69c",
+   "result_sha256": "cb09d0d6ff3b342bcb40f0744fb8a1221108f67348340fe954c2eb2bbfe65b3f"
+  },
+  "LADV_p4_l2_a2_seed1": {
+   "tag": "p4_l2_a2",
+   "seed": 1,
+   "alpha": 1.468434130810177,
+   "head_sha256": "cca5167d3b587fc7f475bb09240569618e89783658631d3b89a97001af28b004",
+   "result_sha256": "3848618bb4a99fb78526007f2cba5fe0026bb84a8f8822d664ac4071f1c341af"
+  },
+  "LADV_p4_l2_a2_seed2": {
+   "tag": "p4_l2_a2",
+   "seed": 2,
+   "alpha": 1.468434130810177,
+   "head_sha256": "7e733f9c74ca821f2cbcb47670f9a40c142df37bf7c1a1473a73734b0deb5bdf",
+   "result_sha256": "3a9529f31f1946c885178e2acbf8421db0dc68a50779a47ef312aae5fc40bf52"
+  },
+  "LADV_p4_l2_a2_seed3": {
+   "tag": "p4_l2_a2",
+   "seed": 3,
+   "alpha": 1.468434130810177,
+   "head_sha256": "41381b72330124da77f7be76f967ce80af44cd824fdc2fa2bb7db25399accf0f",
+   "result_sha256": "436120536e2af688e2fc33486105d3c9673052c3648261f644f3037e2e35c44d"
+  },
+  "LADV_p4_l2_a4_seed1": {
+   "tag": "p4_l2_a4",
+   "seed": 1,
+   "alpha": 2.936868261620354,
+   "head_sha256": "dd2a4f7d2f258c2369b03921df4eb6c91cb9553d0a5d90f6e0ff31d4ce77ab4f",
+   "result_sha256": "287aace932ba86e72c0118bccbe3eee9006d82baa0f8b333a44d6bca788c95b9"
+  },
+  "LADV_p4_l2_a4_seed2": {
+   "tag": "p4_l2_a4",
+   "seed": 2,
+   "alpha": 2.936868261620354,
+   "head_sha256": "6d37dd7a567e7f3f2063ed543bff9e080983315658a3fdf202f3bd726131a0e4",
+   "result_sha256": "99a0e4adc38118aab99843710b586916e51c31b7d866df9da099aaf3819ea5f6"
+  },
+  "LADV_p4_l2_a4_seed3": {
+   "tag": "p4_l2_a4",
+   "seed": 3,
+   "alpha": 2.936868261620354,
+   "head_sha256": "70c462c4011f92e26f26d2972d330f3b3cbe9e178903678afa32b155deaef6b8",
+   "result_sha256": "bc2d15c44d699371dd33a88b502bd367bf16bcd29b0405109619d98f0244a6b3"
+  }
+ }
+}
