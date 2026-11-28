@@ -1,0 +1,14 @@
+# 外审第十七轮: 全套回归与自测记录
+运行提交: 本文件提交时的 HEAD
+== 默认训练路径逐位回归 (REGRESS_BATCH=128) ==
+REGRESSION_RESULT: PASS (闭式/forward 跳过仅 l2c 或 l2+closed 开关下生效; 默认路径不变)
+== 端到端工程检查 ==
+ENG_FIX_CHECK: PASS (37 项); ENG_FIX_CHECK2: PASS (33 项)
+== 自测 ==
+tests_l2_equivalences: PASS (15 项); p4_l2_report / stage1b_c3_report / stage1b_calibration_l2_any / stage1b_closed_timing / stage1b_l2_closed (合成 5 项) / common_component_share (无 selftest, 纯事后统计) / stage1c_training_report / descriptor_bank: 全部 PASS
+== 事后评估等价性 ==
+VALIDATE: PASS (27/27 逐位)
+== 跨数据集闭式等价核对 (训练前) ==
+PACS/LADV/AWA2: 损失差 ≤8.3e-08, 梯度差 ≤3.9e-07 (stage1b_l2_closed_crosscheck.json)
+== run 完成状态 ==
+PACS 12/12, LADV 12/12, AWA2 12/12, 全部 completed/100 epochs/无目标域数字
