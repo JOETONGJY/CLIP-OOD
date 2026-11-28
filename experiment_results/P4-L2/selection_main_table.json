@@ -1,0 +1,215 @@
+{
+ "note": "三方法各自网格上的源域选参（R_aug/R_joint）与选参后目标域 Acc；网格尺寸不同（DDO 7 / ISDA 5 / L2 4），搜索预算差异如实保留。",
+ "datasets": {
+  "PACS": {
+   "DDO-L1_R_aug": {
+    "strength": "0.5",
+    "target_acc_mean": 87.5488,
+    "per_seed": [
+     85.8398,
+     88.8672,
+     87.9395
+    ]
+   },
+   "DDO-L1_R_joint": {
+    "strength": "1",
+    "target_acc_mean": 87.2721,
+    "per_seed": [
+     86.1328,
+     88.1836,
+     87.5
+    ]
+   },
+   "ISDA_R_aug": {
+    "strength": "1",
+    "target_acc_mean": 87.0117,
+    "per_seed": [
+     85.791,
+     87.8906,
+     87.3535
+    ]
+   },
+   "ISDA_R_joint": {
+    "strength": "1",
+    "target_acc_mean": 87.0117,
+    "per_seed": [
+     85.791,
+     87.8906,
+     87.3535
+    ]
+   },
+   "DDO-L2_R_aug": {
+    "strength": "1",
+    "target_acc_mean": 87.3698,
+    "per_seed": [
+     85.8398,
+     88.2324,
+     88.0371
+    ]
+   },
+   "DDO-L2_R_joint": {
+    "strength": "1",
+    "target_acc_mean": 87.3698,
+    "per_seed": [
+     85.8398,
+     88.2324,
+     88.0371
+    ]
+   },
+   "post_hoc_peak": {
+    "DDO-L1": [
+     88.8672,
+     "PACS_p4_dose_a0p5_seed2"
+    ],
+    "ISDA": [
+     88.4766,
+     "PACS_p4_isda_lang_x0p5_seed2"
+    ],
+    "DDO-L2": [
+     88.7695,
+     "PACS_p4_l2_a0p5_seed2"
+    ]
+   }
+  },
+  "LADV": {
+   "DDO-L1_R_aug": {
+    "strength": "0.5",
+    "target_acc_mean": 67.0756,
+    "per_seed": [
+     67.3265,
+     67.2707,
+     66.6295
+    ]
+   },
+   "DDO-L1_R_joint": {
+    "strength": "0.5",
+    "target_acc_mean": 67.0756,
+    "per_seed": [
+     67.3265,
+     67.2707,
+     66.6295
+    ]
+   },
+   "ISDA_R_aug": {
+    "strength": "2",
+    "target_acc_mean": 66.9733,
+    "per_seed": [
+     67.0477,
+     67.2149,
+     66.6574
+    ]
+   },
+   "ISDA_R_joint": {
+    "strength": "1",
+    "target_acc_mean": 66.6853,
+    "per_seed": [
+     66.7968,
+     66.9362,
+     66.3228
+    ]
+   },
+   "DDO-L2_R_aug": {
+    "strength": "0.5",
+    "target_acc_mean": 67.0848,
+    "per_seed": [
+     67.0756,
+     67.4937,
+     66.6853
+    ]
+   },
+   "DDO-L2_R_joint": {
+    "strength": "0.5",
+    "target_acc_mean": 67.0848,
+    "per_seed": [
+     67.0756,
+     67.4937,
+     66.6853
+    ]
+   },
+   "post_hoc_peak": {
+    "DDO-L1": [
+     67.3265,
+     "LADV_p4_dose_a0p5_seed1"
+    ],
+    "ISDA": [
+     67.3265,
+     "LADV_p4_isda_lang_x4_seed2"
+    ],
+    "DDO-L2": [
+     67.4937,
+     "LADV_p4_l2_a0p5_seed2"
+    ]
+   }
+  },
+  "AWA2": {
+   "DDO-L1_R_aug": {
+    "strength": "0.125",
+    "target_acc_mean": 86.7582,
+    "per_seed": [
+     86.5576,
+     87.084,
+     86.6328
+    ]
+   },
+   "DDO-L1_R_joint": {
+    "strength": "0.125",
+    "target_acc_mean": 86.7582,
+    "per_seed": [
+     86.5576,
+     87.084,
+     86.6328
+    ]
+   },
+   "ISDA_R_aug": {
+    "strength": "1",
+    "target_acc_mean": 86.7958,
+    "per_seed": [
+     86.5576,
+     87.1404,
+     86.6892
+    ]
+   },
+   "ISDA_R_joint": {
+    "strength": "0.5",
+    "target_acc_mean": 86.5639,
+    "per_seed": [
+     86.2568,
+     86.9712,
+     86.4636
+    ]
+   },
+   "DDO-L2_R_aug": {
+    "strength": "0.5",
+    "target_acc_mean": 86.4386,
+    "per_seed": [
+     86.4636,
+     86.5764,
+     86.2756
+    ]
+   },
+   "DDO-L2_R_joint": {
+    "strength": "0.5",
+    "target_acc_mean": 86.4386,
+    "per_seed": [
+     86.4636,
+     86.5764,
+     86.2756
+    ]
+   },
+   "post_hoc_peak": {
+    "DDO-L1": [
+     87.084,
+     "AWA2_p4_dose_a0p125_seed2"
+    ],
+    "ISDA": [
+     87.5917,
+     "AWA2_p4_isda_lang_x2_seed2"
+    ],
+    "DDO-L2": [
+     86.5764,
+     "AWA2_p4_l2_a0p5_seed2"
+    ]
+   }
+  }
+ }
+}
