@@ -42,6 +42,14 @@ def _f(x, nd=2):
     return "nan" if x is None or x != x else f"{x:.{nd}f}"
 
 
+def m3(xs):
+    return sum(xs) / len(xs)
+
+
+def f2(x):
+    return f"{x:.2f}"
+
+
 def _sel_json(ds):
     return os.path.join(OUT_DIR, f"p4_l2_{ds}_source_selection.json")
 
