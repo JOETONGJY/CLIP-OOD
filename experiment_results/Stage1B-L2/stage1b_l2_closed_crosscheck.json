@@ -1,8 +1,8 @@
 {
- "created": "2026-11-28 18:49:29",
+ "created": "2026-11-28 19:41:36",
  "code": {
-  "commit": "c5ec3edd998671045d2a096a3a07c809bbee2816",
-  "dirty": true
+  "commit": "0123f5b35dff12392aa8f9299bdad1863cc00c02",
+  "dirty": false
  },
  "device": "cuda",
  "note": "外审第十七轮 P1: 三数据集的闭式等价核对 (零训练, 初始化会话)。容差: 损失 1e-4 / 梯度 1e-3 (float32)。",
