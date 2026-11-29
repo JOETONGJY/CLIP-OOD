@@ -36,6 +36,9 @@ MEMBERS = [
     "experiment_results/round17_final_checks.txt",
 ]
 
+# zip 成员名 -> 仓库路径（RESULTS.md 在仓库顶层视角位于 experiment_results/）
+REPO_PATH = {"RESULTS.md": "experiment_results/RESULTS.md"}
+
 
 def content_of(name):
     return subprocess.run(["git", "-C", REPO, "show", f"HEAD:{name}"], capture_output=True).stdout
@@ -44,15 +47,16 @@ def content_of(name):
 def main():
     tracked = set(subprocess.run(["git", "-C", REPO, "ls-files", "-z"],
                                  capture_output=True).stdout.decode("utf-8", "replace").split("\0"))
-    missing = [n for n in MEMBERS if n not in tracked]
+    missing = [n for n in MEMBERS if REPO_PATH.get(n, n) not in tracked]
     if missing:
         print("[missing]", missing)
         return 1
     with zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED) as zf:
         for n in MEMBERS:
-            zf.writestr(n, content_of(n))
+            zf.writestr(n, content_of(REPO_PATH.get(n, n)))
         zf.writestr("COMMIT_HASH.txt", HEAD)
-        lines = [f"{hashlib.sha256(content_of(n)).hexdigest()}  {n}" for n in sorted(MEMBERS)]
+        lines = [f"{hashlib.sha256(content_of(REPO_PATH.get(n, n))).hexdigest()}  {n}"
+                 for n in sorted(MEMBERS)]
         zf.writestr("SHA256SUMS.txt", "\n".join(lines))
     size = os.path.getsize(OUT)
     print(f"[build] {OUT}")
