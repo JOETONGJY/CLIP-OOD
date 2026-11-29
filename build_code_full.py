@@ -18,7 +18,7 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 REPO = "F:/CLIP-OOD"
 HEAD = subprocess.run(["git", "-C", REPO, "rev-parse", "HEAD"], capture_output=True).stdout.decode().strip()
 SHORT = HEAD[:7]
-OUT = os.path.join(r"C:/Users/pc/Desktop", f"CLIP-OOD-{SHORT}-code-full.zip")
+OUT = os.path.join(r"C:/Users/pc/Desktop/TMP代码文档", "CLIP-OOD-code-full.zip")
 BUDGET = 1000 * 1000
 BIG_JSON_LIMIT = 300 * 1000
 
