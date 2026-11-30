@@ -79,13 +79,22 @@ def main():
         if all(d[c]["mean"] is not None for c in CELLS):
             a, b, c_, dd = (d["A_real_r16"]["mean"], d["B_random_r16"]["mean"],
                             d["C_real_r0"]["mean"], d["D_random_r0"]["mean"])
-            gain_real, gain_rand = round(b - a, 2), round(dd - c_, 2)
+            # 2×2 正确读法 (v1 脚本把 B−A 误标为"P4 增益 real", 已修正):
+            #   P4 增益 (real)   = A − C   真实概念下校准的贡献
+            #   P4 增益 (random) = B − D   随机概念下校准的贡献
+            #   语义特异性        = (A−C) − (B−D)  校准增益偏向真实语义的程度 (>0 放大语义)
+            #   r0 语义可分性     = C − D   冻结字典下真实概念相对随机投影的精度优势 (泄漏对照主读数)
+            #   r16 语义可分性    = A − B
+            gain_real, gain_rand = round(a - c_, 2), round(b - dd, 2)
             spec = round(gain_real - gain_rand, 2)
+            sep_r0, sep_r16 = round(c_ - dd, 2), round(a - b, 2)
             verdict[ds] = {"P4_gain_real": gain_real, "P4_gain_random": gain_rand,
                            "semantic_specificity": spec,
-                           "random_vs_real_at_r16": round(dd - a, 2)}
-            lines.append(f"- P4 增益 (real): {gain_real:+.2f} | P4 增益 (random): {gain_rand:+.2f} "
-                         f"| 语义特异性 (差): {spec:+.2f} | r=16 下 random−real: {dd - a:+.2f}")
+                           "real_minus_random_at_r0": sep_r0,
+                           "real_minus_random_at_r16": sep_r16}
+            lines.append(f"- P4 增益 real (A−C): {gain_real:+.2f} | P4 增益 random (B−D): {gain_rand:+.2f} "
+                         f"| 语义特异性: {spec:+.2f}")
+            lines.append(f"- 语义可分性 r=0 (C−D): {sep_r0:+.2f} | r=16 (A−B): {sep_r16:+.2f}")
         lines.append("")
 
     out = {"created": __import__("time").strftime("%Y-%m-%d %H:%M:%S"),

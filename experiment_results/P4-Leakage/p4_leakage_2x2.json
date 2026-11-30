@@ -1,0 +1,263 @@
+{
+ "created": "2026-12-01 01:17:11",
+ "per_dataset": {
+  "CUB": {
+   "A_real_r16": {
+    "per_seed": [
+     60.81,
+     59.47,
+     60.49
+    ],
+    "mean": 60.26,
+    "tag": "leakReal_cal16"
+   },
+   "B_random_r16": {
+    "per_seed": [
+     52.38,
+     52.41,
+     53.66
+    ],
+    "mean": 52.82,
+    "tag": "leakRnd_cal16",
+    "multi_seed": [
+     {
+      "tag": "leakRndS1_cal16",
+      "per_seed": [
+       55.07,
+       54.45,
+       55.0
+      ],
+      "mean": 54.84
+     },
+     {
+      "tag": "leakRndS2_cal16",
+      "per_seed": [
+       54.51,
+       53.99,
+       55.99
+      ],
+      "mean": 54.83
+     }
+    ]
+   },
+   "C_real_r0": {
+    "per_seed": [
+     56.81,
+     56.15,
+     57.04
+    ],
+    "mean": 56.67,
+    "tag": "leakReal_r0"
+   },
+   "D_random_r0": {
+    "per_seed": [
+     54.35,
+     53.79,
+     53.95
+    ],
+    "mean": 54.03,
+    "tag": "leakRnd_r0",
+    "multi_seed": [
+     {
+      "tag": "leakRndS1_r0",
+      "per_seed": [
+       56.51,
+       55.63,
+       55.5
+      ],
+      "mean": 55.88
+     },
+     {
+      "tag": "leakRndS2_r0",
+      "per_seed": [
+       54.94,
+       55.2,
+       54.45
+      ],
+      "mean": 54.86
+     }
+    ]
+   }
+  },
+  "AWA2": {
+   "A_real_r16": {
+    "per_seed": [
+     84.77,
+     82.68,
+     83.47
+    ],
+    "mean": 83.64,
+    "tag": "leakReal_cal16"
+   },
+   "B_random_r16": {
+    "per_seed": [
+     83.94,
+     84.36,
+     84.11
+    ],
+    "mean": 84.14,
+    "tag": "leakRnd_cal16",
+    "multi_seed": [
+     {
+      "tag": "leakRndS1_cal16",
+      "per_seed": [
+       84.32,
+       83.17,
+       83.81
+      ],
+      "mean": 83.77
+     },
+     {
+      "tag": "leakRndS2_cal16",
+      "per_seed": [
+       84.08,
+       84.11,
+       83.4
+      ],
+      "mean": 83.86
+     }
+    ]
+   },
+   "C_real_r0": {
+    "per_seed": [
+     85.43,
+     85.22,
+     85.15
+    ],
+    "mean": 85.27,
+    "tag": "leakReal_r0"
+   },
+   "D_random_r0": {
+    "per_seed": [
+     80.56,
+     80.64,
+     80.6
+    ],
+    "mean": 80.6,
+    "tag": "leakRnd_r0",
+    "multi_seed": [
+     {
+      "tag": "leakRndS1_r0",
+      "per_seed": [
+       79.02,
+       78.92,
+       78.57
+      ],
+      "mean": 78.84
+     },
+     {
+      "tag": "leakRndS2_r0",
+      "per_seed": [
+       78.13,
+       78.02,
+       77.97
+      ],
+      "mean": 78.04
+     }
+    ]
+   }
+  },
+  "LADA": {
+   "A_real_r16": {
+    "per_seed": [
+     80.06,
+     79.37,
+     80.06
+    ],
+    "mean": 79.83,
+    "tag": "leakReal_cal16"
+   },
+   "B_random_r16": {
+    "per_seed": [
+     78.72,
+     77.29,
+     78.58
+    ],
+    "mean": 78.2,
+    "tag": "leakRnd_cal16",
+    "multi_seed": [
+     {
+      "tag": "leakRndS1_cal16",
+      "per_seed": [
+       78.26,
+       78.21,
+       77.34
+      ],
+      "mean": 77.94
+     },
+     {
+      "tag": "leakRndS2_cal16",
+      "per_seed": [
+       78.21,
+       77.94,
+       77.29
+      ],
+      "mean": 77.81
+     }
+    ]
+   },
+   "C_real_r0": {
+    "per_seed": [
+     80.62,
+     80.57,
+     80.71
+    ],
+    "mean": 80.63,
+    "tag": "leakReal_r0"
+   },
+   "D_random_r0": {
+    "per_seed": [
+     76.6,
+     75.72,
+     76.46
+    ],
+    "mean": 76.26,
+    "tag": "leakRnd_r0",
+    "multi_seed": [
+     {
+      "tag": "leakRndS1_r0",
+      "per_seed": [
+       76.55,
+       75.53,
+       75.95
+      ],
+      "mean": 76.01
+     },
+     {
+      "tag": "leakRndS2_r0",
+      "per_seed": [
+       75.95,
+       75.07,
+       75.21
+      ],
+      "mean": 75.41
+     }
+    ]
+   }
+  }
+ },
+ "verdict": {
+  "CUB": {
+   "P4_gain_real": 3.59,
+   "P4_gain_random": -1.21,
+   "semantic_specificity": 4.8,
+   "real_minus_random_at_r0": 2.64,
+   "real_minus_random_at_r16": 7.44
+  },
+  "AWA2": {
+   "P4_gain_real": -1.63,
+   "P4_gain_random": 3.54,
+   "semantic_specificity": -5.17,
+   "real_minus_random_at_r0": 4.67,
+   "real_minus_random_at_r16": -0.5
+  },
+  "LADA": {
+   "P4_gain_real": -0.8,
+   "P4_gain_random": 1.94,
+   "semantic_specificity": -2.74,
+   "real_minus_random_at_r0": 4.37,
+   "real_minus_random_at_r16": 1.63
+  }
+ },
+ "missing": []
+}
