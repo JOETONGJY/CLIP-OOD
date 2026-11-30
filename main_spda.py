@@ -22,7 +22,10 @@
         --ch4_mode full_align --tau 0.8 --protect_k 0 --seed 1 \
         --CLIP_type "F:/CLIP-OOD/clip_weights/ViT-L-14.pt"
 """
+import hashlib
 import os
+
+import numpy as np
 import torch
 
 from main import logger
@@ -101,6 +104,37 @@ class SPDACachedSession(CachedTrainingSession):
         feats = d['feats'].float()
         feats = feats / feats.norm(dim=-1, keepdim=True)
         labels = d['labels'].long()
+        # P0 (2026-11-30, GPT 代码审查发现): 指定 --train_subset_cache 时原型只从 train_core 构建 ——
+        # 否则 heldout_val 样本会经类别保护子空间进入模型, 源域验证不再独立。未指定时保持历史
+        # 全量缓存协议 (F3 等旧口径 run 的复现不受影响), 来源写入结果 json 的 spda_prototypes。
+        split_path = getattr(self.args, 'train_subset_cache', '')
+        if split_path:
+            aug = torch.load(split_path, map_location="cpu", weights_only=False)
+            idx = torch.as_tensor(aug["split"]["train_core"], dtype=torch.long)
+            val_idx = torch.as_tensor(aug["split"]["heldout_val"], dtype=torch.long)
+            n = len(labels)
+            assert idx.numel() > 0 and int(idx.min()) >= 0 and int(idx.max()) < n, "train_core 下标越界"
+            assert idx.unique().numel() == idx.numel() and val_idx.unique().numel() == val_idx.numel(), \
+                "划分内有重复下标"
+            assert not np.intersect1d(idx.numpy(), val_idx.numpy()).size, "train_core 与 heldout_val 有交集"
+            assert idx.numel() + val_idx.numel() == n, "train_core + heldout_val 不等于完整训练集"
+            assert torch.equal(torch.as_tensor(aug["labels"])[idx], labels[idx]), \
+                "划分缓存与训练缓存的标签不一致: 两份缓存的样本顺序不同, 不能用下标取子集"
+            feats, labels = feats[idx], labels[idx]
+            self.spda_proto_info = {"source": "train_core",
+                                    "split_cache": split_path.replace(os.sep, "/"),
+                                    "n_samples": int(idx.numel()), "n_full": int(n),
+                                    "subset_sha256": hashlib.sha256(idx.numpy().tobytes()).hexdigest()}
+            logger.info(f"[SPDA] 类别原型仅用 train_core ({idx.numel()}/{n}, split={split_path})")
+            if not getattr(self.args, 'aug_subspace_file', ''):
+                logger.warning("[SPDA] 混合协议: --train_subset_cache 已启用但 --aug_subspace_file 为空 —— "
+                               f"B_aug 仍来自历史全量源域采样 (cache/aug_subspace_{self.args.dataset}.pt)。"
+                               "完整 train_core 协议请先运行 precompute_aug_subspace.py --traincore 并传 "
+                               f"--aug_subspace_file cache/aug_subspace_{self.args.dataset}_traincore.pt")
+        else:
+            self.spda_proto_info = {"source": "full_train_cache", "n_samples": int(labels.numel())}
+            logger.info(f"[SPDA] 类别原型用全量训练缓存 ({labels.numel()} 样本; 历史协议; "
+                        "若采用 heldout_val 源域验证, 请加 --train_subset_cache)")
         # 原地升级为 SPDA 子类: 保留全部参数/buffer/方法, 优化器不受影响 (cls_basis 是 buffer)
         self.model.__class__ = clip_cbm_spda
         self.model.spda_setup(feats, labels, tau_c=0.9,

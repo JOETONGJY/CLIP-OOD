@@ -73,6 +73,14 @@ def get_args():
                         help='DDO regularizer weight on invariant head (both heads constrained when >0)')
     parser.add_argument('--use_c3_weights', action="store_true", default=False,
                         help='combine Ch3 importance weighting into subspace model (2x2 joint experiment: C3+C4)')
+    parser.add_argument('--aug_subspace_file', type=str, default='',
+                        help='full_align 的视觉增强子空间缓存路径; 空=默认 cache/aug_subspace_{dataset}.pt '
+                             '(历史源目录遍历采样)。采用 train_core 划分协议时应指向 precompute_aug_subspace.py '
+                             '--traincore 产出的 aug_subspace_{dataset}_traincore.pt (2026-11-30 P0)')
+    parser.add_argument('--traincore', action='store_true', default=False,
+                        help='precompute_aug_subspace.py 专用: 只从 cache/{ds}_train_aug.pt 的 split["train_core"] '
+                             '内采样构建 B_aug (输出 aug_subspace_{ds}_traincore.pt, 不覆盖历史文件); '
+                             '留空=历史源目录遍历协议 (行为不变)')
     parser.add_argument("--lr", type=float, default=1e-4, help="learning rate")
     parser.add_argument("--weight_decay", type=float, default=1e-4, help="learning rate")
     parser.add_argument("--epochs", type=int, default=100, help="epochs")

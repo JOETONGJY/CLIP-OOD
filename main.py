@@ -1075,6 +1075,8 @@ class TrainingSession:
                 # (两者都只含 float / int / str / None, 可直接写 json; run_status.jsonable 只处理标量, 不能用来包字典)
                 'source_val': getattr(self, "source_val", None),
                 'train_subset': getattr(self, "train_subset_info", None),
+                # P0 (2026-11-30): SPDA 类别原型的样本来源 (train_core / 全量训练缓存) 与来源记录
+                'spda_prototypes': getattr(self, "spda_proto_info", None),
                 # 描述符库身份 (2026-11-26, 外审第九轮 P4): 这个 run 用的是哪一份词库 (完整文本的 sha256)
                 'descriptor_bank': getattr(self.train_dataset, "descriptor_bank_info", None),
                 # LD 臂 (2026-11-26, 外审第十轮; 预注册 §3z): 鲁棒损失配置、椭球生成元身份与标定来源;

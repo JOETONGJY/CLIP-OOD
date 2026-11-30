@@ -893,9 +893,10 @@ class clip_cbm_subspace(nn.Module):
         # B_adapt = orth(B_text + ΔB);  ΔB 零初始化 ⇒ 初始 B_adapt = B_text
         if ch4_mode == "full_align":
             import os
-            aug_path = f"cache/aug_subspace_{args.dataset}.pt"
+            aug_path = getattr(args, 'aug_subspace_file', '') or f"cache/aug_subspace_{args.dataset}.pt"
             assert os.path.exists(aug_path), (
-                f"full_align 需要 {aug_path}, 请先运行 precompute_aug_subspace.py {args.dataset}")
+                f"full_align 需要 {aug_path}, 请先运行 precompute_aug_subspace.py {args.dataset} "
+                "(train_core 划分协议先用 --traincore 生成 ..._traincore.pt, 再以 --aug_subspace_file 指向它)")
             aug = torch.load(aug_path, map_location="cpu")
             B_aug = aug["B_aug"].float().to(self.device)          # (768, m_aug) 列正交
             self.register_buffer("aug_basis", B_aug)
