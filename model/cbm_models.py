@@ -831,8 +831,10 @@ class clip_cbm_subspace(nn.Module):
         # 信息 (泄漏), 大幅下降则概念语义真实有效。种子独立于训练 seed。
         if getattr(args, 'concept_dict', 'real') == 'random':
             g = torch.Generator().manual_seed(int(getattr(args, 'concept_seed', 0)))
+            # CPU 生成再搬移: CUDA 上不能用 CPU generator; 且跨设备得到同一份随机字典
             E_rand = torch.randn(self.concept_embeddings.size(0), self.concept_embeddings.size(1),
-                                 generator=g, device=self.concept_embeddings.device)
+                                 generator=g)
+            E_rand = E_rand.to(self.concept_embeddings.device)
             E_rand = E_rand / E_rand.norm(dim=-1, keepdim=True)
             self.concept_embeddings = E_rand
             print(f"[B7] concept_dict=random (seed={getattr(args, 'concept_seed', 0)}, "
