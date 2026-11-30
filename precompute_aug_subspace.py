@@ -108,7 +108,10 @@ def main():
         split_path = None
         if args.traincore:
             out_path = f"cache/aug_subspace_{ds}_traincore.pt"
-            split_path = os.path.join("cache", f"{ds}_train_aug.pt")
+            # SRC_DIRS 键与 data.py / 划分缓存的规范数据集名存在大小写差异 (AwA2 vs AWA2):
+            # 数据侧查规范名, 输出文件名保持 SRC_DIRS 键 (与历史 aug_subspace_*.pt 一致)
+            ds_canon = {"AwA2": "AWA2"}.get(ds, ds)
+            split_path = os.path.join("cache", f"{ds_canon}_train_aug.pt")
             if os.path.exists(out_path):
                 print(f"[skip] {out_path} 已存在")
                 continue
@@ -117,7 +120,7 @@ def main():
                 continue
             # 与 build_split_aug_cache.py 同一条构建链, 保证 annos 顺序 = 缓存顺序
             _argv_backup = sys.argv
-            sys.argv = [sys.argv[0], "--dataset", ds, "--CLIP_type",
+            sys.argv = [sys.argv[0], "--dataset", ds_canon, "--CLIP_type",
                         os.path.abspath(os.path.join("clip_weights", "ViT-L-14.pt")), "--epochs", "1"]
             from args import get_args as _get_args
             from data import get_dataset_classes
@@ -126,7 +129,7 @@ def main():
             ds_obj = get_dataset_classes(ds_args)[0]
             sys.argv = _argv_backup
             split = torch.load(split_path, map_location="cpu", weights_only=False)
-            cache_labels = torch.load(os.path.join("cache", f"{ds}_train.pt"),
+            cache_labels = torch.load(os.path.join("cache", f"{ds_canon}_train.pt"),
                                       map_location="cpu")["labels"].long()
             assert torch.equal(torch.as_tensor(split["labels"]).long(), cache_labels), \
                 "划分缓存与训练缓存的标签不一致: annos 顺序映射不成立"
