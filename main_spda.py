@@ -89,7 +89,9 @@ class clip_cbm_spda(clip_cbm_subspace):
             concept_activations_inv = z_inv @ E_eff.T
             logits_ori = self.classifier(concept_activations).detach()
             logits_inv = self.inv_classifier(concept_activations_inv)
-            regularizer = torch.abs(self.inv_classifier[1:](self._ddo_proj_for_inv(E_eff)))
+            # P1 (外审 f9f2a0b): no_ori 正则补乘 eta_ddo_inv
+            regularizer = self.eta_ddo_inv * torch.abs(
+                self.inv_classifier[1:](self._ddo_proj_for_inv(E_eff)))
         elif mode in ('detach', 'frozen'):
             # 臂 B / 臂 C: 原始头的 CE 与 DDO 同源 (同 E_ori), 同时隔离
             E_ori = E_eff.detach() if mode == 'detach' else self.concept_embeddings

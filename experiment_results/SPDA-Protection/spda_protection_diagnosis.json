@@ -1,13 +1,15 @@
 {
- "created": "2026-11-30 15:05:27",
+ "created": "2026-11-30 23:58:10",
  "tau": 0.8,
  "tau_c": 0.9,
- "note": "B6 零训练诊断: SPDA 类别保护子空间的秩饥饿 / Q_joint 矛盾 / 随机保护对照。",
+ "rel_tol": 1e-06,
+ "note": "B6 v2 (外审 P0 修正): overlap=γ=1 可移除比例; residual=真实残留; 原型/耦合指标按 Bsafe 与 Q 外能量重定义。B=B_text 初始近似, γ=1 为上界, 不支持训练后抑制能力结论。",
  "per_dataset": {
   "PACS": {
    "n_classes": 7,
+   "n_concepts": 48,
    "m_lang": 34,
-   "rank_centered_protos_full": 7,
+   "rank_centered_protos_float64": 6,
    "k_vs_tau_c": {
     "0.6": 3,
     "0.7": 4,
@@ -16,49 +18,70 @@
     "0.95": 6
    },
    "q_cls": {
-    "dims": 5,
+    "dims_protected": 5,
+    "dims_bsafe": 34,
     "remain_lang": 0.9949,
-    "domain_kept": 0.0924,
-    "proto_kept": 0.0678,
-    "concept_coupling": 0.9997
+    "domain_overlap_gamma1_removed": 0.0924,
+    "domain_residual_gamma1": 0.9076,
+    "proto_outside_Q": 0.0678,
+    "proto_protected": 0.9322,
+    "proto_removed_gamma1": 0.0022,
+    "concept_coupling_bsafe": 1.0039
    },
    "q_rand": {
-    "dims": 5,
+    "dims_protected": 5,
+    "dims_bsafe": 34,
     "remain_lang": 0.9932,
-    "domain_kept": 0.0937,
-    "proto_kept": 0.9936,
-    "concept_coupling": 0.9963
+    "domain_overlap_gamma1_removed": 0.0937,
+    "domain_residual_gamma1": 0.9063,
+    "proto_outside_Q": 0.9936,
+    "proto_protected": 0.0064,
+    "proto_removed_gamma1": 0.0355,
+    "concept_coupling_bsafe": 0.9994
    },
    "q_core": {
-    "dims": 5,
+    "dims_protected": 5,
+    "dims_bsafe": 34,
     "remain_lang": 0.9948,
-    "domain_kept": 0.0923,
-    "proto_kept": 0.0694,
-    "concept_coupling": 0.9995
+    "domain_overlap_gamma1_removed": 0.0923,
+    "domain_residual_gamma1": 0.9077,
+    "proto_outside_Q": 0.0694,
+    "proto_protected": 0.9306,
+    "proto_removed_gamma1": 0.0024,
+    "concept_coupling_bsafe": 1.0036
    },
    "q_cls_vs_core_mean_cos": 0.9988,
    "q_core_dims": 5,
    "q_joint_sweep": {
     "16": {
-     "dims": 21,
+     "dims_protected": 21,
+     "dims_bsafe": 34,
      "remain_lang": 0.9308,
-     "domain_kept": 0.0944,
-     "proto_kept": 0.0567,
-     "concept_coupling": 0.0281
+     "domain_overlap_gamma1_removed": 0.0944,
+     "domain_residual_gamma1": 0.9056,
+     "proto_outside_Q": 0.0567,
+     "proto_protected": 0.9433,
+     "proto_removed_gamma1": 0.002,
+     "concept_coupling_bsafe": 0.0304
     },
     "48": {
-     "dims": 53,
+     "dims_protected": 53,
+     "dims_bsafe": 34,
      "remain_lang": 0.8457,
-     "domain_kept": 0.0938,
-     "proto_kept": 0.0471,
-     "concept_coupling": 0.0
+     "domain_overlap_gamma1_removed": 0.0938,
+     "domain_residual_gamma1": 0.9062,
+     "proto_outside_Q": 0.0471,
+     "proto_protected": 0.9529,
+     "proto_removed_gamma1": 0.0016,
+     "concept_coupling_bsafe": 0.0
     }
    }
   },
   "CUB": {
    "n_classes": 200,
+   "n_concepts": 312,
    "m_lang": 32,
-   "rank_centered_protos_full": 200,
+   "rank_centered_protos_float64": 199,
    "k_vs_tau_c": {
     "0.6": 9,
     "0.7": 13,
@@ -67,63 +90,92 @@
     "0.95": 51
    },
    "q_cls": {
-    "dims": 33,
+    "dims_protected": 33,
+    "dims_bsafe": 32,
     "remain_lang": 0.9661,
-    "domain_kept": 0.0589,
-    "proto_kept": 0.0984,
-    "concept_coupling": 0.9742
+    "domain_overlap_gamma1_removed": 0.0589,
+    "domain_residual_gamma1": 0.9411,
+    "proto_outside_Q": 0.0984,
+    "proto_protected": 0.9016,
+    "proto_removed_gamma1": 0.0046,
+    "concept_coupling_bsafe": 0.9905
    },
    "q_rand": {
-    "dims": 33,
+    "dims_protected": 33,
+    "dims_bsafe": 32,
     "remain_lang": 0.9543,
-    "domain_kept": 0.0716,
-    "proto_kept": 0.959,
-    "concept_coupling": 0.9365
+    "domain_overlap_gamma1_removed": 0.0716,
+    "domain_residual_gamma1": 0.9284,
+    "proto_outside_Q": 0.959,
+    "proto_protected": 0.041,
+    "proto_removed_gamma1": 0.0314,
+    "concept_coupling_bsafe": 0.9699
    },
    "q_core": {
-    "dims": 34,
+    "dims_protected": 34,
+    "dims_bsafe": 32,
     "remain_lang": 0.9645,
-    "domain_kept": 0.0585,
-    "proto_kept": 0.0955,
-    "concept_coupling": 0.977
+    "domain_overlap_gamma1_removed": 0.0585,
+    "domain_residual_gamma1": 0.9415,
+    "proto_outside_Q": 0.0955,
+    "proto_protected": 0.9045,
+    "proto_removed_gamma1": 0.0044,
+    "concept_coupling_bsafe": 0.9935
    },
    "q_cls_vs_core_mean_cos": 0.9969,
    "q_core_dims": 34,
    "q_joint_sweep": {
     "16": {
-     "dims": 49,
+     "dims_protected": 49,
+     "dims_bsafe": 32,
      "remain_lang": 0.9014,
-     "domain_kept": 0.0548,
-     "proto_kept": 0.0933,
-     "concept_coupling": 0.0277
+     "domain_overlap_gamma1_removed": 0.0548,
+     "domain_residual_gamma1": 0.9452,
+     "proto_outside_Q": 0.0933,
+     "proto_protected": 0.9067,
+     "proto_removed_gamma1": 0.0045,
+     "concept_coupling_bsafe": 0.0314
     },
     "64": {
-     "dims": 97,
+     "dims_protected": 97,
+     "dims_bsafe": 32,
      "remain_lang": 0.7792,
-     "domain_kept": 0.0505,
-     "proto_kept": 0.08,
-     "concept_coupling": 0.0031
+     "domain_overlap_gamma1_removed": 0.0505,
+     "domain_residual_gamma1": 0.9495,
+     "proto_outside_Q": 0.08,
+     "proto_protected": 0.92,
+     "proto_removed_gamma1": 0.0043,
+     "concept_coupling_bsafe": 0.0041
     },
     "128": {
-     "dims": 161,
+     "dims_protected": 161,
+     "dims_bsafe": 32,
      "remain_lang": 0.6532,
-     "domain_kept": 0.0471,
-     "proto_kept": 0.0672,
-     "concept_coupling": 0.0007
+     "domain_overlap_gamma1_removed": 0.0471,
+     "domain_residual_gamma1": 0.9529,
+     "proto_outside_Q": 0.0672,
+     "proto_protected": 0.9328,
+     "proto_removed_gamma1": 0.0043,
+     "concept_coupling_bsafe": 0.0012
     },
     "312": {
-     "dims": 345,
+     "dims_protected": 345,
+     "dims_bsafe": 32,
      "remain_lang": 0.3532,
-     "domain_kept": 0.0427,
-     "proto_kept": 0.0382,
-     "concept_coupling": 0.0
+     "domain_overlap_gamma1_removed": 0.0427,
+     "domain_residual_gamma1": 0.9573,
+     "proto_outside_Q": 0.0382,
+     "proto_protected": 0.9618,
+     "proto_removed_gamma1": 0.0042,
+     "concept_coupling_bsafe": 0.0
     }
    }
   },
   "AWA2": {
    "n_classes": 50,
+   "n_concepts": 133,
    "m_lang": 34,
-   "rank_centered_protos_full": 50,
+   "rank_centered_protos_float64": 49,
    "k_vs_tau_c": {
     "0.6": 8,
     "0.7": 12,
@@ -132,63 +184,92 @@
     "0.95": 35
    },
    "q_cls": {
-    "dims": 27,
+    "dims_protected": 27,
+    "dims_bsafe": 34,
     "remain_lang": 0.9722,
-    "domain_kept": 0.0821,
-    "proto_kept": 0.0948,
-    "concept_coupling": 0.9953
+    "domain_overlap_gamma1_removed": 0.0821,
+    "domain_residual_gamma1": 0.9179,
+    "proto_outside_Q": 0.0948,
+    "proto_protected": 0.9052,
+    "proto_removed_gamma1": 0.0043,
+    "concept_coupling_bsafe": 1.0089
    },
    "q_rand": {
-    "dims": 27,
+    "dims_protected": 27,
+    "dims_bsafe": 34,
     "remain_lang": 0.9644,
-    "domain_kept": 0.0846,
-    "proto_kept": 0.9655,
-    "concept_coupling": 0.8765
+    "domain_overlap_gamma1_removed": 0.0846,
+    "domain_residual_gamma1": 0.9154,
+    "proto_outside_Q": 0.9655,
+    "proto_protected": 0.0345,
+    "proto_removed_gamma1": 0.0328,
+    "concept_coupling_bsafe": 0.9292
    },
    "q_core": {
-    "dims": 27,
+    "dims_protected": 27,
+    "dims_bsafe": 34,
     "remain_lang": 0.9722,
-    "domain_kept": 0.082,
-    "proto_kept": 0.0952,
-    "concept_coupling": 0.9953
+    "domain_overlap_gamma1_removed": 0.082,
+    "domain_residual_gamma1": 0.918,
+    "proto_outside_Q": 0.0952,
+    "proto_protected": 0.9048,
+    "proto_removed_gamma1": 0.0043,
+    "concept_coupling_bsafe": 1.0088
    },
    "q_cls_vs_core_mean_cos": 0.9994,
    "q_core_dims": 27,
    "q_joint_sweep": {
     "16": {
-     "dims": 43,
+     "dims_protected": 43,
+     "dims_bsafe": 34,
      "remain_lang": 0.9183,
-     "domain_kept": 0.0819,
-     "proto_kept": 0.0904,
-     "concept_coupling": 0.0185
+     "domain_overlap_gamma1_removed": 0.0819,
+     "domain_residual_gamma1": 0.9181,
+     "proto_outside_Q": 0.0904,
+     "proto_protected": 0.9096,
+     "proto_removed_gamma1": 0.0043,
+     "concept_coupling_bsafe": 0.0203
     },
     "64": {
-     "dims": 91,
+     "dims_protected": 91,
+     "dims_bsafe": 34,
      "remain_lang": 0.8118,
-     "domain_kept": 0.0794,
-     "proto_kept": 0.0766,
-     "concept_coupling": 0.0042
+     "domain_overlap_gamma1_removed": 0.0794,
+     "domain_residual_gamma1": 0.9206,
+     "proto_outside_Q": 0.0766,
+     "proto_protected": 0.9234,
+     "proto_removed_gamma1": 0.0041,
+     "concept_coupling_bsafe": 0.0053
     },
     "128": {
-     "dims": 155,
+     "dims_protected": 155,
+     "dims_bsafe": 34,
      "remain_lang": 0.6899,
-     "domain_kept": 0.0778,
-     "proto_kept": 0.0649,
-     "concept_coupling": 0.0
+     "domain_overlap_gamma1_removed": 0.0778,
+     "domain_residual_gamma1": 0.9222,
+     "proto_outside_Q": 0.0649,
+     "proto_protected": 0.9351,
+     "proto_removed_gamma1": 0.004,
+     "concept_coupling_bsafe": 0.0
     },
     "133": {
-     "dims": 160,
+     "dims_protected": 160,
+     "dims_bsafe": 34,
      "remain_lang": 0.6821,
-     "domain_kept": 0.0775,
-     "proto_kept": 0.0643,
-     "concept_coupling": 0.0
+     "domain_overlap_gamma1_removed": 0.0775,
+     "domain_residual_gamma1": 0.9225,
+     "proto_outside_Q": 0.0643,
+     "proto_protected": 0.9357,
+     "proto_removed_gamma1": 0.004,
+     "concept_coupling_bsafe": 0.0
     }
    }
   },
   "LADA": {
    "n_classes": 50,
+   "n_concepts": 240,
    "m_lang": 34,
-   "rank_centered_protos_full": 50,
+   "rank_centered_protos_float64": 49,
    "k_vs_tau_c": {
     "0.6": 10,
     "0.7": 14,
@@ -197,61 +278,87 @@
     "0.95": 36
    },
    "q_cls": {
-    "dims": 29,
+    "dims_protected": 29,
+    "dims_bsafe": 34,
     "remain_lang": 0.9627,
-    "domain_kept": 0.089,
-    "proto_kept": 0.0943,
-    "concept_coupling": 0.9897
+    "domain_overlap_gamma1_removed": 0.089,
+    "domain_residual_gamma1": 0.911,
+    "proto_outside_Q": 0.0943,
+    "proto_protected": 0.9057,
+    "proto_removed_gamma1": 0.0049,
+    "concept_coupling_bsafe": 1.0051
    },
    "q_rand": {
-    "dims": 29,
+    "dims_protected": 29,
+    "dims_bsafe": 34,
     "remain_lang": 0.9621,
-    "domain_kept": 0.0947,
-    "proto_kept": 0.9622,
-    "concept_coupling": 0.933
+    "domain_overlap_gamma1_removed": 0.0947,
+    "domain_residual_gamma1": 0.9053,
+    "proto_outside_Q": 0.9622,
+    "proto_protected": 0.0378,
+    "proto_removed_gamma1": 0.0411,
+    "concept_coupling_bsafe": 0.9586
    },
    "q_core": {
-    "dims": 29,
+    "dims_protected": 29,
+    "dims_bsafe": 34,
     "remain_lang": 0.9629,
-    "domain_kept": 0.0891,
-    "proto_kept": 0.0954,
-    "concept_coupling": 0.9902
+    "domain_overlap_gamma1_removed": 0.0891,
+    "domain_residual_gamma1": 0.9109,
+    "proto_outside_Q": 0.0954,
+    "proto_protected": 0.9046,
+    "proto_removed_gamma1": 0.005,
+    "concept_coupling_bsafe": 1.0055
    },
    "q_cls_vs_core_mean_cos": 0.9987,
    "q_core_dims": 29,
    "q_joint_sweep": {
     "16": {
-     "dims": 45,
+     "dims_protected": 45,
+     "dims_bsafe": 34,
      "remain_lang": 0.9079,
-     "domain_kept": 0.0889,
-     "proto_kept": 0.0901,
-     "concept_coupling": 0.0166
+     "domain_overlap_gamma1_removed": 0.0889,
+     "domain_residual_gamma1": 0.9111,
+     "proto_outside_Q": 0.0901,
+     "proto_protected": 0.9099,
+     "proto_removed_gamma1": 0.0051,
+     "concept_coupling_bsafe": 0.0183
     },
     "64": {
-     "dims": 93,
+     "dims_protected": 93,
+     "dims_bsafe": 34,
      "remain_lang": 0.8101,
-     "domain_kept": 0.0834,
-     "proto_kept": 0.0782,
-     "concept_coupling": 0.0063
+     "domain_overlap_gamma1_removed": 0.0834,
+     "domain_residual_gamma1": 0.9166,
+     "proto_outside_Q": 0.0782,
+     "proto_protected": 0.9218,
+     "proto_removed_gamma1": 0.0049,
+     "concept_coupling_bsafe": 0.0078
     },
     "128": {
-     "dims": 157,
+     "dims_protected": 157,
+     "dims_bsafe": 34,
      "remain_lang": 0.6877,
-     "domain_kept": 0.0803,
-     "proto_kept": 0.0648,
-     "concept_coupling": 0.0016
+     "domain_overlap_gamma1_removed": 0.0803,
+     "domain_residual_gamma1": 0.9197,
+     "proto_outside_Q": 0.0648,
+     "proto_protected": 0.9352,
+     "proto_removed_gamma1": 0.0049,
+     "concept_coupling_bsafe": 0.0023
     },
     "240": {
-     "dims": 269,
+     "dims_protected": 269,
+     "dims_bsafe": 34,
      "remain_lang": 0.5025,
-     "domain_kept": 0.078,
-     "proto_kept": 0.0472,
-     "concept_coupling": 0.0
+     "domain_overlap_gamma1_removed": 0.078,
+     "domain_residual_gamma1": 0.922,
+     "proto_outside_Q": 0.0472,
+     "proto_protected": 0.9528,
+     "proto_removed_gamma1": 0.0045,
+     "concept_coupling_bsafe": 0.0
     }
    }
   }
  },
- "all_checks": {
-  "elapsed_seconds": 48.7
- }
+ "elapsed_seconds": 50.5
 }

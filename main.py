@@ -726,8 +726,10 @@ class TrainingSession:
                       + self.args.lambda_inv * self.loss_fns['cls'](logits_inv, y))
         else:
             ce = self.loss_fns['cls'](cls_preds, y)
-        g_ce = torch.autograd.grad(ce, params, retain_graph=True)
-        g_ce = torch.cat([g.reshape(-1) for g in g_ce])
+        # P1 (外审 f9f2a0b): allow_unused —— no_ori 臂下原始头参数不在 ce 图中, 需置零占位
+        g_ce_raw = torch.autograd.grad(ce, params, retain_graph=True, allow_unused=True)
+        g_ce = torch.cat([(t if t is not None else torch.zeros_like(p)).reshape(-1)
+                          for t, p in zip(g_ce_raw, params)])
         rec = {'tag': tag, 'ce': float(ce), 'grad_ce_norm': float(g_ce.norm())}
         # (a) 本模型训练时实际优化的正则项 (含其加权方式 / 方向集变体; 不含 alpha) —— 强度匹配用。
         # LD 臂训练优化的不是 DDO 正则 (见 (c)), 这里跳过以免误读。
@@ -1108,6 +1110,8 @@ class TrainingSession:
                 'train_subset': getattr(self, "train_subset_info", None),
                 # P0 (2026-11-30): SPDA 类别原型的样本来源 (train_core / 全量训练缓存) 与来源记录
                 'spda_prototypes': getattr(self, "spda_proto_info", None),
+                # P2 (外审 f9f2a0b): 概念字典身份 (dict/seed/K/dim/sha256) —— 各数据集 K 不同, 审计复核用
+                'concept_dict_info': getattr(self.model, "concept_dict_info", None),
                 # P0 (2026-11-30): 按 run 独立保存的检查点路径 (checkpoints/{run_name}_{tag}.pth;
                 # 历史 best_* 兼容路径一并在 legacy 键)
                 'checkpoints': dict(self._ckpt_records),

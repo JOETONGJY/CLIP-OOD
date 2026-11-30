@@ -839,6 +839,16 @@ class clip_cbm_subspace(nn.Module):
             self.concept_embeddings = E_rand
             print(f"[B7] concept_dict=random (seed={getattr(args, 'concept_seed', 0)}, "
                   f"shape {tuple(E_rand.shape)}) —— 泄漏审计臂: 概念语义已失效")
+        # P2 (外审 f9f2a0b): 字典身份记录 —— 各数据集 K 不同 (CUB 312 / AWA2 133 / LADA 240 / PACS 48),
+        # 写入结果 json 供审计复核 (K / 维数 / 种子 / 内容摘要)
+        import hashlib as _hl
+        _E = self.concept_embeddings.detach().cpu().contiguous()
+        self.concept_dict_info = {
+            "dict": getattr(args, 'concept_dict', 'real'),
+            "seed": int(getattr(args, 'concept_seed', 0)),
+            "K": int(_E.size(0)), "dim": int(_E.size(1)),
+            "sha256_16": _hl.sha256(_E.numpy().tobytes()).hexdigest()[:16],
+        }
 
         # ===== P4: 低秩概念校准参数 (E' = E + U Vᵀ, cal_rank>0 时启用) =====
         # V 零初始化 ⇒ ΔE=0 ⇒ 初始行为与冻结 E 逐位一致 (不伤基线起步)
@@ -1061,7 +1071,9 @@ class clip_cbm_subspace(nn.Module):
             logits_inv = self.inv_classifier(concept_activations_inv)
             cls_preds = (logits_ori, logits_inv)
             main_concept = concept_activations_inv
-            regularizer = torch.abs(self.inv_classifier[1:](self._ddo_proj_for_inv(E_eff)))
+            # P1 (外审 f9f2a0b): no_ori 正则补乘 eta_ddo_inv —— 与 eta 的"不变头 DDO 权重"语义一致
+            regularizer = self.eta_ddo_inv * torch.abs(
+                self.inv_classifier[1:](self._ddo_proj_for_inv(E_eff)))
         elif dual and mode in ('detach', 'frozen'):
             # 臂 B (detach: 值同现状, 仅断开 U/V 梯度) / 臂 C (frozen: 未校准冻结 E);
             # 原始头的 CE 与 DDO 同源 (同 E_ori), 同时隔离

@@ -43,7 +43,9 @@ def build_runs():
     for tag, arm_args in ARMS:
         mode = arm_args[arm_args.index("--p4_grad_mode") + 1]
         suppressed = "--ddo_proj_suppressed" in arm_args
-        expect = {"epochs": 100, "batch_size": 128, "alpha": 1.0,
+        # P4 (外审 f9f2a0b): expect 校验加入关键配置, 防断点续跑误判
+        expect = {"epochs": 100, "batch_size": 128, "alpha": 1.0, "model_selection": "final",
+                  "cal_rank": 16, "lambda_cal": 0.01,
                   "p4_grad_mode": mode, "ddo_proj_suppressed": suppressed}
         for ds in DATASETS:
             for seed in SEEDS:
@@ -53,6 +55,7 @@ def build_runs():
                         "--cal_rank", "16", "--lambda_cal", "0.01", "--lambda_inv", "1.0",
                         "--epochs", "100", "--batch_size", "128",
                         "--alpha", "1.0", "--beta", "0", "--seed", str(seed),
+                        "--model_selection", "final",
                         "--CLIP_type", CLIP, "--no_save_model", "--run_tag", tag] + arm_args
                 runs.append((json_name, args, expect))
     return runs
