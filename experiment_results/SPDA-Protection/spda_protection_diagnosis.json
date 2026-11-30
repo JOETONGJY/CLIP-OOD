@@ -1,0 +1,257 @@
+{
+ "created": "2026-11-30 15:05:27",
+ "tau": 0.8,
+ "tau_c": 0.9,
+ "note": "B6 零训练诊断: SPDA 类别保护子空间的秩饥饿 / Q_joint 矛盾 / 随机保护对照。",
+ "per_dataset": {
+  "PACS": {
+   "n_classes": 7,
+   "m_lang": 34,
+   "rank_centered_protos_full": 7,
+   "k_vs_tau_c": {
+    "0.6": 3,
+    "0.7": 4,
+    "0.8": 4,
+    "0.9": 5,
+    "0.95": 6
+   },
+   "q_cls": {
+    "dims": 5,
+    "remain_lang": 0.9949,
+    "domain_kept": 0.0924,
+    "proto_kept": 0.0678,
+    "concept_coupling": 0.9997
+   },
+   "q_rand": {
+    "dims": 5,
+    "remain_lang": 0.9932,
+    "domain_kept": 0.0937,
+    "proto_kept": 0.9936,
+    "concept_coupling": 0.9963
+   },
+   "q_core": {
+    "dims": 5,
+    "remain_lang": 0.9948,
+    "domain_kept": 0.0923,
+    "proto_kept": 0.0694,
+    "concept_coupling": 0.9995
+   },
+   "q_cls_vs_core_mean_cos": 0.9988,
+   "q_core_dims": 5,
+   "q_joint_sweep": {
+    "16": {
+     "dims": 21,
+     "remain_lang": 0.9308,
+     "domain_kept": 0.0944,
+     "proto_kept": 0.0567,
+     "concept_coupling": 0.0281
+    },
+    "48": {
+     "dims": 53,
+     "remain_lang": 0.8457,
+     "domain_kept": 0.0938,
+     "proto_kept": 0.0471,
+     "concept_coupling": 0.0
+    }
+   }
+  },
+  "CUB": {
+   "n_classes": 200,
+   "m_lang": 32,
+   "rank_centered_protos_full": 200,
+   "k_vs_tau_c": {
+    "0.6": 9,
+    "0.7": 13,
+    "0.8": 19,
+    "0.9": 33,
+    "0.95": 51
+   },
+   "q_cls": {
+    "dims": 33,
+    "remain_lang": 0.9661,
+    "domain_kept": 0.0589,
+    "proto_kept": 0.0984,
+    "concept_coupling": 0.9742
+   },
+   "q_rand": {
+    "dims": 33,
+    "remain_lang": 0.9543,
+    "domain_kept": 0.0716,
+    "proto_kept": 0.959,
+    "concept_coupling": 0.9365
+   },
+   "q_core": {
+    "dims": 34,
+    "remain_lang": 0.9645,
+    "domain_kept": 0.0585,
+    "proto_kept": 0.0955,
+    "concept_coupling": 0.977
+   },
+   "q_cls_vs_core_mean_cos": 0.9969,
+   "q_core_dims": 34,
+   "q_joint_sweep": {
+    "16": {
+     "dims": 49,
+     "remain_lang": 0.9014,
+     "domain_kept": 0.0548,
+     "proto_kept": 0.0933,
+     "concept_coupling": 0.0277
+    },
+    "64": {
+     "dims": 97,
+     "remain_lang": 0.7792,
+     "domain_kept": 0.0505,
+     "proto_kept": 0.08,
+     "concept_coupling": 0.0031
+    },
+    "128": {
+     "dims": 161,
+     "remain_lang": 0.6532,
+     "domain_kept": 0.0471,
+     "proto_kept": 0.0672,
+     "concept_coupling": 0.0007
+    },
+    "312": {
+     "dims": 345,
+     "remain_lang": 0.3532,
+     "domain_kept": 0.0427,
+     "proto_kept": 0.0382,
+     "concept_coupling": 0.0
+    }
+   }
+  },
+  "AWA2": {
+   "n_classes": 50,
+   "m_lang": 34,
+   "rank_centered_protos_full": 50,
+   "k_vs_tau_c": {
+    "0.6": 8,
+    "0.7": 12,
+    "0.8": 18,
+    "0.9": 27,
+    "0.95": 35
+   },
+   "q_cls": {
+    "dims": 27,
+    "remain_lang": 0.9722,
+    "domain_kept": 0.0821,
+    "proto_kept": 0.0948,
+    "concept_coupling": 0.9953
+   },
+   "q_rand": {
+    "dims": 27,
+    "remain_lang": 0.9644,
+    "domain_kept": 0.0846,
+    "proto_kept": 0.9655,
+    "concept_coupling": 0.8765
+   },
+   "q_core": {
+    "dims": 27,
+    "remain_lang": 0.9722,
+    "domain_kept": 0.082,
+    "proto_kept": 0.0952,
+    "concept_coupling": 0.9953
+   },
+   "q_cls_vs_core_mean_cos": 0.9994,
+   "q_core_dims": 27,
+   "q_joint_sweep": {
+    "16": {
+     "dims": 43,
+     "remain_lang": 0.9183,
+     "domain_kept": 0.0819,
+     "proto_kept": 0.0904,
+     "concept_coupling": 0.0185
+    },
+    "64": {
+     "dims": 91,
+     "remain_lang": 0.8118,
+     "domain_kept": 0.0794,
+     "proto_kept": 0.0766,
+     "concept_coupling": 0.0042
+    },
+    "128": {
+     "dims": 155,
+     "remain_lang": 0.6899,
+     "domain_kept": 0.0778,
+     "proto_kept": 0.0649,
+     "concept_coupling": 0.0
+    },
+    "133": {
+     "dims": 160,
+     "remain_lang": 0.6821,
+     "domain_kept": 0.0775,
+     "proto_kept": 0.0643,
+     "concept_coupling": 0.0
+    }
+   }
+  },
+  "LADA": {
+   "n_classes": 50,
+   "m_lang": 34,
+   "rank_centered_protos_full": 50,
+   "k_vs_tau_c": {
+    "0.6": 10,
+    "0.7": 14,
+    "0.8": 20,
+    "0.9": 29,
+    "0.95": 36
+   },
+   "q_cls": {
+    "dims": 29,
+    "remain_lang": 0.9627,
+    "domain_kept": 0.089,
+    "proto_kept": 0.0943,
+    "concept_coupling": 0.9897
+   },
+   "q_rand": {
+    "dims": 29,
+    "remain_lang": 0.9621,
+    "domain_kept": 0.0947,
+    "proto_kept": 0.9622,
+    "concept_coupling": 0.933
+   },
+   "q_core": {
+    "dims": 29,
+    "remain_lang": 0.9629,
+    "domain_kept": 0.0891,
+    "proto_kept": 0.0954,
+    "concept_coupling": 0.9902
+   },
+   "q_cls_vs_core_mean_cos": 0.9987,
+   "q_core_dims": 29,
+   "q_joint_sweep": {
+    "16": {
+     "dims": 45,
+     "remain_lang": 0.9079,
+     "domain_kept": 0.0889,
+     "proto_kept": 0.0901,
+     "concept_coupling": 0.0166
+    },
+    "64": {
+     "dims": 93,
+     "remain_lang": 0.8101,
+     "domain_kept": 0.0834,
+     "proto_kept": 0.0782,
+     "concept_coupling": 0.0063
+    },
+    "128": {
+     "dims": 157,
+     "remain_lang": 0.6877,
+     "domain_kept": 0.0803,
+     "proto_kept": 0.0648,
+     "concept_coupling": 0.0016
+    },
+    "240": {
+     "dims": 269,
+     "remain_lang": 0.5025,
+     "domain_kept": 0.078,
+     "proto_kept": 0.0472,
+     "concept_coupling": 0.0
+    }
+   }
+  }
+ },
+ "all_checks": {
+  "elapsed_seconds": 48.7
+ }
+}

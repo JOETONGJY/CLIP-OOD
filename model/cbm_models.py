@@ -826,6 +826,17 @@ class clip_cbm_subspace(nn.Module):
         attr_texts = clip.tokenize(concept_names).to(self.device)
         self.concept_embeddings = self.clip_model.encode_text(attr_texts).float()
         self.concept_embeddings /= self.concept_embeddings.norm(dim=-1, keepdim=True)
+        # B7 泄漏审计 (2026-11-30, GPT Phase 1 第 4 项): 随机概念字典对照 —— 同维数随机单位方向
+        # 替换 E, 概念激活与 DDO 投影全链走随机 E; 精度接近 real 则概念通道在承载非概念类别
+        # 信息 (泄漏), 大幅下降则概念语义真实有效。种子独立于训练 seed。
+        if getattr(args, 'concept_dict', 'real') == 'random':
+            g = torch.Generator().manual_seed(int(getattr(args, 'concept_seed', 0)))
+            E_rand = torch.randn(self.concept_embeddings.size(0), self.concept_embeddings.size(1),
+                                 generator=g, device=self.concept_embeddings.device)
+            E_rand = E_rand / E_rand.norm(dim=-1, keepdim=True)
+            self.concept_embeddings = E_rand
+            print(f"[B7] concept_dict=random (seed={getattr(args, 'concept_seed', 0)}, "
+                  f"shape {tuple(E_rand.shape)}) —— 泄漏审计臂: 概念语义已失效")
 
         # ===== P4: 低秩概念校准参数 (E' = E + U Vᵀ, cal_rank>0 时启用) =====
         # V 零初始化 ⇒ ΔE=0 ⇒ 初始行为与冻结 E 逐位一致 (不伤基线起步)

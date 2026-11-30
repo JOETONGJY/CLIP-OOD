@@ -32,6 +32,13 @@ def get_args():
     parser.add_argument('--ddo_proj_suppressed', action='store_true', default=False,
                         help='B5 (GPT 代码审查 3.2): 不变头的 DDO 投影先过与 z_inv 相同的视觉抑制 '
                              '(D P_vis Eᵀ) 对照历史 D Eᵀ —— training–inference alignment; 默认关闭 = 历史行为')
+    parser.add_argument('--concept_dict', type=str, default='real', choices=['real', 'random'],
+                        help='B7 泄漏审计 (GPT Phase 1 第 4 项; CBM-Suite 式随机概念对照): '
+                             'random = 用同维数 (K×768) 的种子随机单位方向替换真实概念字典 '
+                             '(概念激活与 DDO 投影全链走随机 E) —— 若精度接近 real 则概念通道在承载'
+                             '非概念类别信息 (泄漏), 若大幅下降则概念语义真实有效; real = 历史行为')
+    parser.add_argument('--concept_seed', type=int, default=0,
+                        help='B7: 随机概念字典的种子 (与训练 seed 相互独立)')
     parser.add_argument('--lambda_rel', type=float, default=0.0,
                         help='A1 语义关系约束权重: top-k 邻域 Gram 结构保持; 0=关闭')
     parser.add_argument('--anchor_topk', type=int, default=5,
