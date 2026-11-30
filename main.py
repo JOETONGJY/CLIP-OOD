@@ -198,6 +198,8 @@ class TrainingSession:
                 descriptor_redundancy=getattr(self.train_dataset, "descriptor_redundancy", None),
                 use_redundancy=(getattr(self.args, 'redundancy', False)
                                 and getattr(self.args, 'use_c3_weights', False)),
+                p4_grad_mode=getattr(self.args, 'p4_grad_mode', 'shared'),
+                ddo_proj_suppressed=getattr(self.args, 'ddo_proj_suppressed', False),
             ).to(self.device)
         else:
             # 改动时间26.4.29-----------------------------------
@@ -288,6 +290,17 @@ class TrainingSession:
             'concept': nn.BCEWithLogitsLoss()
         }
         logger.info("Loss functions initialized")
+
+    def _save_run_checkpoint(self, tag):
+        """P0 (2026-11-30, RESULTS 遗留项): 按 run 独立保存检查点 checkpoints/{run_name}_{tag}.pth。
+        历史 best_{DS}*.pth 按数据集共享命名, F3 后每数据集仅剩末配置权重; 缓存管线的 state_dict
+        只含分类头/P4/缓冲区 (IdentityEncoder 无参数, 单文件 KB~MB 级), 按 run 留存无磁盘压力。
+        历史 best_ 路径照常写入以兼容既有 --weights 用法; 返回路径写入结果 json 的 checkpoints。"""
+        os.makedirs("checkpoints", exist_ok=True)
+        path = os.path.join("checkpoints", f"{self.run_name}_{tag}.pth")
+        torch.save(self.model.state_dict(), path)
+        logger.info(f"[checkpoint] {path}")
+        return path.replace(os.sep, "/")
 
     def _save_concept_logs(self):
         """save concept logs"""
@@ -421,12 +434,16 @@ class TrainingSession:
 
             # 双头支持 (第四章 clip_cbm_subspace): (logits_ori, logits_inv)
             # 训练: L = CE(logits_ori) + λ_inv·CE(logits_inv); 评估/acc 用 logits_inv
+            # B4 臂 D (p4_grad_mode=no_ori): logits_ori 已 detach, 损失只剩不变头
             if isinstance(cls_preds, tuple):
                 logits_ori, logits_inv = cls_preds
-                cls_loss = (
-                    self.loss_fns['cls'](logits_ori, labels)
-                    + self.args.lambda_inv * self.loss_fns['cls'](logits_inv, labels)
-                )
+                if getattr(self.args, 'p4_grad_mode', 'shared') == 'no_ori':
+                    cls_loss = self.args.lambda_inv * self.loss_fns['cls'](logits_inv, labels)
+                else:
+                    cls_loss = (
+                        self.loss_fns['cls'](logits_ori, labels)
+                        + self.args.lambda_inv * self.loss_fns['cls'](logits_inv, labels)
+                    )
                 main_logits = logits_inv
             else:
                 main_logits = cls_preds
@@ -503,8 +520,10 @@ class TrainingSession:
             )
 
             # 双头一致性: KL(p_inv || p_orig), full_mc 默认 0.1, 亦可 --cons_weight 指定
+            # (B4 臂 D 下跳过: logits_ori 已 detach, 一致项会把不变头拉向冻结的原始头)
             cons_w = self.args.cons_weight
-            if cons_w > 0 and isinstance(cls_preds, tuple):
+            if cons_w > 0 and isinstance(cls_preds, tuple) \
+                    and getattr(self.args, 'p4_grad_mode', 'shared') != 'no_ori':
                 logits_ori, logits_inv = cls_preds
                 p_o = torch.softmax(logits_ori, dim=-1)
                 log_p_i = torch.log_softmax(logits_inv, dim=-1)
@@ -652,6 +671,10 @@ class TrainingSession:
             os.remove(result_path)
         if os.path.isdir(wdir):
             shutil.rmtree(wdir)
+        for tag in ("besttarget", "final"):          # P0: 按 run 独立的检查点一并清理
+            ck = os.path.join("checkpoints", f"{self.run_name}_{tag}.pth")
+            if os.path.exists(ck):
+                os.remove(ck)
 
     def _ddo_loss_equal_weight(self):
         """统一的 DDO 评价指标: 在模型的【原始完整方向集】上不加权地计算 |h(P)| 的均值,
@@ -696,8 +719,11 @@ class TrainingSession:
         _, cls_preds, reg_loss = self.model(x)
         if isinstance(cls_preds, tuple):                     # 与训练目标一致的双头 CE
             logits_ori, logits_inv = cls_preds
-            ce = (self.loss_fns['cls'](logits_ori, y)
-                  + self.args.lambda_inv * self.loss_fns['cls'](logits_inv, y))
+            if getattr(self.args, 'p4_grad_mode', 'shared') == 'no_ori':
+                ce = self.args.lambda_inv * self.loss_fns['cls'](logits_inv, y)
+            else:
+                ce = (self.loss_fns['cls'](logits_ori, y)
+                      + self.args.lambda_inv * self.loss_fns['cls'](logits_inv, y))
         else:
             ce = self.loss_fns['cls'](cls_preds, y)
         g_ce = torch.autograd.grad(ce, params, retain_graph=True)
@@ -846,6 +872,7 @@ class TrainingSession:
         # 2026-11-25: 逐 epoch 指标与诊断记录 (写入结果 json, 供机制分析)
         self.epoch_metrics = []
         self.grad_diag_records = []
+        self._ckpt_records = {}
         self.final_metrics = None
         self._completed_epochs = 0
         # --target_eval final_only: 目标域不参与训练与选模, 仅在最后一个 epoch 评估一次 (默认 per_epoch, 行为不变)。
@@ -886,6 +913,8 @@ class TrainingSession:
                     # self._save_concept_logs()
                     if self.args.save_model:
                         torch.save(self.model.state_dict(), f"best_{self.args.dataset}.pth")
+                        self._ckpt_records['best_target_legacy'] = f"best_{self.args.dataset}.pth"
+                        self._ckpt_records['best_target'] = self._save_run_checkpoint("besttarget")
 
                 # ===== F1 选模协议 (2026-11-07, 专家意见): 严格 DG 下目标域不参与选模 =====
                 # model_selection=final  : 固定 epoch (训练结束时的模型), 目标域仅测试 —— 默认
@@ -898,8 +927,10 @@ class TrainingSession:
                         'protocol': self.args.model_selection,
                     }
                     if self.args.save_model:
-                        torch.save(self.model.state_dict(),
-                                   f"best_{self.args.dataset}_sel{self.args.model_selection}.pth")
+                        legacy = f"best_{self.args.dataset}_sel{self.args.model_selection}.pth"
+                        torch.save(self.model.state_dict(), legacy)
+                        self._ckpt_records['final_legacy'] = legacy
+                        self._ckpt_records['final'] = self._save_run_checkpoint("final")
                     self.final_metrics = {'source': dict(source_metrics),
                                           'target': (dict(target_metrics) if target_metrics is not None else None)}
 
@@ -1077,6 +1108,9 @@ class TrainingSession:
                 'train_subset': getattr(self, "train_subset_info", None),
                 # P0 (2026-11-30): SPDA 类别原型的样本来源 (train_core / 全量训练缓存) 与来源记录
                 'spda_prototypes': getattr(self, "spda_proto_info", None),
+                # P0 (2026-11-30): 按 run 独立保存的检查点路径 (checkpoints/{run_name}_{tag}.pth;
+                # 历史 best_* 兼容路径一并在 legacy 键)
+                'checkpoints': dict(self._ckpt_records),
                 # 描述符库身份 (2026-11-26, 外审第九轮 P4): 这个 run 用的是哪一份词库 (完整文本的 sha256)
                 'descriptor_bank': getattr(self.train_dataset, "descriptor_bank_info", None),
                 # LD 臂 (2026-11-26, 外审第十轮; 预注册 §3z): 鲁棒损失配置、椭球生成元身份与标定来源;

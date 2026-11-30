@@ -760,7 +760,9 @@ class clip_cbm_subspace(nn.Module):
             init_with_class_embedding=False,
             cal_rank=0,
             descriptor_redundancy=None,
-            use_redundancy=False
+            use_redundancy=False,
+            p4_grad_mode="shared",
+            ddo_proj_suppressed=False
     ):
         super(clip_cbm_subspace, self).__init__()
         self.diffs = domain_diffs.clone()
@@ -770,6 +772,16 @@ class clip_cbm_subspace(nn.Module):
         self.tau = tau
         # P4: 低秩概念校准 E' = E + U Vᵀ (V 零初始化 ⇒ 初始行为与冻结 E 逐位一致)
         self.cal_rank = int(cal_rank)
+        # B4/B5 (2026-11-30, GPT Phase 1): P4 梯度隔离四臂 + 不变头 DDO 投影对照
+        self.p4_grad_mode = p4_grad_mode
+        self.ddo_proj_suppressed = bool(ddo_proj_suppressed)
+        if self.p4_grad_mode != 'shared' and (self.cal_rank <= 0 or ch4_mode not in
+                ("headonly", "full", "full_e", "full_m", "full_m7", "full_mc", "full_align")):
+            raise ValueError("--p4_grad_mode 仅在 cal_rank>0 且双头 (inv_classifier 存在) 下定义; "
+                             "P4 关闭时无共享 E′ 的梯度交叉, 无需隔离")
+        if self.ddo_proj_suppressed and ch4_mode not in (
+                "hardproj", "softproj", "full", "full_e", "full_m", "full_m7", "full_mc", "full_align"):
+            raise ValueError("--ddo_proj_suppressed 需要 ch4_mode 含子空间抑制 (存在 B 基)")
         # C-1: 去冗余开关与冗余度向量 (buffer, 不参与梯度)
         self.use_redundancy = bool(use_redundancy)
         if descriptor_redundancy is not None:
@@ -935,6 +947,20 @@ class clip_cbm_subspace(nn.Module):
             return self.diffs @ E.T
         return self.domain_concept_projection
 
+    def _ddo_proj_for_inv(self, E):
+        """B5 (2026-11-30, GPT 代码审查 3.2): 不变头的 DDO 投影。默认 = self.diffs @ Eᵀ (历史行为:
+        语言先验约束, 与视觉抑制无关); --ddo_proj_suppressed 时先把域方向过与 z_inv 相同的视觉抑制
+        (D P_vis Eᵀ) —— 与不变分支的实际特征变换一致 (training–inference alignment 对照臂)。
+        抑制基取 _last_suppression_basis (spda=B_safe, full_align=B_adapt, 其余=B), γ 与 z_inv 同源。"""
+        if not self.ddo_proj_suppressed:
+            return self.diffs @ E.T
+        B = getattr(self, '_last_suppression_basis', None)
+        gamma = self.get_gamma()
+        if B is None:
+            raise ValueError("--ddo_proj_suppressed 需要存在抑制基 (ch4_mode 须含子空间投影)")
+        d = self.diffs - gamma * (self.diffs @ B) @ B.T
+        return d @ E.T
+
     def suppress_adaptive(self, z):
         """样本自适应域抑制 (SADS): q=B^T z, e=||q||/||z||, gamma(x)=sigma(gate([q;e]))"""
         q = z @ self.domain_basis                               # (bs, m)
@@ -1004,31 +1030,59 @@ class clip_cbm_subspace(nn.Module):
             z_inv = self.suppress_adaptive(z)
         else:
             z_inv = self.suppress(z)
+        # B5: 记录本 forward 实际使用的抑制基 (供 _ddo_proj_for_inv)
+        self._last_suppression_basis = (B_adapt if self.ch4_mode == "full_align"
+                                        else self.domain_basis)
 
         # concept bottleneck (P4: 校准开启时投影走 E')
+        # B4/B5 (2026-11-30, GPT Phase 1 第一优先): p4_grad_mode 四臂隔离原始分支对 U/V 的梯度;
+        # ddo_proj_suppressed 把不变头 DDO 投影换成抑制后方向 (D P_vis Eᵀ 对照历史 D Eᵀ)。
         E_eff = self._effective_E()
-        concept_activations = z @ E_eff.T
-        concept_activations_inv = z_inv @ E_eff.T
-
-        logits_ori = self.classifier(concept_activations)
-
-        if self.inv_classifier is not None:
+        mode = self.p4_grad_mode
+        dual = self.inv_classifier is not None
+        if dual and mode == 'no_ori':
+            # 臂 D: 原始头整体退出训练 (logits detach; 正则只剩不变头)
+            concept_activations = z @ E_eff.T               # 仅记录用
+            concept_activations_inv = z_inv @ E_eff.T
+            logits_ori = self.classifier(concept_activations).detach()
             logits_inv = self.inv_classifier(concept_activations_inv)
-            cls_preds = (logits_ori, logits_inv)      # 双头: 训练算双损失, 评估取 inv
+            cls_preds = (logits_ori, logits_inv)
             main_concept = concept_activations_inv
-        else:
-            cls_preds = self.classifier(concept_activations_inv)  # 单头在 z_inv 上
+            regularizer = torch.abs(self.inv_classifier[1:](self._ddo_proj_for_inv(E_eff)))
+        elif dual and mode in ('detach', 'frozen'):
+            # 臂 B (detach: 值同现状, 仅断开 U/V 梯度) / 臂 C (frozen: 未校准冻结 E);
+            # 原始头的 CE 与 DDO 同源 (同 E_ori), 同时隔离
+            E_ori = E_eff.detach() if mode == 'detach' else self.concept_embeddings
+            concept_activations = z @ E_ori.T
+            concept_activations_inv = z_inv @ E_eff.T
+            logits_ori = self.classifier(concept_activations)
+            logits_inv = self.inv_classifier(concept_activations_inv)
+            cls_preds = (logits_ori, logits_inv)
             main_concept = concept_activations_inv
-
-        # DDO 等权正交正则: 两头分别约束 (按设计公式 ‖h_o[1:](proj)‖ + eta·‖h_inv[1:](proj)‖)
-        # 注意 abs 在求和之前逐头施加 —— 若先求和再取 abs (|A+B|), 两头域响应可互相抵消
-        # (h_o=-h_inv 时损失为 0 但两头都未被正交约束), 这是 2026-09-11 排查发现的实现偏差,
-        # 修复后 headonly/full 重新实验 (修复前结果存于 logs/results_preddofix/)。
-        ddo_proj = self._domain_projection(E_eff)
-        regularizer = torch.abs(self.classifier[1:](ddo_proj))
-        if self.inv_classifier is not None:
-            reg_inv = torch.abs(self.inv_classifier[1:](ddo_proj))
+            regularizer = torch.abs(self.classifier[1:](self.diffs @ E_ori.T))
+            reg_inv = torch.abs(self.inv_classifier[1:](self._ddo_proj_for_inv(E_eff)))
             regularizer = regularizer + self.eta_ddo_inv * reg_inv
+        else:
+            # 历史路径 (shared; 单头亦走此分支) —— 默认逐位不变, 仅 --ddo_proj_suppressed 时不变头换投影
+            concept_activations = z @ E_eff.T
+            concept_activations_inv = z_inv @ E_eff.T
+            logits_ori = self.classifier(concept_activations)
+            if dual:
+                logits_inv = self.inv_classifier(concept_activations_inv)
+                cls_preds = (logits_ori, logits_inv)      # 双头: 训练算双损失, 评估取 inv
+            else:
+                cls_preds = self.classifier(concept_activations_inv)  # 单头在 z_inv 上
+            main_concept = concept_activations_inv
+            # DDO 等权正交正则: 两头分别约束 (按设计公式 ‖h_o[1:](proj)‖ + eta·‖h_inv[1:](proj)‖)
+            # 注意 abs 在求和之前逐头施加 —— 若先求和再取 abs (|A+B|), 两头域响应可互相抵消
+            # (h_o=-h_inv 时损失为 0 但两头都未被正交约束), 这是 2026-09-11 排查发现的实现偏差,
+            # 修复后 headonly/full 重新实验 (修复前结果存于 logs/results_preddofix/)。
+            ddo_proj = self._domain_projection(E_eff)
+            regularizer = torch.abs(self.classifier[1:](ddo_proj))
+            if dual:
+                reg_proj = self._ddo_proj_for_inv(E_eff) if self.ddo_proj_suppressed else ddo_proj
+                reg_inv = torch.abs(self.inv_classifier[1:](reg_proj))
+                regularizer = regularizer + self.eta_ddo_inv * reg_inv
         # 2026-11-25: 记录加权之前的 DDO 响应, 供统一评价口径 (等权 DDO 损失) 使用
         self._reg_unweighted = regularizer.detach()
 

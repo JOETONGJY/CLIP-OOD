@@ -22,6 +22,16 @@ def get_args():
                         help='P4 低秩概念校准: ΔE=U Vᵀ 的秩 r; 0=关闭 (冻结 E)')
     parser.add_argument('--lambda_cal', type=float, default=0.01,
                         help='P4 概念校准锚定权重: lambda_cal * ||ΔE||_F^2')
+    parser.add_argument('--p4_grad_mode', type=str, default='shared',
+                        choices=['shared', 'detach', 'frozen', 'no_ori'],
+                        help='B4 梯度隔离四臂 (2026-11-30, GPT Phase 1 第一优先; 仅 cal_rank>0 且双头下定义): '
+                             'shared=现状 (原始分支 CE+DDO 与不变分支共享 E′, 默认逐位不变); '
+                             'detach=臂 B 原始分支用 E′.detach() (值同现状, 仅断开对 U/V 的梯度, CE 与 DDO 同时隔离); '
+                             'frozen=臂 C 原始分支用冻结 E (未校准投影); '
+                             'no_ori=臂 D 原始头整体退出训练 (损失只剩 λ_inv·CE_inv 与不变头 DDO)')
+    parser.add_argument('--ddo_proj_suppressed', action='store_true', default=False,
+                        help='B5 (GPT 代码审查 3.2): 不变头的 DDO 投影先过与 z_inv 相同的视觉抑制 '
+                             '(D P_vis Eᵀ) 对照历史 D Eᵀ —— training–inference alignment; 默认关闭 = 历史行为')
     parser.add_argument('--lambda_rel', type=float, default=0.0,
                         help='A1 语义关系约束权重: top-k 邻域 Gram 结构保持; 0=关闭')
     parser.add_argument('--anchor_topk', type=int, default=5,

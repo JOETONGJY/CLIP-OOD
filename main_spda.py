@@ -66,6 +66,8 @@ class clip_cbm_spda(clip_cbm_subspace):
 
         gamma = self.get_gamma()
         z_inv = z - gamma * (z @ B_safe) @ B_safe.T
+        # B5: 记录本 forward 实际使用的抑制基 (供 _ddo_proj_for_inv)
+        self._last_suppression_basis = B_safe
 
         # 对齐正则仍锚定 B_adapt (视觉校准目标不变, 与 full_align 一致)
         P_a = B_adapt @ B_adapt.T
@@ -78,16 +80,36 @@ class clip_cbm_spda(clip_cbm_subspace):
         self._visual_loss = torch.norm(P_a - self._align_visual_ref, p="fro") ** 2
 
         # concept bottleneck + 双头 (full_align 必有 inv_classifier; P4 校准走 E')
+        # B4/B5 四臂与不变头投影对照: 与 clip_cbm_subspace.forward 同构 (抑制基为 B_safe)
         E_eff = self._effective_E()
-        concept_activations = z @ E_eff.T
-        concept_activations_inv = z_inv @ E_eff.T
-        logits_ori = self.classifier(concept_activations)
-        logits_inv = self.inv_classifier(concept_activations_inv)
-
-        ddo_proj = self._domain_projection(E_eff)
-        regularizer = torch.abs(self.classifier[1:](ddo_proj))
-        reg_inv = torch.abs(self.inv_classifier[1:](ddo_proj))
-        regularizer = regularizer + self.eta_ddo_inv * reg_inv
+        mode = self.p4_grad_mode
+        if mode == 'no_ori':
+            # 臂 D: 原始头整体退出训练 (logits detach; 正则只剩不变头)
+            concept_activations = z @ E_eff.T               # 仅记录用
+            concept_activations_inv = z_inv @ E_eff.T
+            logits_ori = self.classifier(concept_activations).detach()
+            logits_inv = self.inv_classifier(concept_activations_inv)
+            regularizer = torch.abs(self.inv_classifier[1:](self._ddo_proj_for_inv(E_eff)))
+        elif mode in ('detach', 'frozen'):
+            # 臂 B / 臂 C: 原始头的 CE 与 DDO 同源 (同 E_ori), 同时隔离
+            E_ori = E_eff.detach() if mode == 'detach' else self.concept_embeddings
+            concept_activations = z @ E_ori.T
+            concept_activations_inv = z_inv @ E_eff.T
+            logits_ori = self.classifier(concept_activations)
+            logits_inv = self.inv_classifier(concept_activations_inv)
+            regularizer = torch.abs(self.classifier[1:](self.diffs @ E_ori.T))
+            reg_inv = torch.abs(self.inv_classifier[1:](self._ddo_proj_for_inv(E_eff)))
+            regularizer = regularizer + self.eta_ddo_inv * reg_inv
+        else:
+            concept_activations = z @ E_eff.T
+            concept_activations_inv = z_inv @ E_eff.T
+            logits_ori = self.classifier(concept_activations)
+            logits_inv = self.inv_classifier(concept_activations_inv)
+            ddo_proj = self._domain_projection(E_eff)
+            regularizer = torch.abs(self.classifier[1:](ddo_proj))
+            reg_proj = self._ddo_proj_for_inv(E_eff) if self.ddo_proj_suppressed else ddo_proj
+            reg_inv = torch.abs(self.inv_classifier[1:](reg_proj))
+            regularizer = regularizer + self.eta_ddo_inv * reg_inv
         weights, _ = self.get_domain_weights()
         if weights is not None:
             regularizer = regularizer * weights.view(-1, 1, 1)
