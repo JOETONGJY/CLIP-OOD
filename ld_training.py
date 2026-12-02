@@ -112,7 +112,7 @@ def build_ld_generator(G, name, seed, G_vis=None):
         Ll = _top_generator(G) * float(HYBRID_ETA) ** 0.5
         Lv = _top_generator(G_vis) * float(1.0 - HYBRID_ETA) ** 0.5
         L = torch.cat([Ll, Lv], dim=1).float()
-        meta = {"ell": "hybrid", "r": int(L.size(1)), "eta": HYBRID_ETA,
+        meta = {"ell": "hybrid", "r": int(L.size(1)), "ell_seed_used": int(seed), "eta": HYBRID_ETA,
                 "sha256": hashlib.sha256(L.detach().numpy().tobytes()).hexdigest(),
                 "components": {"lang_rank_kept": int(Ll.size(1)), "vis_rank_kept": int(Lv.size(1))}}
         return L, meta
