@@ -775,12 +775,18 @@ class TrainingSession:
         # (b) 统一评价口径: 原始完整方向集上的等权 DDO 损失 —— 横向比较用 (闭式路径仍是显式 L1 诊断)
         ddo = self._ddo_loss_equal_weight()
         if ddo is not None:
-            g_dd = torch.autograd.grad(ddo, params)
-            g_dd = torch.cat([g.reshape(-1) for g in g_dd])
+            # P1 (外审 8b33065): allow_unused —— 等权 DDO 诊断只经过 classifier (ori 头),
+            # 双头模型的 inv 头参数不在图中; 置零占位并如实记录未参与参数
+            g_dd_raw = torch.autograd.grad(ddo, params, allow_unused=True)
+            unused_ddo = [n for n, t in zip(self._diag_param_names(), g_dd_raw) if t is None]
+            g_dd = torch.cat([(t if t is not None else torch.zeros_like(p)).reshape(-1)
+                              for t, p in zip(g_dd_raw, params)])
             denom = (g_ce.norm() * g_dd.norm()).clamp_min(1e-12)
             rec.update({'ddo_eq': float(ddo), 'grad_ddo_norm': float(g_dd.norm()),
                         'grad_norm_ratio_ddo_over_ce': float(g_dd.norm() / g_ce.norm().clamp_min(1e-12)),
                         'grad_cos_ce_ddo': float((g_ce @ g_dd) / denom)})
+            if unused_ddo:
+                rec['ddo_params_without_grad'] = unused_ddo
         # (c) LD 臂 (预注册 §3z): 鲁棒损失的正则部分 (鲁棒 CE − 干净 CE) 对分类头的梯度比与夹角;
         # 与 §3x/§3y 配平用的"正则部分梯度比"同一口径。PGD 臂另抽查训练搜索的质量:
         # 训练用的 PGD(steps×restarts) 下界 对 更强的 PGD-50×4+闭式起点, 与 LD 闭式上界构成链

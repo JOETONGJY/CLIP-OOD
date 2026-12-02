@@ -1,262 +1,344 @@
 {
- "created": "2026-12-01 01:17:11",
+ "created": "2026-12-02 10:16:43",
  "per_dataset": {
   "CUB": {
-   "A_real_r16": {
-    "per_seed": [
-     60.81,
-     59.47,
-     60.49
-    ],
-    "mean": 60.26,
-    "tag": "leakReal_cal16"
-   },
-   "B_random_r16": {
-    "per_seed": [
-     52.38,
-     52.41,
-     53.66
-    ],
-    "mean": 52.82,
-    "tag": "leakRnd_cal16",
-    "multi_seed": [
-     {
-      "tag": "leakRndS1_cal16",
-      "per_seed": [
-       55.07,
-       54.45,
-       55.0
-      ],
-      "mean": 54.84
+   "cells": {
+    "A_real_r16": {
+     "per_seed": {
+      "1": 60.81,
+      "2": 59.47,
+      "3": 60.49
      },
-     {
-      "tag": "leakRndS2_cal16",
-      "per_seed": [
-       54.51,
-       53.99,
-       55.99
-      ],
-      "mean": 54.83
-     }
-    ]
-   },
-   "C_real_r0": {
-    "per_seed": [
-     56.81,
-     56.15,
-     57.04
-    ],
-    "mean": 56.67,
-    "tag": "leakReal_r0"
-   },
-   "D_random_r0": {
-    "per_seed": [
-     54.35,
-     53.79,
-     53.95
-    ],
-    "mean": 54.03,
-    "tag": "leakRnd_r0",
-    "multi_seed": [
-     {
-      "tag": "leakRndS1_r0",
-      "per_seed": [
-       56.51,
-       55.63,
-       55.5
-      ],
-      "mean": 55.88
+     "complete": true,
+     "tag": "leakReal_cal16",
+     "n_seeds": 3,
+     "mean": 60.26
+    },
+    "B_random_r16": {
+     "per_cs": {
+      "0": {
+       "1": 52.38,
+       "2": 52.41,
+       "3": 53.66
+      },
+      "1": {
+       "1": 55.07,
+       "2": 54.45,
+       "3": 55.0
+      },
+      "2": {
+       "1": 54.51,
+       "2": 53.99,
+       "3": 55.99
+      }
      },
-     {
-      "tag": "leakRndS2_r0",
-      "per_seed": [
-       54.94,
-       55.2,
-       54.45
-      ],
-      "mean": 54.86
-     }
-    ]
+     "complete": true,
+     "tag": "leakRnd_cal16",
+     "n_seeds": 9,
+     "mean": 54.16
+    },
+    "C_real_r0": {
+     "per_seed": {
+      "1": 56.81,
+      "2": 56.15,
+      "3": 57.04
+     },
+     "complete": true,
+     "tag": "leakReal_r0",
+     "n_seeds": 3,
+     "mean": 56.67
+    },
+    "D_random_r0": {
+     "per_cs": {
+      "0": {
+       "1": 54.35,
+       "2": 53.79,
+       "3": 53.95
+      },
+      "1": {
+       "1": 56.51,
+       "2": 55.63,
+       "3": 55.5
+      },
+      "2": {
+       "1": 54.94,
+       "2": 55.2,
+       "3": 54.45
+      }
+     },
+     "complete": true,
+     "tag": "leakRnd_r0",
+     "n_seeds": 9,
+     "mean": 54.92
+    }
+   },
+   "dict_info": {
+    "leakReal_cal16": null,
+    "leakRnd_cal16": null,
+    "leakReal_r0": {
+     "dict": "real",
+     "seed": 0,
+     "K": 312,
+     "dim": 768,
+     "sha256_16": "a12b11b3390a4952"
+    },
+    "leakRnd_r0": {
+     "dict": "random",
+     "seed": 0,
+     "K": 312,
+     "dim": 768,
+     "sha256_16": "55f128d1ed5bbe07"
+    }
+   },
+   "verdict": {
+    "A": 60.26,
+    "B_cs_mean": {
+     "cs0": 52.82,
+     "cs1": 54.84,
+     "cs2": 54.83
+    },
+    "C": 56.67,
+    "D_cs_mean": {
+     "cs0": 54.03,
+     "cs1": 55.88,
+     "cs2": 54.86
+    },
+    "S_per_cs": {
+     "cs0": 4.8,
+     "cs1": 4.63,
+     "cs2": 3.62,
+     "avg": 4.35
+    },
+    "S_paired_direction": "9/9 正",
+    "sep_r0": 1.75,
+    "sep_r16": 6.1
    }
   },
   "AWA2": {
-   "A_real_r16": {
-    "per_seed": [
-     84.77,
-     82.68,
-     83.47
-    ],
-    "mean": 83.64,
-    "tag": "leakReal_cal16"
-   },
-   "B_random_r16": {
-    "per_seed": [
-     83.94,
-     84.36,
-     84.11
-    ],
-    "mean": 84.14,
-    "tag": "leakRnd_cal16",
-    "multi_seed": [
-     {
-      "tag": "leakRndS1_cal16",
-      "per_seed": [
-       84.32,
-       83.17,
-       83.81
-      ],
-      "mean": 83.77
+   "cells": {
+    "A_real_r16": {
+     "per_seed": {
+      "1": 84.77,
+      "2": 82.68,
+      "3": 83.47
      },
-     {
-      "tag": "leakRndS2_cal16",
-      "per_seed": [
-       84.08,
-       84.11,
-       83.4
-      ],
-      "mean": 83.86
-     }
-    ]
-   },
-   "C_real_r0": {
-    "per_seed": [
-     85.43,
-     85.22,
-     85.15
-    ],
-    "mean": 85.27,
-    "tag": "leakReal_r0"
-   },
-   "D_random_r0": {
-    "per_seed": [
-     80.56,
-     80.64,
-     80.6
-    ],
-    "mean": 80.6,
-    "tag": "leakRnd_r0",
-    "multi_seed": [
-     {
-      "tag": "leakRndS1_r0",
-      "per_seed": [
-       79.02,
-       78.92,
-       78.57
-      ],
-      "mean": 78.84
+     "complete": true,
+     "tag": "leakReal_cal16",
+     "n_seeds": 3,
+     "mean": 83.64
+    },
+    "B_random_r16": {
+     "per_cs": {
+      "0": {
+       "1": 83.94,
+       "2": 84.36,
+       "3": 84.11
+      },
+      "1": {
+       "1": 84.32,
+       "2": 83.17,
+       "3": 83.81
+      },
+      "2": {
+       "1": 84.08,
+       "2": 84.11,
+       "3": 83.4
+      }
      },
-     {
-      "tag": "leakRndS2_r0",
-      "per_seed": [
-       78.13,
-       78.02,
-       77.97
-      ],
-      "mean": 78.04
-     }
-    ]
+     "complete": true,
+     "tag": "leakRnd_cal16",
+     "n_seeds": 9,
+     "mean": 83.92
+    },
+    "C_real_r0": {
+     "per_seed": {
+      "1": 85.43,
+      "2": 85.22,
+      "3": 85.15
+     },
+     "complete": true,
+     "tag": "leakReal_r0",
+     "n_seeds": 3,
+     "mean": 85.27
+    },
+    "D_random_r0": {
+     "per_cs": {
+      "0": {
+       "1": 80.56,
+       "2": 80.64,
+       "3": 80.6
+      },
+      "1": {
+       "1": 79.02,
+       "2": 78.92,
+       "3": 78.57
+      },
+      "2": {
+       "1": 78.13,
+       "2": 78.02,
+       "3": 77.97
+      }
+     },
+     "complete": true,
+     "tag": "leakRnd_r0",
+     "n_seeds": 9,
+     "mean": 79.16
+    }
+   },
+   "dict_info": {
+    "leakReal_cal16": null,
+    "leakRnd_cal16": null,
+    "leakReal_r0": {
+     "dict": "real",
+     "seed": 0,
+     "K": 133,
+     "dim": 768,
+     "sha256_16": "1e1740a1a0bad113"
+    },
+    "leakRnd_r0": {
+     "dict": "random",
+     "seed": 0,
+     "K": 133,
+     "dim": 768,
+     "sha256_16": "3cab3363673b0e0c"
+    }
+   },
+   "verdict": {
+    "A": 83.64,
+    "B_cs_mean": {
+     "cs0": 84.14,
+     "cs1": 83.77,
+     "cs2": 83.86
+    },
+    "C": 85.27,
+    "D_cs_mean": {
+     "cs0": 80.6,
+     "cs1": 78.84,
+     "cs2": 78.04
+    },
+    "S_per_cs": {
+     "cs0": -5.17,
+     "cs1": -6.56,
+     "cs2": -7.45,
+     "avg": -6.39
+    },
+    "S_paired_direction": "0/9 正",
+    "sep_r0": 6.11,
+    "sep_r16": -0.28
    }
   },
   "LADA": {
-   "A_real_r16": {
-    "per_seed": [
-     80.06,
-     79.37,
-     80.06
-    ],
-    "mean": 79.83,
-    "tag": "leakReal_cal16"
-   },
-   "B_random_r16": {
-    "per_seed": [
-     78.72,
-     77.29,
-     78.58
-    ],
-    "mean": 78.2,
-    "tag": "leakRnd_cal16",
-    "multi_seed": [
-     {
-      "tag": "leakRndS1_cal16",
-      "per_seed": [
-       78.26,
-       78.21,
-       77.34
-      ],
-      "mean": 77.94
+   "cells": {
+    "A_real_r16": {
+     "per_seed": {
+      "1": 80.06,
+      "2": 79.37,
+      "3": 80.06
      },
-     {
-      "tag": "leakRndS2_cal16",
-      "per_seed": [
-       78.21,
-       77.94,
-       77.29
-      ],
-      "mean": 77.81
-     }
-    ]
-   },
-   "C_real_r0": {
-    "per_seed": [
-     80.62,
-     80.57,
-     80.71
-    ],
-    "mean": 80.63,
-    "tag": "leakReal_r0"
-   },
-   "D_random_r0": {
-    "per_seed": [
-     76.6,
-     75.72,
-     76.46
-    ],
-    "mean": 76.26,
-    "tag": "leakRnd_r0",
-    "multi_seed": [
-     {
-      "tag": "leakRndS1_r0",
-      "per_seed": [
-       76.55,
-       75.53,
-       75.95
-      ],
-      "mean": 76.01
+     "complete": true,
+     "tag": "leakReal_cal16",
+     "n_seeds": 3,
+     "mean": 79.83
+    },
+    "B_random_r16": {
+     "per_cs": {
+      "0": {
+       "1": 78.72,
+       "2": 77.29,
+       "3": 78.58
+      },
+      "1": {
+       "1": 78.26,
+       "2": 78.21,
+       "3": 77.34
+      },
+      "2": {
+       "1": 78.21,
+       "2": 77.94,
+       "3": 77.29
+      }
      },
-     {
-      "tag": "leakRndS2_r0",
-      "per_seed": [
-       75.95,
-       75.07,
-       75.21
-      ],
-      "mean": 75.41
-     }
-    ]
+     "complete": true,
+     "tag": "leakRnd_cal16",
+     "n_seeds": 9,
+     "mean": 77.98
+    },
+    "C_real_r0": {
+     "per_seed": {
+      "1": 80.62,
+      "2": 80.57,
+      "3": 80.71
+     },
+     "complete": true,
+     "tag": "leakReal_r0",
+     "n_seeds": 3,
+     "mean": 80.63
+    },
+    "D_random_r0": {
+     "per_cs": {
+      "0": {
+       "1": 76.6,
+       "2": 75.72,
+       "3": 76.46
+      },
+      "1": {
+       "1": 76.55,
+       "2": 75.53,
+       "3": 75.95
+      },
+      "2": {
+       "1": 75.95,
+       "2": 75.07,
+       "3": 75.21
+      }
+     },
+     "complete": true,
+     "tag": "leakRnd_r0",
+     "n_seeds": 9,
+     "mean": 75.89
+    }
+   },
+   "dict_info": {
+    "leakReal_cal16": null,
+    "leakRnd_cal16": null,
+    "leakReal_r0": {
+     "dict": "real",
+     "seed": 0,
+     "K": 240,
+     "dim": 768,
+     "sha256_16": "f68d91eb35415b97"
+    },
+    "leakRnd_r0": {
+     "dict": "random",
+     "seed": 0,
+     "K": 240,
+     "dim": 768,
+     "sha256_16": "8a10327be09d126b"
+    }
+   },
+   "verdict": {
+    "A": 79.83,
+    "B_cs_mean": {
+     "cs0": 78.2,
+     "cs1": 77.94,
+     "cs2": 77.81
+    },
+    "C": 80.63,
+    "D_cs_mean": {
+     "cs0": 76.26,
+     "cs1": 76.01,
+     "cs2": 75.41
+    },
+    "S_per_cs": {
+     "cs0": -2.74,
+     "cs1": -2.73,
+     "cs2": -3.2,
+     "avg": -2.89
+    },
+    "S_paired_direction": "0/9 正",
+    "sep_r0": 4.74,
+    "sep_r16": 1.85
    }
-  }
- },
- "verdict": {
-  "CUB": {
-   "P4_gain_real": 3.59,
-   "P4_gain_random": -1.21,
-   "semantic_specificity": 4.8,
-   "real_minus_random_at_r0": 2.64,
-   "real_minus_random_at_r16": 7.44
-  },
-  "AWA2": {
-   "P4_gain_real": -1.63,
-   "P4_gain_random": 3.54,
-   "semantic_specificity": -5.17,
-   "real_minus_random_at_r0": 4.67,
-   "real_minus_random_at_r16": -0.5
-  },
-  "LADA": {
-   "P4_gain_real": -0.8,
-   "P4_gain_random": 1.94,
-   "semantic_specificity": -2.74,
-   "real_minus_random_at_r0": 4.37,
-   "real_minus_random_at_r16": 1.63
   }
  },
  "missing": []
