@@ -479,6 +479,31 @@ SemanticAnchor（top-5 邻域 Gram 结构保持，model/semantic_anchor.py，单
 
 **边界与扩展**：审计在 ddo_cal16/ddo 单头口径（SPDA 双头口径未重复）；未做跨数据集无关词库对照；字典身份（dict/seed/K/sha256）已入结果 json 与聚合 json（`concept_dict_info`）；分类准确率不能自动作为概念质量证据，概念质量主张须依赖语义侧评价（属性对齐/干预/泄漏对照）。
 
+## §2k. P4+ 候选机制 D1/D2 立项与 CUB 初筛预注册（2026-12-02，外审 8b33065 批准；判据先于任何训练 run 写入）
+
+**立项依据**（§2h–§2j）：统一 Frobenius 锚定（λ_cal=0.01）无法区分概念的语义可靠性——B7 v2 显示校准的语义特异性数据集二分（CUB +4.35 放大真实字典优势 / AWA2 −6.39、LADA −2.89 抵消，配对方向 9/9、0/9、0/9）。D1（概念可靠性加权锚定）与 D2（域正交补受限残差）**独立开发、独立验证，不默认可组合**（外审第五节）。
+
+**数学规格**：
+- D1：`L_cal+ = λ_cal·Σ_k ω_k‖Δe_k‖²`，ω_k 均值=1，来源分立两统计量（`compute_concept_weights.py`，均只用 train_core，不触碰 heldout_val）：① ω_stability = 跨 7 种光度视图响应的相对变异倒数（视图缓存 `build_traincore_views_cache.py`，扰动参数与 train_aug 一致）；② ω_disc = 单因素 ANOVA F（clean 视图组间/组内方差比）。风险已知：稳定的错误概念可能高分、判别力可能依赖背景捷径——故分立对照不融合。
+- D2：`ΔE = U·(V P)`，`P = I − B_text B_textᵀ` 为 buffer 固定投影算子（梯度隔离，第一版固定基；SRDA 实际 B_safe 版本后置）。性质：ΔE·B_text = 0（校准残差不被域抑制算子改变；`tests_p4plus.py` 钉住 max|ΔE·B|=0）。对照臂：同维随机正交子空间（cal_proj_seed）。
+
+**CUB 初筛矩阵**（ch4_mode=ddo + cal_rank=16 单头 real 字典，与 B7 real 臂同协议；seed 1；保存检查点供 Pearson 评价；uniform λ0.01 基线复用 B7 leakReal_cal16 不重跑）：
+| 臂 | tag | 目的 |
+|---|---|---|
+| uniform λ0.03 | d1U003_cal16 | 强度扫描：排除"只是锚定强度变化" |
+| ω_stability | d1stab_cal16 | D1 主臂 |
+| ω_disc | d1disc_cal16 | D1 第二统计量 |
+| ω_stab 打乱 | d1stabShuf_cal16 | 同分布非均匀对照 |
+| ω_disc 打乱 | d1discShuf_cal16 | 同上 |
+| D2 domain_orth | d2orth_cal16 | D2 主臂 |
+| D2 random_orth | d2rorth_cal16 | D2 对照 |
+
+**预注册判据**（通过标准分立；2026-12-02 写定）：
+- D1（CUB 主目标 = 保持精度收益 + 改善属性对齐）：`sel_target_acc ≥ 59.5`（保持 P4 相对 ddo 56.67 增益的 ≥2/3）**且** Pearson（eval_concept_alignment @ checkpoints/{tag}_final）> 统一锚定对照 0.0899（§2f F4 r=16 值）；且 ω 臂 − shuffle 臂 ≥ +0.3 才支持"加权语义起作用"——若 shuffle ≈ ω 或 uniform λ0.03 ≥ ω 臂，则收益只能归因非均匀强度/强度变化，按 RW-DDO 教训降级为负结果；
+- D2：`sel_target_acc ≥ uniform(60.81 seed1) − 0.3`（精度不伤）**且** Pearson ≥ 统一锚定对照 **且** 优于 random_orth 对照 ≥ +0.3 才支持"域正交补的结构价值"——否则收敛为"等价于随机子空间"的负结果；
+- 语义特异性 S（B7 式随机对照）为辅助机制指标，**不单独作为通过标准**（外审：只让随机字典掉分也能抬高 S，不代表真实概念改善）；
+- 初筛通过后才进入 3 seeds × CUB/AWA2/LADA 完整验证与 D3 联合候选；AWA2/LADA 的 D1/D2 目标 = 减少真实字典校准退化。
+
 ## §3g. δ–ℓ 耦合诊断：RW-DDO 的 weight avoidance 判别（2026-11-20，外审驱动）
 
 **背景**：外审指出可学习残差存在梯度层面的"逃逸"倾向（∂L/∂δ_i = p_i(ℓ_i − Σp_jℓ_j) ⇒ 下调高损失描述符）；旧证据 corr(Δw, reliability)=+0.49/+0.51 不能排除两者并存。诊断脚本 `weight_loss_coupling_diagnosis.py`（缓存管线复用、save_model=False、分类器每 5 epoch 快照 → ℓ(t) 为真实同 epoch 值）；诊断 run 与主表 seed1 的 δ(t) 轨迹逐位一致（同 seed 复现），seed2/3 独立复现。

@@ -772,6 +772,56 @@ class clip_cbm_subspace(nn.Module):
         self.tau = tau
         # P4: 低秩概念校准 E' = E + U Vᵀ (V 零初始化 ⇒ 初始行为与冻结 E 逐位一致)
         self.cal_rank = int(cal_rank)
+        # ===== D1/D2 (2026-12-01, 外审 8b33065 批准立项): 语义感知校准的两个独立候选机制 =====
+        # D1 概念可靠性加权锚定: λ_cal·Σ ω_k‖Δe_k‖², ω 由训练集可计算统计量预计算 (均值=1 硬校验),
+        #   cal_weight_shuffle = 同分布随机打乱对照 (防 RW-DDO 式"只是整体强度变化"的误读);
+        # D2 域正交补受限残差: ΔE = U·(V P), P = I−BBᵀ 为 buffer 固定投影算子 (梯度隔离;
+        #   外审: 第一版优先固定基), 基统一取冻结 B_text (τ 自适应维数); 性质 ΔE·B = 0 ⇒
+        #   校准残差不被域抑制算子改变 (由 tests_p4plus 钉住)。对照 random_orth = 同维随机正交子空间。
+        # cal_weight / _cal_proj / cal_proj_info 用 getattr 惰性读取 (条件 register_buffer 与
+        # 预赋值 None 冲突: register_buffer 要求属性名未被普通赋值占用)
+        if self.cal_rank > 0:
+            cw_file = getattr(args, 'cal_weight_file', '')
+            if cw_file:
+                wkey = getattr(args, 'cal_weight_key', 'omega_stability')
+                w = torch.load(cw_file, map_location="cpu", weights_only=False)
+                w = (w[wkey] if isinstance(w, dict) else w).float()
+                if w.numel() != len(concept_names):
+                    raise ValueError(f"cal_weight_file 维数 {w.numel()} != K {len(concept_names)}")
+                if abs(float(w.mean()) - 1.0) > 0.01:
+                    raise ValueError(f"ω 均值必须为 1 (实际 {float(w.mean()):.4f}); "
+                                     "归一化在 compute_concept_weights.py 完成")
+                shuf = int(getattr(args, 'cal_weight_shuffle', 0) or 0)
+                if shuf:
+                    g = torch.Generator().manual_seed(shuf)
+                    w = w[torch.randperm(w.numel(), generator=g)]
+                self.register_buffer('cal_weight', w.to(self.device))
+                print(f"[D1] cal_weight: file={cw_file} mean={float(w.mean()):.4f} "
+                      f"min={float(w.min()):.4f} max={float(w.max()):.4f}"
+                      + (f", shuffled(seed={shuf})" if shuf else ""))
+            res = getattr(args, 'cal_residual', 'free')
+            if res != 'free':
+                with torch.no_grad():
+                    dirs = self.diffs.mean(dim=1).float()       # 类平均语言域方向 (与第四章 B_text 同构造)
+                    dirs = dirs / (dirs.norm(dim=-1, keepdim=True) + 1e-8)
+                    _, S_d, Vh_d = torch.linalg.svd(dirs, full_matrices=False)
+                    cum_d = torch.cumsum(S_d ** 2, 0) / (S_d ** 2).sum()
+                    m_d = int(torch.searchsorted(cum_d, torch.tensor(float(getattr(args, 'tau', 0.8)))).item()) + 1
+                if res == 'domain_orth':
+                    B_d = Vh_d[:m_d].T.contiguous()
+                    src = f"B_text(m={m_d},冻结)"
+                elif res == 'random_orth':
+                    g = torch.Generator().manual_seed(int(getattr(args, 'cal_proj_seed', 0)))
+                    Rm = torch.randn(768, m_d, generator=g, dtype=torch.float64)
+                    Rm = Rm - Rm.mean(0, keepdim=True)
+                    B_d = torch.linalg.qr(Rm)[0].float()
+                    src = f"random_orth(m={m_d},seed={getattr(args, 'cal_proj_seed', 0)})"
+                else:
+                    raise ValueError(f"--cal_residual '{res}' 未定义 (free/domain_orth/random_orth)")
+                P = torch.eye(768, device=self.device) - B_d.to(self.device) @ B_d.to(self.device).T
+                self.register_buffer('_cal_proj', P)
+                self.cal_proj_info = {"mode": res, "source": src, "m": int(B_d.size(1))}
+                print(f"[D2] cal_residual={res} ({src}); P=I−BBᵀ buffer 固定基 (梯度隔离)")
         # B4/B5 (2026-11-30, GPT Phase 1): P4 梯度隔离四臂 + 不变头 DDO 投影对照
         self.p4_grad_mode = p4_grad_mode
         self.ddo_proj_suppressed = bool(ddo_proj_suppressed)
@@ -957,10 +1007,15 @@ class clip_cbm_subspace(nn.Module):
         return self.fixed_gamma
 
     def _effective_E(self):
-        """P4 低秩概念校准: 返回 E' = E + U Vᵀ 并缓存锚定范数; cal_rank=0 时原样返回冻结 E"""
+        """P4 低秩概念校准: 返回 E' = E + ΔE 并缓存锚定统计; cal_rank=0 时原样返回冻结 E。
+        D2 (cal_residual≠free): ΔE = U·(V P), P=I−BBᵀ 固定 buffer ⇒ ΔE·B = U·V·P·B = 0,
+        校准残差落在域基正交补且不被该域抑制改变 (梯度隔离: P 不参与优化)。"""
         if self.cal_rank > 0:
-            dE = self.cal_U @ self.cal_V
+            proj = getattr(self, '_cal_proj', None)
+            dE = self.cal_U @ self.cal_V if proj is None \
+                else self.cal_U @ (self.cal_V @ proj)
             self._cal_norm = torch.norm(dE, p="fro")
+            self._cal_row_sq = (dE * dE).sum(-1)            # 逐概念残差平方范数 (D1 加权锚定用)
             return self.concept_embeddings + dE
         return self.concept_embeddings
 

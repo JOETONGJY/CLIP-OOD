@@ -39,6 +39,19 @@ def get_args():
                              '非概念类别信息 (泄漏), 若大幅下降则概念语义真实有效; real = 历史行为')
     parser.add_argument('--concept_seed', type=int, default=0,
                         help='B7: 随机概念字典的种子 (与训练 seed 相互独立)')
+    parser.add_argument('--cal_weight_file', type=str, default='',
+                        help='D1 概念可靠性加权锚定: ω 文件 (compute_concept_weights.py 产出; 默认取 '
+                             'omega_stability 键, 可用 --cal_weight_key 换); 空=统一 Frobenius 锚定 (历史 P4)')
+    parser.add_argument('--cal_weight_key', type=str, default='omega_stability',
+                        help='D1: ω 文件内的键名 (omega_stability / omega_disc)')
+    parser.add_argument('--cal_weight_shuffle', type=int, default=0,
+                        help='D1 对照: 同分布随机打乱 ω 的种子 (0=不打乱); 区分"加权语义"与"非均匀强度"')
+    parser.add_argument('--cal_residual', type=str, default='free', choices=['free', 'domain_orth', 'random_orth'],
+                        help='D2 域正交补受限残差: ΔE = U(VP)ᵀ, P=I−BBᵀ (buffer 固定基, 梯度隔离); '
+                             'domain_orth=冻结 B_text (单头与 SRDA 的 v1 统一固定基, SRDA 实际 B_safe 版本后置); '
+                             'random_orth=同维随机正交子空间对照 (cal_proj_seed); free=历史行为')
+    parser.add_argument('--cal_proj_seed', type=int, default=0,
+                        help='D2: random_orth 对照子空间的种子')
     parser.add_argument('--lambda_rel', type=float, default=0.0,
                         help='A1 语义关系约束权重: top-k 邻域 Gram 结构保持; 0=关闭')
     parser.add_argument('--anchor_topk', type=int, default=5,

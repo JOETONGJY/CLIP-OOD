@@ -411,6 +411,7 @@ class TrainingSession:
         # 不能用于机制分析 (外审指出)。ddo_own_unw = 本臂训练方向集上的未加权 DDO 损失 (不跨方法可比);
         # 跨方法可比的统一口径是每个 epoch 结束后在【原始完整方向集】上另算的 ddo_full_eval (见 epoch_metrics)。
         sums = {'total': 0.0, 'cls': 0.0, 'concept': 0.0, 'orth': 0.0, 'ddo_own_unw': 0.0, 'kl': 0.0,
+                'cal': 0.0,
                 'clean_ce': 0.0, 'pen_mean': 0.0, 'pen_std': 0.0, 'wcpen': 0.0, 'mrob': 0.0}
         ld_on = self.ld_mode != "none"
         # ISDA 的线性 warmup (外审第十一轮 P3): 前 W 个 epoch 的有效 λ = λ × (epoch+1)/W, 之后恒为 λ。
@@ -499,9 +500,14 @@ class TrainingSession:
                 align_loss = self.args.lambda_anchor * anchor_l + self.args.lambda_visual * visual_l
 
             # P4 低秩概念校准锚定: lambda_cal * ||ΔE||_F² (概念语义不漂移约束)
+            # D1: cal_weight 存在时为概念级加权锚定 λ_cal·Σ ω_k‖Δe_k‖² (ω 均值=1, uniform 时等价)
             cal_loss = torch.tensor(0.0, device=images.device)
             if getattr(self.model, 'cal_rank', 0) > 0:
-                cal_loss = self.args.lambda_cal * self.model._cal_norm ** 2
+                w = getattr(self.model, 'cal_weight', None)
+                if w is not None:
+                    cal_loss = self.args.lambda_cal * (w * self.model._cal_row_sq).sum()
+                else:
+                    cal_loss = self.args.lambda_cal * self.model._cal_norm ** 2
 
             # A1 语义锚定: 局部语义关系矩阵约束 (top-k 邻域 Gram 结构保持)
             rel_loss = torch.tensor(0.0, device=images.device)
@@ -544,6 +550,7 @@ class TrainingSession:
             sums['cls'] += float(cls_loss) * batch_size
             sums['concept'] += float(concept_loss) * batch_size
             sums['orth'] += float(orth_loss) * batch_size
+            sums['cal'] += float(cal_loss) * batch_size
             # 自身训练方向集上的未加权损失 (不跨方法可比: 方向集随实验臂变化)
             sums['ddo_own_unw'] += (float(_reg_u.abs().mean()) if _reg_u is not None else float(orth_loss)) * batch_size
             sums['kl'] += float(kl_loss) * batch_size
@@ -563,6 +570,7 @@ class TrainingSession:
             'cls_loss': sums['cls'] / total,
             'concept_loss': sums['concept'] / total,
             'orth_loss': sums['orth'] / total,
+            'cal_loss': sums['cal'] / total,              # D1/D2 监控: 实际加权锚定量
             'ddo_own_unweighted_loss': sums['ddo_own_unw'] / total,
             'kl_loss': sums['kl'] / total,
         }
@@ -953,6 +961,7 @@ class TrainingSession:
                     'epoch': epoch + 1,
                     'cls': train_metrics['cls_loss'],
                     'ddo': train_metrics['orth_loss'],
+                    'cal': train_metrics.get('cal_loss'),
                     'ddo_own_unweighted': train_metrics['ddo_own_unweighted_loss'],
                     'ddo_full_eval': float(ddo_full) if ddo_full is not None else None,
                     'kl': train_metrics['kl_loss'],
