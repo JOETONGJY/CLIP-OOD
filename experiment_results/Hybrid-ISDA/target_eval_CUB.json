@@ -1,0 +1,325 @@
+{
+ "created": "2026-12-02 21:35:37",
+ "code": {
+  "commit": "5e2f742cf85a1da98245e93d93fe7edff4f608fe",
+  "dirty": true
+ },
+ "selection_lock_commit": "5e2f742cf85a1da98245e93d93fe7edff4f608fe",
+ "heads": {
+  "CUB_hybrid_isda_x0p5_seed1": {
+   "run_name": "CUB_hybrid_isda_x0p5_seed1",
+   "alpha": 0.0,
+   "seed": 1,
+   "head_sha256": "54ef8f82278f90e1bd730ae40a4bd674479bf879a59085e80616e44a595672ef",
+   "head_git": {
+    "commit": "70af02efb25abe601841f1e4e15032bfa3bfece6",
+    "dirty": true
+   },
+   "target_acc": 55.103380374138496,
+   "target_ce": 1.995175255530382,
+   "source_test_acc": 79.01554404145078,
+   "source_test_ce": 1.3781689459795778,
+   "result_sha256": "cbd5392f58d0a31b0ff59035256b140023117916db96da0aeed2250c1b698e7d",
+   "recorded": {
+    "target_acc": null,
+    "target_ce": null,
+    "source_acc": 79.01554404145078,
+    "source_ce": 1.3781689459795778
+   }
+  },
+  "CUB_hybrid_isda_x0p5_seed2": {
+   "run_name": "CUB_hybrid_isda_x0p5_seed2",
+   "alpha": 0.0,
+   "seed": 2,
+   "head_sha256": "5b00045b819da6ad2d210f36cf8bba6a84dabb9cb25b0269ac83810b4a833d55",
+   "head_git": {
+    "commit": "70af02efb25abe601841f1e4e15032bfa3bfece6",
+    "dirty": true
+   },
+   "target_acc": 54.151624548736464,
+   "target_ce": 1.9937504004524464,
+   "source_test_acc": 78.60103626943005,
+   "source_test_ce": 1.3778273787934958,
+   "result_sha256": "e8c1f4b18c63c7d1d2c3afdf06db3f45dc7cf0a401b3be147897bb4610e29ae3",
+   "recorded": {
+    "target_acc": null,
+    "target_ce": null,
+    "source_acc": 78.60103626943005,
+    "source_ce": 1.3778273787934958
+   }
+  },
+  "CUB_hybrid_isda_x0p5_seed3": {
+   "run_name": "CUB_hybrid_isda_x0p5_seed3",
+   "alpha": 0.0,
+   "seed": 3,
+   "head_sha256": "8b33e43d5158811edeb971cd2fafb508e96761dfd3969ba1ea711c5d14a936d6",
+   "head_git": {
+    "commit": "70af02efb25abe601841f1e4e15032bfa3bfece6",
+    "dirty": true
+   },
+   "target_acc": 54.87364620938628,
+   "target_ce": 1.996412201791581,
+   "source_test_acc": 78.98100172711571,
+   "source_test_ce": 1.3772090139784343,
+   "result_sha256": "816d432a19b9dc213e89a0732d049b3a1851a84feaf4025657fa728bd7692079",
+   "recorded": {
+    "target_acc": null,
+    "target_ce": null,
+    "source_acc": 78.98100172711571,
+    "source_ce": 1.3772090139784343
+   }
+  },
+  "CUB_hybrid_isda_x1_seed1": {
+   "run_name": "CUB_hybrid_isda_x1_seed1",
+   "alpha": 0.0,
+   "seed": 1,
+   "head_sha256": "ae021cefb895ca899d31d9b390164bd863db91c6129e3f446450cb8a99e2b0cb",
+   "head_git": {
+    "commit": "70af02efb25abe601841f1e4e15032bfa3bfece6",
+    "dirty": true
+   },
+   "target_acc": 57.23662618969478,
+   "target_ce": 2.113132291830756,
+   "source_test_acc": 79.37823834196891,
+   "source_test_ce": 1.5856231938166117,
+   "result_sha256": "50a7e176125b06deeb921871db8cda0e879a817cacbbf2d5ef577a65ec91ee10",
+   "recorded": {
+    "target_acc": null,
+    "target_ce": null,
+    "source_acc": 79.37823834196891,
+    "source_ce": 1.5856231938166117
+   }
+  },
+  "CUB_hybrid_isda_x1_seed2": {
+   "run_name": "CUB_hybrid_isda_x1_seed2",
+   "alpha": 0.0,
+   "seed": 2,
+   "head_sha256": "a1b271ebfee32e5593898a41ff9605753d01ad3f0cb63162f066120274a33a66",
+   "head_git": {
+    "commit": "70af02efb25abe601841f1e4e15032bfa3bfece6",
+    "dirty": true
+   },
+   "target_acc": 55.95667870036101,
+   "target_ce": 2.1108516065417877,
+   "source_test_acc": 78.65284974093264,
+   "source_test_ce": 1.585249367073204,
+   "result_sha256": "bc1d4c2b3e717ab220ea6b7b08d8cb6ade73030b425e29c4f7ec7a431a0fbb9c",
+   "recorded": {
+    "target_acc": null,
+    "target_ce": null,
+    "source_acc": 78.65284974093264,
+    "source_ce": 1.585249367073204
+   }
+  },
+  "CUB_hybrid_isda_x1_seed3": {
+   "run_name": "CUB_hybrid_isda_x1_seed3",
+   "alpha": 0.0,
+   "seed": 3,
+   "head_sha256": "ad85970c1bf321c87ef81208bc0381dc4bea864a09163959b4f3963f63d0aab5",
+   "head_git": {
+    "commit": "70af02efb25abe601841f1e4e15032bfa3bfece6",
+    "dirty": true
+   },
+   "target_acc": 56.875615359369874,
+   "target_ce": 2.1131311455905966,
+   "source_test_acc": 79.49913644214162,
+   "source_test_ce": 1.585789806896335,
+   "result_sha256": "95440d3b47a523138f79411efd200937f380c6fa6e4c30021fc7cd3c16320a8d",
+   "recorded": {
+    "target_acc": null,
+    "target_ce": null,
+    "source_acc": 79.49913644214162,
+    "source_ce": 1.585789806896335
+   }
+  },
+  "CUB_hybrid_isda_x2_seed1": {
+   "run_name": "CUB_hybrid_isda_x2_seed1",
+   "alpha": 0.0,
+   "seed": 1,
+   "head_sha256": "2769a97a7dffe26821a47547efd6ef3c2257363e4a5ece34852ce62d74cad093",
+   "head_git": {
+    "commit": "70af02efb25abe601841f1e4e15032bfa3bfece6",
+    "dirty": true
+   },
+   "target_acc": 57.761732851985556,
+   "target_ce": 2.4664712639218047,
+   "source_test_acc": 79.46459412780656,
+   "source_test_ce": 2.029837477557194,
+   "result_sha256": "b974c6b2eaa11e8112461f1c6e696a19a094be5fcdcc901e34aabfdc328a2b75",
+   "recorded": {
+    "target_acc": null,
+    "target_ce": null,
+    "source_acc": 79.46459412780656,
+    "source_ce": 2.029837477557194
+   }
+  },
+  "CUB_hybrid_isda_x2_seed2": {
+   "run_name": "CUB_hybrid_isda_x2_seed2",
+   "alpha": 0.0,
+   "seed": 2,
+   "head_sha256": "6e83223f1b0d0a25c42f0daee54e248430f70acaa7184fb73ab38981c2f25700",
+   "head_git": {
+    "commit": "70af02efb25abe601841f1e4e15032bfa3bfece6",
+    "dirty": true
+   },
+   "target_acc": 56.67870036101083,
+   "target_ce": 2.4630856708029585,
+   "source_test_acc": 78.70466321243524,
+   "source_test_ce": 2.028933912155336,
+   "result_sha256": "9e65ed396f68e3d34898eaa2a61c4010550c26ee59eae24be0943a9a93b99844",
+   "recorded": {
+    "target_acc": null,
+    "target_ce": null,
+    "source_acc": 78.70466321243524,
+    "source_ce": 2.028933912155336
+   }
+  },
+  "CUB_hybrid_isda_x2_seed3": {
+   "run_name": "CUB_hybrid_isda_x2_seed3",
+   "alpha": 0.0,
+   "seed": 3,
+   "head_sha256": "b7e52b91c5bfb029e153b8933c914a828feb083b7d48c5c826f8e974b30465a6",
+   "head_git": {
+    "commit": "70af02efb25abe601841f1e4e15032bfa3bfece6",
+    "dirty": true
+   },
+   "target_acc": 57.466360354447,
+   "target_ce": 2.4653030540421237,
+   "source_test_acc": 79.2573402417962,
+   "source_test_ce": 2.0315403837819996,
+   "result_sha256": "6fddf183a43bf4b312f349e73fb556e70537674b394e2b6ad40cd4ce443e8aa5",
+   "recorded": {
+    "target_acc": null,
+    "target_ce": null,
+    "source_acc": 79.2573402417962,
+    "source_ce": 2.0315403837819996
+   }
+  },
+  "CUB_hybrid_isda_x4_seed1": {
+   "run_name": "CUB_hybrid_isda_x4_seed1",
+   "alpha": 0.0,
+   "seed": 1,
+   "head_sha256": "bf91640868fca8a5e0e71726682863376dc6756ca39e36331376b56cfb091c81",
+   "head_git": {
+    "commit": "70af02efb25abe601841f1e4e15032bfa3bfece6",
+    "dirty": true
+   },
+   "target_acc": 58.25402034788316,
+   "target_ce": 3.109887804639195,
+   "source_test_acc": 78.75647668393782,
+   "source_test_ce": 2.7671595448245245,
+   "result_sha256": "6f820884d598fc3cdf06bfc44f2a084dc6ea921bcf4f53e72625ff73b34061a4",
+   "recorded": {
+    "target_acc": null,
+    "target_ce": null,
+    "source_acc": 78.75647668393782,
+    "source_ce": 2.7671595448245245
+   }
+  },
+  "CUB_hybrid_isda_x4_seed2": {
+   "run_name": "CUB_hybrid_isda_x4_seed2",
+   "alpha": 0.0,
+   "seed": 2,
+   "head_sha256": "33beb172cbe84aa9cc61574cad4b4e3d16c5b6f14c0e53d3f4b71b00ebe8cf28",
+   "head_git": {
+    "commit": "70af02efb25abe601841f1e4e15032bfa3bfece6",
+    "dirty": true
+   },
+   "target_acc": 57.53199868723335,
+   "target_ce": 3.1074153697017297,
+   "source_test_acc": 78.82556131260795,
+   "source_test_ce": 2.7662575074428104,
+   "result_sha256": "6284d6ba4decd19773d8524b71d0797956932c858e8e592d7f89703dfb5b9a95",
+   "recorded": {
+    "target_acc": null,
+    "target_ce": null,
+    "source_acc": 78.82556131260795,
+    "source_ce": 2.7662575074428104
+   }
+  },
+  "CUB_hybrid_isda_x4_seed3": {
+   "run_name": "CUB_hybrid_isda_x4_seed3",
+   "alpha": 0.0,
+   "seed": 3,
+   "head_sha256": "d2137fac8f6a1978e417e2170b834713b437be10584c4b65f8000c2a07cde5c8",
+   "head_git": {
+    "commit": "70af02efb25abe601841f1e4e15032bfa3bfece6",
+    "dirty": true
+   },
+   "target_acc": 57.99146701673777,
+   "target_ce": 3.1110941151693137,
+   "source_test_acc": 78.79101899827289,
+   "source_test_ce": 2.7715416144830574,
+   "result_sha256": "a856f8ee6d1136d651108e850c52ce016c387dda902bd85e89244887103ad9dc",
+   "recorded": {
+    "target_acc": null,
+    "target_ce": null,
+    "source_acc": 78.79101899827289,
+    "source_ce": 2.7715416144830574
+   }
+  },
+  "CUB_hybrid_isda_x8_seed1": {
+   "run_name": "CUB_hybrid_isda_x8_seed1",
+   "alpha": 0.0,
+   "seed": 1,
+   "head_sha256": "545f150b79543aac77f1388dc99cd837235dea03ace852e563df35697fddc807",
+   "head_git": {
+    "commit": "70af02efb25abe601841f1e4e15032bfa3bfece6",
+    "dirty": true
+   },
+   "target_acc": 57.23662618969478,
+   "target_ce": 3.8364374767493765,
+   "source_test_acc": 77.30569948186529,
+   "source_test_ce": 3.590742903299282,
+   "result_sha256": "acb83593aadcfac25e81a4b2d9e42c69daac53214641bf949261bd1b0d44bd80",
+   "recorded": {
+    "target_acc": null,
+    "target_ce": null,
+    "source_acc": 77.30569948186529,
+    "source_ce": 3.590742903299282
+   }
+  },
+  "CUB_hybrid_isda_x8_seed2": {
+   "run_name": "CUB_hybrid_isda_x8_seed2",
+   "alpha": 0.0,
+   "seed": 2,
+   "head_sha256": "8382f79a635f56edf1e7d245be48891ff3d1ddff258d3e6c7c5aea75cbc8af6c",
+   "head_git": {
+    "commit": "70af02efb25abe601841f1e4e15032bfa3bfece6",
+    "dirty": true
+   },
+   "target_acc": 57.49917952084017,
+   "target_ce": 3.8355549614977984,
+   "source_test_acc": 77.47841105354058,
+   "source_test_ce": 3.590135821241995,
+   "result_sha256": "4f73dfa99bc7469cfe52ae55d4d3dce97319d664cef9dec9164e43e094cf2960",
+   "recorded": {
+    "target_acc": null,
+    "target_ce": null,
+    "source_acc": 77.47841105354058,
+    "source_ce": 3.590135821241995
+   }
+  },
+  "CUB_hybrid_isda_x8_seed3": {
+   "run_name": "CUB_hybrid_isda_x8_seed3",
+   "alpha": 0.0,
+   "seed": 3,
+   "head_sha256": "148b3bde01bffda056637ebd5299353f1f213f0cc19189207d6255d40a9e85ad",
+   "head_git": {
+    "commit": "70af02efb25abe601841f1e4e15032bfa3bfece6",
+    "dirty": true
+   },
+   "target_acc": 57.99146701673777,
+   "target_ce": 3.8414725664994505,
+   "source_test_acc": 77.09844559585493,
+   "source_test_ce": 3.597863440439491,
+   "result_sha256": "8625b48fd2a529fb4df723c8ca6b3a0d373c95a8e97c1e67be7dafa9d5e228a5",
+   "recorded": {
+    "target_acc": null,
+    "target_ce": null,
+    "source_acc": 77.09844559585493,
+    "source_ce": 3.597863440439491
+   }
+  }
+ }
+}
