@@ -103,7 +103,7 @@ def main():
     torch.manual_seed(3)
     omega = torch.rand(8) * 2
     omega = omega / omega.mean()                            # 均值 1
-    torch.save({"omega": omega}, TMP_W)
+    torch.save({"omega_stability": omega}, TMP_W)
     m1 = build(cal_weight_file=TMP_W)
     check("D1: ω 加载且均值=1", m1.cal_weight is not None
           and abs(float(m1.cal_weight.mean()) - 1.0) < 1e-6)
@@ -138,7 +138,7 @@ def main():
           torch.allclose(torch.sort(m_a.cal_weight).values, torch.sort(omega).values, atol=1e-6))
 
     # 守卫
-    torch.save({"omega": torch.rand(7)}, TMP_W + ".bad")
+    torch.save({"omega_stability": torch.rand(7)}, TMP_W + ".bad")
     def _raises(**kw):
         try:
             build(**kw)
@@ -146,7 +146,7 @@ def main():
         except ValueError:
             return True
     check("守卫: ω 维数不匹配拒绝", _raises(cal_weight_file=TMP_W + ".bad"))
-    torch.save({"omega": torch.rand(8) * 5}, TMP_W + ".bad")
+    torch.save({"omega_stability": torch.rand(8) * 5}, TMP_W + ".bad")
     check("守卫: ω 均值≠1 拒绝", _raises(cal_weight_file=TMP_W + ".bad"))
     check("守卫: 未知 cal_residual 拒绝", _raises(cal_residual="xx"))
 

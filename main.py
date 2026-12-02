@@ -663,7 +663,7 @@ class TrainingSession:
             conflicts.append(result_path)
         if os.path.isdir(wdir) and os.listdir(wdir):
             conflicts.append(wdir + "/")
-        if self.args.save_model:
+        if self.args.save_model and not getattr(self.args, "no_legacy_ckpt", False):
             for ck in (f"best_{self.args.dataset}.pth",
                        f"best_{self.args.dataset}_sel{getattr(self.args, 'model_selection', 'final')}.pth"):
                 if os.path.exists(ck):
@@ -928,8 +928,9 @@ class TrainingSession:
                     })
                     # self._save_concept_logs()
                     if self.args.save_model:
-                        torch.save(self.model.state_dict(), f"best_{self.args.dataset}.pth")
-                        self._ckpt_records['best_target_legacy'] = f"best_{self.args.dataset}.pth"
+                        if not getattr(self.args, 'no_legacy_ckpt', False):
+                            torch.save(self.model.state_dict(), f"best_{self.args.dataset}.pth")
+                            self._ckpt_records['best_target_legacy'] = f"best_{self.args.dataset}.pth"
                         self._ckpt_records['best_target'] = self._save_run_checkpoint("besttarget")
 
                 # ===== F1 选模协议 (2026-11-07, 专家意见): 严格 DG 下目标域不参与选模 =====
@@ -943,9 +944,10 @@ class TrainingSession:
                         'protocol': self.args.model_selection,
                     }
                     if self.args.save_model:
-                        legacy = f"best_{self.args.dataset}_sel{self.args.model_selection}.pth"
-                        torch.save(self.model.state_dict(), legacy)
-                        self._ckpt_records['final_legacy'] = legacy
+                        if not getattr(self.args, 'no_legacy_ckpt', False):
+                            legacy = f"best_{self.args.dataset}_sel{self.args.model_selection}.pth"
+                            torch.save(self.model.state_dict(), legacy)
+                            self._ckpt_records['final_legacy'] = legacy
                         self._ckpt_records['final'] = self._save_run_checkpoint("final")
                     self.final_metrics = {'source': dict(source_metrics),
                                           'target': (dict(target_metrics) if target_metrics is not None else None)}

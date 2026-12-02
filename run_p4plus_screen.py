@@ -60,7 +60,7 @@ def build_runs():
                         "--cal_rank", "16", "--lambda_cal", "0.01", "--lambda_inv", "1.0",
                         "--epochs", "100", "--batch_size", "128",
                         "--alpha", "1.0", "--beta", "0", "--seed", str(seed),
-                        "--model_selection", "final", "--concept_dict", "real",
+                        "--model_selection", "final", "--concept_dict", "real", "--no_legacy_ckpt",
                         "--CLIP_type", CLIP, "--run_tag", tag]
                 runs.append((json_name, args + extra, expect))
     return runs

@@ -806,7 +806,8 @@ class clip_cbm_subspace(nn.Module):
                     dirs = dirs / (dirs.norm(dim=-1, keepdim=True) + 1e-8)
                     _, S_d, Vh_d = torch.linalg.svd(dirs, full_matrices=False)
                     cum_d = torch.cumsum(S_d ** 2, 0) / (S_d ** 2).sum()
-                    m_d = int(torch.searchsorted(cum_d, torch.tensor(float(getattr(args, 'tau', 0.8)))).item()) + 1
+                    tau_d = torch.tensor(float(getattr(args, 'tau', 0.8)), device=cum_d.device)
+                    m_d = int(torch.searchsorted(cum_d, tau_d).item()) + 1
                 if res == 'domain_orth':
                     B_d = Vh_d[:m_d].T.contiguous()
                     src = f"B_text(m={m_d},冻结)"

@@ -135,6 +135,10 @@ def get_args():
     # 1-epoch smoke 正是这样覆盖了 best_CUB.pth。补一个显式关闭开关 (默认行为不变)。
     parser.add_argument("--no_save_model", dest="save_model", action="store_false",
                         help="不写 best_<dataset>*.pth (smoke/诊断 run 应始终使用)")
+    parser.add_argument("--no_legacy_ckpt", action="store_true", default=False,
+                        help="不写历史 best_<dataset>*.pth 共享命名兼容路径, 只写按 run 隔离的 "
+                             "checkpoints/{run_name}_*.pth (P0 隔离改造后的新协议实验用; "
+                             "避免覆盖保护拦截与历史产物互相覆盖)")
     parser.add_argument("--save_head", action="store_true", default=False,
                         help="训练完整结束时只保存分类头 (W, gamma, beta, b) 到 logs/heads/{run_name}.pt, "
                              "供 Stage 0 机制诊断使用; 不触碰任何检查点 (默认关闭)")

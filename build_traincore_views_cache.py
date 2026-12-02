@@ -89,14 +89,16 @@ def main():
     done = 0
     with torch.no_grad():
         for s in range(0, N, a.batch):
-            chunk = idx[s:s + a.batch].tolist()
-            pils, ids = [], []
-            for i in chunk:
+            chunk_pos = list(range(s, min(s + a.batch, N)))   # views 数组的行位置
+            chunk_idx = idx[s:s + a.batch].tolist()           # 对应的原始缓存下标
+            pils, ids, poss = [], [], []
+            for pos, i in zip(chunk_pos, chunk_idx):
                 line = ds.annos[i]
                 p = os.path.join(ds.data_root, line.split(",")[0])
                 try:
                     pils.append(Image.open(p).convert("RGB"))
                     ids.append(i)
+                    poss.append(pos)
                 except OSError:
                     continue
             if not pils:
@@ -105,13 +107,13 @@ def main():
                 batch = torch.stack([preprocess(perturb(name, p, i)) for p, i in zip(pils, ids)])
                 fk = clip_model.encode_image(batch.to(args.device)).float()
                 fk = (fk / fk.norm(dim=-1, keepdim=True)).half().cpu()
-                for j, i in enumerate(ids):
-                    views[vi, i] = fk[j]
+                for j, pos in enumerate(poss):
+                    views[vi, pos] = fk[j]
             done += len(ids)
             if (s // a.batch) % 20 == 0:
                 print(f"  {done}/{N}  {time.time() - t0:.0f}s", flush=True)
 
-    torch.save({"views": views, "labels": cache_labels, "augs": AUGS,
+    torch.save({"views": views, "labels": cache_labels[idx], "augs": AUGS,
                 "train_core": idx,
                 "meta": {"perturb_params": "与 build_split_aug_cache.py 完全一致 (σ 固定/逐样本 colorjitter seed)",
                          "normalization": "L2-normalized fp16"}}, out_path)

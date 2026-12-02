@@ -23,7 +23,12 @@ import argparse
 import numpy as np
 import torch
 import torch.nn.functional as F
-from sklearn.metrics import roc_auc_score
+try:
+    from sklearn.metrics import roc_auc_score
+    _HAS_SKLEARN = True
+except ImportError:
+    roc_auc_score = None
+    _HAS_SKLEARN = False
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -74,19 +79,25 @@ def eval_E(scores, attrs, min_pos=5):
             continue
         mask.append(True)
         per_p.append(float(np.corrcoef(scores[:, j], a[:, j])[0, 1]))
-        per_a.append(float(roc_auc_score(y, scores[:, j])))   # 修正1: sklearn
+        if _HAS_SKLEARN:
+            per_a.append(float(roc_auc_score(y, scores[:, j])))   # 修正1: sklearn
+        else:
+            per_a.append(float('nan'))    # sklearn 缺失: AUROC 置 nan (Pearson 判据不受影响)
     return np.array(per_p), np.array(per_a), np.array(mask)
 
 
 def summarize(per_p, per_a, mask):
+    a_valid = [x for x in per_a if not np.isnan(x)]
+    has_a = _HAS_SKLEARN and len(a_valid) > 0
     return {
         'n_valid_concepts': int(mask.sum()),
         'pearson_mean': float(np.mean(per_p)),
         'pearson_median': float(np.median(per_p)),
         'pearson_frac_positive': float((per_p > 0).mean()),
-        'auroc_mean': float(np.mean(per_a)),
-        'auroc_median': float(np.median(per_a)),
-        'auroc_frac_above_0.5': float((per_a > 0.5).mean()),
+        'auroc_mean': float(np.mean(a_valid)) if has_a else None,
+        'auroc_median': float(np.median(a_valid)) if has_a else None,
+        'auroc_frac_above_0.5': float((np.array(a_valid) > 0.5).mean()) if has_a else None,
+        'auroc_note': None if has_a else 'sklearn 不可用, AUROC 未计算 (Pearson 判据不受影响)',
     }
 
 
@@ -128,7 +139,7 @@ def main():
         'frozen': summarize(p_f, a_f, mask),
         'calib': summarize(p_c, a_c, mask),
         'improved_frac_pearson': float((p_c > p_f).mean()),
-        'improved_frac_auroc': float((a_c > a_f).mean()),
+        'improved_frac_auroc': (float((a_c > a_f).mean()) if _HAS_SKLEARN else None),
         'per_concept_pearson_frozen': p_f.tolist(),
         'per_concept_pearson_calib': p_c.tolist(),
         'per_concept_auroc_frozen': a_f.tolist(),
@@ -145,8 +156,11 @@ def main():
     print(f"  ‖ΔE‖/‖E‖ = {rep['rel_shift']:.3f}")
     print(f"  Pearson  冻结 {rep['frozen']['pearson_mean']:.4f} → 校准 {rep['calib']['pearson_mean']:.4f}"
           f"  (改善概念 {rep['improved_frac_pearson']:.1%})")
-    print(f"  AUROC    冻结 {rep['frozen']['auroc_mean']:.4f} → 校准 {rep['calib']['auroc_mean']:.4f}"
-          f"  (改善概念 {rep['improved_frac_auroc']:.1%})")
+    if _HAS_SKLEARN:
+        print(f"  AUROC    冻结 {rep['frozen']['auroc_mean']:.4f} → 校准 {rep['calib']['auroc_mean']:.4f}"
+              f"  (改善概念 {rep['improved_frac_auroc']:.1%})")
+    else:
+        print("  AUROC    未计算 (sklearn 不可用; Pearson 判据不受影响)")
     print(f"  有效概念 {rep['frozen']['n_valid_concepts']}/312 → {out}")
 
 
