@@ -1,0 +1,331 @@
+{
+ "created": "2026-12-02 17:52:29",
+ "code": {
+  "commit": "e847da5efa149a59846434b7c8bfce45201f1d78",
+  "dirty": false
+ },
+ "selection_lock_commit": "e847da5efa149a59846434b7c8bfce45201f1d78",
+ "selection_sha256": "d4a559cded2b4e140261772117c19e6d708c5876826550862758ce0bbd7b156c",
+ "target_cache": {
+  "path": "cache\\LADV_target_test.pt",
+  "sha256": "1d55a8a4232b1a87910039446e337aff145a7314d8f009e0cfae5582484a2459",
+  "n": 3587
+ },
+ "heads": {
+  "LADV_viscov_isda_x0p5_seed1": {
+   "run_name": "LADV_viscov_isda_x0p5_seed1",
+   "alpha": 0.0,
+   "seed": 1,
+   "head_sha256": "b9949e756e8e1b214541e8b323210f41c6edd29459599967c1e7ff5df584b767",
+   "head_git": {
+    "commit": "e672540be91d49420edbdd3e4b5e7531ad641f6a",
+    "dirty": false
+   },
+   "target_acc": 68.63674379704489,
+   "target_ce": 1.1762104288993986,
+   "source_test_acc": 94.3006687990695,
+   "source_test_ce": 0.23904935925046383,
+   "result_sha256": "33f27303efa31a6978d9bf465775428dc6066664b42a4b02c4f57461dfa4ce58",
+   "recorded": {
+    "target_acc": null,
+    "target_ce": null,
+    "source_acc": 94.3006687990695,
+    "source_ce": 0.23904935925046383
+   }
+  },
+  "LADV_viscov_isda_x0p5_seed2": {
+   "run_name": "LADV_viscov_isda_x0p5_seed2",
+   "alpha": 0.0,
+   "seed": 2,
+   "head_sha256": "8075594d2a5d2b6d1df87be05a8bcf470c0f96c440ff7138bba3d5a373fcc497",
+   "head_git": {
+    "commit": "e672540be91d49420edbdd3e4b5e7531ad641f6a",
+    "dirty": false
+   },
+   "target_acc": 68.27432394758851,
+   "target_ce": 1.171164273451323,
+   "source_test_acc": 94.64960744402443,
+   "source_test_ce": 0.23791121504063453,
+   "result_sha256": "acb45f7025c1736b19e12640ca36a45d89a963c1434a556bfd3920c1ba8bad6d",
+   "recorded": {
+    "target_acc": null,
+    "target_ce": null,
+    "source_acc": 94.64960744402443,
+    "source_ce": 0.23791121504063453
+   }
+  },
+  "LADV_viscov_isda_x0p5_seed3": {
+   "run_name": "LADV_viscov_isda_x0p5_seed3",
+   "alpha": 0.0,
+   "seed": 3,
+   "head_sha256": "65ff876ab9cf7653f411c6ab35db039432a0770d4ee4c3d7710297d806e7ea90",
+   "head_git": {
+    "commit": "e672540be91d49420edbdd3e4b5e7531ad641f6a",
+    "dirty": false
+   },
+   "target_acc": 68.02341789796488,
+   "target_ce": 1.1738190959348698,
+   "source_test_acc": 94.5914510031986,
+   "source_test_ce": 0.23840785572507348,
+   "result_sha256": "fb007a5222d35f65d1eca935f4c23d762c8a73c7586ea5b9be151d3550e0aa3e",
+   "recorded": {
+    "target_acc": null,
+    "target_ce": null,
+    "source_acc": 94.5914510031986,
+    "source_ce": 0.23840785572507348
+   }
+  },
+  "LADV_viscov_isda_x1_seed1": {
+   "run_name": "LADV_viscov_isda_x1_seed1",
+   "alpha": 0.0,
+   "seed": 1,
+   "head_sha256": "9c0b55b4abba98b4878e05e4a24b4a92892dbf8f796d183fb8eeedc676865e64",
+   "head_git": {
+    "commit": "e672540be91d49420edbdd3e4b5e7531ad641f6a",
+    "dirty": false
+   },
+   "target_acc": 68.85977139671034,
+   "target_ce": 1.1293388638683837,
+   "source_test_acc": 94.32974701948241,
+   "source_test_ce": 0.26470255004212273,
+   "result_sha256": "e36a64ed84d2de03caa23e8490d202436fc6f46bc6960900f9afa454dca0e316",
+   "recorded": {
+    "target_acc": null,
+    "target_ce": null,
+    "source_acc": 94.32974701948241,
+    "source_ce": 0.26470255004212273
+   }
+  },
+  "LADV_viscov_isda_x1_seed2": {
+   "run_name": "LADV_viscov_isda_x1_seed2",
+   "alpha": 0.0,
+   "seed": 2,
+   "head_sha256": "2c72aae5232d04fbb003cdfa02b6039a2629df7df2035f615d3a982708fd4607",
+   "head_git": {
+    "commit": "e672540be91d49420edbdd3e4b5e7531ad641f6a",
+    "dirty": false
+   },
+   "target_acc": 68.88764984666852,
+   "target_ce": 1.1246491124578795,
+   "source_test_acc": 94.64960744402443,
+   "source_test_ce": 0.2635718350252394,
+   "result_sha256": "1943a8c726d8e4c0e692c2939cb1dfcd66fcdbfca412cfd854f3e5f2fd208009",
+   "recorded": {
+    "target_acc": null,
+    "target_ce": null,
+    "source_acc": 94.64960744402443,
+    "source_ce": 0.2635718350252394
+   }
+  },
+  "LADV_viscov_isda_x1_seed3": {
+   "run_name": "LADV_viscov_isda_x1_seed3",
+   "alpha": 0.0,
+   "seed": 3,
+   "head_sha256": "59bebd6a96020ea1087d77c595caeb4ea65f91af102974a342f61afeb476a7e5",
+   "head_git": {
+    "commit": "e672540be91d49420edbdd3e4b5e7531ad641f6a",
+    "dirty": false
+   },
+   "target_acc": 68.9155282966267,
+   "target_ce": 1.1309463583329677,
+   "source_test_acc": 94.47513812154696,
+   "source_test_ce": 0.2640990374149989,
+   "result_sha256": "6a30ae2cb32c779cd2b02c95b3c167538daa0318a16cdbec4945a999ae7cf434",
+   "recorded": {
+    "target_acc": null,
+    "target_ce": null,
+    "source_acc": 94.47513812154696,
+    "source_ce": 0.2640990374149989
+   }
+  },
+  "LADV_viscov_isda_x2_seed1": {
+   "run_name": "LADV_viscov_isda_x2_seed1",
+   "alpha": 0.0,
+   "seed": 1,
+   "head_sha256": "e4dfd9827b676384b4996486a3e4c3a8f922fa045164354749be4ef0199db4f5",
+   "head_git": {
+    "commit": "e672540be91d49420edbdd3e4b5e7531ad641f6a",
+    "dirty": false
+   },
+   "target_acc": 69.44521884583217,
+   "target_ce": 1.1273525733618075,
+   "source_test_acc": 94.24251235824367,
+   "source_test_ce": 0.33208789456961774,
+   "result_sha256": "ffd8f8fdecacb4a4daa48c2da4bee9043dba10beefcecbd87b4f29fa52cf97f1",
+   "recorded": {
+    "target_acc": null,
+    "target_ce": null,
+    "source_acc": 94.24251235824367,
+    "source_ce": 0.33208789456961774
+   }
+  },
+  "LADV_viscov_isda_x2_seed2": {
+   "run_name": "LADV_viscov_isda_x2_seed2",
+   "alpha": 0.0,
+   "seed": 2,
+   "head_sha256": "6d0f54ff231ce3d75bc6fdffdcf8238c8d3f342f38b39f9458109e0fa293fb15",
+   "head_git": {
+    "commit": "e672540be91d49420edbdd3e4b5e7531ad641f6a",
+    "dirty": false
+   },
+   "target_acc": 69.50097574574853,
+   "target_ce": 1.1216738507845356,
+   "source_test_acc": 94.27159057865659,
+   "source_test_ce": 0.33118869891586816,
+   "result_sha256": "20aec619f3ae34b16567709f6ca589f5806766dca292d7f5634ce327c2e86358",
+   "recorded": {
+    "target_acc": null,
+    "target_ce": null,
+    "source_acc": 94.27159057865659,
+    "source_ce": 0.33118869891586816
+   }
+  },
+  "LADV_viscov_isda_x2_seed3": {
+   "run_name": "LADV_viscov_isda_x2_seed3",
+   "alpha": 0.0,
+   "seed": 3,
+   "head_sha256": "b1679c40163d8ff7d88f99f5a4e729294fe83d461a8f39d61ddb3b60a43cf778",
+   "head_git": {
+    "commit": "e672540be91d49420edbdd3e4b5e7531ad641f6a",
+    "dirty": false
+   },
+   "target_acc": 68.88764984666852,
+   "target_ce": 1.1314337174474345,
+   "source_test_acc": 94.15527769700495,
+   "source_test_ce": 0.33156768143541004,
+   "result_sha256": "da4e75ee698150b6fee384c9a302def539a8d33696ebac0a4e71c7cbe8868e33",
+   "recorded": {
+    "target_acc": null,
+    "target_ce": null,
+    "source_acc": 94.15527769700495,
+    "source_ce": 0.33156768143541004
+   }
+  },
+  "LADV_viscov_isda_x4_seed1": {
+   "run_name": "LADV_viscov_isda_x4_seed1",
+   "alpha": 0.0,
+   "seed": 1,
+   "head_sha256": "522099a9b2ea387204dfdaf13f8c0cace95106270b6d47219b421ede8a7b3fbc",
+   "head_git": {
+    "commit": "e672540be91d49420edbdd3e4b5e7531ad641f6a",
+    "dirty": false
+   },
+   "target_acc": 68.19068859771397,
+   "target_ce": 1.261939085457097,
+   "source_test_acc": 93.86449549287583,
+   "source_test_ce": 0.5196468495774942,
+   "result_sha256": "0f3a5fee15d32e0156af7990ae9afa804b6b747985a0ab37e1c79cae3c8a27d5",
+   "recorded": {
+    "target_acc": null,
+    "target_ce": null,
+    "source_acc": 93.86449549287583,
+    "source_ce": 0.5196468495774942
+   }
+  },
+  "LADV_viscov_isda_x4_seed2": {
+   "run_name": "LADV_viscov_isda_x4_seed2",
+   "alpha": 0.0,
+   "seed": 2,
+   "head_sha256": "af34bfc0843a903b86d8ecb6a1bfcf07087a535462019ba8458317fe9a8fff7a",
+   "head_git": {
+    "commit": "e672540be91d49420edbdd3e4b5e7531ad641f6a",
+    "dirty": false
+   },
+   "target_acc": 68.55310844717033,
+   "target_ce": 1.254847254299805,
+   "source_test_acc": 93.92265193370166,
+   "source_test_ce": 0.5190357438316523,
+   "result_sha256": "2af66191799988ab829a43e13efb5d1dd6719c6013c63556b9d1310236bfe157",
+   "recorded": {
+    "target_acc": null,
+    "target_ce": null,
+    "source_acc": 93.92265193370166,
+    "source_ce": 0.5190357438316523
+   }
+  },
+  "LADV_viscov_isda_x4_seed3": {
+   "run_name": "LADV_viscov_isda_x4_seed3",
+   "alpha": 0.0,
+   "seed": 3,
+   "head_sha256": "7e460b4fe1f62287e844a4e161ed5f76b3908036dc785e00e07ba2a64bcb2941",
+   "head_git": {
+    "commit": "e672540be91d49420edbdd3e4b5e7531ad641f6a",
+    "dirty": false
+   },
+   "target_acc": 67.63311959855032,
+   "target_ce": 1.2647458415926085,
+   "source_test_acc": 93.83541727246292,
+   "source_test_ce": 0.5188403854573941,
+   "result_sha256": "6846bd0ef2260e427e490f088b2a89257048f06eb38053bf02359f04a8814301",
+   "recorded": {
+    "target_acc": null,
+    "target_ce": null,
+    "source_acc": 93.83541727246292,
+    "source_ce": 0.5188403854573941
+   }
+  },
+  "LADV_viscov_isda_x8_seed1": {
+   "run_name": "LADV_viscov_isda_x8_seed1",
+   "alpha": 0.0,
+   "seed": 1,
+   "head_sha256": "414b5b5913dc6284d4d09f3235a23695e9e66c8f99f6f8c50ae9b8990d940c92",
+   "head_git": {
+    "commit": "e672540be91d49420edbdd3e4b5e7531ad641f6a",
+    "dirty": false
+   },
+   "target_acc": 65.01254530248119,
+   "target_ce": 1.7356871190362233,
+   "source_test_acc": 91.6254725210817,
+   "source_test_ce": 1.0521133758537158,
+   "result_sha256": "29535ee903fedd0cedf9589ab16dfd6f6286694cadc9e9fd13032db174d31f50",
+   "recorded": {
+    "target_acc": null,
+    "target_ce": null,
+    "source_acc": 91.6254725210817,
+    "source_ce": 1.0521133758537158
+   }
+  },
+  "LADV_viscov_isda_x8_seed2": {
+   "run_name": "LADV_viscov_isda_x8_seed2",
+   "alpha": 0.0,
+   "seed": 2,
+   "head_sha256": "2e94b40ee3530c053b317b867bd913f803cf6b0aee770f4430df0b69bdabbb79",
+   "head_git": {
+    "commit": "e672540be91d49420edbdd3e4b5e7531ad641f6a",
+    "dirty": false
+   },
+   "target_acc": 65.23557290214664,
+   "target_ce": 1.7308125724890853,
+   "source_test_acc": 91.42192497819133,
+   "source_test_ce": 1.0522892177364929,
+   "result_sha256": "c03464a1c345e45c50e0d2bf61c0a4b4e3ff3e0c373fd131be99a97e02514754",
+   "recorded": {
+    "target_acc": null,
+    "target_ce": null,
+    "source_acc": 91.42192497819133,
+    "source_ce": 1.0522892177364929
+   }
+  },
+  "LADV_viscov_isda_x8_seed3": {
+   "run_name": "LADV_viscov_isda_x8_seed3",
+   "alpha": 0.0,
+   "seed": 3,
+   "head_sha256": "02845a41675dc052f1a9fc9216d7fe6f3ba614546a58fe5d91e691f44db1efda",
+   "head_git": {
+    "commit": "e672540be91d49420edbdd3e4b5e7531ad641f6a",
+    "dirty": false
+   },
+   "target_acc": 64.81739615277391,
+   "target_ce": 1.7370334585164295,
+   "source_test_acc": 91.74178540273336,
+   "source_test_ce": 1.0509942225087137,
+   "result_sha256": "1ca0aa176f90986506e821377ff665a90c38c69ab2ad8f1e908ea9bb47b04561",
+   "recorded": {
+    "target_acc": null,
+    "target_ce": null,
+    "source_acc": 91.74178540273336,
+    "source_ce": 1.0509942225087137
+   }
+  }
+ }
+}
