@@ -98,6 +98,12 @@ ARMS = [
     ("CUB_s1b_cen_a1", "Centered-L2 1×", "Centered-L2", "1"),
     ("CUB_s1b_cen_a2", "Centered-L2 2×", "Centered-L2", "2"),
     ("CUB_s1b_cen_a4", "Centered-L2 4×", "Centered-L2", "4"),
+    # 视觉协方差对照 (2026-12-02, VisCov-ISDA): 15 个头
+    ("CUB_viscov_isda_x0p5", "ISDA-VisCov 0.5×", "ISDA-VisCov", "0.5"),
+    ("CUB_viscov_isda_x1", "ISDA-VisCov 1×", "ISDA-VisCov", "1"),
+    ("CUB_viscov_isda_x2", "ISDA-VisCov 2×", "ISDA-VisCov", "2"),
+    ("CUB_viscov_isda_x4", "ISDA-VisCov 4×", "ISDA-VisCov", "4"),
+    ("CUB_viscov_isda_x8", "ISDA-VisCov 8×", "ISDA-VisCov", "8"),
 ]
 
 

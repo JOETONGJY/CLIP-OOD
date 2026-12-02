@@ -30,7 +30,8 @@ from ld_dro import isda_loss, ld_dro_loss, pgd_train_loss  # noqa: E402
 from language_ellipsoid import build_ellipsoids  # noqa: E402
 
 MODES = ("none", "ld", "isda", "pgd")
-ELLS = ("lang_full", "lang32", "rand_full", "rand32", "identity", "vis_full")
+ELLS = ("lang_full", "lang32", "rand_full", "rand32", "identity", "vis_full", "hybrid", "lang_rank")
+HYBRID_ETA = 0.5                                       # 混合椭球的固定比例 (不做比例搜索, 2026-12-03)
 SEED_CANDS = lambda s: (int(s), int(s) + 10, int(s) + 20, int(s) + 30)   # noqa: E731  与 §3x 相同的候选顺序
 
 
@@ -96,8 +97,31 @@ def build_ld_generator(G, name, seed, G_vis=None):
         raise ValueError(f"未知椭球 '{name}' (可选: {ELLS})")
     if name == "vis_full" and G_vis is None:
         raise ValueError("椭球 vis_full 需要提供 G_vis (viscov_ellipsoid.visual_second_moment 的返回值)")
+    if name == "hybrid":                      # 语言+视觉混合椭球 (2026-12-03): η·Σ_lang + (1−η)·Σ_vis
+        if G_vis is None:
+            raise ValueError("椭球 hybrid 需要提供 G_vis (viscov_ellipsoid.visual_second_moment 的返回值)")
+
+        def _top_generator(M):
+            ev, V = torch.linalg.eigh(M.double())
+            ev, V = ev.flip(0), V.flip(1)
+            ev = ev.clamp_min(0)
+            keep = min(M.size(1) - 1, max(1, int((ev > float(ev.max()) * 1e-12).sum())))
+            lam, Vs = ev[:keep], V[:, :keep]
+            return Vs * lam.sqrt() * float(lam.sum()) ** -0.5
+
+        Ll = _top_generator(G) * float(HYBRID_ETA) ** 0.5
+        Lv = _top_generator(G_vis) * float(1.0 - HYBRID_ETA) ** 0.5
+        L = torch.cat([Ll, Lv], dim=1).float()
+        meta = {"ell": "hybrid", "r": int(L.size(1)), "eta": HYBRID_ETA,
+                "sha256": hashlib.sha256(L.detach().numpy().tobytes()).hexdigest(),
+                "components": {"lang_rank_kept": int(Ll.size(1)), "vis_rank_kept": int(Lv.size(1))}}
+        return L, meta
     K = G.size(0)
-    r = K - 1 if name in ("lang_full", "rand_full", "identity", "vis_full") else 32
+    if name == "lang_rank":                             # lang_rank (2026-12-03): G 在超平面内的数值秩; 满秩时同 lang_full
+        ev = torch.linalg.eigvalsh(G.double())
+        r = int((ev > float(ev.max()) * 1e-9).sum())
+    else:
+        r = K - 1 if name in ("lang_full", "rand_full", "identity", "vis_full") else 32
     source = G_vis if name == "vis_full" else G
     built, used = None, None
     for cand in SEED_CANDS(seed):                        # language/identity 也走同一候选循环（build 的自检含随机部分）
@@ -212,7 +236,7 @@ def self_test():
         S = Lx.double() @ Lx.double().T
         # identity 的生成元是 K×K（秩 K−1, 含零均值方向上的一个冗余列）—— build_ellipsoids 的既有构造
         r_want = {"lang_full": K - 1, "rand_full": K - 1, "lang32": 32, "rand32": 32, "identity": K,
-                  "vis_full": K - 1}[name]
+                  "vis_full": K - 1, "hybrid": 2 * (K - 1), "lang_rank": K - 1}[name]
         check(f"L10 {name}: 迹=1、在超平面内、生成元宽度正确、sha 与 meta 一致",
               abs(float(S.trace()) - 1.0) < 1e-6 and float(Lx.mean(0).abs().max()) < 1e-6
               and meta["r"] == r_want and meta["sha256"] == hashlib.sha256(Lx.numpy().tobytes()).hexdigest())
@@ -230,6 +254,20 @@ def self_test():
     Lv2, _ = build_ld_generator(G * 2.0, "vis_full", 1, G_vis=G)     # G 不参与: 只换 G, 生成元不变
     check("L13b vis_full: 生成元只由 G_vis 决定, 缺少 G_vis 时报错",
           torch.equal(Lv1, Lv2) and _raises(lambda: build_ld_generator(G, "vis_full", 1)))
+    Uv = torch.randn(400, G.size(0), dtype=torch.float64)
+    Uv = Uv - Uv.mean(-1, keepdim=True)
+    Gv2 = Uv.T @ Uv / 400
+    Lh, _ = build_ld_generator(G, "hybrid", 1, G_vis=Gv2)
+    Ll, _ = build_ld_generator(G, "lang_full", 1)
+    Lv = build_ellipsoids(Gv2, r=Gv2.size(0) - 1, seed=1, with_flat=False)["language"].double()
+    S_h = Lh.double() @ Lh.double().T
+    S_want = float(HYBRID_ETA) * (Ll.double() @ Ll.double().T) \
+        + float(1.0 - HYBRID_ETA) * (Lv @ Lv.T)
+    check("L16 hybrid: 生成元满足 Σ = η·Σ_lang + (1−η)·Σ_vis, 迹为 1, 位于超平面内",
+          float((S_h - S_want).abs().max()) < 1e-6 and abs(float(S_h.trace()) - 1.0) < 1e-6
+          and float(Lh.double().mean(0).abs().max()) < 1e-6,
+          f"max|Δ|={float((S_h - S_want).abs().max()):.2e}")
+    check("L16b hybrid 缺少 G_vis 时报错", _raises(lambda: build_ld_generator(G, "hybrid", 1)))
     Wl = [warmup_lam(100.0, e, 20) for e in range(22)]
     check("L14 warmup: 前 20 个 epoch 线性 (5, 10, ..., 100), 之后恒为 λ",
           Wl[0] == 5.0 and Wl[19] == 100.0 and Wl[20] == 100.0 and Wl[21] == 100.0

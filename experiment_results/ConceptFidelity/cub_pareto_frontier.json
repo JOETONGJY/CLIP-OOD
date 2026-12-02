@@ -1,78 +1,60 @@
 {
- "note": "CUB 已测 42 配置的精度—F_rel 散点 (均值) 与支配关系; F_rel 是描述性代理, 本前沿限于 CUB 已测配置, 不宣称统计优越性, 不可外推到其他数据集或配置 (外审第十七轮 P0)。",
- "n_arms": 42,
- "n_arms_with_acc": 42,
- "n_frontier": 7,
+ "note": "Pareto 前沿重建 (2026-12-03)：在 §3ba 的 42 配置基础上纳入视觉协方差对照的 5 个配置。F_rel 是描述性代理（各向同性对照的 F_rel 随强度上升而精度下降），前沿只作描述、不外推。",
+ "n_arms": 47,
+ "n_arms_with_acc": 47,
+ "n_frontier": 9,
  "frontier": [
-  {
-   "arm": "ISDA-Language 0.5×",
-   "acc": 53.0686,
-   "f_rel": 0.194322,
-   "on_frontier": true,
-   "dominated_by": []
-  },
-  {
-   "arm": "ISDA-Language 1×",
-   "acc": 54.3814,
-   "f_rel": 0.193217,
-   "on_frontier": true,
-   "dominated_by": []
-  },
-  {
-   "arm": "ISDA-Language 2×",
-   "acc": 56.0114,
-   "f_rel": 0.186278,
-   "on_frontier": true,
-   "dominated_by": []
-  },
-  {
-   "arm": "ISDA-Language 4×",
-   "acc": 56.7334,
-   "f_rel": 0.168239,
-   "on_frontier": true,
-   "dominated_by": []
-  },
-  {
-   "arm": "ISDA-Identity 2×",
-   "acc": 49.4475,
-   "f_rel": 0.252458,
-   "on_frontier": true,
-   "dominated_by": []
-  },
-  {
-   "arm": "ISDA-Identity 4×",
-   "acc": 48.6161,
-   "f_rel": 0.277534,
-   "on_frontier": true,
-   "dominated_by": []
-  },
-  {
-   "arm": "ISDA-Identity 8× + warmup",
-   "acc": 46.7783,
-   "f_rel": 0.293715,
-   "on_frontier": true,
-   "dominated_by": []
-  }
+  "ISDA-Identity 8× + warmup",
+  "ISDA-Identity 4×",
+  "ISDA-Identity 2×",
+  "ISDA-Language 0.5×",
+  "ISDA-Language 1×",
+  "ISDA-Language 2×",
+  "ISDA-Language 4×",
+  "ISDA-VisCov 2×",
+  "ISDA-VisCov 4×"
  ],
  "points": [
   {
    "arm": "CE-Only (α=0)",
    "acc": 48.463,
    "f_rel": 0.189365,
+   "per_seed_acc": [
+    48.41,
+    48.15,
+    48.83
+   ],
+   "per_seed_f_rel": [
+    0.189998,
+    0.190809,
+    0.187288
+   ],
+   "n_seeds": 3,
    "on_frontier": false,
    "dominated_by": [
-    "ISDA-Language 0.5×",
-    "ISDA-Language 1×",
     "ISDA-Identity 0.5×",
     "ISDA-Identity 1×",
     "ISDA-Identity 2×",
-    "ISDA-Identity 4×"
+    "ISDA-Identity 4×",
+    "ISDA-Language 0.5×",
+    "ISDA-Language 1×"
    ]
   },
   {
    "arm": "DDO α=0.125",
-   "acc": 50.8478,
+   "acc": 50.848,
    "f_rel": 0.188869,
+   "per_seed_acc": [
+    51.13,
+    50.38,
+    51.03
+   ],
+   "per_seed_f_rel": [
+    0.189301,
+    0.19023,
+    0.187077
+   ],
+   "n_seeds": 3,
    "on_frontier": false,
    "dominated_by": [
     "ISDA-Language 0.5×",
@@ -83,6 +65,17 @@
    "arm": "DDO α=0.25",
    "acc": 51.909,
    "f_rel": 0.187082,
+   "per_seed_acc": [
+    52.35,
+    51.23,
+    52.15
+   ],
+   "per_seed_f_rel": [
+    0.187441,
+    0.188387,
+    0.185417
+   ],
+   "n_seeds": 3,
    "on_frontier": false,
    "dominated_by": [
     "ISDA-Language 0.5×",
@@ -93,17 +86,40 @@
    "arm": "DDO α=0.5",
    "acc": 52.992,
    "f_rel": 0.182175,
+   "per_seed_acc": [
+    53.2,
+    52.58,
+    53.2
+   ],
+   "per_seed_f_rel": [
+    0.182464,
+    0.183349,
+    0.180711
+   ],
+   "n_seeds": 3,
    "on_frontier": false,
    "dominated_by": [
     "ISDA-Language 0.5×",
     "ISDA-Language 1×",
-    "ISDA-Language 2×"
+    "ISDA-Language 2×",
+    "ISDA-VisCov 0.5×"
    ]
   },
   {
    "arm": "DDO α=1",
-   "acc": 54.7314,
+   "acc": 54.731,
    "f_rel": 0.170972,
+   "per_seed_acc": [
+    54.84,
+    54.61,
+    54.74
+   ],
+   "per_seed_f_rel": [
+    0.171211,
+    0.171878,
+    0.169828
+   ],
+   "n_seeds": 3,
    "on_frontier": false,
    "dominated_by": [
     "ISDA-Language 2×"
@@ -111,150 +127,287 @@
   },
   {
    "arm": "DDO α=2",
-   "acc": 56.1974,
+   "acc": 56.197,
    "f_rel": 0.149557,
+   "per_seed_acc": [
+    56.35,
+    55.46,
+    56.78
+   ],
+   "per_seed_f_rel": [
+    0.149719,
+    0.150021,
+    0.14893
+   ],
+   "n_seeds": 3,
    "on_frontier": false,
    "dominated_by": [
+    "DDO-L1 (Bias-Free) 2×",
     "ISDA-Language 4×",
     "ISDA-Language 4× + warmup",
-    "DDO-L1 (Bias-Free) 2×"
+    "ISDA-VisCov 1×"
    ]
   },
   {
    "arm": "DDO α=4",
-   "acc": 52.9592,
+   "acc": 52.959,
    "f_rel": 0.111921,
+   "per_seed_acc": [
+    53.07,
+    52.87,
+    52.94
+   ],
+   "per_seed_f_rel": [
+    0.111857,
+    0.112156,
+    0.111751
+   ],
+   "n_seeds": 3,
    "on_frontier": false,
    "dominated_by": [
+    "Centered-L2 0.5×",
+    "Centered-L2 1×",
+    "Centered-L2 2×",
+    "Centered-L2 4×",
     "DDO α=0.5",
     "DDO α=1",
     "DDO α=2",
-    "ISDA-Language 0.5×",
-    "ISDA-Language 1×",
-    "ISDA-Language 2×",
-    "ISDA-Language 4×",
-    "ISDA-Language 8×",
-    "ISDA-Language 4× + warmup",
-    "ISDA-Language 8× + warmup",
-    "DDO-L2 (Original) 0.5×",
-    "DDO-L2 (Original) 1×",
-    "DDO-L2 (Original) 2×",
-    "DDO-L2 (Original) 4×",
+    "DDO-L1 (Bias-Free) 1×",
+    "DDO-L1 (Bias-Free) 2×",
     "DDO-L2 (Bias-Free) 0.5×",
     "DDO-L2 (Bias-Free) 1×",
     "DDO-L2 (Bias-Free) 2×",
     "DDO-L2 (Bias-Free) 4×",
-    "DDO-L1 (Bias-Free) 1×",
-    "DDO-L1 (Bias-Free) 2×",
-    "Centered-L2 0.5×",
-    "Centered-L2 1×",
-    "Centered-L2 2×",
-    "Centered-L2 4×"
+    "DDO-L2 (Original) 0.5×",
+    "DDO-L2 (Original) 1×",
+    "DDO-L2 (Original) 2×",
+    "DDO-L2 (Original) 4×",
+    "ISDA-Language 0.5×",
+    "ISDA-Language 1×",
+    "ISDA-Language 2×",
+    "ISDA-Language 4×",
+    "ISDA-Language 4× + warmup",
+    "ISDA-Language 8×",
+    "ISDA-Language 8× + warmup",
+    "ISDA-VisCov 0.5×",
+    "ISDA-VisCov 1×",
+    "ISDA-VisCov 2×"
    ]
   },
   {
    "arm": "ISDA-Language 0.5×",
-   "acc": 53.0686,
+   "acc": 53.069,
    "f_rel": 0.194322,
+   "per_seed_acc": [
+    53.23,
+    52.64,
+    53.33
+   ],
+   "per_seed_f_rel": [
+    0.194659,
+    0.195598,
+    0.19271
+   ],
+   "n_seeds": 3,
    "on_frontier": true,
    "dominated_by": []
   },
   {
    "arm": "ISDA-Language 1×",
-   "acc": 54.3814,
+   "acc": 54.381,
    "f_rel": 0.193217,
+   "per_seed_acc": [
+    54.71,
+    53.86,
+    54.58
+   ],
+   "per_seed_f_rel": [
+    0.19344,
+    0.19439,
+    0.191819
+   ],
+   "n_seeds": 3,
    "on_frontier": true,
    "dominated_by": []
   },
   {
    "arm": "ISDA-Language 2×",
-   "acc": 56.0114,
+   "acc": 56.011,
    "f_rel": 0.186278,
+   "per_seed_acc": [
+    56.35,
+    55.5,
+    56.19
+   ],
+   "per_seed_f_rel": [
+    0.186342,
+    0.187246,
+    0.185247
+   ],
+   "n_seeds": 3,
    "on_frontier": true,
    "dominated_by": []
   },
   {
    "arm": "ISDA-Language 4×",
-   "acc": 56.7334,
+   "acc": 56.733,
    "f_rel": 0.168239,
+   "per_seed_acc": [
+    57.14,
+    56.06,
+    57.01
+   ],
+   "per_seed_f_rel": [
+    0.168161,
+    0.168888,
+    0.167668
+   ],
+   "n_seeds": 3,
    "on_frontier": true,
    "dominated_by": []
   },
   {
    "arm": "ISDA-Language 8×",
-   "acc": 55.8363,
+   "acc": 55.836,
    "f_rel": 0.138197,
+   "per_seed_acc": [
+    55.33,
+    55.73,
+    56.45
+   ],
+   "per_seed_f_rel": [
+    0.137925,
+    0.138607,
+    0.138058
+   ],
+   "n_seeds": 3,
    "on_frontier": false,
    "dominated_by": [
+    "Centered-L2 2×",
     "DDO α=2",
+    "DDO-L1 (Bias-Free) 2×",
     "ISDA-Language 2×",
     "ISDA-Language 4×",
     "ISDA-Language 4× + warmup",
-    "DDO-L1 (Bias-Free) 2×",
-    "Centered-L2 2×"
+    "ISDA-VisCov 1×"
    ]
   },
   {
    "arm": "ISDA-Random 0.5×",
-   "acc": 48.4411,
+   "acc": 48.441,
    "f_rel": 0.190716,
+   "per_seed_acc": [
+    48.47,
+    48.24,
+    48.61
+   ],
+   "per_seed_f_rel": [
+    0.190953,
+    0.192362,
+    0.188834
+   ],
+   "n_seeds": 3,
    "on_frontier": false,
    "dominated_by": [
-    "ISDA-Language 0.5×",
-    "ISDA-Language 1×",
-    "ISDA-Random 2×",
     "ISDA-Identity 0.5×",
     "ISDA-Identity 1×",
     "ISDA-Identity 2×",
-    "ISDA-Identity 4×"
+    "ISDA-Identity 4×",
+    "ISDA-Language 0.5×",
+    "ISDA-Language 1×",
+    "ISDA-Random 2×"
    ]
   },
   {
    "arm": "ISDA-Random 1×",
-   "acc": 48.3864,
+   "acc": 48.386,
    "f_rel": 0.191487,
+   "per_seed_acc": [
+    48.41,
+    48.24,
+    48.51
+   ],
+   "per_seed_f_rel": [
+    0.191382,
+    0.192905,
+    0.190173
+   ],
+   "n_seeds": 3,
    "on_frontier": false,
    "dominated_by": [
-    "ISDA-Language 0.5×",
-    "ISDA-Language 1×",
-    "ISDA-Random 2×",
     "ISDA-Identity 0.5×",
     "ISDA-Identity 1×",
     "ISDA-Identity 2×",
-    "ISDA-Identity 4×"
+    "ISDA-Identity 4×",
+    "ISDA-Language 0.5×",
+    "ISDA-Language 1×",
+    "ISDA-Random 2×"
    ]
   },
   {
    "arm": "ISDA-Random 2×",
-   "acc": 48.4411,
+   "acc": 48.441,
    "f_rel": 0.192518,
+   "per_seed_acc": [
+    48.51,
+    48.21,
+    48.61
+   ],
+   "per_seed_f_rel": [
+    0.191959,
+    0.193626,
+    0.191969
+   ],
+   "n_seeds": 3,
    "on_frontier": false,
    "dominated_by": [
-    "ISDA-Language 0.5×",
-    "ISDA-Language 1×",
     "ISDA-Identity 0.5×",
     "ISDA-Identity 1×",
     "ISDA-Identity 2×",
-    "ISDA-Identity 4×"
+    "ISDA-Identity 4×",
+    "ISDA-Language 0.5×",
+    "ISDA-Language 1×"
    ]
   },
   {
    "arm": "ISDA-Random 4×",
-   "acc": 48.3426,
+   "acc": 48.343,
    "f_rel": 0.193829,
+   "per_seed_acc": [
+    48.15,
+    48.15,
+    48.74
+   ],
+   "per_seed_f_rel": [
+    0.192752,
+    0.194574,
+    0.194162
+   ],
+   "n_seeds": 3,
    "on_frontier": false,
    "dominated_by": [
-    "ISDA-Language 0.5×",
     "ISDA-Identity 0.5×",
     "ISDA-Identity 1×",
     "ISDA-Identity 2×",
-    "ISDA-Identity 4×"
+    "ISDA-Identity 4×",
+    "ISDA-Language 0.5×"
    ]
   },
   {
    "arm": "ISDA-Random 8×",
-   "acc": 48.2879,
+   "acc": 48.288,
    "f_rel": 0.195208,
+   "per_seed_acc": [
+    47.78,
+    48.24,
+    48.83
+   ],
+   "per_seed_f_rel": [
+    0.193664,
+    0.195449,
+    0.19651
+   ],
+   "n_seeds": 3,
    "on_frontier": false,
    "dominated_by": [
     "ISDA-Identity 0.5×",
@@ -265,8 +418,19 @@
   },
   {
    "arm": "ISDA-Identity 0.5×",
-   "acc": 49.1194,
+   "acc": 49.119,
    "f_rel": 0.210545,
+   "per_seed_acc": [
+    49.29,
+    48.57,
+    49.49
+   ],
+   "per_seed_f_rel": [
+    0.211012,
+    0.211852,
+    0.208772
+   ],
+   "n_seeds": 3,
    "on_frontier": false,
    "dominated_by": [
     "ISDA-Identity 1×",
@@ -275,8 +439,19 @@
   },
   {
    "arm": "ISDA-Identity 1×",
-   "acc": 49.3163,
+   "acc": 49.316,
    "f_rel": 0.227884,
+   "per_seed_acc": [
+    49.23,
+    48.9,
+    49.82
+   ],
+   "per_seed_f_rel": [
+    0.228253,
+    0.229052,
+    0.226348
+   ],
+   "n_seeds": 3,
    "on_frontier": false,
    "dominated_by": [
     "ISDA-Identity 2×"
@@ -284,15 +459,37 @@
   },
   {
    "arm": "ISDA-Identity 2×",
-   "acc": 49.4475,
+   "acc": 49.448,
    "f_rel": 0.252458,
+   "per_seed_acc": [
+    49.52,
+    49.2,
+    49.62
+   ],
+   "per_seed_f_rel": [
+    0.252699,
+    0.253335,
+    0.251341
+   ],
+   "n_seeds": 3,
    "on_frontier": true,
    "dominated_by": []
   },
   {
    "arm": "ISDA-Identity 4×",
-   "acc": 48.6161,
+   "acc": 48.616,
    "f_rel": 0.277534,
+   "per_seed_acc": [
+    48.87,
+    48.11,
+    48.87
+   ],
+   "per_seed_f_rel": [
+    0.277516,
+    0.27798,
+    0.277107
+   ],
+   "n_seeds": 3,
    "on_frontier": true,
    "dominated_by": []
   },
@@ -300,6 +497,17 @@
    "arm": "ISDA-Identity 8×",
    "acc": 46.636,
    "f_rel": 0.293375,
+   "per_seed_acc": [
+    47.1,
+    46.28,
+    46.54
+   ],
+   "per_seed_f_rel": [
+    0.293173,
+    0.293597,
+    0.293353
+   ],
+   "n_seeds": 3,
    "on_frontier": false,
    "dominated_by": [
     "ISDA-Identity 8× + warmup"
@@ -307,8 +515,19 @@
   },
   {
    "arm": "ISDA-Language 4× + warmup",
-   "acc": 56.5474,
+   "acc": 56.547,
    "f_rel": 0.167859,
+   "per_seed_acc": [
+    57.04,
+    55.89,
+    56.71
+   ],
+   "per_seed_f_rel": [
+    0.167904,
+    0.16849,
+    0.167183
+   ],
+   "n_seeds": 3,
    "on_frontier": false,
    "dominated_by": [
     "ISDA-Language 4×"
@@ -316,8 +535,19 @@
   },
   {
    "arm": "ISDA-Language 8× + warmup",
-   "acc": 56.6678,
+   "acc": 56.668,
    "f_rel": 0.137525,
+   "per_seed_acc": [
+    56.91,
+    56.48,
+    56.61
+   ],
+   "per_seed_f_rel": [
+    0.137383,
+    0.137853,
+    0.137339
+   ],
+   "n_seeds": 3,
    "on_frontier": false,
    "dominated_by": [
     "ISDA-Language 4×"
@@ -325,202 +555,382 @@
   },
   {
    "arm": "ISDA-Random 8× + warmup",
-   "acc": 48.1895,
+   "acc": 48.189,
    "f_rel": 0.19363,
+   "per_seed_acc": [
+    48.01,
+    48.18,
+    48.38
+   ],
+   "per_seed_f_rel": [
+    0.192039,
+    0.194269,
+    0.194583
+   ],
+   "n_seeds": 3,
    "on_frontier": false,
    "dominated_by": [
-    "ISDA-Language 0.5×",
-    "ISDA-Random 4×",
-    "ISDA-Random 8×",
     "ISDA-Identity 0.5×",
     "ISDA-Identity 1×",
     "ISDA-Identity 2×",
-    "ISDA-Identity 4×"
+    "ISDA-Identity 4×",
+    "ISDA-Language 0.5×",
+    "ISDA-Random 4×",
+    "ISDA-Random 8×"
    ]
   },
   {
    "arm": "ISDA-Identity 8× + warmup",
-   "acc": 46.7783,
+   "acc": 46.778,
    "f_rel": 0.293715,
+   "per_seed_acc": [
+    47.33,
+    46.37,
+    46.64
+   ],
+   "per_seed_f_rel": [
+    0.293627,
+    0.293865,
+    0.293653
+   ],
+   "n_seeds": 3,
    "on_frontier": true,
    "dominated_by": []
   },
   {
    "arm": "DDO-L2 (Original) 0.5×",
-   "acc": 54.6111,
+   "acc": 54.611,
    "f_rel": 0.169439,
+   "per_seed_acc": [
+    54.81,
+    54.22,
+    54.81
+   ],
+   "per_seed_f_rel": [
+    0.169734,
+    0.170408,
+    0.168173
+   ],
+   "n_seeds": 3,
    "on_frontier": false,
    "dominated_by": [
+    "Centered-L2 0.5×",
     "DDO α=1",
-    "ISDA-Language 2×",
     "DDO-L1 (Bias-Free) 1×",
-    "Centered-L2 0.5×"
+    "ISDA-Language 2×",
+    "ISDA-VisCov 0.5×"
    ]
   },
   {
    "arm": "DDO-L2 (Original) 1×",
-   "acc": 55.6394,
+   "acc": 55.639,
    "f_rel": 0.155473,
+   "per_seed_acc": [
+    55.66,
+    55.23,
+    56.02
+   ],
+   "per_seed_f_rel": [
+    0.155684,
+    0.156178,
+    0.154558
+   ],
+   "n_seeds": 3,
    "on_frontier": false,
    "dominated_by": [
+    "DDO-L2 (Bias-Free) 1×",
     "ISDA-Language 2×",
     "ISDA-Language 4×",
     "ISDA-Language 4× + warmup",
-    "DDO-L2 (Bias-Free) 1×"
+    "ISDA-VisCov 1×"
    ]
   },
   {
    "arm": "DDO-L2 (Original) 2×",
-   "acc": 56.3724,
+   "acc": 56.372,
    "f_rel": 0.137627,
+   "per_seed_acc": [
+    56.48,
+    55.46,
+    57.17
+   ],
+   "per_seed_f_rel": [
+    0.137769,
+    0.138046,
+    0.137066
+   ],
+   "n_seeds": 3,
    "on_frontier": false,
    "dominated_by": [
+    "Centered-L2 2×",
+    "DDO-L2 (Bias-Free) 2×",
     "ISDA-Language 4×",
     "ISDA-Language 4× + warmup",
-    "DDO-L2 (Bias-Free) 2×",
-    "Centered-L2 2×"
+    "ISDA-VisCov 1×"
    ]
   },
   {
    "arm": "DDO-L2 (Original) 4×",
-   "acc": 55.8254,
+   "acc": 55.825,
    "f_rel": 0.116717,
+   "per_seed_acc": [
+    55.66,
+    55.46,
+    56.35
+   ],
+   "per_seed_f_rel": [
+    0.116805,
+    0.116894,
+    0.116453
+   ],
+   "n_seeds": 3,
    "on_frontier": false,
    "dominated_by": [
+    "Centered-L2 2×",
+    "Centered-L2 4×",
     "DDO α=2",
-    "ISDA-Language 2×",
-    "ISDA-Language 4×",
-    "ISDA-Language 8×",
-    "ISDA-Language 4× + warmup",
-    "ISDA-Language 8× + warmup",
-    "DDO-L2 (Original) 2×",
+    "DDO-L1 (Bias-Free) 2×",
     "DDO-L2 (Bias-Free) 2×",
     "DDO-L2 (Bias-Free) 4×",
-    "DDO-L1 (Bias-Free) 2×",
-    "Centered-L2 2×",
-    "Centered-L2 4×"
+    "DDO-L2 (Original) 2×",
+    "ISDA-Language 2×",
+    "ISDA-Language 4×",
+    "ISDA-Language 4× + warmup",
+    "ISDA-Language 8×",
+    "ISDA-Language 8× + warmup",
+    "ISDA-VisCov 1×",
+    "ISDA-VisCov 2×"
    ]
   },
   {
    "arm": "DDO-L2 (Bias-Free) 0.5×",
-   "acc": 54.6002,
+   "acc": 54.6,
    "f_rel": 0.169465,
+   "per_seed_acc": [
+    54.61,
+    54.38,
+    54.81
+   ],
+   "per_seed_f_rel": [
+    0.16978,
+    0.170432,
+    0.168184
+   ],
+   "n_seeds": 3,
    "on_frontier": false,
    "dominated_by": [
+    "Centered-L2 0.5×",
     "DDO α=1",
-    "ISDA-Language 2×",
     "DDO-L1 (Bias-Free) 1×",
-    "Centered-L2 0.5×"
+    "ISDA-Language 2×",
+    "ISDA-VisCov 0.5×"
    ]
   },
   {
    "arm": "DDO-L2 (Bias-Free) 1×",
-   "acc": 55.6941,
+   "acc": 55.694,
    "f_rel": 0.155545,
+   "per_seed_acc": [
+    55.89,
+    55.23,
+    55.96
+   ],
+   "per_seed_f_rel": [
+    0.155792,
+    0.156244,
+    0.154599
+   ],
+   "n_seeds": 3,
    "on_frontier": false,
    "dominated_by": [
     "ISDA-Language 2×",
     "ISDA-Language 4×",
-    "ISDA-Language 4× + warmup"
+    "ISDA-Language 4× + warmup",
+    "ISDA-VisCov 1×"
    ]
   },
   {
    "arm": "DDO-L2 (Bias-Free) 2×",
-   "acc": 56.4708,
+   "acc": 56.471,
    "f_rel": 0.137724,
+   "per_seed_acc": [
+    56.25,
+    55.99,
+    57.17
+   ],
+   "per_seed_f_rel": [
+    0.137904,
+    0.138137,
+    0.137131
+   ],
+   "n_seeds": 3,
    "on_frontier": false,
    "dominated_by": [
+    "Centered-L2 2×",
     "ISDA-Language 4×",
-    "ISDA-Language 4× + warmup",
-    "Centered-L2 2×"
+    "ISDA-Language 4× + warmup"
    ]
   },
   {
    "arm": "DDO-L2 (Bias-Free) 4×",
-   "acc": 55.8254,
+   "acc": 55.825,
    "f_rel": 0.116781,
+   "per_seed_acc": [
+    55.79,
+    55.53,
+    56.15
+   ],
+   "per_seed_f_rel": [
+    0.116891,
+    0.116958,
+    0.116495
+   ],
+   "n_seeds": 3,
    "on_frontier": false,
    "dominated_by": [
+    "Centered-L2 2×",
+    "Centered-L2 4×",
     "DDO α=2",
+    "DDO-L1 (Bias-Free) 2×",
+    "DDO-L2 (Bias-Free) 2×",
+    "DDO-L2 (Original) 2×",
     "ISDA-Language 2×",
     "ISDA-Language 4×",
-    "ISDA-Language 8×",
     "ISDA-Language 4× + warmup",
+    "ISDA-Language 8×",
     "ISDA-Language 8× + warmup",
-    "DDO-L2 (Original) 2×",
-    "DDO-L2 (Bias-Free) 2×",
-    "DDO-L1 (Bias-Free) 2×",
-    "Centered-L2 2×",
-    "Centered-L2 4×"
+    "ISDA-VisCov 1×",
+    "ISDA-VisCov 2×"
    ]
   },
   {
    "arm": "DDO-L1 (Bias-Free) 0.5×",
-   "acc": 52.9045,
+   "acc": 52.904,
    "f_rel": 0.182217,
+   "per_seed_acc": [
+    53.17,
+    52.22,
+    53.33
+   ],
+   "per_seed_f_rel": [
+    0.182519,
+    0.183386,
+    0.180746
+   ],
+   "n_seeds": 3,
    "on_frontier": false,
    "dominated_by": [
     "ISDA-Language 0.5×",
     "ISDA-Language 1×",
-    "ISDA-Language 2×"
+    "ISDA-Language 2×",
+    "ISDA-VisCov 0.5×"
    ]
   },
   {
    "arm": "DDO-L1 (Bias-Free) 1×",
-   "acc": 54.6439,
+   "acc": 54.644,
    "f_rel": 0.171082,
+   "per_seed_acc": [
+    54.74,
+    54.51,
+    54.68
+   ],
+   "per_seed_f_rel": [
+    0.171351,
+    0.171986,
+    0.169911
+   ],
+   "n_seeds": 3,
    "on_frontier": false,
    "dominated_by": [
-    "ISDA-Language 2×"
+    "ISDA-Language 2×",
+    "ISDA-VisCov 0.5×"
    ]
   },
   {
    "arm": "DDO-L1 (Bias-Free) 2×",
-   "acc": 56.3286,
+   "acc": 56.329,
    "f_rel": 0.149731,
+   "per_seed_acc": [
+    56.48,
+    55.69,
+    56.81
+   ],
+   "per_seed_f_rel": [
+    0.149937,
+    0.150194,
+    0.149062
+   ],
+   "n_seeds": 3,
    "on_frontier": false,
    "dominated_by": [
     "ISDA-Language 4×",
-    "ISDA-Language 4× + warmup"
+    "ISDA-Language 4× + warmup",
+    "ISDA-VisCov 1×"
    ]
   },
   {
    "arm": "DDO-L1 (Bias-Free) 4×",
    "acc": 52.806,
    "f_rel": 0.111994,
+   "per_seed_acc": [
+    52.81,
+    52.74,
+    52.87
+   ],
+   "per_seed_f_rel": [
+    0.111958,
+    0.112243,
+    0.111781
+   ],
+   "n_seeds": 3,
    "on_frontier": false,
    "dominated_by": [
+    "Centered-L2 0.5×",
+    "Centered-L2 1×",
+    "Centered-L2 2×",
+    "Centered-L2 4×",
     "DDO α=0.5",
     "DDO α=1",
     "DDO α=2",
-    "ISDA-Language 0.5×",
-    "ISDA-Language 1×",
-    "ISDA-Language 2×",
-    "ISDA-Language 4×",
-    "ISDA-Language 8×",
-    "ISDA-Language 4× + warmup",
-    "ISDA-Language 8× + warmup",
-    "DDO-L2 (Original) 0.5×",
-    "DDO-L2 (Original) 1×",
-    "DDO-L2 (Original) 2×",
-    "DDO-L2 (Original) 4×",
+    "DDO-L1 (Bias-Free) 0.5×",
+    "DDO-L1 (Bias-Free) 1×",
+    "DDO-L1 (Bias-Free) 2×",
     "DDO-L2 (Bias-Free) 0.5×",
     "DDO-L2 (Bias-Free) 1×",
     "DDO-L2 (Bias-Free) 2×",
     "DDO-L2 (Bias-Free) 4×",
-    "DDO-L1 (Bias-Free) 0.5×",
-    "DDO-L1 (Bias-Free) 1×",
-    "DDO-L1 (Bias-Free) 2×",
-    "Centered-L2 0.5×",
-    "Centered-L2 1×",
-    "Centered-L2 2×",
-    "Centered-L2 4×"
+    "DDO-L2 (Original) 0.5×",
+    "DDO-L2 (Original) 1×",
+    "DDO-L2 (Original) 2×",
+    "DDO-L2 (Original) 4×",
+    "ISDA-Language 0.5×",
+    "ISDA-Language 1×",
+    "ISDA-Language 2×",
+    "ISDA-Language 4×",
+    "ISDA-Language 4× + warmup",
+    "ISDA-Language 8×",
+    "ISDA-Language 8× + warmup",
+    "ISDA-VisCov 0.5×",
+    "ISDA-VisCov 1×",
+    "ISDA-VisCov 2×"
    ]
   },
   {
    "arm": "Centered-L2 0.5×",
-   "acc": 54.6549,
+   "acc": 54.655,
    "f_rel": 0.170683,
+   "per_seed_acc": [
+    54.81,
+    54.22,
+    54.94
+   ],
+   "per_seed_f_rel": [
+    0.170915,
+    0.171672,
+    0.169463
+   ],
+   "n_seeds": 3,
    "on_frontier": false,
    "dominated_by": [
     "DDO α=1",
@@ -529,19 +939,42 @@
   },
   {
    "arm": "Centered-L2 1×",
-   "acc": 55.6175,
+   "acc": 55.618,
    "f_rel": 0.156517,
+   "per_seed_acc": [
+    55.73,
+    55.27,
+    55.86
+   ],
+   "per_seed_f_rel": [
+    0.156658,
+    0.157243,
+    0.15565
+   ],
+   "n_seeds": 3,
    "on_frontier": false,
    "dominated_by": [
     "ISDA-Language 2×",
     "ISDA-Language 4×",
-    "ISDA-Language 4× + warmup"
+    "ISDA-Language 4× + warmup",
+    "ISDA-VisCov 1×"
    ]
   },
   {
    "arm": "Centered-L2 2×",
-   "acc": 56.5037,
+   "acc": 56.504,
    "f_rel": 0.138432,
+   "per_seed_acc": [
+    56.28,
+    56.06,
+    57.17
+   ],
+   "per_seed_f_rel": [
+    0.138475,
+    0.1389,
+    0.13792
+   ],
+   "n_seeds": 3,
    "on_frontier": false,
    "dominated_by": [
     "ISDA-Language 4×",
@@ -552,17 +985,139 @@
    "arm": "Centered-L2 4×",
    "acc": 55.891,
    "f_rel": 0.117292,
+   "per_seed_acc": [
+    55.83,
+    55.63,
+    56.22
+   ],
+   "per_seed_f_rel": [
+    0.117241,
+    0.11756,
+    0.117074
+   ],
+   "n_seeds": 3,
    "on_frontier": false,
    "dominated_by": [
+    "Centered-L2 2×",
     "DDO α=2",
+    "DDO-L1 (Bias-Free) 2×",
+    "DDO-L2 (Bias-Free) 2×",
+    "DDO-L2 (Original) 2×",
     "ISDA-Language 2×",
     "ISDA-Language 4×",
     "ISDA-Language 4× + warmup",
     "ISDA-Language 8× + warmup",
-    "DDO-L2 (Original) 2×",
-    "DDO-L2 (Bias-Free) 2×",
+    "ISDA-VisCov 1×",
+    "ISDA-VisCov 2×"
+   ]
+  },
+  {
+   "arm": "ISDA-VisCov 0.5×",
+   "acc": 54.644,
+   "f_rel": 0.185168,
+   "per_seed_acc": [
+    55.46,
+    53.76,
+    54.71
+   ],
+   "per_seed_f_rel": [
+    0.185905,
+    0.185936,
+    0.183662
+   ],
+   "n_seeds": 3,
+   "on_frontier": false,
+   "dominated_by": [
+    "ISDA-Language 2×"
+   ]
+  },
+  {
+   "arm": "ISDA-VisCov 1×",
+   "acc": 56.383,
+   "f_rel": 0.167687,
+   "per_seed_acc": [
+    57.24,
+    55.6,
+    56.32
+   ],
+   "per_seed_f_rel": [
+    0.168387,
+    0.168116,
+    0.166559
+   ],
+   "n_seeds": 3,
+   "on_frontier": false,
+   "dominated_by": [
+    "ISDA-Language 4×",
+    "ISDA-Language 4× + warmup"
+   ]
+  },
+  {
+   "arm": "ISDA-VisCov 2×",
+   "acc": 57.215,
+   "f_rel": 0.134856,
+   "per_seed_acc": [
+    58.06,
+    56.55,
+    57.04
+   ],
+   "per_seed_f_rel": [
+    0.135366,
+    0.135137,
+    0.134066
+   ],
+   "n_seeds": 3,
+   "on_frontier": true,
+   "dominated_by": []
+  },
+  {
+   "arm": "ISDA-VisCov 4×",
+   "acc": 57.226,
+   "f_rel": 0.097336,
+   "per_seed_acc": [
+    57.53,
+    56.71,
+    57.43
+   ],
+   "per_seed_f_rel": [
+    0.097527,
+    0.097819,
+    0.096663
+   ],
+   "n_seeds": 3,
+   "on_frontier": true,
+   "dominated_by": []
+  },
+  {
+   "arm": "ISDA-VisCov 8×",
+   "acc": 55.847,
+   "f_rel": 0.064799,
+   "per_seed_acc": [
+    55.69,
+    55.66,
+    56.19
+   ],
+   "per_seed_f_rel": [
+    0.064327,
+    0.065941,
+    0.06413
+   ],
+   "n_seeds": 3,
+   "on_frontier": false,
+   "dominated_by": [
+    "Centered-L2 2×",
+    "Centered-L2 4×",
+    "DDO α=2",
     "DDO-L1 (Bias-Free) 2×",
-    "Centered-L2 2×"
+    "DDO-L2 (Bias-Free) 2×",
+    "DDO-L2 (Original) 2×",
+    "ISDA-Language 2×",
+    "ISDA-Language 4×",
+    "ISDA-Language 4× + warmup",
+    "ISDA-Language 8× + warmup",
+    "ISDA-VisCov 1×",
+    "ISDA-VisCov 2×",
+    "ISDA-VisCov 4×"
    ]
   }
  ]
