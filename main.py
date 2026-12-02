@@ -102,11 +102,11 @@ class TrainingSession:
         U = domain_directions(self.train_dataset.domain_diffs.double().cpu(), E)
         G = second_moments(U)[0]
         G_vis, vis_info = None, None
-        if a.ld_ell == "vis_full":                        # VisCov-ISDA 对照 (2026-12-02): 只用训练子集的缓存特征
+        if a.ld_ell in ("vis_full", "hybrid"):            # 视觉协方差 / 混合椭球 (2026-12-02/03): 只用训练子集的缓存特征
             from viscov_ellipsoid import visual_second_moment
             tds = self.train_loader.dataset
             if getattr(tds, "feats", None) is None:
-                raise ValueError("--ld_ell vis_full 只在缓存特征入口 (main_cached.py) 下可用")
+                raise ValueError("--ld_ell vis_full/hybrid 只在缓存特征入口 (main_cached.py) 下可用")
             G_vis, vis_info = visual_second_moment(tds.feats, tds.labels, E)
         L, gmeta = build_ld_generator(G, a.ld_ell, int(a.seed), G_vis=G_vis)
         self.ld_L = L.to(self.device)
