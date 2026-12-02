@@ -1,0 +1,61 @@
+{
+ "created": "2026-12-02 20:23:59",
+ "code": {
+  "commit": "b4666443afccf4d7d61714209b4874b7874d5e57",
+  "dirty": true
+ },
+ "device": "cuda",
+ "dataset": "CUB",
+ "note": "混合椭球 (hybrid, η=0.5) 的强度标定; 方程同 stage1c_calibration_any.py; P* 取自已有标定",
+ "ref_calibration": {
+  "path": "experiment_results\\Stage1C-Radius\\stage1c_calibration_traincore.json",
+  "sha256": "75a49e9fc881fa98099d568602dbd47a7821eb0f73fb0a4aae0fdc709fae4078",
+  "p_star": 0.4479858000804171,
+  "lam_pen_lang_full": 123.47691911241694
+ },
+ "base_run_config": "logs\\results\\CUB_p1_dose_a1_seed1.json",
+ "split_cache": "cache\\CUB_train_aug.pt",
+ "split_cache_sha256": "d7eafcf8261d408ca08570528bab652b3fc422399c33e0bb8994bea72820b110",
+ "K": 312,
+ "n_train": 4790,
+ "visual_cov": {
+  "estimator": "pooled within-class covariance (weights n_c/N, unbiased per class), projected to the zero-mean hyperplane",
+  "n_samples": 4790,
+  "n_classes": 200,
+  "classes_skipped_n_lt_2": [],
+  "tr": 46.84118824978809,
+  "effective_rank": 30.78775373687874,
+  "top8_energy": 0.5612387419132361,
+  "sha256": "9bb464b6a034a63d72957d4736e4292833c560dea75d0e3e551f81662b94e6f5"
+ },
+ "r_max_sq_mean_tc": {
+  "hybrid": 0.005279855492214362,
+  "lang_full": 0.007256186877687772
+ },
+ "lam_pen_hybrid": 169.69623533864282,
+ "lam_pen_lang_full_recomputed": 123.47691911241694,
+ "arms": {
+  "isda_hybrid": {
+   "anchor": 169.69623533864282,
+   "scan": {
+    "0.5": 84.84811766932141,
+    "1": 169.69623533864282,
+    "2": 339.39247067728564,
+    "4": 678.7849413545713,
+    "8": 1357.5698827091426
+   },
+   "equation": "lam_pen (混合椭球, train_core 固定批次)"
+  }
+ },
+ "generator_sha256": {
+  "1|hybrid": "ce6793bb48cc4b348408fe1e6f8c56072df575b2b34ec07c685293442cd6f49c",
+  "1|lang_full": "a0dc61684d701ceee27dc0ed95926c3d8ff855560938e09f42e11d865d0aae2b",
+  "2|hybrid": "ce6793bb48cc4b348408fe1e6f8c56072df575b2b34ec07c685293442cd6f49c",
+  "2|lang_full": "a0dc61684d701ceee27dc0ed95926c3d8ff855560938e09f42e11d865d0aae2b",
+  "3|hybrid": "ce6793bb48cc4b348408fe1e6f8c56072df575b2b34ec07c685293442cd6f49c",
+  "3|lang_full": "a0dc61684d701ceee27dc0ed95926c3d8ff855560938e09f42e11d865d0aae2b"
+ },
+ "reproduce_rel_err_lang_full": 0.0,
+ "all_checks_passed": true,
+ "elapsed_seconds": 40.2
+}
