@@ -190,7 +190,7 @@ def stage_final(ds):
                                                 vis_curve[argbest({k: mean(v) for k, v in vis_curve.items()})]),
         "peak_to_peak_hybrid_minus_lang": paired(hyb[argbest({k: mean(v) for k, v in hyb.items()})],
                                                  lang_curve[argbest({k: mean(v) for k, v in lang_curve.items()})]),
-        "same_strength": {f"{m:g}": paired(hyb[m], lang_curve[m]) for m, _ in MULT},
+        "same_strength": {f"{float(m):g}": paired(hyb[float(m)], lang_curve[float(m)]) for m, _ in MULT},
     }
     rep = {"dataset": ds, "selection_lock_commit": why,
            "hyb_curve_mean": {f"{k:g}": round(mean(v), 2) for k, v in hyb.items()},

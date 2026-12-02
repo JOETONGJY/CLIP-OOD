@@ -1,0 +1,135 @@
+{
+ "dataset": "CUB",
+ "selection_lock_commit": "4daea8ccfb6379d5eac50f365bffaabc379dfaa1",
+ "hyb_curve_mean": {
+  "0.5": 54.71,
+  "1": 56.69,
+  "2": 57.3,
+  "4": 57.93,
+  "8": 57.58
+ },
+ "lang_curve_mean": {
+  "0.5": 53.07,
+  "1": 54.38,
+  "2": 56.01,
+  "4": 56.73,
+  "8": 55.84
+ },
+ "vis_curve_mean": {
+  "0.5": 54.64,
+  "1": 56.38,
+  "2": 57.21,
+  "4": 57.23,
+  "8": 55.85
+ },
+ "vis_selected": {
+  "R_aug": 4.0,
+  "R_joint": 4.0
+ },
+ "lang_selected": {
+  "R_aug": 8.0,
+  "R_joint": 4.0
+ },
+ "hyb_selected": {
+  "R_aug": 8.0,
+  "R_joint": 4.0
+ },
+ "comparisons": {
+  "hybrid_minus_lang_R_joint": {
+   "per_seed": [
+    1.12,
+    1.48,
+    0.98
+   ],
+   "mean": 1.19,
+   "n_pos": 3
+  },
+  "hybrid_minus_vis_R_joint": {
+   "per_seed": [
+    0.72,
+    0.82,
+    0.56
+   ],
+   "mean": 0.7,
+   "n_pos": 3
+  },
+  "hybrid_minus_ddo_R_joint": {
+   "per_seed": [
+    3.41,
+    2.92,
+    3.25
+   ],
+   "mean": 3.19,
+   "n_pos": 3
+  },
+  "peak_to_peak_hybrid_minus_vis": {
+   "per_seed": [
+    0.72,
+    0.82,
+    0.56
+   ],
+   "mean": 0.7,
+   "n_pos": 3
+  },
+  "peak_to_peak_hybrid_minus_lang": {
+   "per_seed": [
+    1.12,
+    1.48,
+    0.98
+   ],
+   "mean": 1.19,
+   "n_pos": 3
+  },
+  "same_strength": {
+   "0.5": {
+    "per_seed": [
+     1.87,
+     1.51,
+     1.54
+    ],
+    "mean": 1.64,
+    "n_pos": 3
+   },
+   "1": {
+    "per_seed": [
+     2.53,
+     2.1,
+     2.3
+    ],
+    "mean": 2.31,
+    "n_pos": 3
+   },
+   "2": {
+    "per_seed": [
+     1.41,
+     1.18,
+     1.28
+    ],
+    "mean": 1.29,
+    "n_pos": 3
+   },
+   "4": {
+    "per_seed": [
+     1.12,
+     1.48,
+     0.98
+    ],
+    "mean": 1.19,
+    "n_pos": 3
+   },
+   "8": {
+    "per_seed": [
+     1.9,
+     1.77,
+     1.54
+    ],
+    "mean": 1.74,
+    "n_pos": 3
+   }
+  }
+ },
+ "verdict": {
+  "R_joint": "混合椭球高于视觉协方差",
+  "vs_ddo": "混合椭球高于 DDO"
+ }
+}
