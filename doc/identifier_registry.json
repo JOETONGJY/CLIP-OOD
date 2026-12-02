@@ -1,0 +1,981 @@
+{
+ "meta": {
+  "created": "2026-12-02",
+  "scheme": "方案A 注册表制 (用户决策)",
+  "id_grammar": "{章 C3|C4|SYS}-{域 ALG|EXP|MECH|AUD|ENG|CON}-{两位序}",
+  "rules": [
+   "RESULTS.md append-only, 历史 § 号不改; 统一 ID 为别名层",
+   "新实体取同章同域下一序号, 注册表随实验 commit 入库",
+   "外审轮次 (第一~十八轮) 为独立时间主键",
+   "字母系列/旧速记全部作为 aliases 保留"
+  ]
+ },
+ "sections": [
+  {
+   "id": "SYS-ENG-01",
+   "results_section": "1",
+   "title": "实验设置",
+   "aliases": [],
+   "chapter": "SYS",
+   "domain": "ENG",
+   "status": "历史"
+  },
+  {
+   "id": "SYS-EXP-01",
+   "results_section": "2",
+   "title": "CUB 闸门实验 (修复前)",
+   "aliases": [],
+   "chapter": "SYS",
+   "domain": "EXP",
+   "status": "历史闸门"
+  },
+  {
+   "id": "SYS-EXP-02",
+   "results_section": "2b",
+   "title": "AWA2 闸门实验 (修复后)",
+   "aliases": [],
+   "chapter": "SYS",
+   "domain": "EXP",
+   "status": "历史闸门"
+  },
+  {
+   "id": "SYS-EXP-03",
+   "results_section": "2c",
+   "title": "论文主表 (基线=前期记录口径)",
+   "aliases": [],
+   "chapter": "SYS",
+   "domain": "EXP",
+   "status": "历史主表"
+  },
+  {
+   "id": "SYS-EXP-04",
+   "results_section": "2c-2",
+   "title": "LADA/LADV 闸门实验",
+   "aliases": [],
+   "chapter": "SYS",
+   "domain": "EXP",
+   "status": "历史闸门"
+  },
+  {
+   "id": "SYS-EXP-05",
+   "results_section": "2c-2b",
+   "title": "PACS/Office-Home 多域扩展",
+   "aliases": [],
+   "chapter": "SYS",
+   "domain": "EXP",
+   "status": "历史扩展"
+  },
+  {
+   "id": "SYS-EXP-06",
+   "results_section": "2c-2c",
+   "title": "DomainNet 第七基准",
+   "aliases": [],
+   "chapter": "SYS",
+   "domain": "EXP",
+   "status": "历史扩展"
+  },
+  {
+   "id": "SYS-MECH-01",
+   "results_section": "4",
+   "title": "机制诊断 (免训练/训练中观测)",
+   "aliases": [],
+   "chapter": "SYS",
+   "domain": "MECH",
+   "status": "历史诊断"
+  },
+  {
+   "id": "SYS-MECH-02",
+   "results_section": "4b",
+   "title": "补充敏感性实验",
+   "aliases": [],
+   "chapter": "SYS",
+   "domain": "MECH",
+   "status": "历史诊断"
+  },
+  {
+   "id": "SYS-ENG-02",
+   "results_section": "5",
+   "title": "实现 bug 发现与修复",
+   "aliases": [],
+   "chapter": "SYS",
+   "domain": "ENG",
+   "status": "已修复"
+  },
+  {
+   "id": "SYS-ENG-03",
+   "results_section": "6",
+   "title": "基线策略 (用户最终决定)",
+   "aliases": [],
+   "chapter": "SYS",
+   "domain": "ENG",
+   "status": "已冻结"
+  },
+  {
+   "id": "SYS-ENG-04",
+   "results_section": "7",
+   "title": "待办 (历史)",
+   "aliases": [],
+   "chapter": "SYS",
+   "domain": "ENG",
+   "status": "已过时"
+  },
+  {
+   "id": "C4-EXP-01",
+   "results_section": "2c-2d",
+   "title": "算法 C (full_align) 首批结果",
+   "aliases": [
+    "算法C",
+    "full_align"
+   ],
+   "chapter": "C4",
+   "domain": "EXP",
+   "status": "SPDA 前身"
+  },
+  {
+   "id": "C4-EXP-02",
+   "results_section": "2c-3",
+   "title": "第四章门控递进消融 SADS",
+   "aliases": [
+    "SADS"
+   ],
+   "chapter": "C4",
+   "domain": "EXP",
+   "status": "历史消融"
+  },
+  {
+   "id": "C4-EXP-03",
+   "results_section": "3",
+   "title": "CUB 第四章消融 (修复前)",
+   "aliases": [],
+   "chapter": "C4",
+   "domain": "EXP",
+   "status": "历史消融"
+  },
+  {
+   "id": "C4-EXP-04",
+   "results_section": "§2g",
+   "title": "C 系列: graph 干净对照 + 去冗余",
+   "aliases": [
+    "C-1",
+    "C-4",
+    "C系列"
+   ],
+   "chapter": "C4",
+   "domain": "EXP",
+   "status": "C-1 降级鲁棒性组件"
+  },
+  {
+   "id": "C4-EXP-05",
+   "results_section": "§2k",
+   "title": "P4+ 候选 D1/D2 立项 + CUB 初筛 + λ 扫描",
+   "aliases": [
+    "D1",
+    "D2",
+    "d1*",
+    "d2*",
+    "λ扫描"
+   ],
+   "chapter": "C4",
+   "domain": "EXP",
+   "status": "D1 负结果; D2@λ0.03 帕累托双优 (单seed)"
+  },
+  {
+   "id": "C4-MECH-01",
+   "results_section": "§2h",
+   "title": "B4 梯度隔离四臂 + B5 不变头投影对照",
+   "aliases": [
+    "B4",
+    "B5",
+    "spdaG*"
+   ],
+   "chapter": "C4",
+   "domain": "MECH",
+   "status": "耦合次要因素 (四成缺口); B≡C≡D; B5 收口"
+  },
+  {
+   "id": "C4-MECH-02",
+   "results_section": "§2i",
+   "title": "B6 SPDA 保护子空间诊断 (v2)",
+   "aliases": [
+    "B6"
+   ],
+   "chapter": "C4",
+   "domain": "MECH",
+   "status": "秩饥饿证实; 初始重叠仅 6-9%; Q_joint 暂停"
+  },
+  {
+   "id": "C4-AUD-01",
+   "results_section": "§2f",
+   "title": "F1-F4 评估修正 + A1/A2 概念保真度探索",
+   "aliases": [
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F7",
+    "A1",
+    "A2",
+    "E2",
+    "E2-R",
+    "E4"
+   ],
+   "chapter": "C4",
+   "domain": "AUD",
+   "status": "E2-R 权威口径; 精度-保真权衡坐实; A1 无效负结果"
+  },
+  {
+   "id": "C4-AUD-02",
+   "results_section": "§2j",
+   "title": "B7 随机概念字典泄漏审计 (v2 2×2)",
+   "aliases": [
+    "B7",
+    "leak*"
+   ],
+   "chapter": "C4",
+   "domain": "AUD",
+   "status": "语义特异性数据集二分 (CUB 9/9 正, AWA2/LADA 0/9)"
+  },
+  {
+   "id": "C4-ALG-01",
+   "results_section": "§2d",
+   "title": "SPDA 语义保护域对齐 (定稿)",
+   "aliases": [
+    "SRDA"
+   ],
+   "chapter": "C4",
+   "domain": "ALG",
+   "status": "四基线集 +2.2~+5.2"
+  },
+  {
+   "id": "C4-ALG-02",
+   "results_section": "§2e",
+   "title": "P4 低秩概念校准 (定稿 r=16)",
+   "aliases": [
+    "P4",
+    "cal_rank"
+   ],
+   "chapter": "C4",
+   "domain": "ALG",
+   "status": "CUB 62.28; F3 严格 DG 混合"
+  },
+  {
+   "id": "C3-EXP-01",
+   "results_section": "§3h",
+   "title": "E1 可信-困难象限干预 (因果检验)",
+   "aliases": [
+    "E1"
+   ],
+   "chapter": "C3",
+   "domain": "EXP",
+   "status": "因果链未建立, 方案A不立项"
+  },
+  {
+   "id": "C3-MECH-01",
+   "results_section": "§3g",
+   "title": "δ–ℓ 耦合诊断: RW-DDO 的 weight avoidance 判别",
+   "aliases": [],
+   "chapter": "C3",
+   "domain": "MECH",
+   "status": "逃逸成立且非先验放大; 与§3h合成机制闭环"
+  },
+  {
+   "id": "C3-EXP-02",
+   "results_section": "§3i",
+   "title": "E3 方案 B: 簇级分组去冗余 + 注入扰动",
+   "aliases": [
+    "E3"
+   ],
+   "chapter": "C3",
+   "domain": "EXP",
+   "status": "结构保持; 相对话语权严格不变"
+  },
+  {
+   "id": "C3-EXP-03",
+   "results_section": "§3l",
+   "title": "DDO-Dose 正则强度扫描 (加权变体统一口径)",
+   "aliases": [
+    "DDO-Dose"
+   ],
+   "chapter": "C3",
+   "domain": "EXP",
+   "status": "等权最强, 加权只改工作点"
+  },
+  {
+   "id": "C3-EXP-04",
+   "results_section": "§3n",
+   "title": "DDO-Subspace 正式矩阵: 评价口径预注册",
+   "aliases": [
+    "DDO-Subspace"
+   ],
+   "chapter": "C3",
+   "domain": "EXP",
+   "status": "预注册"
+  },
+  {
+   "id": "C3-EXP-05",
+   "results_section": "§3o",
+   "title": "DDO-Subspace 正式矩阵结果 (66 run)",
+   "aliases": [],
+   "chapter": "C3",
+   "domain": "EXP",
+   "status": "等权原始分布优于正交标架"
+  },
+  {
+   "id": "C3-EXP-06",
+   "results_section": "§3p",
+   "title": "机制对照矩阵与低剂量补充: 预注册",
+   "aliases": [],
+   "chapter": "C3",
+   "domain": "EXP",
+   "status": "预注册"
+  },
+  {
+   "id": "C3-EXP-07",
+   "results_section": "§3q",
+   "title": "Split 偏置对照: 预注册",
+   "aliases": [],
+   "chapter": "C3",
+   "domain": "EXP",
+   "status": "预注册"
+  },
+  {
+   "id": "C3-EXP-08",
+   "results_section": "§3r",
+   "title": "主线 B · Stage 0A/0B 预注册",
+   "aliases": [
+    "Stage 0A",
+    "Stage 0B"
+   ],
+   "chapter": "C3",
+   "domain": "EXP",
+   "status": "预注册"
+  },
+  {
+   "id": "C3-EXP-09",
+   "results_section": "§3t",
+   "title": "Stage 0B 第二层 + 0D 预注册",
+   "aliases": [
+    "Stage 0D"
+   ],
+   "chapter": "C3",
+   "domain": "EXP",
+   "status": "预注册"
+  },
+  {
+   "id": "C3-EXP-10",
+   "results_section": "§3v",
+   "title": "Stage 0D 独立验证: 预注册",
+   "aliases": [
+    "p1_dose"
+   ],
+   "chapter": "C3",
+   "domain": "EXP",
+   "status": "预注册"
+  },
+  {
+   "id": "C3-EXP-11",
+   "results_section": "§3w",
+   "title": "Stage 0D 独立验证: 结果 (21 run)",
+   "aliases": [
+    "p1_dose"
+   ],
+   "chapter": "C3",
+   "domain": "EXP",
+   "status": "regret=0 (CUB)"
+  },
+  {
+   "id": "C3-MECH-05",
+   "results_section": "§3x",
+   "title": "Stage 1C 半径诊断: 预注册",
+   "aliases": [
+    "Stage 1C",
+    "s1c*"
+   ],
+   "chapter": "C3",
+   "domain": "MECH",
+   "status": "预注册"
+  },
+  {
+   "id": "C3-MECH-06",
+   "results_section": "§3y",
+   "title": "Stage 1C 半径诊断: 结果",
+   "aliases": [
+    "s1c*"
+   ],
+   "chapter": "C3",
+   "domain": "MECH",
+   "status": "半径/标定"
+  },
+  {
+   "id": "C3-EXP-12",
+   "results_section": "§3z",
+   "title": "第十轮: LD-DRO 八臂训练预注册",
+   "aliases": [
+    "LD-DRO",
+    "ld_*"
+   ],
+   "chapter": "C3",
+   "domain": "EXP",
+   "status": "预注册"
+  },
+  {
+   "id": "C3-EXP-13",
+   "results_section": "§3ab",
+   "title": "SDB-204 v1.0 零训练诊断: 预注册",
+   "aliases": [
+    "SDB-204"
+   ],
+   "chapter": "C3",
+   "domain": "EXP",
+   "status": "预注册"
+  },
+  {
+   "id": "C3-EXP-14",
+   "results_section": "§3ac",
+   "title": "SDB-204 v1.0 零训练诊断: 结果",
+   "aliases": [
+    "SDB-204"
+   ],
+   "chapter": "C3",
+   "domain": "EXP",
+   "status": "文本侧好训练略负"
+  },
+  {
+   "id": "C3-EXP-15",
+   "results_section": "§3ad",
+   "title": "第十一轮预注册: 扩展强度 + SDB 2×2 + warmup",
+   "aliases": [
+    "s11"
+   ],
+   "chapter": "C3",
+   "domain": "EXP",
+   "status": "预注册"
+  },
+  {
+   "id": "C3-EXP-16",
+   "results_section": "§3ae",
+   "title": "第十一轮结果: 扩展扫描 + SDB 2×2 + warmup",
+   "aliases": [
+    "s11"
+   ],
+   "chapter": "C3",
+   "domain": "EXP",
+   "status": "已收口"
+  },
+  {
+   "id": "C3-MECH-07",
+   "results_section": "§3af",
+   "title": "Stage 0C 的 L1 梯度比补充",
+   "aliases": [
+    "Stage 0C"
+   ],
+   "chapter": "C3",
+   "domain": "MECH",
+   "status": "描述性"
+  },
+  {
+   "id": "C3-EXP-17",
+   "results_section": "§3ag",
+   "title": "第十二轮预注册: ISDA 几何对照 + warmup + 选参冻结",
+   "aliases": [
+    "s12*",
+    "Language-ISDA"
+   ],
+   "chapter": "C3",
+   "domain": "EXP",
+   "status": "预注册"
+  },
+  {
+   "id": "C3-EXP-18",
+   "results_section": "§3ah",
+   "title": "第十二轮结果: ISDA 几何归因 + warmup + 选参",
+   "aliases": [
+    "s12*",
+    "Language-ISDA"
+   ],
+   "chapter": "C3",
+   "domain": "EXP",
+   "status": "几何成立"
+  },
+  {
+   "id": "C3-EXP-19",
+   "results_section": "§3ai",
+   "title": "第十二轮 P4 预注册: 跨数据集验证",
+   "aliases": [
+    "p4"
+   ],
+   "chapter": "C3",
+   "domain": "EXP",
+   "status": "预注册"
+  },
+  {
+   "id": "C3-EXP-20",
+   "results_section": "§3aj",
+   "title": "第十二轮 P4 结果: 跨数据集验证",
+   "aliases": [
+    "p4"
+   ],
+   "chapter": "C3",
+   "domain": "EXP",
+   "status": "已验证"
+  },
+  {
+   "id": "C3-ENG-01",
+   "results_section": "§3ak",
+   "title": "第十二轮 P3: 研究分支收口声明",
+   "aliases": [],
+   "chapter": "C3",
+   "domain": "ENG",
+   "status": "收口"
+  },
+  {
+   "id": "C3-MECH-08",
+   "results_section": "§3al",
+   "title": "第十二轮跨数据集总结: 几何成立, 算法门槛未过",
+   "aliases": [],
+   "chapter": "C3",
+   "domain": "MECH",
+   "status": "总结"
+  },
+  {
+   "id": "C3-AUD-01",
+   "results_section": "§3am",
+   "title": "第十二轮 P4 补充: 决策层概念保真度 (CUB)",
+   "aliases": [
+    "F_rel"
+   ],
+   "chapter": "C3",
+   "domain": "AUD",
+   "status": "描述性"
+  },
+  {
+   "id": "C3-ENG-02",
+   "results_section": "§3an",
+   "title": "第十三轮 P0: 三处结论更正与可复现性补记",
+   "aliases": [],
+   "chapter": "C3",
+   "domain": "ENG",
+   "status": "更正"
+  },
+  {
+   "id": "C3-EXP-21",
+   "results_section": "§3ao",
+   "title": "第十三轮 P2 预注册: Stage 1B 的 L1/L2 × 偏置 2×2",
+   "aliases": [
+    "Stage 1B",
+    "s1b*"
+   ],
+   "chapter": "C3",
+   "domain": "EXP",
+   "status": "预注册"
+  },
+  {
+   "id": "C3-EXP-22",
+   "results_section": "§3ap",
+   "title": "第十三轮 P2 结果: L1/L2 × 偏置 (24 run)",
+   "aliases": [
+    "s1b*"
+   ],
+   "chapter": "C3",
+   "domain": "EXP",
+   "status": "已收口"
+  },
+  {
+   "id": "C3-ENG-03",
+   "results_section": "§3aq",
+   "title": "第十五轮 P0: 口径更正",
+   "aliases": [],
+   "chapter": "C3",
+   "domain": "ENG",
+   "status": "更正"
+  },
+  {
+   "id": "C3-ALG-01",
+   "results_section": "§3ar",
+   "title": "第十五轮 P1: DDO-L2 二阶矩闭式——数学、实现与验证",
+   "aliases": [
+    "DDO-L2 闭式",
+    "stage1b_l2_closed"
+   ],
+   "chapter": "C3",
+   "domain": "ALG",
+   "status": "损失差 ≤8.3e-08"
+  },
+  {
+   "id": "C3-EXP-23",
+   "results_section": "§3as",
+   "title": "第十五轮 P2 结果: BF-L1 补齐 + L2 保真度 + 等压 C3",
+   "aliases": [
+    "BF-L1",
+    "C-3"
+   ],
+   "chapter": "C3",
+   "domain": "EXP",
+   "status": "等压 L2 +1.62"
+  },
+  {
+   "id": "C3-ALG-02",
+   "results_section": "§3at",
+   "title": "第十五轮 P3: Centered-L2 设计草案 (只设计)",
+   "aliases": [
+    "Centered-L2"
+   ],
+   "chapter": "C3",
+   "domain": "ALG",
+   "status": "设计"
+  },
+  {
+   "id": "C3-AUD-02",
+   "results_section": "§3au",
+   "title": "第十六轮 P0: 数学更正 + 完整精度—语义 Pareto 前沿",
+   "aliases": [
+    "Pareto"
+   ],
+   "chapter": "C3",
+   "domain": "AUD",
+   "status": "42 配置前沿"
+  },
+  {
+   "id": "C3-ENG-04",
+   "results_section": "§3av",
+   "title": "第十六轮 P1: 闭式实现完善与计时协议",
+   "aliases": [
+    "stage1b_closed_timing"
+   ],
+   "chapter": "C3",
+   "domain": "ENG",
+   "status": "6→3 ms"
+  },
+  {
+   "id": "C3-EXP-24",
+   "results_section": "§3aw",
+   "title": "第十六轮 P2 预注册: Centered-L2",
+   "aliases": [
+    "l2c"
+   ],
+   "chapter": "C3",
+   "domain": "EXP",
+   "status": "预注册"
+  },
+  {
+   "id": "C3-EXP-25",
+   "results_section": "§3ax",
+   "title": "第十六轮 P2 结果: Centered-L2",
+   "aliases": [
+    "l2c"
+   ],
+   "chapter": "C3",
+   "domain": "EXP",
+   "status": "公共分量功能无关"
+  },
+  {
+   "id": "C3-EXP-26",
+   "results_section": "§3ay",
+   "title": "第十七轮: P0 轻量修正 + DDO-L2 跨数据集预注册",
+   "aliases": [
+    "p4_l2"
+   ],
+   "chapter": "C3",
+   "domain": "EXP",
+   "status": "预注册"
+  },
+  {
+   "id": "C3-EXP-27",
+   "results_section": "§3az",
+   "title": "第十七轮 P2/P3: 四数据集最终评价与 CUB 收口 (36 run)",
+   "aliases": [
+    "p4_l2"
+   ],
+   "chapter": "C3",
+   "domain": "EXP",
+   "status": "剂量稳定性跨数据集复现"
+  },
+  {
+   "id": "C3-ENG-05",
+   "results_section": "§3ba",
+   "title": "第十八轮 P0: 报告修正 + 源域选参四数据集主表",
+   "aliases": [],
+   "chapter": "C3",
+   "domain": "ENG",
+   "status": "选参后无稳定胜出"
+  },
+  {
+   "id": "C3-MECH-02",
+   "results_section": "§3j",
+   "title": "第三章扩展候选门控 Stage 0 (五方向诊断收口)",
+   "aliases": [
+    "Stage 0"
+   ],
+   "chapter": "C3",
+   "domain": "MECH",
+   "status": "五方向全部收口"
+  },
+  {
+   "id": "C3-MECH-03",
+   "results_section": "§3k",
+   "title": "DS-Local 诊断: v1 → v2.1",
+   "aliases": [
+    "DS-Local"
+   ],
+   "chapter": "C3",
+   "domain": "MECH",
+   "status": "诊断"
+  },
+  {
+   "id": "C3-MECH-04",
+   "results_section": "§3m",
+   "title": "DDO-Subspace 准备分析: 谱与训练实现",
+   "aliases": [],
+   "chapter": "C3",
+   "domain": "MECH",
+   "status": "准备分析"
+  }
+ ],
+ "modules": [
+  {
+   "id": "C3-CON-01",
+   "name": "语言域联合几何建模 + 同谱随机对照",
+   "aliases": [
+    "创新点1",
+    "G1"
+   ],
+   "status": "核心理论, 四数据集 3/3"
+  },
+  {
+   "id": "C3-CON-02",
+   "name": "Language-ISDA 主算法 + DDO-L2 简化变体",
+   "aliases": [
+    "创新点2",
+    "ISDA"
+   ],
+   "status": "最终候选"
+  },
+  {
+   "id": "C3-CON-03",
+   "name": "平方响应的剂量稳定性",
+   "aliases": [
+    "创新点3"
+   ],
+   "status": "较强, 四数据集"
+  },
+  {
+   "id": "C3-CON-04",
+   "name": "决策层语义对齐 F_rel + Pareto 分析",
+   "aliases": [
+    "创新点4"
+   ],
+   "status": "CBM 特色, 仅 CUB"
+  },
+  {
+   "id": "C3-CON-05",
+   "name": "二阶矩闭式等价计算",
+   "aliases": [
+    "创新点5"
+   ],
+   "status": "理论与效率"
+  },
+  {
+   "id": "C3-CON-06",
+   "name": "warmup 线性调度",
+   "aliases": [
+    "创新点6"
+   ],
+   "status": "辅助策略, 数据集依赖"
+  },
+  {
+   "id": "C3-CON-07",
+   "name": "源域增强选参协议",
+   "aliases": [
+    "创新点7",
+    "R_aug",
+    "R_joint"
+   ],
+   "status": "协议研究 (regret=0 CUB)"
+  },
+  {
+   "id": "C4-CON-01",
+   "name": "SRDA / SPDA 语义保护域对齐",
+   "aliases": [
+    "SPDA",
+    "SRDA",
+    "算法C"
+   ],
+   "status": "核心创新, 主表口径=论文基线"
+  },
+  {
+   "id": "C4-CON-02",
+   "name": "P4 低秩概念校准",
+   "aliases": [
+    "P4",
+    "cal_rank"
+   ],
+   "status": "基础模块"
+  },
+  {
+   "id": "C4-CON-03",
+   "name": "D2 域正交补受限残差 (P4+ 候选)",
+   "aliases": [
+    "D2",
+    "cal_residual"
+   ],
+   "status": "λ0.03 帕累托双优 (单seed), 待完整验证"
+  },
+  {
+   "id": "C4-CON-04",
+   "name": "局部—全局概念增强 (规划)",
+   "aliases": [
+    "局部分支"
+   ],
+   "status": "待开发, 与 D2 修正评价并行"
+  }
+ ],
+ "alias_index": {
+  "1": "SYS-ENG-01",
+  "2": "SYS-EXP-01",
+  "2b": "SYS-EXP-02",
+  "2c": "SYS-EXP-03",
+  "2c-2": "SYS-EXP-04",
+  "2c-2b": "SYS-EXP-05",
+  "2c-2c": "SYS-EXP-06",
+  "4": "SYS-MECH-01",
+  "4b": "SYS-MECH-02",
+  "5": "SYS-ENG-02",
+  "6": "SYS-ENG-03",
+  "7": "SYS-ENG-04",
+  "2c-2d": "C4-EXP-01",
+  "算法C": "C4-EXP-01",
+  "full_align": "C4-EXP-01",
+  "2c-3": "C4-EXP-02",
+  "SADS": "C4-EXP-02",
+  "3": "C4-EXP-03",
+  "§2g": "C4-EXP-04",
+  "C-1": "C4-EXP-04",
+  "C-4": "C4-EXP-04",
+  "C系列": "C4-EXP-04",
+  "§2k": "C4-EXP-05",
+  "D1": "C4-EXP-05",
+  "D2": "C4-EXP-05",
+  "d1*": "C4-EXP-05",
+  "d2*": "C4-EXP-05",
+  "λ扫描": "C4-EXP-05",
+  "§2h": "C4-MECH-01",
+  "B4": "C4-MECH-01",
+  "B5": "C4-MECH-01",
+  "spdaG*": "C4-MECH-01",
+  "§2i": "C4-MECH-02",
+  "B6": "C4-MECH-02",
+  "§2f": "C4-AUD-01",
+  "F1": "C4-AUD-01",
+  "F2": "C4-AUD-01",
+  "F3": "C4-AUD-01",
+  "F4": "C4-AUD-01",
+  "F5": "C4-AUD-01",
+  "F6": "C4-AUD-01",
+  "F7": "C4-AUD-01",
+  "A1": "C4-AUD-01",
+  "A2": "C4-AUD-01",
+  "E2": "C4-AUD-01",
+  "E2-R": "C4-AUD-01",
+  "E4": "C4-AUD-01",
+  "§2j": "C4-AUD-02",
+  "B7": "C4-AUD-02",
+  "leak*": "C4-AUD-02",
+  "§2d": "C4-ALG-01",
+  "SRDA": "C4-ALG-01",
+  "§2e": "C4-ALG-02",
+  "P4": "C4-ALG-02",
+  "cal_rank": "C4-ALG-02",
+  "§3h": "C3-EXP-01",
+  "E1": "C3-EXP-01",
+  "§3g": "C3-MECH-01",
+  "§3i": "C3-EXP-02",
+  "E3": "C3-EXP-02",
+  "§3l": "C3-EXP-03",
+  "DDO-Dose": "C3-EXP-03",
+  "§3n": "C3-EXP-04",
+  "DDO-Subspace": "C3-EXP-04",
+  "§3o": "C3-EXP-05",
+  "§3p": "C3-EXP-06",
+  "§3q": "C3-EXP-07",
+  "§3r": "C3-EXP-08",
+  "Stage 0A": "C3-EXP-08",
+  "Stage 0B": "C3-EXP-08",
+  "§3t": "C3-EXP-09",
+  "Stage 0D": "C3-EXP-09",
+  "§3v": "C3-EXP-10",
+  "p1_dose": "C3-EXP-11",
+  "§3w": "C3-EXP-11",
+  "§3x": "C3-MECH-05",
+  "Stage 1C": "C3-MECH-05",
+  "s1c*": "C3-MECH-06",
+  "§3y": "C3-MECH-06",
+  "§3z": "C3-EXP-12",
+  "LD-DRO": "C3-EXP-12",
+  "ld_*": "C3-EXP-12",
+  "§3ab": "C3-EXP-13",
+  "SDB-204": "C3-EXP-14",
+  "§3ac": "C3-EXP-14",
+  "§3ad": "C3-EXP-15",
+  "s11": "C3-EXP-16",
+  "§3ae": "C3-EXP-16",
+  "§3af": "C3-MECH-07",
+  "Stage 0C": "C3-MECH-07",
+  "§3ag": "C3-EXP-17",
+  "s12*": "C3-EXP-18",
+  "Language-ISDA": "C3-EXP-18",
+  "§3ah": "C3-EXP-18",
+  "§3ai": "C3-EXP-19",
+  "p4": "C3-EXP-20",
+  "§3aj": "C3-EXP-20",
+  "§3ak": "C3-ENG-01",
+  "§3al": "C3-MECH-08",
+  "§3am": "C3-AUD-01",
+  "F_rel": "C3-AUD-01",
+  "§3an": "C3-ENG-02",
+  "§3ao": "C3-EXP-21",
+  "Stage 1B": "C3-EXP-21",
+  "s1b*": "C3-EXP-22",
+  "§3ap": "C3-EXP-22",
+  "§3aq": "C3-ENG-03",
+  "§3ar": "C3-ALG-01",
+  "DDO-L2 闭式": "C3-ALG-01",
+  "stage1b_l2_closed": "C3-ALG-01",
+  "§3as": "C3-EXP-23",
+  "BF-L1": "C3-EXP-23",
+  "C-3": "C3-EXP-23",
+  "§3at": "C3-ALG-02",
+  "Centered-L2": "C3-ALG-02",
+  "§3au": "C3-AUD-02",
+  "Pareto": "C3-AUD-02",
+  "§3av": "C3-ENG-04",
+  "stage1b_closed_timing": "C3-ENG-04",
+  "§3aw": "C3-EXP-24",
+  "l2c": "C3-EXP-25",
+  "§3ax": "C3-EXP-25",
+  "§3ay": "C3-EXP-26",
+  "p4_l2": "C3-EXP-27",
+  "§3az": "C3-EXP-27",
+  "§3ba": "C3-ENG-05",
+  "§3j": "C3-MECH-02",
+  "Stage 0": "C3-MECH-02",
+  "§3k": "C3-MECH-03",
+  "DS-Local": "C3-MECH-03",
+  "§3m": "C3-MECH-04",
+  "创新点1": "C3-CON-01",
+  "G1": "C3-CON-01",
+  "创新点2": "C3-CON-02",
+  "ISDA": "C3-CON-02",
+  "创新点3": "C3-CON-03",
+  "创新点4": "C3-CON-04",
+  "创新点5": "C3-CON-05",
+  "创新点6": "C3-CON-06",
+  "创新点7": "C3-CON-07",
+  "R_aug": "C3-CON-07",
+  "R_joint": "C3-CON-07",
+  "SPDA": "C4-CON-01",
+  "cal_residual": "C4-CON-03",
+  "局部分支": "C4-CON-04"
+ }
+}

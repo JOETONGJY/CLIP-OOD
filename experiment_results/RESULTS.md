@@ -4,6 +4,8 @@
 > 目录结构：01_汇总表 / 02_单run指标 / 03_机制分析 / 04_等价性验证 / 05_图表 / 06_修复记录
 > 复现方式：所有 run 由 `run_pipeline.py`（断点续跑）产出，训练走 `main_cached.py`（特征缓存，
 > 与 main.py 逐位等价，见 04_等价性验证/equivalence_check.md）。
+> **统一编号**：本文件历史 § 号保持不变；全部节/模块的统一 ID（C3/C4/SYS-域-序）与旧引用
+> 映射见 `doc/编号总目录.md` 与 `doc/identifier_registry.json`（2026-12-02 立表，新实验向其取号）。
 
 ---
 
