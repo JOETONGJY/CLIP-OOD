@@ -1,0 +1,83 @@
+{
+ "created": "2026-12-02 16:57:45",
+ "code": {
+  "commit": "2afcfa33c4cc17672409e7fddd5fe177dc985290",
+  "dirty": false
+ },
+ "device": "cuda",
+ "dataset": "PACS",
+ "note": "VisCov-ISDA 对照的强度标定 (lam_pen 方程同 stage1c_calibration_any.py; P* 取自本数据集已有标定)",
+ "ref_calibration": {
+  "path": "experiment_results\\Stage1C-Radius\\stage1c_calibration_PACS.json",
+  "sha256": "879fca72a6a4c5c78f7dd089ab8418dfeb3138c87990df9af9bda7b20b633c85",
+  "p_star": 0.5473785864903298,
+  "lam_pen_lang_full": 42.140654664495145
+ },
+ "base_run_config": "logs\\results\\CUB_p1_dose_a1_seed1.json",
+ "split_cache": "cache\\PACS_train_aug.pt",
+ "split_cache_sha256": "49fe620abb86ba6852f3a25e4b84de10f58f860c7465151fb1754878cadc8f26",
+ "K": 48,
+ "n_train": 1069,
+ "visual_cov": {
+  "estimator": "pooled within-class covariance (weights n_c/N, unbiased per class), projected to the zero-mean hyperplane",
+  "n_samples": 1069,
+  "n_classes": 7,
+  "classes_skipped_n_lt_2": [],
+  "tr": 13.372866849655013,
+  "effective_rank": 32.00484539721488,
+  "top8_energy": 0.47962980956472,
+  "sha256": "962b3575858c736e4c253e3132c627c8527b45c8de64468c7c918e2424c33bb5"
+ },
+ "overlap_lang_vs_vis": {
+  "tr_lang_lang": 0.24516287656107721,
+  "tr_vis_vis": 0.04189271626439386,
+  "tr_lang_vis": 0.033011278257998024,
+  "top8_principal_cosines": [
+   0.9125,
+   0.8876,
+   0.8433,
+   0.7371,
+   0.6829,
+   0.4669,
+   0.2473,
+   0.0455
+  ]
+ },
+ "r_max_sq_mean_tc": {
+  "vis_full": 0.018810749674836796,
+  "lang_full": 0.0259786465515693
+ },
+ "lam_pen_vis_full": 58.198487136592966,
+ "lam_pen_lang_full_recomputed": 42.140654664495145,
+ "arms": {
+  "isda_vis": {
+   "anchor": 58.198487136592966,
+   "scan": {
+    "0.5": 29.099243568296483,
+    "1": 58.198487136592966,
+    "2": 116.39697427318593,
+    "4": 232.79394854637187,
+    "8": 465.58789709274373
+   },
+   "equation": "lam_pen (视觉协方差椭球, train_core 固定批次)"
+  }
+ },
+ "mults": [
+  0.5,
+  1.0,
+  2.0,
+  4.0,
+  8.0
+ ],
+ "ell_sha256": {
+  "1|vis_full": "f72cae7c7a1b6545a04bdd3cc361f791306f002aff0d1c9b726b90697ee70f9a",
+  "1|lang_full": "32485a8d426e22972bbfd571305d8e73aecd0fedf1fd7a39f94ae9da8a1a45ab",
+  "2|vis_full": "f72cae7c7a1b6545a04bdd3cc361f791306f002aff0d1c9b726b90697ee70f9a",
+  "2|lang_full": "32485a8d426e22972bbfd571305d8e73aecd0fedf1fd7a39f94ae9da8a1a45ab",
+  "3|vis_full": "f72cae7c7a1b6545a04bdd3cc361f791306f002aff0d1c9b726b90697ee70f9a",
+  "3|lang_full": "32485a8d426e22972bbfd571305d8e73aecd0fedf1fd7a39f94ae9da8a1a45ab"
+ },
+ "reproduce_rel_err_lang_full": 0.0,
+ "all_checks_passed": true,
+ "elapsed_seconds": 35.8
+}
