@@ -30,7 +30,7 @@ from ld_dro import isda_loss, ld_dro_loss, pgd_train_loss  # noqa: E402
 from language_ellipsoid import build_ellipsoids  # noqa: E402
 
 MODES = ("none", "ld", "isda", "pgd")
-ELLS = ("lang_full", "lang32", "rand_full", "rand32", "identity")
+ELLS = ("lang_full", "lang32", "rand_full", "rand32", "identity", "vis_full")
 SEED_CANDS = lambda s: (int(s), int(s) + 10, int(s) + 20, int(s) + 30)   # noqa: E731  与 §3x 相同的候选顺序
 
 
@@ -85,26 +85,31 @@ def pen_stats(logits, M, y, strength, kind="ld"):
                 "clean_ce": float(F.cross_entropy(logits, y))}
 
 
-def build_ld_generator(G, name, seed):
+def build_ld_generator(G, name, seed, G_vis=None):
     """由二阶矩 G (K, K) 构造椭球生成元。返回 (L float32 (K, r), meta)。
-    name: lang_full / lang32 / rand_full / rand32 / identity；r: 满秩椭球取 K−1，32 后缀取 32。
+    name: lang_full / lang32 / rand_full / rand32 / identity / vis_full；r: 满秩椭球取 K−1，32 后缀取 32。
     language / identity 的 L 不依赖种子；random 的种子按候选顺序 s / s+10 / s+20 / s+30 取第一个能通过
-    build_ellipsoids 构造自检（随机首轴与语言首轴夹角）的，并如实记录 ell_seed_used。"""
+    build_ellipsoids 构造自检（随机首轴与语言首轴夹角）的，并如实记录 ell_seed_used。
+    vis_full (VisCov-ISDA 对照, 2026-12-02): 必须提供 G_vis —— 训练子集缓存特征的类内协方差
+    (viscov_ellipsoid.visual_second_moment)，用它的前 K−1 个特征对构造生成元；此时参数 G 不参与。"""
     if name not in ELLS:
         raise ValueError(f"未知椭球 '{name}' (可选: {ELLS})")
+    if name == "vis_full" and G_vis is None:
+        raise ValueError("椭球 vis_full 需要提供 G_vis (viscov_ellipsoid.visual_second_moment 的返回值)")
     K = G.size(0)
-    r = K - 1 if name in ("lang_full", "rand_full", "identity") else 32
+    r = K - 1 if name in ("lang_full", "rand_full", "identity", "vis_full") else 32
+    source = G_vis if name == "vis_full" else G
     built, used = None, None
     for cand in SEED_CANDS(seed):                        # language/identity 也走同一候选循环（build 的自检含随机部分）
         try:
-            built = build_ellipsoids(G, r=r, seed=cand, with_flat=False)
+            built = build_ellipsoids(source, r=r, seed=cand, with_flat=False)
             used = cand
             break
         except AssertionError:
             continue
     if built is None:
         raise RuntimeError(f"椭球 {name}: 找不到可用的随机种子（候选 {SEED_CANDS(seed)} 全部未通过构造自检）")
-    key = "language" if name.startswith("lang") else ("random" if name.startswith("rand") else "identity")
+    key = "language" if (name.startswith("lang") or name == "vis_full") else ("random" if name.startswith("rand") else "identity")
     L = built[key].float()
     meta = {"ell": name, "r": int(L.size(1)), "ell_seed_used": int(used),
             "sha256": hashlib.sha256(L.detach().numpy().tobytes()).hexdigest(),
@@ -203,10 +208,11 @@ def self_test():
     U = U - U.mean(-1, keepdim=True)
     G = U.T @ U / U.size(0)
     for name in ELLS:
-        Lx, meta = build_ld_generator(G, name, 7)
+        Lx, meta = build_ld_generator(G, name, 7, G_vis=G)      # vis_full 在自检里用 G 充当 G_vis
         S = Lx.double() @ Lx.double().T
         # identity 的生成元是 K×K（秩 K−1, 含零均值方向上的一个冗余列）—— build_ellipsoids 的既有构造
-        r_want = {"lang_full": K - 1, "rand_full": K - 1, "lang32": 32, "rand32": 32, "identity": K}[name]
+        r_want = {"lang_full": K - 1, "rand_full": K - 1, "lang32": 32, "rand32": 32, "identity": K,
+                  "vis_full": K - 1}[name]
         check(f"L10 {name}: 迹=1、在超平面内、生成元宽度正确、sha 与 meta 一致",
               abs(float(S.trace()) - 1.0) < 1e-6 and float(Lx.mean(0).abs().max()) < 1e-6
               and meta["r"] == r_want and meta["sha256"] == hashlib.sha256(Lx.numpy().tobytes()).hexdigest())
@@ -220,6 +226,10 @@ def self_test():
           La.size(1) == Ra.size(1) and build_ld_generator(G, "lang_full", 1)[1]["spectrum"]["r"]
           == ma["spectrum"]["r"])
     check("L13 未知椭球报错", _raises(lambda: build_ld_generator(G, "xx", 1)))
+    Lv1, _ = build_ld_generator(G, "vis_full", 1, G_vis=G)
+    Lv2, _ = build_ld_generator(G * 2.0, "vis_full", 1, G_vis=G)     # G 不参与: 只换 G, 生成元不变
+    check("L13b vis_full: 生成元只由 G_vis 决定, 缺少 G_vis 时报错",
+          torch.equal(Lv1, Lv2) and _raises(lambda: build_ld_generator(G, "vis_full", 1)))
     Wl = [warmup_lam(100.0, e, 20) for e in range(22)]
     check("L14 warmup: 前 20 个 epoch 线性 (5, 10, ..., 100), 之后恒为 λ",
           Wl[0] == 5.0 and Wl[19] == 100.0 and Wl[20] == 100.0 and Wl[21] == 100.0

@@ -101,7 +101,14 @@ class TrainingSession:
         E = self.model.concept_embeddings.detach().double().cpu()
         U = domain_directions(self.train_dataset.domain_diffs.double().cpu(), E)
         G = second_moments(U)[0]
-        L, gmeta = build_ld_generator(G, a.ld_ell, int(a.seed))
+        G_vis, vis_info = None, None
+        if a.ld_ell == "vis_full":                        # VisCov-ISDA 对照 (2026-12-02): 只用训练子集的缓存特征
+            from viscov_ellipsoid import visual_second_moment
+            tds = self.train_loader.dataset
+            if getattr(tds, "feats", None) is None:
+                raise ValueError("--ld_ell vis_full 只在缓存特征入口 (main_cached.py) 下可用")
+            G_vis, vis_info = visual_second_moment(tds.feats, tds.labels, E)
+        L, gmeta = build_ld_generator(G, a.ld_ell, int(a.seed), G_vis=G_vis)
         self.ld_L = L.to(self.device)
         calib = None
         if getattr(a, "ld_calib", ""):
@@ -112,6 +119,7 @@ class TrainingSession:
                         "pgd_seed": int(getattr(a, "pgd_seed", 0)), "K": int(E.size(0)),
                         "E_sha256": hashlib.sha256(E.numpy().tobytes()).hexdigest(),
                         "G_sha256": hashlib.sha256(G.numpy().tobytes()).hexdigest(),
+                        "G_vis_sha256": (vis_info or {}).get("sha256"), "visual_cov": vis_info,
                         "generator": gmeta, "calibration": calib,
                         "protocol": "训练损失 = 鲁棒 CE (不叠加原始 DDO 正则, alpha=0); 评估用干净 logits"}
         logger.info(f"[LD] mode={self.ld_mode} ell={a.ld_ell} (r={gmeta['r']}, seed_used={gmeta['ell_seed_used']}, "
