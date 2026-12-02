@@ -1,0 +1,173 @@
+{
+ "created": "2026-12-02 21:21:29",
+ "code": {
+  "commit": "70af02efb25abe601841f1e4e15032bfa3bfece6",
+  "dirty": true
+ },
+ "dataset": "CUB",
+ "target_info_present": false,
+ "calibration_sha256": "c9e315a4e5c48cec1603624cb872ac2e4173e141a5482e873508834a860d90eb",
+ "selection": {
+  "R_aug": 8.0,
+  "R_joint": 4.0,
+  "mean_aug_acc": {
+   "0.5": 52.98809523809524,
+   "1.0": 54.6547619047619,
+   "2.0": 56.31746031746032,
+   "4.0": 57.48015873015873,
+   "8.0": 57.58730158730159
+  },
+  "clean_acc": {
+   "0.5": 77.6388888888889,
+   "1.0": 78.3888888888889,
+   "2.0": 78.30555555555554,
+   "4.0": 78.11111111111113,
+   "8.0": 76.16666666666667
+  },
+  "score_joint": {
+   "0.5": 65.31349206349208,
+   "1.0": 66.52182539682539,
+   "2.0": 67.31150793650794,
+   "4.0": 67.79563492063492,
+   "8.0": 66.87698412698413
+  }
+ },
+ "runs": {
+  "CUB_hybrid_isda_x0p5_seed1": {
+   "strength": 0.5,
+   "clean_acc": 77.41666666666667,
+   "mean_aug_acc": 53.023809523809526,
+   "head_sha256": "54ef8f82278f90e1bd730ae40a4bd674479bf879a59085e80616e44a595672ef",
+   "result_sha256": "cbd5392f58d0a31b0ff59035256b140023117916db96da0aeed2250c1b698e7d",
+   "git_commit": "70af02efb25abe601841f1e4e15032bfa3bfece6",
+   "git_dirty": true
+  },
+  "CUB_hybrid_isda_x0p5_seed2": {
+   "strength": 0.5,
+   "clean_acc": 77.5,
+   "mean_aug_acc": 52.964285714285715,
+   "head_sha256": "5b00045b819da6ad2d210f36cf8bba6a84dabb9cb25b0269ac83810b4a833d55",
+   "result_sha256": "e8c1f4b18c63c7d1d2c3afdf06db3f45dc7cf0a401b3be147897bb4610e29ae3",
+   "git_commit": "70af02efb25abe601841f1e4e15032bfa3bfece6",
+   "git_dirty": true
+  },
+  "CUB_hybrid_isda_x0p5_seed3": {
+   "strength": 0.5,
+   "clean_acc": 78.0,
+   "mean_aug_acc": 52.976190476190474,
+   "head_sha256": "8b33e43d5158811edeb971cd2fafb508e96761dfd3969ba1ea711c5d14a936d6",
+   "result_sha256": "816d432a19b9dc213e89a0732d049b3a1851a84feaf4025657fa728bd7692079",
+   "git_commit": "70af02efb25abe601841f1e4e15032bfa3bfece6",
+   "git_dirty": true
+  },
+  "CUB_hybrid_isda_x1_seed1": {
+   "strength": 1.0,
+   "clean_acc": 77.91666666666667,
+   "mean_aug_acc": 54.54761904761905,
+   "head_sha256": "ae021cefb895ca899d31d9b390164bd863db91c6129e3f446450cb8a99e2b0cb",
+   "result_sha256": "50a7e176125b06deeb921871db8cda0e879a817cacbbf2d5ef577a65ec91ee10",
+   "git_commit": "70af02efb25abe601841f1e4e15032bfa3bfece6",
+   "git_dirty": true
+  },
+  "CUB_hybrid_isda_x1_seed2": {
+   "strength": 1.0,
+   "clean_acc": 78.83333333333333,
+   "mean_aug_acc": 54.85714285714285,
+   "head_sha256": "a1b271ebfee32e5593898a41ff9605753d01ad3f0cb63162f066120274a33a66",
+   "result_sha256": "bc1d4c2b3e717ab220ea6b7b08d8cb6ade73030b425e29c4f7ec7a431a0fbb9c",
+   "git_commit": "70af02efb25abe601841f1e4e15032bfa3bfece6",
+   "git_dirty": true
+  },
+  "CUB_hybrid_isda_x1_seed3": {
+   "strength": 1.0,
+   "clean_acc": 78.41666666666667,
+   "mean_aug_acc": 54.5595238095238,
+   "head_sha256": "ad85970c1bf321c87ef81208bc0381dc4bea864a09163959b4f3963f63d0aab5",
+   "result_sha256": "95440d3b47a523138f79411efd200937f380c6fa6e4c30021fc7cd3c16320a8d",
+   "git_commit": "70af02efb25abe601841f1e4e15032bfa3bfece6",
+   "git_dirty": true
+  },
+  "CUB_hybrid_isda_x2_seed1": {
+   "strength": 2.0,
+   "clean_acc": 78.08333333333333,
+   "mean_aug_acc": 56.36904761904761,
+   "head_sha256": "2769a97a7dffe26821a47547efd6ef3c2257363e4a5ece34852ce62d74cad093",
+   "result_sha256": "b974c6b2eaa11e8112461f1c6e696a19a094be5fcdcc901e34aabfdc328a2b75",
+   "git_commit": "70af02efb25abe601841f1e4e15032bfa3bfece6",
+   "git_dirty": true
+  },
+  "CUB_hybrid_isda_x2_seed2": {
+   "strength": 2.0,
+   "clean_acc": 78.5,
+   "mean_aug_acc": 56.345238095238095,
+   "head_sha256": "6e83223f1b0d0a25c42f0daee54e248430f70acaa7184fb73ab38981c2f25700",
+   "result_sha256": "9e65ed396f68e3d34898eaa2a61c4010550c26ee59eae24be0943a9a93b99844",
+   "git_commit": "70af02efb25abe601841f1e4e15032bfa3bfece6",
+   "git_dirty": true
+  },
+  "CUB_hybrid_isda_x2_seed3": {
+   "strength": 2.0,
+   "clean_acc": 78.33333333333333,
+   "mean_aug_acc": 56.23809523809524,
+   "head_sha256": "b7e52b91c5bfb029e153b8933c914a828feb083b7d48c5c826f8e974b30465a6",
+   "result_sha256": "6fddf183a43bf4b312f349e73fb556e70537674b394e2b6ad40cd4ce443e8aa5",
+   "git_commit": "70af02efb25abe601841f1e4e15032bfa3bfece6",
+   "git_dirty": true
+  },
+  "CUB_hybrid_isda_x4_seed1": {
+   "strength": 4.0,
+   "clean_acc": 77.41666666666667,
+   "mean_aug_acc": 57.14285714285713,
+   "head_sha256": "bf91640868fca8a5e0e71726682863376dc6756ca39e36331376b56cfb091c81",
+   "result_sha256": "6f820884d598fc3cdf06bfc44f2a084dc6ea921bcf4f53e72625ff73b34061a4",
+   "git_commit": "70af02efb25abe601841f1e4e15032bfa3bfece6",
+   "git_dirty": true
+  },
+  "CUB_hybrid_isda_x4_seed2": {
+   "strength": 4.0,
+   "clean_acc": 79.0,
+   "mean_aug_acc": 57.702380952380956,
+   "head_sha256": "33beb172cbe84aa9cc61574cad4b4e3d16c5b6f14c0e53d3f4b71b00ebe8cf28",
+   "result_sha256": "6284d6ba4decd19773d8524b71d0797956932c858e8e592d7f89703dfb5b9a95",
+   "git_commit": "70af02efb25abe601841f1e4e15032bfa3bfece6",
+   "git_dirty": true
+  },
+  "CUB_hybrid_isda_x4_seed3": {
+   "strength": 4.0,
+   "clean_acc": 77.91666666666667,
+   "mean_aug_acc": 57.59523809523809,
+   "head_sha256": "d2137fac8f6a1978e417e2170b834713b437be10584c4b65f8000c2a07cde5c8",
+   "result_sha256": "a856f8ee6d1136d651108e850c52ce016c387dda902bd85e89244887103ad9dc",
+   "git_commit": "70af02efb25abe601841f1e4e15032bfa3bfece6",
+   "git_dirty": true
+  },
+  "CUB_hybrid_isda_x8_seed1": {
+   "strength": 8.0,
+   "clean_acc": 76.25,
+   "mean_aug_acc": 57.285714285714285,
+   "head_sha256": "545f150b79543aac77f1388dc99cd837235dea03ace852e563df35697fddc807",
+   "result_sha256": "acb83593aadcfac25e81a4b2d9e42c69daac53214641bf949261bd1b0d44bd80",
+   "git_commit": "70af02efb25abe601841f1e4e15032bfa3bfece6",
+   "git_dirty": true
+  },
+  "CUB_hybrid_isda_x8_seed2": {
+   "strength": 8.0,
+   "clean_acc": 77.0,
+   "mean_aug_acc": 58.13095238095237,
+   "head_sha256": "8382f79a635f56edf1e7d245be48891ff3d1ddff258d3e6c7c5aea75cbc8af6c",
+   "result_sha256": "4f73dfa99bc7469cfe52ae55d4d3dce97319d664cef9dec9164e43e094cf2960",
+   "git_commit": "70af02efb25abe601841f1e4e15032bfa3bfece6",
+   "git_dirty": true
+  },
+  "CUB_hybrid_isda_x8_seed3": {
+   "strength": 8.0,
+   "clean_acc": 75.25,
+   "mean_aug_acc": 57.34523809523809,
+   "head_sha256": "148b3bde01bffda056637ebd5299353f1f213f0cc19189207d6255d40a9e85ad",
+   "result_sha256": "8625b48fd2a529fb4df723c8ca6b3a0d373c95a8e97c1e67be7dafa9d5e228a5",
+   "git_commit": "70af02efb25abe601841f1e4e15032bfa3bfece6",
+   "git_dirty": true
+  }
+ },
+ "n_dirty_runs": 15
+}
