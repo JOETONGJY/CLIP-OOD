@@ -116,7 +116,17 @@ def main():
 
     sd = torch.load(args.weights, map_location='cpu', weights_only=False)
     assert 'cal_U' in sd and 'cal_V' in sd, f'{args.weights} 缺 cal_U/cal_V'
-    dE = sd['cal_U'].float() @ sd['cal_V'].float()
+    dE_free = sd['cal_U'].float() @ sd['cal_V'].float()
+    # P0 (外审 58ce163): D2 受限残差必须按实际前向重构 E' = E + U·(V P) —— 旧版裸用 cal_U@cal_V
+    # 评的是未投影字典, 与训练时生效字典不一致 (D2 Pearson 因此待核验)
+    P_sd = sd.get('_cal_proj')
+    if P_sd is not None:
+        P = P_sd.float()
+        dE = dE_free @ P
+        dE_rel_diff = float((dE_free - dE).norm() / dE_free.norm().clamp_min(1e-12))
+    else:
+        dE = dE_free
+        dE_rel_diff = 0.0
     E_calib = E_frozen + dE
 
     with torch.no_grad():
@@ -132,8 +142,12 @@ def main():
         'rank': args.rank,
         'seed': args.seed,
         'weights': args.weights,
-        'protocol': 'final-selection checkpoint' if 'sel' in args.weights else 'legacy checkpoint',
+        'protocol': ('final-selection checkpoint' if ('sel' in args.weights or '_final.pth' in args.weights)
+                     else 'legacy checkpoint'),
+        'has_cal_proj': P_sd is not None,
+        'dE_rel_diff_projected': dE_rel_diff,
         'delta_E_fro': float(torch.norm(dE)),
+        'delta_E_fro_free_unprojected': float(torch.norm(dE_free)),
         'E_fro': float(torch.norm(E_frozen)),
         'rel_shift': float(torch.norm(dE) / torch.norm(E_frozen)),
         'frozen': summarize(p_f, a_f, mask),

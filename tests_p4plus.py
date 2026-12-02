@@ -86,6 +86,23 @@ def main():
         B_text = Vh_d[:md].T
         orth = float((dE @ B_text).abs().max())
         check(f"D2: ΔE·B_text = 0 (m={md}, 投影隔离成立)", orth < 1e-4, f"max|ΔE·B|={orth:.2e}")
+    # P1 (外审 58ce163): 零初始化下 ΔE≡0 的平凡通过不算数 —— 扰动 V 后验非平凡正交性
+    with torch.no_grad():
+        m.cal_V.add_(0.05)
+    dE_p = m._effective_E() - m.concept_embeddings
+    rel_orth = float((dE_p @ B_text).norm() / dE_p.norm().clamp_min(1e-12))
+    check("D2 (扰动 V 后): ‖ΔE·B_text‖/‖ΔE‖ ≈ 0 (非平凡正交性)", rel_orth < 1e-6, f"{rel_orth:.2e}")
+    # 实际优化器更新后仍正交 (几步 AdamW)
+    opt = torch.optim.AdamW([m.cal_U, m.cal_V], lr=1e-3)
+    for _ in range(5):
+        opt.zero_grad()
+        dE_s = m._effective_E() - m.concept_embeddings
+        (0.01 * (dE_s * dE_s).sum()).backward()
+        opt.step()
+    dE_s2 = m._effective_E() - m.concept_embeddings
+    rel2 = float((dE_s2 @ B_text).norm() / dE_s2.norm().clamp_min(1e-12))
+    check("D2 (AdamW 5 步后): 仍正交", rel2 < 1e-6, f"{rel2:.2e}")
+
     m0 = build()                                            # free 对照
     with torch.no_grad():
         m0.cal_V.add_(0.05)                                 # V 零初始化下 dE≡0, 先扰动才能比较
@@ -136,6 +153,29 @@ def main():
           torch.equal(m_a.cal_weight, m_b.cal_weight) and not torch.equal(m_a.cal_weight, m_c.cal_weight))
     check("D1: shuffle 保持同一多重集 (同分布对照)",
           torch.allclose(torch.sort(m_a.cal_weight).values, torch.sort(omega).values, atol=1e-6))
+
+    # P1 (外审 58ce163): 加权锚定损失对 V 的梯度与手算一致 (非零残差; 含 D2 受限版本)
+    lam = 0.01
+    m3 = build(cal_weight_file=TMP_W)
+    with torch.no_grad():
+        m3.cal_V.normal_(0, 0.05)
+    _ = m3._effective_E()
+    loss3 = lam * (m3.cal_weight * m3._cal_row_sq).sum()
+    g3 = torch.autograd.grad(loss3, m3.cal_V)[0]
+    # 手算: L = λ tr(W Wᵀ Uᵀ D U), W=V (自由) ⇒ ∂L/∂V = 2λ Uᵀ D U V
+    hand3 = 2 * lam * (m3.cal_U.T * m3.cal_weight[None, :]) @ (m3.cal_U @ m3.cal_V)
+    check("D1: 加权锚定对 V 的梯度与手算一致 (自由残差)",
+          torch.allclose(g3, hand3, atol=1e-9), f"max|Δ|={float((g3 - hand3).abs().max()):.2e}")
+    m4 = build(cal_weight_file=TMP_W, cal_residual="domain_orth")
+    with torch.no_grad():
+        m4.cal_V.normal_(0, 0.05)
+    _ = m4._effective_E()
+    loss4 = lam * (m4.cal_weight * m4._cal_row_sq).sum()
+    g4 = torch.autograd.grad(loss4, m4.cal_V)[0]
+    # 手算: W=V P ⇒ ∂L/∂V = 2λ Uᵀ D U V P (P 对称幂等)
+    hand4 = 2 * lam * (m4.cal_U.T * m4.cal_weight[None, :]) @ (m4.cal_U @ (m4.cal_V @ m4._cal_proj)) @ m4._cal_proj
+    check("D1×D2: 受限残差加权锚定梯度与手算一致",
+          torch.allclose(g4, hand4, atol=1e-9), f"max|Δ|={float((g4 - hand4).abs().max()):.2e}")
 
     # 守卫
     torch.save({"omega_stability": torch.rand(7)}, TMP_W + ".bad")
