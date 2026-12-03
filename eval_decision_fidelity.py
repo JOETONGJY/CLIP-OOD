@@ -104,6 +104,12 @@ ARMS = [
     ("CUB_viscov_isda_x2", "ISDA-VisCov 2×", "ISDA-VisCov", "2"),
     ("CUB_viscov_isda_x4", "ISDA-VisCov 4×", "ISDA-VisCov", "4"),
     ("CUB_viscov_isda_x8", "ISDA-VisCov 8×", "ISDA-VisCov", "8"),
+    # 混合椭球对照 (2026-12-03, Hybrid-ISDA): 15 个头
+    ("CUB_hybrid_isda_x0p5", "ISDA-Hybrid 0.5×", "ISDA-Hybrid", "0.5"),
+    ("CUB_hybrid_isda_x1", "ISDA-Hybrid 1×", "ISDA-Hybrid", "1"),
+    ("CUB_hybrid_isda_x2", "ISDA-Hybrid 2×", "ISDA-Hybrid", "2"),
+    ("CUB_hybrid_isda_x4", "ISDA-Hybrid 4×", "ISDA-Hybrid", "4"),
+    ("CUB_hybrid_isda_x8", "ISDA-Hybrid 8×", "ISDA-Hybrid", "8"),
 ]
 
 
@@ -345,9 +351,11 @@ def main():
         a["per_seed_rel_pearson"] = [round(x["rel_pearson"], 6) for x in v]
         agg[desc] = a
 
-    # 关键对比：ISDA@4× vs DDO α=2（GPT 指定）
+    # 关键对比：ISDA@4× vs DDO α=2（GPT 指定）+ 混合椭球的精度-语义权衡 (2026-12-03)
     key = {}
-    for d1, d2 in (("ISDA-Language 4×", "DDO α=2"), ("ISDA-Language 4×", "ISDA-Random 4×")):
+    for d1, d2 in (("ISDA-Language 4×", "DDO α=2"), ("ISDA-Language 4×", "ISDA-Random 4×"),
+                   ("ISDA-Hybrid 4×", "DDO α=2"), ("ISDA-Hybrid 4×", "ISDA-VisCov 4×"),
+                   ("ISDA-Hybrid 4×", "ISDA-Language 4×")):
         if d1 in agg and d2 in agg:
             a1 = [r["rel_pearson"] for r in runs if r.get("arm") == d1 and not r.get("missing")]
             a2 = [r["rel_pearson"] for r in runs if r.get("arm") == d2 and not r.get("missing")]

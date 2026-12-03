@@ -1,18 +1,20 @@
 {
- "note": "Pareto 前沿重建 (2026-12-03)：在 §3ba 的 42 配置基础上纳入视觉协方差对照的 5 个配置。F_rel 是描述性代理（各向同性对照的 F_rel 随强度上升而精度下降），前沿只作描述、不外推。",
- "n_arms": 47,
- "n_arms_with_acc": 47,
- "n_frontier": 9,
+ "note": "Pareto 前沿重建 (2026-12-03)：在既有配置基础上纳入视觉协方差与混合椭球对照的各 5 个配置。F_rel 是描述性代理（各向同性对照的 F_rel 随强度上升而精度下降），前沿只作描述、不外推。",
+ "n_arms": 52,
+ "n_arms_with_acc": 52,
+ "n_frontier": 11,
  "frontier": [
   "ISDA-Identity 8× + warmup",
   "ISDA-Identity 4×",
   "ISDA-Identity 2×",
   "ISDA-Language 0.5×",
   "ISDA-Language 1×",
+  "ISDA-Hybrid 0.5×",
   "ISDA-Language 2×",
+  "ISDA-Hybrid 1×",
   "ISDA-Language 4×",
-  "ISDA-VisCov 2×",
-  "ISDA-VisCov 4×"
+  "ISDA-Hybrid 2×",
+  "ISDA-Hybrid 4×"
  ],
  "points": [
   {
@@ -32,6 +34,7 @@
    "n_seeds": 3,
    "on_frontier": false,
    "dominated_by": [
+    "ISDA-Hybrid 0.5×",
     "ISDA-Identity 0.5×",
     "ISDA-Identity 1×",
     "ISDA-Identity 2×",
@@ -57,6 +60,7 @@
    "n_seeds": 3,
    "on_frontier": false,
    "dominated_by": [
+    "ISDA-Hybrid 0.5×",
     "ISDA-Language 0.5×",
     "ISDA-Language 1×"
    ]
@@ -78,6 +82,7 @@
    "n_seeds": 3,
    "on_frontier": false,
    "dominated_by": [
+    "ISDA-Hybrid 0.5×",
     "ISDA-Language 0.5×",
     "ISDA-Language 1×"
    ]
@@ -99,6 +104,8 @@
    "n_seeds": 3,
    "on_frontier": false,
    "dominated_by": [
+    "ISDA-Hybrid 0.5×",
+    "ISDA-Hybrid 1×",
     "ISDA-Language 0.5×",
     "ISDA-Language 1×",
     "ISDA-Language 2×",
@@ -122,6 +129,7 @@
    "n_seeds": 3,
    "on_frontier": false,
    "dominated_by": [
+    "ISDA-Hybrid 1×",
     "ISDA-Language 2×"
    ]
   },
@@ -143,6 +151,8 @@
    "on_frontier": false,
    "dominated_by": [
     "DDO-L1 (Bias-Free) 2×",
+    "ISDA-Hybrid 1×",
+    "ISDA-Hybrid 2×",
     "ISDA-Language 4×",
     "ISDA-Language 4× + warmup",
     "ISDA-VisCov 1×"
@@ -182,6 +192,10 @@
     "DDO-L2 (Original) 1×",
     "DDO-L2 (Original) 2×",
     "DDO-L2 (Original) 4×",
+    "ISDA-Hybrid 0.5×",
+    "ISDA-Hybrid 1×",
+    "ISDA-Hybrid 2×",
+    "ISDA-Hybrid 4×",
     "ISDA-Language 0.5×",
     "ISDA-Language 1×",
     "ISDA-Language 2×",
@@ -286,6 +300,8 @@
     "Centered-L2 2×",
     "DDO α=2",
     "DDO-L1 (Bias-Free) 2×",
+    "ISDA-Hybrid 1×",
+    "ISDA-Hybrid 2×",
     "ISDA-Language 2×",
     "ISDA-Language 4×",
     "ISDA-Language 4× + warmup",
@@ -309,6 +325,7 @@
    "n_seeds": 3,
    "on_frontier": false,
    "dominated_by": [
+    "ISDA-Hybrid 0.5×",
     "ISDA-Identity 0.5×",
     "ISDA-Identity 1×",
     "ISDA-Identity 2×",
@@ -335,6 +352,7 @@
    "n_seeds": 3,
    "on_frontier": false,
    "dominated_by": [
+    "ISDA-Hybrid 0.5×",
     "ISDA-Identity 0.5×",
     "ISDA-Identity 1×",
     "ISDA-Identity 2×",
@@ -361,6 +379,7 @@
    "n_seeds": 3,
    "on_frontier": false,
    "dominated_by": [
+    "ISDA-Hybrid 0.5×",
     "ISDA-Identity 0.5×",
     "ISDA-Identity 1×",
     "ISDA-Identity 2×",
@@ -530,6 +549,7 @@
    "n_seeds": 3,
    "on_frontier": false,
    "dominated_by": [
+    "ISDA-Hybrid 1×",
     "ISDA-Language 4×"
    ]
   },
@@ -550,6 +570,8 @@
    "n_seeds": 3,
    "on_frontier": false,
    "dominated_by": [
+    "ISDA-Hybrid 1×",
+    "ISDA-Hybrid 2×",
     "ISDA-Language 4×"
    ]
   },
@@ -617,6 +639,8 @@
     "Centered-L2 0.5×",
     "DDO α=1",
     "DDO-L1 (Bias-Free) 1×",
+    "ISDA-Hybrid 0.5×",
+    "ISDA-Hybrid 1×",
     "ISDA-Language 2×",
     "ISDA-VisCov 0.5×"
    ]
@@ -639,6 +663,8 @@
    "on_frontier": false,
    "dominated_by": [
     "DDO-L2 (Bias-Free) 1×",
+    "ISDA-Hybrid 1×",
+    "ISDA-Hybrid 2×",
     "ISDA-Language 2×",
     "ISDA-Language 4×",
     "ISDA-Language 4× + warmup",
@@ -664,6 +690,8 @@
    "dominated_by": [
     "Centered-L2 2×",
     "DDO-L2 (Bias-Free) 2×",
+    "ISDA-Hybrid 1×",
+    "ISDA-Hybrid 2×",
     "ISDA-Language 4×",
     "ISDA-Language 4× + warmup",
     "ISDA-VisCov 1×"
@@ -693,6 +721,9 @@
     "DDO-L2 (Bias-Free) 2×",
     "DDO-L2 (Bias-Free) 4×",
     "DDO-L2 (Original) 2×",
+    "ISDA-Hybrid 1×",
+    "ISDA-Hybrid 2×",
+    "ISDA-Hybrid 4×",
     "ISDA-Language 2×",
     "ISDA-Language 4×",
     "ISDA-Language 4× + warmup",
@@ -722,6 +753,8 @@
     "Centered-L2 0.5×",
     "DDO α=1",
     "DDO-L1 (Bias-Free) 1×",
+    "ISDA-Hybrid 0.5×",
+    "ISDA-Hybrid 1×",
     "ISDA-Language 2×",
     "ISDA-VisCov 0.5×"
    ]
@@ -743,6 +776,8 @@
    "n_seeds": 3,
    "on_frontier": false,
    "dominated_by": [
+    "ISDA-Hybrid 1×",
+    "ISDA-Hybrid 2×",
     "ISDA-Language 2×",
     "ISDA-Language 4×",
     "ISDA-Language 4× + warmup",
@@ -767,6 +802,8 @@
    "on_frontier": false,
    "dominated_by": [
     "Centered-L2 2×",
+    "ISDA-Hybrid 1×",
+    "ISDA-Hybrid 2×",
     "ISDA-Language 4×",
     "ISDA-Language 4× + warmup"
    ]
@@ -794,6 +831,9 @@
     "DDO-L1 (Bias-Free) 2×",
     "DDO-L2 (Bias-Free) 2×",
     "DDO-L2 (Original) 2×",
+    "ISDA-Hybrid 1×",
+    "ISDA-Hybrid 2×",
+    "ISDA-Hybrid 4×",
     "ISDA-Language 2×",
     "ISDA-Language 4×",
     "ISDA-Language 4× + warmup",
@@ -820,6 +860,8 @@
    "n_seeds": 3,
    "on_frontier": false,
    "dominated_by": [
+    "ISDA-Hybrid 0.5×",
+    "ISDA-Hybrid 1×",
     "ISDA-Language 0.5×",
     "ISDA-Language 1×",
     "ISDA-Language 2×",
@@ -843,6 +885,8 @@
    "n_seeds": 3,
    "on_frontier": false,
    "dominated_by": [
+    "ISDA-Hybrid 0.5×",
+    "ISDA-Hybrid 1×",
     "ISDA-Language 2×",
     "ISDA-VisCov 0.5×"
    ]
@@ -864,6 +908,8 @@
    "n_seeds": 3,
    "on_frontier": false,
    "dominated_by": [
+    "ISDA-Hybrid 1×",
+    "ISDA-Hybrid 2×",
     "ISDA-Language 4×",
     "ISDA-Language 4× + warmup",
     "ISDA-VisCov 1×"
@@ -904,6 +950,10 @@
     "DDO-L2 (Original) 1×",
     "DDO-L2 (Original) 2×",
     "DDO-L2 (Original) 4×",
+    "ISDA-Hybrid 0.5×",
+    "ISDA-Hybrid 1×",
+    "ISDA-Hybrid 2×",
+    "ISDA-Hybrid 4×",
     "ISDA-Language 0.5×",
     "ISDA-Language 1×",
     "ISDA-Language 2×",
@@ -934,6 +984,8 @@
    "on_frontier": false,
    "dominated_by": [
     "DDO α=1",
+    "ISDA-Hybrid 0.5×",
+    "ISDA-Hybrid 1×",
     "ISDA-Language 2×"
    ]
   },
@@ -954,6 +1006,8 @@
    "n_seeds": 3,
    "on_frontier": false,
    "dominated_by": [
+    "ISDA-Hybrid 1×",
+    "ISDA-Hybrid 2×",
     "ISDA-Language 2×",
     "ISDA-Language 4×",
     "ISDA-Language 4× + warmup",
@@ -977,6 +1031,8 @@
    "n_seeds": 3,
    "on_frontier": false,
    "dominated_by": [
+    "ISDA-Hybrid 1×",
+    "ISDA-Hybrid 2×",
     "ISDA-Language 4×",
     "ISDA-Language 4× + warmup"
    ]
@@ -1003,6 +1059,9 @@
     "DDO-L1 (Bias-Free) 2×",
     "DDO-L2 (Bias-Free) 2×",
     "DDO-L2 (Original) 2×",
+    "ISDA-Hybrid 1×",
+    "ISDA-Hybrid 2×",
+    "ISDA-Hybrid 4×",
     "ISDA-Language 2×",
     "ISDA-Language 4×",
     "ISDA-Language 4× + warmup",
@@ -1028,6 +1087,8 @@
    "n_seeds": 3,
    "on_frontier": false,
    "dominated_by": [
+    "ISDA-Hybrid 0.5×",
+    "ISDA-Hybrid 1×",
     "ISDA-Language 2×"
    ]
   },
@@ -1048,6 +1109,7 @@
    "n_seeds": 3,
    "on_frontier": false,
    "dominated_by": [
+    "ISDA-Hybrid 1×",
     "ISDA-Language 4×",
     "ISDA-Language 4× + warmup"
    ]
@@ -1067,8 +1129,10 @@
     0.134066
    ],
    "n_seeds": 3,
-   "on_frontier": true,
-   "dominated_by": []
+   "on_frontier": false,
+   "dominated_by": [
+    "ISDA-Hybrid 2×"
+   ]
   },
   {
    "arm": "ISDA-VisCov 4×",
@@ -1085,8 +1149,11 @@
     0.096663
    ],
    "n_seeds": 3,
-   "on_frontier": true,
-   "dominated_by": []
+   "on_frontier": false,
+   "dominated_by": [
+    "ISDA-Hybrid 2×",
+    "ISDA-Hybrid 4×"
+   ]
   },
   {
    "arm": "ISDA-VisCov 8×",
@@ -1111,6 +1178,10 @@
     "DDO-L1 (Bias-Free) 2×",
     "DDO-L2 (Bias-Free) 2×",
     "DDO-L2 (Original) 2×",
+    "ISDA-Hybrid 1×",
+    "ISDA-Hybrid 2×",
+    "ISDA-Hybrid 4×",
+    "ISDA-Hybrid 8×",
     "ISDA-Language 2×",
     "ISDA-Language 4×",
     "ISDA-Language 4× + warmup",
@@ -1118,6 +1189,98 @@
     "ISDA-VisCov 1×",
     "ISDA-VisCov 2×",
     "ISDA-VisCov 4×"
+   ]
+  },
+  {
+   "arm": "ISDA-Hybrid 0.5×",
+   "acc": 54.71,
+   "f_rel": 0.192673,
+   "per_seed_acc": [
+    55.1,
+    54.15,
+    54.87
+   ],
+   "per_seed_f_rel": [
+    0.193114,
+    0.193692,
+    0.191214
+   ],
+   "n_seeds": 3,
+   "on_frontier": true,
+   "dominated_by": []
+  },
+  {
+   "arm": "ISDA-Hybrid 1×",
+   "acc": 56.69,
+   "f_rel": 0.185651,
+   "per_seed_acc": [
+    57.24,
+    55.96,
+    56.88
+   ],
+   "per_seed_f_rel": [
+    0.185994,
+    0.186392,
+    0.184566
+   ],
+   "n_seeds": 3,
+   "on_frontier": true,
+   "dominated_by": []
+  },
+  {
+   "arm": "ISDA-Hybrid 2×",
+   "acc": 57.302,
+   "f_rel": 0.163959,
+   "per_seed_acc": [
+    57.76,
+    56.68,
+    57.47
+   ],
+   "per_seed_f_rel": [
+    0.164167,
+    0.164341,
+    0.16337
+   ],
+   "n_seeds": 3,
+   "on_frontier": true,
+   "dominated_by": []
+  },
+  {
+   "arm": "ISDA-Hybrid 4×",
+   "acc": 57.926,
+   "f_rel": 0.128011,
+   "per_seed_acc": [
+    58.25,
+    57.53,
+    57.99
+   ],
+   "per_seed_f_rel": [
+    0.128063,
+    0.128224,
+    0.127748
+   ],
+   "n_seeds": 3,
+   "on_frontier": true,
+   "dominated_by": []
+  },
+  {
+   "arm": "ISDA-Hybrid 8×",
+   "acc": 57.576,
+   "f_rel": 0.090796,
+   "per_seed_acc": [
+    57.24,
+    57.5,
+    57.99
+   ],
+   "per_seed_f_rel": [
+    0.090599,
+    0.091246,
+    0.090543
+   ],
+   "n_seeds": 3,
+   "on_frontier": false,
+   "dominated_by": [
+    "ISDA-Hybrid 4×"
    ]
   }
  ]
