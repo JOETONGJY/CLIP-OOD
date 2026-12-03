@@ -60,6 +60,8 @@ def main():
     ap.add_argument("--kmeans_iters", type=int, default=10)
     ap.add_argument("--batch", type=int, default=16)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--layer", type=int, default=-1,
+                    help="施加 V-V 修正的 resblock 序号 (负数=从末尾倒数; -1=末层; 空间信息通常中浅层更强)")
     a = ap.parse_args()
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -93,7 +95,7 @@ def main():
     # ---- L1: 末块注意力的自相关修正 (实例级 forward 覆盖; 只影响最后一个 resblock) ----
     visual = clip_model.visual
     blocks = visual.transformer.resblocks
-    last = blocks[-1]
+    last = blocks[a.layer]
     # clip 包的 ResidualAttentionBlock.attention 是方法 (内部 self.attn 才是 MHA 模块);
     # 实例级覆盖方法, 恢复时回填原绑定方法
     orig_forward = last.attention
@@ -240,14 +242,15 @@ def main():
                 "anova_F_median": round(float(F_stats.median()), 2)}
 
     rep = {"dataset": a.dataset, "n_images": a.n_images, "alpha": a.alpha,
-           "regions": a.regions, "seed": a.seed,
+           "layer": a.layer, "regions": a.regions, "seed": a.seed,
            "note": "受 ResCLIP 启发的简化自相关修正, 非原方法复现; "
                    "fg_mass=概念质量在目标 bbox 内占比; entropy=patch 响应归一化熵 (低=聚焦); "
                    "region_fid=区域聚合特征与 CLS 全局余弦 (压缩保真); anova_F=区域概念响应判别力",
            "raw": agg("raw"), "selfcorr": agg("selfcorr")}
     print(json.dumps(rep, ensure_ascii=False, indent=1))
     os.makedirs(os.path.join("cache", "local"), exist_ok=True)
-    out_pt = os.path.join("cache", "local", f"{a.dataset}_local_diag.pt")
+    lay_name = str(a.layer) if a.layer >= 0 else f"end{a.layer + 1}"
+    out_pt = os.path.join("cache", "local", f"{a.dataset}_local_diag_L{lay_name}_a{a.alpha}.pt")
     torch.save(stats, out_pt)
     print(f"[saved] {out_pt}  ({round(time.time()-t0,1)}s)")
     return 0
