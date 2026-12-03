@@ -108,6 +108,10 @@ def main():
     ap.add_argument('--rank', type=int, required=True)
     ap.add_argument('--seed', type=int, required=True)
     ap.add_argument('--model_tag', default='c3+spda_cal', help='记录训练模式')
+    ap.add_argument('--cal_residual', default='auto', choices=['auto', 'free', 'domain_orth', 'random_orth'],
+                    help='P0 (外审 a7a5444): D2 checkpoint 必须显式声明残差类型——设为 domain_orth/'
+                         'random_orth 而 checkpoint 缺 _cal_proj 时强制报错 (禁止静默退化为 free 评价); '
+                         'auto = 按 checkpoint 是否含 _cal_proj 自动判断')
     ap.add_argument('--out_dir', default='experiment_results')
     args = ap.parse_args()
 
@@ -120,6 +124,13 @@ def main():
     # P0 (外审 58ce163): D2 受限残差必须按实际前向重构 E' = E + U·(V P) —— 旧版裸用 cal_U@cal_V
     # 评的是未投影字典, 与训练时生效字典不一致 (D2 Pearson 因此待核验)
     P_sd = sd.get('_cal_proj')
+    if args.cal_residual in ('domain_orth', 'random_orth') and P_sd is None:
+        # P0 (外审 a7a5444): D2 checkpoint 缺投影 buffer 时禁止静默退化为 free 评价
+        raise ValueError(f"--cal_residual={args.cal_residual} 但 checkpoint 缺 _cal_proj: "
+                         f"{args.weights} 不是受限残差模型或已损坏, 拒绝静默回退")
+    if args.cal_residual == 'free' and P_sd is not None:
+        raise ValueError("checkpoint 含 _cal_proj (受限残差模型), 与 --cal_residual=free 冲突; "
+                         "请改用 auto 或对应残差类型")
     if P_sd is not None:
         P = P_sd.float()
         dE = dE_free @ P
@@ -145,6 +156,7 @@ def main():
         'protocol': ('final-selection checkpoint' if ('sel' in args.weights or '_final.pth' in args.weights)
                      else 'legacy checkpoint'),
         'has_cal_proj': P_sd is not None,
+        'cal_residual_declared': args.cal_residual,
         'dE_rel_diff_projected': dE_rel_diff,
         'delta_E_fro': float(torch.norm(dE)),
         'delta_E_fro_free_unprojected': float(torch.norm(dE_free)),

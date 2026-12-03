@@ -32,16 +32,20 @@ os.chdir(ROOT)
 ARMS = [
     ("d1U001_cal16", [], {}),   # P1 (外审 58ce163): 同协议 uniform λ0.01 匹配基线 (独立检查点, 双指标)
     ("d1U003_cal16", ["--lambda_cal", "0.03"], {"lambda_cal": 0.03}),
-    ("d1stab_cal16", ["--cal_weight_file", "cache/CUB_cal_weights.pt"], {}),
+    ("d1stab_cal16", ["--cal_weight_file", "cache/CUB_cal_weights.pt"],
+     {"cal_weight_key": "omega_stability", "cal_weight_shuffle": 0}),
     ("d1disc_cal16", ["--cal_weight_file", "cache/CUB_cal_weights.pt",
-                      "--cal_weight_key", "omega_disc"], {}),
+                      "--cal_weight_key", "omega_disc"],
+     {"cal_weight_key": "omega_disc", "cal_weight_shuffle": 0}),
     ("d1stabShuf_cal16", ["--cal_weight_file", "cache/CUB_cal_weights.pt",
-                          "--cal_weight_shuffle", "11"], {}),
+                          "--cal_weight_shuffle", "11"],
+     {"cal_weight_key": "omega_stability", "cal_weight_shuffle": 11}),
     ("d1discShuf_cal16", ["--cal_weight_file", "cache/CUB_cal_weights.pt",
-                          "--cal_weight_key", "omega_disc", "--cal_weight_shuffle", "11"], {}),
+                          "--cal_weight_key", "omega_disc", "--cal_weight_shuffle", "11"],
+     {"cal_weight_key": "omega_disc", "cal_weight_shuffle": 11}),
     ("d2orth_cal16", ["--cal_residual", "domain_orth"], {"cal_residual": "domain_orth"}),
     ("d2rorth_cal16", ["--cal_residual", "random_orth", "--cal_proj_seed", "3"],
-     {"cal_residual": "random_orth"}),
+     {"cal_residual": "random_orth", "cal_proj_seed": 3}),
     # ---- 扩展验证 (外审 58ce163 预批准: 修正评价后 D2 语义判据仍不过 → 有限 λ 扫描, 不放宽语义目标) ----
     ("d1U01_cal16", ["--lambda_cal", "0.1"], {"lambda_cal": 0.1}),
     ("d2orth_l003", ["--cal_residual", "domain_orth", "--lambda_cal", "0.03"],
@@ -49,9 +53,11 @@ ARMS = [
     ("d2orth_l01", ["--cal_residual", "domain_orth", "--lambda_cal", "0.1"],
      {"cal_residual": "domain_orth", "lambda_cal": 0.1}),
     ("d2rorth_l003", ["--cal_residual", "random_orth", "--lambda_cal", "0.03",
-                      "--cal_proj_seed", "3"], {"cal_residual": "random_orth", "lambda_cal": 0.03}),
+                      "--cal_proj_seed", "3"],
+     {"cal_residual": "random_orth", "lambda_cal": 0.03, "cal_proj_seed": 3}),
     ("d2rorth_l01", ["--cal_residual", "random_orth", "--lambda_cal", "0.1",
-                     "--cal_proj_seed", "3"], {"cal_residual": "random_orth", "lambda_cal": 0.1}),
+                     "--cal_proj_seed", "3"],
+     {"cal_residual": "random_orth", "lambda_cal": 0.1, "cal_proj_seed": 3}),
 ]
 DATASETS = ("CUB",)
 SEEDS = (1,)
@@ -61,7 +67,7 @@ def build_runs():
     runs = []
     for tag, extra, expect_extra in ARMS:
         expect = {"epochs": 100, "batch_size": 128, "alpha": 1.0, "model_selection": "final",
-                  "cal_rank": 16, "concept_dict": "real", "seed": 1}
+                  "cal_rank": 16, "concept_dict": "real", "seed": 1, "tau": 0.8, "lambda_inv": 1.0}
         expect.update(expect_extra)
         for ds in DATASETS:
             for seed in SEEDS:

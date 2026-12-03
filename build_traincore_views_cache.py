@@ -113,10 +113,19 @@ def main():
             if (s // a.batch) % 20 == 0:
                 print(f"  {done}/{N}  {time.time() - t0:.0f}s", flush=True)
 
+    # P1 (外审 a7a5444): 缓存完整性检查 —— 图片加载失败会静默留下全零特征行, 禁止静默
+    zero_rows = [int(pos) for pos in range(N)
+                 if all(float(views[vi, pos].norm()) == 0.0 for vi in range(len(AUGS)))]
+    if zero_rows:
+        raise RuntimeError(f"{len(zero_rows)} 个 train_core 样本所有视图均为全零特征 (加载/编码失败), "
+                           f"位置 {zero_rows[:10]}{'...' if len(zero_rows) > 10 else ''}; "
+                           "请检查源图像后重跑 (拒绝写出不完整缓存)")
+
     torch.save({"views": views, "labels": cache_labels[idx], "augs": AUGS,
                 "train_core": idx,
                 "meta": {"perturb_params": "与 build_split_aug_cache.py 完全一致 (σ 固定/逐样本 colorjitter seed)",
-                         "normalization": "L2-normalized fp16"}}, out_path)
+                         "normalization": "L2-normalized fp16",
+                         "integrity_check": f"zero_rows=0 (P1 检查通过, {N} 行全部非零)"}}, out_path)
     meta = {"dataset": a.dataset, "n": N, "n_views": len(AUGS),
             "cache_sha256": hashlib.sha256(open(out_path, "rb").read()).hexdigest(),
             "elapsed_seconds": round(time.time() - t0, 1)}
