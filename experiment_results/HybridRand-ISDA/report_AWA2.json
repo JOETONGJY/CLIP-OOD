@@ -1,0 +1,151 @@
+{
+ "dataset": "AWA2",
+ "selection_lock_commit": "70097e362692756cf7b3a72198023449cc10f761",
+ "ctrl_curve_mean": {
+  "0.5": 86.95,
+  "1": 87.28,
+  "2": 86.98,
+  "4": 85.91,
+  "8": 81.32
+ },
+ "hyb_curve_mean": {
+  "0.5": 86.91,
+  "1": 87.42,
+  "2": 87.45,
+  "4": 87.0,
+  "8": 84.8
+ },
+ "vis_curve_mean": {
+  "0.5": 87.33,
+  "1": 87.33,
+  "2": 86.7,
+  "4": 84.09,
+  "8": 77.55
+ },
+ "vis_selected": {
+  "R_aug": 0.5,
+  "R_joint": 0.5
+ },
+ "lang_selected": {
+  "R_aug": 1.0,
+  "R_joint": 0.5
+ },
+ "ddo_selected": {
+  "R_aug": 0.125,
+  "R_joint": 0.125
+ },
+ "hyb_selected": {
+  "R_aug": 1.0,
+  "R_joint": 1.0
+ },
+ "ctrl_selected": {
+  "R_aug": 1.0,
+  "R_joint": 0.5
+ },
+ "comparisons": {
+  "hybrid_minus_ctrl_R_aug": {
+   "per_seed": [
+    0.09,
+    0.13,
+    0.19
+   ],
+   "mean": 0.14,
+   "n_pos": 3
+  },
+  "hybrid_minus_ctrl_R_joint": {
+   "per_seed": [
+    0.47,
+    0.38,
+    0.55
+   ],
+   "mean": 0.46,
+   "n_pos": 3
+  },
+  "hybridrand_minus_vis_R_aug": {
+   "per_seed": [
+    0.19,
+    -0.19,
+    -0.15
+   ],
+   "mean": -0.05,
+   "n_pos": 1
+  },
+  "hybridrand_minus_vis_R_joint": {
+   "per_seed": [
+    -0.19,
+    -0.43,
+    -0.51
+   ],
+   "mean": -0.38,
+   "n_pos": 0
+  },
+  "hybridrand_minus_lang_R_joint": {
+   "per_seed": [
+    0.56,
+    0.26,
+    0.34
+   ],
+   "mean": 0.39,
+   "n_pos": 3
+  },
+  "hybridrand_minus_ddo_R_joint": {
+   "per_seed": [
+    0.26,
+    0.15,
+    0.17
+   ],
+   "mean": 0.19,
+   "n_pos": 3
+  },
+  "same_strength_ctrl_minus_hybrid": {
+   "0.5": {
+    "per_seed": [
+     0.11,
+     0.0,
+     0.0
+    ],
+    "mean": 0.04,
+    "n_pos": 1
+   },
+   "1": {
+    "per_seed": [
+     -0.09,
+     -0.13,
+     -0.19
+    ],
+    "mean": -0.14,
+    "n_pos": 0
+   },
+   "2": {
+    "per_seed": [
+     -0.62,
+     -0.34,
+     -0.45
+    ],
+    "mean": -0.47,
+    "n_pos": 0
+   },
+   "4": {
+    "per_seed": [
+     -1.41,
+     -0.96,
+     -0.92
+    ],
+    "mean": -1.1,
+    "n_pos": 0
+   },
+   "8": {
+    "per_seed": [
+     -3.29,
+     -3.53,
+     -3.63
+    ],
+    "mean": -3.48,
+    "n_pos": 0
+   }
+  }
+ },
+ "verdict": {
+  "language_component": "两者相当; 混合相对视觉协方差的增益主要来自混合本身"
+ }
+}

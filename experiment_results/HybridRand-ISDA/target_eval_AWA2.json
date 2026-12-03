@@ -1,0 +1,325 @@
+{
+ "created": "2026-12-03 13:17:08",
+ "code": {
+  "commit": "70097e362692756cf7b3a72198023449cc10f761",
+  "dirty": true
+ },
+ "selection_lock_commit": "70097e362692756cf7b3a72198023449cc10f761",
+ "heads": {
+  "AWA2_hybridrand_isda_x0p5_seed1": {
+   "run_name": "AWA2_hybridrand_isda_x0p5_seed1",
+   "alpha": 0.0,
+   "seed": 1,
+   "head_sha256": "177d063b6b7967e0a48c0d109170ce870f31c99f2f458a54d8ddfb2749063642",
+   "head_git": {
+    "commit": "227e3a8b39bb50befadb70b3c3d9aa44c01df158",
+    "dirty": false
+   },
+   "target_acc": 86.82083098326753,
+   "target_ce": 0.4191474395377404,
+   "source_test_acc": 97.21332859006284,
+   "source_test_ce": 0.09667711636757455,
+   "result_sha256": "97954f7d8ec861d1497c01367be73bb104d4c6abb6188f81c5406059ef643815",
+   "recorded": {
+    "target_acc": null,
+    "target_ce": null,
+    "source_acc": 97.21332859006284,
+    "source_ce": 0.09667711636757455
+   }
+  },
+  "AWA2_hybridrand_isda_x0p5_seed2": {
+   "run_name": "AWA2_hybridrand_isda_x0p5_seed2",
+   "alpha": 0.0,
+   "seed": 2,
+   "head_sha256": "79208be6648ffcfd8bcdec364a51a5a1f9a1ada26016b87283616f28fd3aaf64",
+   "head_git": {
+    "commit": "227e3a8b39bb50befadb70b3c3d9aa44c01df158",
+    "dirty": false
+   },
+   "target_acc": 87.2344425643918,
+   "target_ce": 0.4225722755406848,
+   "source_test_acc": 97.2429740305941,
+   "source_test_ce": 0.09583656924057672,
+   "result_sha256": "dc269b892b56f5f7a0fc12f48f77fb92b0dcc7b44f5fdfac73419e0e34d3b3cb",
+   "recorded": {
+    "target_acc": null,
+    "target_ce": null,
+    "source_acc": 97.2429740305941,
+    "source_ce": 0.09583656924057672
+   }
+  },
+  "AWA2_hybridrand_isda_x0p5_seed3": {
+   "run_name": "AWA2_hybridrand_isda_x0p5_seed3",
+   "alpha": 0.0,
+   "seed": 3,
+   "head_sha256": "2daa22ebf8e649a379be6bd1c3d7dab5737f66b96df820da2c9ebf1607abd2e5",
+   "head_git": {
+    "commit": "227e3a8b39bb50befadb70b3c3d9aa44c01df158",
+    "dirty": false
+   },
+   "target_acc": 86.80203045685279,
+   "target_ce": 0.42783744207650426,
+   "source_test_acc": 97.28447764733784,
+   "source_test_ce": 0.09645913062817296,
+   "result_sha256": "370f612c644aa0ff91598ad06eb35e6b9e29b46676a85e1e74a9c8f3c671131c",
+   "recorded": {
+    "target_acc": null,
+    "target_ce": null,
+    "source_acc": 97.28447764733784,
+    "source_ce": 0.09645913062817296
+   }
+  },
+  "AWA2_hybridrand_isda_x1_seed1": {
+   "run_name": "AWA2_hybridrand_isda_x1_seed1",
+   "alpha": 0.0,
+   "seed": 1,
+   "head_sha256": "6bd10e714dd791ca438da891c5b1344d83308c3a086a8dca9c850e43788bb3c5",
+   "head_git": {
+    "commit": "227e3a8b39bb50befadb70b3c3d9aa44c01df158",
+    "dirty": false
+   },
+   "target_acc": 87.19684151156233,
+   "target_ce": 0.40703949482397467,
+   "source_test_acc": 97.23704494248784,
+   "source_test_ce": 0.10180954526522111,
+   "result_sha256": "9fbbafa7574bf8e57ad39da6d8557728886594535fda4697cfbfe5712d33a616",
+   "recorded": {
+    "target_acc": null,
+    "target_ce": null,
+    "source_acc": 97.23704494248784,
+    "source_ce": 0.10180954526522111
+   }
+  },
+  "AWA2_hybridrand_isda_x1_seed2": {
+   "run_name": "AWA2_hybridrand_isda_x1_seed2",
+   "alpha": 0.0,
+   "seed": 2,
+   "head_sha256": "03e117feff4e37c8d90bf8eeaf5d5bbfb967f36d58aa7deea7af266a3dc9dadc",
+   "head_git": {
+    "commit": "227e3a8b39bb50befadb70b3c3d9aa44c01df158",
+    "dirty": false
+   },
+   "target_acc": 87.47884940778341,
+   "target_ce": 0.4109632152490406,
+   "source_test_acc": 97.2429740305941,
+   "source_test_ce": 0.10113190196183511,
+   "result_sha256": "e99b37c9e5f04356845dd8be56bea50499dea3b54972ad0968b87e93f4ef9bd6",
+   "recorded": {
+    "target_acc": null,
+    "target_ce": null,
+    "source_acc": 97.2429740305941,
+    "source_ce": 0.10113190196183511
+   }
+  },
+  "AWA2_hybridrand_isda_x1_seed3": {
+   "run_name": "AWA2_hybridrand_isda_x1_seed3",
+   "alpha": 0.0,
+   "seed": 3,
+   "head_sha256": "d20ebd93b59aec8a565c09eea84809b4cca3a3f5924864e33336d6ba3e0cc6ae",
+   "head_git": {
+    "commit": "227e3a8b39bb50befadb70b3c3d9aa44c01df158",
+    "dirty": false
+   },
+   "target_acc": 87.15924045873284,
+   "target_ce": 0.4104667001199534,
+   "source_test_acc": 97.3022649116566,
+   "source_test_ce": 0.10184433849150293,
+   "result_sha256": "7dc3ffade19ef23c17de5cd7e30db51fe484092ae6ca0d4b26d7d28bcef139c1",
+   "recorded": {
+    "target_acc": null,
+    "target_ce": null,
+    "source_acc": 97.3022649116566,
+    "source_ce": 0.10184433849150293
+   }
+  },
+  "AWA2_hybridrand_isda_x2_seed1": {
+   "run_name": "AWA2_hybridrand_isda_x2_seed1",
+   "alpha": 0.0,
+   "seed": 1,
+   "head_sha256": "aa33839df8a810e3d4f388904a3659e8f96d7ed86727eea1c91781a344692272",
+   "head_git": {
+    "commit": "227e3a8b39bb50befadb70b3c3d9aa44c01df158",
+    "dirty": false
+   },
+   "target_acc": 86.68922729836436,
+   "target_ce": 0.41845106675697014,
+   "source_test_acc": 97.05917229930037,
+   "source_test_ce": 0.11963125664787627,
+   "result_sha256": "940734b5e3ffbd33265226a56a27a571a08ae0783f5405b4cf05513ce3c4cc59",
+   "recorded": {
+    "target_acc": null,
+    "target_ce": null,
+    "source_acc": 97.05917229930037,
+    "source_ce": 0.11963125664787627
+   }
+  },
+  "AWA2_hybridrand_isda_x2_seed2": {
+   "run_name": "AWA2_hybridrand_isda_x2_seed2",
+   "alpha": 0.0,
+   "seed": 2,
+   "head_sha256": "0cb417ecca7f1fe0a34a6910286aafdf59f16df5888b55097dcc010028b66b50",
+   "head_git": {
+    "commit": "227e3a8b39bb50befadb70b3c3d9aa44c01df158",
+    "dirty": false
+   },
+   "target_acc": 87.25324309080655,
+   "target_ce": 0.42076690151830837,
+   "source_test_acc": 97.07103047551287,
+   "source_test_ce": 0.11927481231583485,
+   "result_sha256": "152f1f77cb47055718eef873ae1306dcc6eae9549b36869487beef2abdb55101",
+   "recorded": {
+    "target_acc": null,
+    "target_ce": null,
+    "source_acc": 97.07103047551287,
+    "source_ce": 0.11927481231583485
+   }
+  },
+  "AWA2_hybridrand_isda_x2_seed3": {
+   "run_name": "AWA2_hybridrand_isda_x2_seed3",
+   "alpha": 0.0,
+   "seed": 3,
+   "head_sha256": "85ee54e18b88d8633c0139b029436afaff2a43dbe5736f568a972d67d9170a36",
+   "head_git": {
+    "commit": "227e3a8b39bb50befadb70b3c3d9aa44c01df158",
+    "dirty": false
+   },
+   "target_acc": 87.00883624741493,
+   "target_ce": 0.41589253385570357,
+   "source_test_acc": 97.08881773983161,
+   "source_test_ce": 0.1199934314594042,
+   "result_sha256": "4c99f94bd61e09c878f941fdc7eec7ab786185dc8ab46c53853b2e8ebe579905",
+   "recorded": {
+    "target_acc": null,
+    "target_ce": null,
+    "source_acc": 97.08881773983161,
+    "source_ce": 0.1199934314594042
+   }
+  },
+  "AWA2_hybridrand_isda_x4_seed1": {
+   "run_name": "AWA2_hybridrand_isda_x4_seed1",
+   "alpha": 0.0,
+   "seed": 1,
+   "head_sha256": "35f04deb1902da933972e010c145513cf3c89cd33cb227607fe0a6482b07738b",
+   "head_git": {
+    "commit": "227e3a8b39bb50befadb70b3c3d9aa44c01df158",
+    "dirty": false
+   },
+   "target_acc": 85.50479413423575,
+   "target_ce": 0.49542062592743974,
+   "source_test_acc": 96.66785248428792,
+   "source_test_ce": 0.1860196345445879,
+   "result_sha256": "8cdae83fbf75f9302927af25e2068978ad0ca8aa0e7e9e588aa53355a02ff2e3",
+   "recorded": {
+    "target_acc": null,
+    "target_ce": null,
+    "source_acc": 96.66785248428792,
+    "source_ce": 0.1860196345445879
+   }
+  },
+  "AWA2_hybridrand_isda_x4_seed2": {
+   "run_name": "AWA2_hybridrand_isda_x4_seed2",
+   "alpha": 0.0,
+   "seed": 2,
+   "head_sha256": "7265d03dcffe9e22e4a7f742d664e29e570e957a521a5ea05400a0d6a0ac4b3a",
+   "head_git": {
+    "commit": "227e3a8b39bb50befadb70b3c3d9aa44c01df158",
+    "dirty": false
+   },
+   "target_acc": 86.08761045309268,
+   "target_ce": 0.4986465856205993,
+   "source_test_acc": 96.67971066050042,
+   "source_test_ce": 0.18673388069774083,
+   "result_sha256": "12c56f1963a34fc650d49765da36bbc679f4946873be8e565a7f771fe476e4f7",
+   "recorded": {
+    "target_acc": null,
+    "target_ce": null,
+    "source_acc": 96.67971066050042,
+    "source_ce": 0.18673388069774083
+   }
+  },
+  "AWA2_hybridrand_isda_x4_seed3": {
+   "run_name": "AWA2_hybridrand_isda_x4_seed3",
+   "alpha": 0.0,
+   "seed": 3,
+   "head_sha256": "540bc0f669dfe13671e36638f19bde2fcbb5beabcd8c56498282ad3252ee9599",
+   "head_git": {
+    "commit": "227e3a8b39bb50befadb70b3c3d9aa44c01df158",
+    "dirty": false
+   },
+   "target_acc": 86.12521150592217,
+   "target_ce": 0.4920423880491205,
+   "source_test_acc": 96.65006521996916,
+   "source_test_ce": 0.1859887851991681,
+   "result_sha256": "80857bd77cf57d3aad5f24a96ca9cd3f05d6b9c04967bfff60bcb1f13132953c",
+   "recorded": {
+    "target_acc": null,
+    "target_ce": null,
+    "source_acc": 96.65006521996916,
+    "source_ce": 0.1859887851991681
+   }
+  },
+  "AWA2_hybridrand_isda_x8_seed1": {
+   "run_name": "AWA2_hybridrand_isda_x8_seed1",
+   "alpha": 0.0,
+   "seed": 1,
+   "head_sha256": "cb4f20abe9174b4e895da8f0e8ec60d649a1c7928cfd76b375acfda096fc8d5f",
+   "head_git": {
+    "commit": "227e3a8b39bb50befadb70b3c3d9aa44c01df158",
+    "dirty": false
+   },
+   "target_acc": 81.48148148148148,
+   "target_ce": 0.8612135253492256,
+   "source_test_acc": 95.29823313174434,
+   "source_test_ce": 0.5057999808303716,
+   "result_sha256": "bbca7445f2bf574b4c5c2fe9fcb4f51105a34b2b0a67597e06a582c402c28944",
+   "recorded": {
+    "target_acc": null,
+    "target_ce": null,
+    "source_acc": 95.29823313174434,
+    "source_ce": 0.5057999808303716
+   }
+  },
+  "AWA2_hybridrand_isda_x8_seed2": {
+   "run_name": "AWA2_hybridrand_isda_x8_seed2",
+   "alpha": 0.0,
+   "seed": 2,
+   "head_sha256": "bb891523b6ace32c20d58f9c3d684f25bb85ed136b484564beba2cff1cdf9651",
+   "head_git": {
+    "commit": "227e3a8b39bb50befadb70b3c3d9aa44c01df158",
+    "dirty": false
+   },
+   "target_acc": 81.27467569091935,
+   "target_ce": 0.870234336994671,
+   "source_test_acc": 95.49982212735681,
+   "source_test_ce": 0.5130023155633091,
+   "result_sha256": "7824a6fb78d9db016a7e9e99bcf172bea706b4230d0e6ea780c2012628833017",
+   "recorded": {
+    "target_acc": null,
+    "target_ce": null,
+    "source_acc": 95.49982212735681,
+    "source_ce": 0.5130023155633091
+   }
+  },
+  "AWA2_hybridrand_isda_x8_seed3": {
+   "run_name": "AWA2_hybridrand_isda_x8_seed3",
+   "alpha": 0.0,
+   "seed": 3,
+   "head_sha256": "e146ca3d6c754ca517130102980433a7bb15d4660903449759476b80856ebb47",
+   "head_git": {
+    "commit": "227e3a8b39bb50befadb70b3c3d9aa44c01df158",
+    "dirty": false
+   },
+   "target_acc": 81.19947358526039,
+   "target_ce": 0.8629962792968499,
+   "source_test_acc": 95.2211549863631,
+   "source_test_ce": 0.5065979602271009,
+   "result_sha256": "904353d1e1d5b1d38a56609c4a55a1c8e70ffd0076a02d6357e40267bcf45c56",
+   "recorded": {
+    "target_acc": null,
+    "target_ce": null,
+    "source_acc": 95.2211549863631,
+    "source_ce": 0.5065979602271009
+   }
+  }
+ }
+}
