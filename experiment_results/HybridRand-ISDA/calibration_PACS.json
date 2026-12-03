@@ -1,0 +1,68 @@
+{
+ "created": "2026-12-03 10:02:05",
+ "code": {
+  "commit": "655b8b0578e736c56a3f992f101adabe6c2212d6",
+  "dirty": true
+ },
+ "device": "cuda",
+ "dataset": "PACS",
+ "note": "混合椭球的随机语言对照 (hybrid_rand, η=0.5) 的强度标定; Σ_rand 与 Σ_lang 同谱, 种子候选规则与 rand_full 相同; 方程同 stage1c_calibration_any.py; P* 取自已有标定",
+ "ref_calibration": {
+  "path": "experiment_results\\Stage1C-Radius\\stage1c_calibration_PACS.json",
+  "sha256": "879fca72a6a4c5c78f7dd089ab8418dfeb3138c87990df9af9bda7b20b633c85",
+  "p_star": 0.5473785864903298,
+  "lam_pen_lang_full": 42.140654664495145
+ },
+ "base_run_config": "logs\\results\\CUB_p1_dose_a1_seed1.json",
+ "split_cache": "cache\\PACS_train_aug.pt",
+ "split_cache_sha256": "49fe620abb86ba6852f3a25e4b84de10f58f860c7465151fb1754878cadc8f26",
+ "K": 48,
+ "n_train": 1069,
+ "visual_cov": {
+  "estimator": "pooled within-class covariance (weights n_c/N, unbiased per class), projected to the zero-mean hyperplane",
+  "n_samples": 1069,
+  "n_classes": 7,
+  "classes_skipped_n_lt_2": [],
+  "tr": 13.372866849655013,
+  "effective_rank": 32.00484539721488,
+  "top8_energy": 0.47962980956472,
+  "sha256": "962b3575858c736e4c253e3132c627c8527b45c8de64468c7c918e2424c33bb5"
+ },
+ "r_max_sq_mean_tc": {
+  "hr": 0.02569388970732689,
+  "lang_full": 0.0259786465515693
+ },
+ "lam_pen_hybrid_rand": 42.60768554122336,
+ "lam_pen_lang_full_recomputed": 42.140654664495145,
+ "generator_spectra_equal_rel_err": 6.9731684264297e-16,
+ "generators_distinct_across_seeds": true,
+ "arms": {
+  "isda_hybrid_rand": {
+   "anchor": 42.60768554122336,
+   "scan": {
+    "0.5": 21.30384277061168,
+    "1": 42.60768554122336,
+    "2": 85.21537108244672,
+    "4": 170.43074216489345,
+    "8": 340.8614843297869
+   },
+   "equation": "lam_pen (hybrid_rand, train_core 固定批次)"
+  }
+ },
+ "generator_sha256": {
+  "1|hr": "ee129d15fc546ee308e4cdeaa14ecf20a9eaee24e504b98408494b0bd3242dbd",
+  "1|lang_full": "32485a8d426e22972bbfd571305d8e73aecd0fedf1fd7a39f94ae9da8a1a45ab",
+  "2|hr": "0866a50c5a973dbd3e84d0e27166e67a09f25f30233fa1028620e6e8da652165",
+  "2|lang_full": "32485a8d426e22972bbfd571305d8e73aecd0fedf1fd7a39f94ae9da8a1a45ab",
+  "3|hr": "baa5623ff88d4deb616461952eea92eec619fbda306e0e96f9b66c4dc13edba5",
+  "3|lang_full": "32485a8d426e22972bbfd571305d8e73aecd0fedf1fd7a39f94ae9da8a1a45ab"
+ },
+ "ell_seed_used": {
+  "1": 1,
+  "2": 2,
+  "3": 3
+ },
+ "reproduce_rel_err_lang_full": 0.0,
+ "all_checks_passed": true,
+ "elapsed_seconds": 34.2
+}

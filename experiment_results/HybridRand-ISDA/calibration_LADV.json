@@ -1,0 +1,68 @@
+{
+ "created": "2026-12-03 10:02:44",
+ "code": {
+  "commit": "655b8b0578e736c56a3f992f101adabe6c2212d6",
+  "dirty": true
+ },
+ "device": "cuda",
+ "dataset": "LADV",
+ "note": "混合椭球的随机语言对照 (hybrid_rand, η=0.5) 的强度标定; Σ_rand 与 Σ_lang 同谱, 种子候选规则与 rand_full 相同; 方程同 stage1c_calibration_any.py; P* 取自已有标定",
+ "ref_calibration": {
+  "path": "experiment_results\\Stage1C-Radius\\stage1c_calibration_LADV.json",
+  "sha256": "f75f145f66b1014cebed733fe5f4ecc196170d6641b6e586f8043d1a4ffea565",
+  "p_star": 0.2685099790264349,
+  "lam_pen_lang_full": 56.59253565387764
+ },
+ "base_run_config": "logs\\results\\CUB_p1_dose_a1_seed1.json",
+ "split_cache": "cache\\LADV_train_aug.pt",
+ "split_cache_sha256": "075d4ea10108b12f284a80c056691736aca65a1bd1dea9906cd8e18fc741df58",
+ "K": 221,
+ "n_train": 10910,
+ "visual_cov": {
+  "estimator": "pooled within-class covariance (weights n_c/N, unbiased per class), projected to the zero-mean hyperplane",
+  "n_samples": 10910,
+  "n_classes": 50,
+  "classes_skipped_n_lt_2": [],
+  "tr": 40.351196338850485,
+  "effective_rank": 56.72189850377179,
+  "top8_energy": 0.42602465076535323,
+  "sha256": "b4f5c0ab99ef5e8b1c5ab4ddbbf1e22b87d6fbda7ffa4750d6ca11a8c8d71f04"
+ },
+ "r_max_sq_mean_tc": {
+  "hr": 0.004949333146214485,
+  "lang_full": 0.009489236554751793
+ },
+ "lam_pen_hybrid_rand": 108.5034977820419,
+ "lam_pen_lang_full_recomputed": 56.59253565387764,
+ "generator_spectra_equal_rel_err": 4.20024092058206e-16,
+ "generators_distinct_across_seeds": true,
+ "arms": {
+  "isda_hybrid_rand": {
+   "anchor": 108.5034977820419,
+   "scan": {
+    "0.5": 54.25174889102095,
+    "1": 108.5034977820419,
+    "2": 217.0069955640838,
+    "4": 434.0139911281676,
+    "8": 868.0279822563352
+   },
+   "equation": "lam_pen (hybrid_rand, train_core 固定批次)"
+  }
+ },
+ "generator_sha256": {
+  "1|hr": "743e1071d2f411e0f088fb8c4defcab794c548eb734f2c66d47c85726fa3c607",
+  "1|lang_full": "f86be7d83132319c54bd082b84e759f69e0fc08c936ca81924623b9782f5ede4",
+  "2|hr": "3daa6dfe5571b5faa124d344c1c2d168de4da585168cba455afeeb93ee38ef61",
+  "2|lang_full": "f86be7d83132319c54bd082b84e759f69e0fc08c936ca81924623b9782f5ede4",
+  "3|hr": "6a0b109f1c1c4de83de4f3d60c74c7fd7ea68330c90ebb92ae2de836620e2b44",
+  "3|lang_full": "f86be7d83132319c54bd082b84e759f69e0fc08c936ca81924623b9782f5ede4"
+ },
+ "ell_seed_used": {
+  "1": 1,
+  "2": 2,
+  "3": 3
+ },
+ "reproduce_rel_err_lang_full": 0.0,
+ "all_checks_passed": true,
+ "elapsed_seconds": 35.4
+}
