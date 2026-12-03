@@ -57,7 +57,7 @@ def build_runs():
                         "--epochs", "100", "--batch_size", "128",
                         "--alpha", "1.0", "--beta", "0", "--seed", str(seed),
                         "--model_selection", "final", "--concept_dict", "real",
-                        "--CLIP_type", CLIP, "--run_tag", tag] + extra
+                        "--CLIP_type", CLIP, "--no_legacy_ckpt", "--run_tag", tag] + extra
                 runs.append((json_name, args, expect))
     return runs
 
