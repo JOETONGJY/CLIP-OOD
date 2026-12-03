@@ -1,6 +1,6 @@
 {
  "dataset": "AWA2",
- "selection_lock_commit": "4daea8ccfb6379d5eac50f365bffaabc379dfaa1",
+ "selection_lock_commit": "b48ebbac05c1c26d9ff856df6c1ea1ffb909a698",
  "hyb_curve_mean": {
   "0.5": 86.91,
   "1": 87.42,
@@ -30,6 +30,10 @@
   "R_aug": 1.0,
   "R_joint": 0.5
  },
+ "ddo_selected": {
+  "R_aug": 0.125,
+  "R_joint": 0.125
+ },
  "hyb_selected": {
   "R_aug": 1.0,
   "R_joint": 1.0
@@ -55,11 +59,38 @@
   },
   "hybrid_minus_ddo_R_joint": {
    "per_seed": [
-    1.79,
-    2.11,
-    2.07
+    0.73,
+    0.53,
+    0.71
    ],
-   "mean": 1.99,
+   "mean": 0.66,
+   "n_pos": 3
+  },
+  "hybrid_minus_lang_R_aug": {
+   "per_seed": [
+    0.73,
+    0.47,
+    0.66
+   ],
+   "mean": 0.62,
+   "n_pos": 3
+  },
+  "hybrid_minus_vis_R_aug": {
+   "per_seed": [
+    0.28,
+    -0.06,
+    0.04
+   ],
+   "mean": 0.09,
+   "n_pos": 2
+  },
+  "hybrid_minus_ddo_R_aug": {
+   "per_seed": [
+    0.73,
+    0.53,
+    0.71
+   ],
+   "mean": 0.66,
    "n_pos": 3
   },
   "peak_to_peak_hybrid_minus_vis": {
@@ -130,6 +161,6 @@
  },
  "verdict": {
   "R_joint": "混合椭球与视觉协方差之差较小",
-  "vs_ddo": "混合椭球高于 DDO"
+  "vs_ddo": "混合椭球相对源域选参后的 DDO 平均提升不足 1 个百分点"
  }
 }

@@ -1,6 +1,6 @@
 {
  "dataset": "PACS",
- "selection_lock_commit": "4daea8ccfb6379d5eac50f365bffaabc379dfaa1",
+ "selection_lock_commit": "b48ebbac05c1c26d9ff856df6c1ea1ffb909a698",
  "hyb_curve_mean": {
   "0.5": 87.87,
   "1": 88.54,
@@ -28,6 +28,10 @@
  },
  "lang_selected": {
   "R_aug": 1.0,
+  "R_joint": 1.0
+ },
+ "ddo_selected": {
+  "R_aug": 0.5,
   "R_joint": 1.0
  },
  "hyb_selected": {
@@ -60,6 +64,33 @@
     0.63
    ],
    "mean": 0.83,
+   "n_pos": 3
+  },
+  "hybrid_minus_lang_R_aug": {
+   "per_seed": [
+    0.44,
+    2.05,
+    0.78
+   ],
+   "mean": 1.09,
+   "n_pos": 3
+  },
+  "hybrid_minus_vis_R_aug": {
+   "per_seed": [
+    1.27,
+    -0.1,
+    0.1
+   ],
+   "mean": 0.42,
+   "n_pos": 2
+  },
+  "hybrid_minus_ddo_R_aug": {
+   "per_seed": [
+    0.39,
+    1.07,
+    0.2
+   ],
+   "mean": 0.55,
    "n_pos": 3
   },
   "peak_to_peak_hybrid_minus_vis": {
@@ -130,6 +161,6 @@
  },
  "verdict": {
   "R_joint": "混合椭球与视觉协方差之差较小",
-  "vs_ddo": "混合椭球相对 DDO 的平均提升不足 1 个百分点"
+  "vs_ddo": "混合椭球相对源域选参后的 DDO 平均提升不足 1 个百分点"
  }
 }

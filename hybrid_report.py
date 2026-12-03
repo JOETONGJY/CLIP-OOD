@@ -176,7 +176,7 @@ def stage_final(ds):
         hyb.setdefault(float(j["strength"]), {})[j["seed"]] = heads[j["run"]]["target_acc"]
     lang_curve, vis_curve = ref_curve(ds, "lang"), ref_curve(ds, "vis")
     ddo_curve = ref_curve(ds, "ddo")
-    sel_lang, sel_vis = ref_selection(ds, "lang"), ref_selection(ds, "vis")
+    sel_lang, sel_vis, sel_ddo = ref_selection(ds, "lang"), ref_selection(ds, "vis"), ref_selection(ds, "ddo")
     sel_hyb = {"R_aug": float(sel["selection"]["R_aug"]), "R_joint": float(sel["selection"]["R_joint"])}
 
     def at(curve, key, sel_map):
@@ -185,7 +185,10 @@ def stage_final(ds):
     c = {
         "hybrid_minus_lang_R_joint": paired(hyb[sel_hyb["R_joint"]], at(lang_curve, "R_joint", sel_lang)),
         "hybrid_minus_vis_R_joint": paired(hyb[sel_hyb["R_joint"]], at(vis_curve, "R_joint", sel_vis)),
-        "hybrid_minus_ddo_R_joint": paired(hyb[sel_hyb["R_joint"]], ddo_curve[1.0]),
+        "hybrid_minus_ddo_R_joint": paired(hyb[sel_hyb["R_joint"]], at(ddo_curve, "R_joint", sel_ddo)),
+        "hybrid_minus_lang_R_aug": paired(hyb[sel_hyb["R_aug"]], at(lang_curve, "R_aug", sel_lang)),
+        "hybrid_minus_vis_R_aug": paired(hyb[sel_hyb["R_aug"]], at(vis_curve, "R_aug", sel_vis)),
+        "hybrid_minus_ddo_R_aug": paired(hyb[sel_hyb["R_aug"]], at(ddo_curve, "R_aug", sel_ddo)),
         "peak_to_peak_hybrid_minus_vis": paired(hyb[argbest({k: mean(v) for k, v in hyb.items()})],
                                                 vis_curve[argbest({k: mean(v) for k, v in vis_curve.items()})]),
         "peak_to_peak_hybrid_minus_lang": paired(hyb[argbest({k: mean(v) for k, v in hyb.items()})],
@@ -196,14 +199,14 @@ def stage_final(ds):
            "hyb_curve_mean": {f"{k:g}": round(mean(v), 2) for k, v in hyb.items()},
            "lang_curve_mean": {f"{k:g}": round(mean(v), 2) for k, v in lang_curve.items()},
            "vis_curve_mean": {f"{k:g}": round(mean(v), 2) for k, v in vis_curve.items()},
-           "vis_selected": sel_vis, "lang_selected": sel_lang, "hyb_selected": sel_hyb,
+           "vis_selected": sel_vis, "lang_selected": sel_lang, "ddo_selected": sel_ddo, "hyb_selected": sel_hyb,
            "comparisons": c,
            "verdict": {
                "R_joint": ("混合椭球高于视觉协方差" if c["hybrid_minus_vis_R_joint"]["mean"] >= 0.5
                            else ("视觉协方差高于混合椭球" if c["hybrid_minus_vis_R_joint"]["mean"] <= -0.5
                                  else "混合椭球与视觉协方差之差较小")),
-               "vs_ddo": ("混合椭球高于 DDO" if c["hybrid_minus_ddo_R_joint"]["mean"] >= 1.0
-                          else "混合椭球相对 DDO 的平均提升不足 1 个百分点")}}
+               "vs_ddo": ("混合椭球高于源域选参后的 DDO" if c["hybrid_minus_ddo_R_joint"]["mean"] >= 1.0
+                          else "混合椭球相对源域选参后的 DDO 平均提升不足 1 个百分点")}}
     rj = os.path.join(OUT_DIR, f"report_{ds}.json")
     with open(rj, "w", encoding="utf-8") as f:
         json.dump(rep, f, ensure_ascii=False, indent=1, allow_nan=False)
@@ -220,11 +223,15 @@ def stage_final(ds):
          "", "## 配对差 (按规则二源域选参)", "",
          f"- 混合 − 语言: {fmt(c['hybrid_minus_lang_R_joint'])}",
          f"- 混合 − 视觉协方差: {fmt(c['hybrid_minus_vis_R_joint'])}",
-         f"- 混合 − DDO (α=1): {fmt(c['hybrid_minus_ddo_R_joint'])}", "",
+         f"- 混合 − DDO (选参后 {sel_ddo['R_joint']:g}): {fmt(c['hybrid_minus_ddo_R_joint'])}", "",
+         "## 配对差 (按规则一源域选参)", "",
+         f"- 混合 − 语言: {fmt(c['hybrid_minus_lang_R_aug'])}",
+         f"- 混合 − 视觉协方差: {fmt(c['hybrid_minus_vis_R_aug'])}",
+         f"- 混合 − DDO (选参后 {sel_ddo['R_aug']:g}): {fmt(c['hybrid_minus_ddo_R_aug'])}", "",
          "## 配对差 (同为各强度, 混合 − 语言)", ""]
     for m, _ in MULT:
-        k = f"{m:g}"
-        L.append(f"- {m:g}×: {fmt(c['same_strength'][k])}")
+        k = f"{float(m):g}"
+        L.append(f"- {float(m):g}×: {fmt(c['same_strength'][k])}")
     with open(os.path.join(OUT_DIR, f"report_{ds}.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(L) + "\n")
     print(f"[{ds}/final] 选择锁定于 {why[:7]}; 评估 {len(heads)} 个分类头")
@@ -253,6 +260,15 @@ def stage_summary():
         c = reps[ds]["comparisons"]
         L.append(f"| {ds} | {fmt(c['hybrid_minus_lang_R_joint'])} | {fmt(c['hybrid_minus_vis_R_joint'])} | "
                  f"{fmt(c['hybrid_minus_ddo_R_joint'])} |")
+    L += ["", "## 配对差 (按规则一源域选参)", "",
+          "| 数据集 | 混合 − 语言 | 混合 − 视觉 | 混合 − DDO |", "|---|---|---|---|"]
+    for ds in DATASETS:
+        if ds not in reps:
+            L.append(f"| {ds} | 未完成 | 未完成 | 未完成 |")
+            continue
+        c = reps[ds]["comparisons"]
+        L.append(f"| {ds} | {fmt(c['hybrid_minus_lang_R_aug'])} | {fmt(c['hybrid_minus_vis_R_aug'])} | "
+                 f"{fmt(c['hybrid_minus_ddo_R_aug'])} |")
     L += ["", "## 各数据集的读法", ""]
     for ds in DATASETS:
         if ds in reps:

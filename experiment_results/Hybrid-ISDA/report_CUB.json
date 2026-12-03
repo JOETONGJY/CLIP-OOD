@@ -1,6 +1,6 @@
 {
  "dataset": "CUB",
- "selection_lock_commit": "4daea8ccfb6379d5eac50f365bffaabc379dfaa1",
+ "selection_lock_commit": "b48ebbac05c1c26d9ff856df6c1ea1ffb909a698",
  "hyb_curve_mean": {
   "0.5": 54.71,
   "1": 56.69,
@@ -30,6 +30,10 @@
   "R_aug": 8.0,
   "R_joint": 4.0
  },
+ "ddo_selected": {
+  "R_aug": 2.0,
+  "R_joint": 2.0
+ },
  "hyb_selected": {
   "R_aug": 8.0,
   "R_joint": 4.0
@@ -55,11 +59,38 @@
   },
   "hybrid_minus_ddo_R_joint": {
    "per_seed": [
-    3.41,
-    2.92,
-    3.25
+    1.9,
+    2.07,
+    1.21
    ],
-   "mean": 3.19,
+   "mean": 1.73,
+   "n_pos": 3
+  },
+  "hybrid_minus_lang_R_aug": {
+   "per_seed": [
+    1.9,
+    1.77,
+    1.54
+   ],
+   "mean": 1.74,
+   "n_pos": 3
+  },
+  "hybrid_minus_vis_R_aug": {
+   "per_seed": [
+    -0.3,
+    0.79,
+    0.56
+   ],
+   "mean": 0.35,
+   "n_pos": 2
+  },
+  "hybrid_minus_ddo_R_aug": {
+   "per_seed": [
+    0.89,
+    2.03,
+    1.21
+   ],
+   "mean": 1.38,
    "n_pos": 3
   },
   "peak_to_peak_hybrid_minus_vis": {
@@ -130,6 +161,6 @@
  },
  "verdict": {
   "R_joint": "混合椭球高于视觉协方差",
-  "vs_ddo": "混合椭球高于 DDO"
+  "vs_ddo": "混合椭球高于源域选参后的 DDO"
  }
 }
