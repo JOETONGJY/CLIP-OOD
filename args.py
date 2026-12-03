@@ -204,13 +204,15 @@ def get_args():
     parser.add_argument('--ld_lam', type=float, default=0.0,
                         help='ISDA 臂的高斯扰动强度 lam (Jensen 上界的平方惩罚系数; 与 eps 不同量纲, 不取同值)')
     parser.add_argument('--ld_ell', type=str, default='lang_full',
-                        choices=['lang_full', 'lang32', 'rand_full', 'rand32', 'identity', 'vis_full', 'hybrid', 'lang_rank'],
+                        choices=['lang_full', 'lang32', 'rand_full', 'rand32', 'identity', 'vis_full', 'hybrid',
+                                 'hybrid_rand', 'lang_rank'],
                         help='椭球 (language_ellipsoid.build_ellipsoids, 迹归一化, 限制在零均值超平面): '
                              'lang_full=G 的前 K-1 个特征对; lang32=截断 r=32; rand_full/rand32=同谱随机正交基 '
                              '(种子候选 s/+10/+20/+30, 与 Stage 1C 半径诊断同一规则, 实际使用的种子与生成元 sha256 '
                              '写进结果 json); identity=H/(K-1); vis_full=训练子集缓存特征的类内协方差 '
                              '(VisCov-ISDA 对照, 只在 main_cached.py 下可用); hybrid=η·Σ_lang+(1−η)·Σ_vis '
-                             '混合椭球 (η=0.5, 2026-12-03)')
+                             '混合椭球 (η=0.5, 2026-12-03); hybrid_rand=η·Σ_rand+(1−η)·Σ_vis '
+                             '(混合椭球的随机语言对照: 语言分量换成同谱随机正交基, 2026-12-03)')
     parser.add_argument('--pgd_steps', type=int, default=5, help='PGD 臂训练搜索的步数 (ld_dro.pgd_train_loss)')
     parser.add_argument('--pgd_restarts', type=int, default=1, help='PGD 臂训练搜索的额外随机重启次数')
     parser.add_argument('--pgd_seed', type=int, default=0, help='PGD 臂训练搜索的种子 (固定, 逐 batch 可复现)')
