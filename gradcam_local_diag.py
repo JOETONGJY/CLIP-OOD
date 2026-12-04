@@ -84,18 +84,30 @@ def main():
             i, x, y, w, h = line.split()
             bboxes[int(i)] = (float(x), float(y), float(w), float(h))
 
+    def bbox_to_crop(bbox, W, H, S=224):
+        """P0 修正: 预处理 = Resize(短边 S, BICUBIC) + CenterCrop(S), bbox 随之变换。"""
+        bx, by, bw, bh = bbox
+        scale = S / min(W, H)
+        offx = (W * scale - S) / 2.0
+        offy = (H * scale - S) / 2.0
+        return (max(bx * scale - offx, 0.0), max(by * scale - offy, 0.0),
+                min((bx + bw) * scale - offx, float(S)), min((by + bh) * scale - offy, float(S)))
+
     grid = 16
     fg_list, ent_list, fg_top_list, ent_top_list = [], [], [], []
     n_ok = 0
     t0 = time.time()
     for s in range(0, len(paths), a.batch):
         chunk = paths[s:s + a.batch]
-        pils, ids = [], []
+        pils, ids, sizes = [], [], []
         for p in chunk:
             try:
-                pils.append(Image.open(p).convert("RGB"))
+                im = Image.open(p).convert("RGB")
+                sizes.append(im.size)
+                pils.append(im)
                 ids.append(name2id[os.path.basename(p)])
             except Exception:
+                sizes.append((224, 224))
                 pils.append(Image.new("RGB", (224, 224)))
                 ids.append(-1)
         x = torch.stack([preprocess(p) for p in pils]).to(device).to(visual.conv1.weight.dtype)
@@ -108,11 +120,14 @@ def main():
         cs = pat_768 @ E.T                            # (B, 256, K) 每位置概念得分 (联合空间)
         cam_maps = torch.zeros(x.size(0), grid * grid, device=device)
         for j in range(x.size(0)):
-            top = cs[j].mean(0).topk(a.topk).indices               # CLS 全局响应 top-3 概念
-            target = cs[j][:, top].mean()                          # 概念平均 patch 响应
-            grad_j = torch.autograd.grad(target, h_last, retain_graph=True)[0][j][1:]  # (256, 1024) 末层 patch 梯度 (本图)
+            cls_resp = (pat_768[j] @ E.T).mean(0)                  # P0 (外审 a7a5444 3.3): top-k 来自 CLS 全局响应 (768 维联合空间)
+            top = cls_resp.topk(a.topk).indices
+            target = cs[j][:, top].mean()                          # 概念平均 patch 响应 (联合空间)
+            grad_full = torch.autograd.grad(target, h_last, retain_graph=True)[0][j][1:]  # (256, 1024) 末层 patch 梯度 (本图)
             act = h_last.detach()[j, 1:]                            # (256, 1024) 末层 patch 激活
-            cam = F.relu((grad_j * act).sum(-1))                    # (256,)
+            # P0 (外审 a7a5444 3.3): 标准 GradCAM 通道权重 α_c = GAP_patches(∂y/∂A_c)
+            alpha_c = grad_full.mean(0)                             # (1024,)
+            cam = F.relu((alpha_c[None, :] * act).sum(-1))          # (256,) = ReLU(Σ_c α_c A_c)
             cam_maps[j] = cam / (cam.sum() + 1e-12)
         # ---- 相似度图对照 (同一批, 无梯度) ----
         with torch.no_grad():
@@ -126,7 +141,8 @@ def main():
             fg_t, tot_t = 0.0, float(cam_maps[j].sum()) + 1e-12
             fg_s, tot_s = 0.0, float(sim_map[j].sum()) + 1e-12
             if img_id in bboxes:
-                bx, by, bw, bh = bboxes[img_id]
+                bx, by, bx1, by1 = bbox_to_crop(bboxes[img_id], *sizes[j])
+                bw, bh = bx1 - bx, by1 - by
                 for r in range(grid):
                     for c in range(grid):
                         cx, cy = (c + 0.5) * 224 / grid, (r + 0.5) * 224 / grid

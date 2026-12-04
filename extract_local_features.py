@@ -41,13 +41,13 @@ def vv_attention_forward(attn, x, alpha):
     q, k, v = qkv.chunk(3, dim=-1)
 
     def split(t):
-        return t.view(L, B, H, dh).permute(2, 0, 1, 3)          # (H, L, B, dh)
+        return t.view(L, B, H, dh).permute(2, 1, 0, 3)          # (H, B, L, dh) (P0 修正: 原 (H,L,B,dh) 会算跨 batch 相关性)
 
     qh, kh, vh = split(q), split(k), split(v)
     A_orig = torch.softmax(qh @ kh.transpose(-2, -1) / math.sqrt(dh), dim=-1)
     S_self = torch.softmax(vh @ vh.transpose(-2, -1) / math.sqrt(dh), dim=-1)
     A_new = (1.0 - alpha) * A_orig + alpha * S_self
-    out = (A_new @ vh).permute(2, 0, 1, 3).reshape(L, B, C)
+    out = (A_new @ vh).permute(2, 1, 0, 3).reshape(L, B, C)     # (H,B,L,dh) → (L,B,C) (P0 修正)
     return F.linear(out, attn.out_proj.weight, attn.out_proj.bias)
 
 
@@ -60,8 +60,8 @@ def main():
     ap.add_argument("--kmeans_iters", type=int, default=10)
     ap.add_argument("--batch", type=int, default=16)
     ap.add_argument("--seed", type=int, default=0)
-    ap.add_argument("--layer", type=int, default=-1,
-                    help="施加 V-V 修正的 resblock 序号 (负数=从末尾倒数; -1=末层; 空间信息通常中浅层更强)")
+    ap.add_argument("--layer", type=int, default=23,
+                    help="施加 V-V 修正的 resblock 绝对序号 (0 基; 23=末层 ViT-L/14; 空间信息通常中浅层更强)")
     a = ap.parse_args()
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -140,6 +140,19 @@ def main():
             i, x, y, w, h = line.split()
             bboxes[int(i)] = (float(x), float(y), float(w), float(h))
 
+    def bbox_to_crop(bbox, W, H, S=224):
+        """P0 修正 (外审 a7a5444 3.2): 预处理 = Resize(短边 S, BICUBIC) + CenterCrop(S)。"""
+        bx, by, bw, bh = bbox
+        scale = S / min(W, H)
+        offx = (W * scale - S) / 2.0
+        offy = (H * scale - S) / 2.0
+        x0 = bx * scale - offx
+        y0 = by * scale - offy
+        x1 = (bx + bw) * scale - offx
+        y1 = (by + bh) * scale - offy
+        # 裁剪后坐标域 [0, S] (越界部分 clip)
+        return (max(x0, 0.0), max(y0, 0.0), min(x1, float(S)), min(y1, float(S)))
+
     def concept_scores(tokens):
         """tokens (B, L, 768) → 每位置概念得分 (B, L, K), L2 归一后点积。"""
         z = tokens.float() / tokens.float().norm(dim=-1, keepdim=True).clamp_min(1e-8)
@@ -151,12 +164,15 @@ def main():
     with torch.no_grad():
         for s in range(0, len(paths), a.batch):
             chunk = paths[s:s + a.batch]
-            pils, ids = [], []
+            pils, ids, sizes = [], [], []
             for p in chunk:
                 try:
-                    pils.append(Image.open(p).convert("RGB"))
+                    im = Image.open(p).convert("RGB")
+                    sizes.append(im.size)
+                    pils.append(im)
                     ids.append(name2id[os.path.basename(p)])
                 except Exception:
+                    sizes.append((224, 224))
                     pils.append(Image.new("RGB", (224, 224)))   # 占位 (标记为失败行, 统计中剔除)
                     ids.append(-1)
             x = torch.stack([preprocess(p) for p in pils]).to(device)
@@ -173,7 +189,8 @@ def main():
             mass_raw = torch.zeros(x.size(0), K)
             for j, img_id in enumerate(ids):
                 if img_id in bboxes:
-                    bx, by, bw, bh = bboxes[img_id]
+                    bx, by, bx1, by1 = bbox_to_crop(bboxes[img_id], *sizes[j])
+                    bw, bh = bx1 - bx, by1 - by
                     mask = torch.zeros(grid, grid)
                     for r in range(grid):
                         for c in range(grid):
@@ -249,8 +266,7 @@ def main():
            "raw": agg("raw"), "selfcorr": agg("selfcorr")}
     print(json.dumps(rep, ensure_ascii=False, indent=1))
     os.makedirs(os.path.join("cache", "local"), exist_ok=True)
-    lay_name = str(a.layer) if a.layer >= 0 else f"end{a.layer + 1}"
-    out_pt = os.path.join("cache", "local", f"{a.dataset}_local_diag_L{lay_name}_a{a.alpha}.pt")
+    out_pt = os.path.join("cache", "local", f"{a.dataset}_local_diag_L{a.layer}_a{a.alpha}.pt")
     torch.save(stats, out_pt)
     print(f"[saved] {out_pt}  ({round(time.time()-t0,1)}s)")
     return 0
