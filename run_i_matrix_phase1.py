@@ -1,0 +1,91 @@
+"""§2o 第一阶段 I0-I4 验证矩阵 (RESULTS.md §2o 预注册; 外审 cfcf21a 批准)。
+
+I0 DDO+Aug      → main_cached  (clip_cbm, weight_mode none)
+I1 原始SRDA+Aug  → main_spda    (adapter none, 即原始 SRDA + 匹配增强)
+I2 SRDA+Free    → main_spda    (--adapter free)
+I3 SRDA+QProt   → main_spda    (--adapter q_protected)
+I4 SRDA+Dual    → main_spda    (--adapter dual_protected)
+
+公共协议 (§2o 预注册): batch 128 / epochs 100 / alpha 1 / beta 0 / tau 0.8 / protect_k 0 /
+train_core 训练 + heldout_val 源域评估 (R_joint 选参) / target_eval none (目标域事后评估) /
+aug_subspace _traincore / lambda_aug_ce 匹配增强 / no_legacy_ckpt / save_head。
+
+断点续跑: logs/results/{ds}_{tag}_aug_seed{n}.json 已存在则跳过; 单 run 失败记录不中断矩阵。
+用法: python run_i_matrix_phase1.py [--datasets CUB,PACS] [--seeds 1,2,3]
+"""
+import argparse
+import os
+import subprocess
+import sys
+import time
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+for _s in (sys.stdout, sys.stderr):
+    if hasattr(_s, "reconfigure"):
+        _s.reconfigure(encoding="utf-8", errors="replace")
+
+CLIP = os.path.abspath(os.path.join("clip_weights", "ViT-L-14.pt"))
+
+
+def build_runs(datasets, seeds, lambda_aug_ce):
+    runs = []
+    for ds in datasets:
+        common = ["--dataset", ds, "--batch_size", "128", "--epochs", "100",
+                  "--alpha", "1", "--beta", "0", "--tau", "0.8", "--protect_k", "0",
+                  "--train_subset_cache", f"cache/{ds}_train_aug.pt",
+                  "--source_val_cache", f"cache/{ds}_train_aug.pt",
+                  "--aug_subspace_file", f"cache/aug_subspace_{ds}_traincore.pt",
+                  "--target_eval", "none", "--lambda_aug_ce", str(lambda_aug_ce),
+                  "--no_legacy_ckpt", "--save_head", "--CLIP_type", CLIP]
+        spec = [
+            ("I0", [sys.executable, "main_cached.py", *common, "--CBM_type", "clip_cbm",
+                    "--weight_mode", "none"]),
+            ("I1", [sys.executable, "main_spda.py", *common, "--CBM_type", "clip_cbm_subspace",
+                    "--ch4_mode", "full_align", "--adapter", "none"]),
+            ("I2", [sys.executable, "main_spda.py", *common, "--CBM_type", "clip_cbm_subspace",
+                    "--ch4_mode", "full_align", "--adapter", "free"]),
+            ("I3", [sys.executable, "main_spda.py", *common, "--CBM_type", "clip_cbm_subspace",
+                    "--ch4_mode", "full_align", "--adapter", "q_protected"]),
+            ("I4", [sys.executable, "main_spda.py", *common, "--CBM_type", "clip_cbm_subspace",
+                    "--ch4_mode", "full_align", "--adapter", "dual_protected"]),
+        ]
+        for tag, cmd in spec:
+            for seed in seeds:
+                runs.append((f"{ds}_{tag}_aug_seed{seed}",
+                             [*cmd, "--seed", str(seed), "--run_tag", f"{tag}_aug"]))
+    return runs
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--datasets", default="CUB,PACS")
+    ap.add_argument("--seeds", default="1,2,3")
+    ap.add_argument("--lambda_aug_ce", type=float, default=0.5)
+    args = ap.parse_args()
+    runs = build_runs(args.datasets.split(","), [int(s) for s in args.seeds.split(",")],
+                      args.lambda_aug_ce)
+    t0 = time.time()
+    n_ok = n_skip = n_fail = 0
+    for name, cmd in runs:
+        result_path = os.path.join("logs", "results", f"{name}.json")
+        if os.path.exists(result_path):
+            print(f"[skip] {name} (结果已存在)", flush=True)
+            n_skip += 1
+            continue
+        print(f"[run] {name}", flush=True)
+        log_path = os.path.join("logs", f"i_matrix_{name}.log")
+        with open(log_path, "w", encoding="utf-8") as lf:
+            ret = subprocess.run(cmd, stdout=lf, stderr=subprocess.STDOUT, cwd=os.getcwd())
+        if ret.returncode == 0 and os.path.exists(result_path):
+            n_ok += 1
+            print(f"  [ok] {name} (累计 {round(time.time()-t0, 0)}s)", flush=True)
+        else:
+            n_fail += 1
+            print(f"  [FAIL] {name} rc={ret.returncode} (日志 {log_path})", flush=True)
+    print(f"=== I 矩阵第一阶段完成: ok={n_ok} skip={n_skip} fail={n_fail} "
+          f"({round(time.time()-t0, 1)}s) ===", flush=True)
+    return 1 if n_fail else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

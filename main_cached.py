@@ -140,6 +140,24 @@ class CachedTrainingSession(TrainingSession):
                     + (f" (train_core 子集, 来自 {subset_path})" if subset_path else "")
                     + f" | Source test: {len(self.source_test_loader.dataset):,} | Target test: {target_note}")
 
+        # §2o SRDA+ 匹配增强训练 (外审 cfcf21a): lambda_aug_ce>0 时训练 loader 换配对视图数据集,
+        # 所有启用臂共享同一协议 (main_cached 与 main_spda 管线均经此处);
+        # 视图缓存与训练缓存标签逐位断言, train_core 子集同步取子集。
+        if getattr(self.args, 'lambda_aug_ce', 0.0) > 0:
+            from main_spda import AugPairFeatureDataset
+            aug_index = None
+            if subset_path:
+                aug_index = torch.as_tensor(
+                    torch.load(subset_path, map_location="cpu", weights_only=False)
+                    ["split"]["train_core"], dtype=torch.long)
+            aug_ds = AugPairFeatureDataset(train_cache,
+                                           os.path.join("cache", f"{name}_train_aug.pt"),
+                                           index=aug_index)
+            self.train_loader = DataLoader(aug_ds, batch_size=self.args.batch_size,
+                                           shuffle=True, num_workers=0)
+            logger.info(f"[SRDA+ aug] 配对视图训练 loader: {aug_ds.n_views} 视图 × "
+                        f"{len(aug_ds):,} 样本 (index={'train_core' if aug_index is not None else 'full'})")
+
     def _make_train_subset(self, full_ds, train_cache, subset_path):
         """P1 (2026-11-26): 只用划分文件 split["train_core"] 的样本训练。
         划分来自 cache/CUB_train_aug.pt (seed 42, 分层 80/20), 样本顺序与训练缓存一致 —— 这里逐项核对:

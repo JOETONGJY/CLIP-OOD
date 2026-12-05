@@ -27,7 +27,6 @@ import os
 
 import numpy as np
 import torch
-from torch.utils.data import DataLoader
 
 from main import logger
 from main_cached import CachedTrainingSession, FeatureDataset
@@ -231,25 +230,6 @@ class AugPairFeatureDataset(FeatureDataset):
 
 
 class SPDACachedSession(CachedTrainingSession):
-    def _prepare_datasets(self):
-        super()._prepare_datasets()
-        # §2o SRDA+ 匹配增强训练 (外审 cfcf21a): lambda_aug_ce>0 时训练 loader 换配对视图数据集,
-        # 所有启用臂共享同一协议; 视图缓存与训练缓存标签逐位断言, train_core 子集同步取子集。
-        if getattr(self.args, 'lambda_aug_ce', 0.0) > 0:
-            name = self.args.dataset
-            split_path = getattr(self.args, 'train_subset_cache', '')
-            index = None
-            if split_path:
-                aug = torch.load(split_path, map_location="cpu", weights_only=False)
-                index = aug["split"]["train_core"]
-            ds = AugPairFeatureDataset(os.path.join("cache", f"{name}_train.pt"),
-                                       os.path.join("cache", f"{name}_train_aug.pt"),
-                                       index=index)
-            self.train_loader = DataLoader(ds, batch_size=self.args.batch_size,
-                                           shuffle=True, num_workers=0)
-            logger.info(f"[SRDA+ aug] 配对视图训练 loader: {ds.n_views} 视图 × {len(ds):,} 样本 "
-                        f"(index={'train_core' if index is not None else 'full'})")
-
     def _init_model(self):
         super()._init_model()      # 构建 clip_cbm_subspace(full_align) + 恒等编码器
         # 源域缓存特征 → 类别原型
