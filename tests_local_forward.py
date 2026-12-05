@@ -170,6 +170,14 @@ def main():
 
     # 合成热图: 16×16, 前景 = 左上 8×8 (bbox 映射到左上半)
     S = 224
+    # P1 (外审 bbcb660): 非方形图像真实验证 —— 300×200, scale=224/200=1.12, 裁剪 x∈[56,280]
+    im_ns = Image.new("RGB", (300, 200))
+    ns_size = im_ns.size
+    bbox_ns_orig = (56.0, 0.0, 168.0, 200.0)                 # 原图坐标: 恰好覆盖整个可见裁剪区
+    bx0, by0, bx1, by1 = bbox_to_crop(bbox_ns_orig, *ns_size)
+    check("Test4-pre: 非方形 300×200 变换 (56,0,280,200)",
+          abs(bx0 - 6.72) < 0.01 and abs(by0 - 0.0) < 1e-6 and abs(bx1 - 194.88) < 0.01 and abs(by1 - 224.0) < 1e-6,
+          f"({bx0:.2f},{by0:.2f},{bx1:.2f},{by1:.2f})")
     bbox = (0.0, 0.0, 112.0, 112.0)                          # 左上四分之一 (裁剪后坐标)
     uni = torch.full((16, 16), 1.0 / 256)
     fg_map = torch.zeros(16, 16); fg_map[:8, :8] = 1.0 / 64

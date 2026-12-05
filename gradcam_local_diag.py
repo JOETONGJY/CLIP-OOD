@@ -132,17 +132,20 @@ def main():
             alpha_c = grad_full.mean(0)                             # (1024,)
             cam = F.relu((alpha_c[None, :] * act).sum(-1))          # (256,) = ReLU(Σ_c α_c A_c)
             cam_maps[j] = cam / (cam.sum() + 1e-12)
-        # ---- 相似度图对照 (同一批, 无梯度) ----
+        # ---- 相似度图对照 (同一批, 无梯度; P1: 与 GradCAM 同一组 top-k 概念, 去 clamp_min) ----
         with torch.no_grad():
-            h = tokens_all(x, 23)
-            cls_n2 = F.normalize((visual.ln_post(h) @ visual.proj)[:, 0].float(), dim=-1)
-            pat_n2 = F.normalize((visual.ln_post(h) @ visual.proj)[:, 1:].float(), dim=-1).clamp_min(1e-8)
-            sim = (pat_n2 @ E.T).mean(-1)                        # (B, 256) 平均概念相似度
-            sim_map = torch.softmax(sim / 0.02, dim=-1)
+            h2 = tokens_all(x, 23)
+            full2 = visual.ln_post(h2) @ visual.proj
+            cls_n2 = F.normalize(full2[:, 0].float(), dim=-1)
+            pat_n2 = F.normalize(full2[:, 1:].float(), dim=-1)
+            sim_maps = torch.zeros(x.size(0), grid * grid, device=device)
+            for j in range(x.size(0)):
+                top2 = (cls_n2[j] @ E.T).topk(a.topk).indices     # 与 GradCAM 同一组 top-k (CLS 选择)
+                sim_maps[j] = torch.softmax((pat_n2[j] @ E.T)[:, top2].mean(-1) / 0.02, dim=-1)
 
         for j, img_id in enumerate(ids):
             fg_t, tot_t = 0.0, float(cam_maps[j].sum()) + 1e-12
-            fg_s, tot_s = 0.0, float(sim_map[j].sum()) + 1e-12
+            fg_s, tot_s = 0.0, float(sim_maps[j].sum()) + 1e-12
             if img_id in bboxes:
                 bx, by, bx1, by1 = bbox_to_crop(bboxes[img_id], *sizes[j])
                 bw, bh = bx1 - bx, by1 - by
@@ -151,12 +154,12 @@ def main():
                         cx, cy = (c + 0.5) * 224 / grid, (r + 0.5) * 224 / grid
                         if bx <= cx <= bx + bw and by <= cy <= by + bh:
                             fg_t += float(cam_maps[j, r * grid + c])
-                            fg_s += float(sim_map[j, r * grid + c])
+                            fg_s += float(sim_maps[j, r * grid + c])
             fg_list.append(fg_t / tot_t)
             fg_top_list.append(fg_s / tot_s)
             p_t = cam_maps[j] + 1e-12
             ent_list.append(float((-(p_t * p_t.log()).sum()) / math.log(p_t.numel())))
-            p_s = sim_map[j] + 1e-12
+            p_s = sim_maps[j] + 1e-12
             ent_top_list.append(float((-(p_s * p_s.log()).sum()) / math.log(p_s.numel())))
         n_ok += sum(1 for i in ids if i >= 0)
         if (s // a.batch) % 10 == 0:

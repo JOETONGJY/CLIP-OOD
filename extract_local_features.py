@@ -160,6 +160,7 @@ def main():
         return (z @ E.T).cpu()
 
     stats = {"raw": [], "selfcorr": []}
+    T_SOFTMAX = 0.05                                        # P0: 逐概念空间 softmax 温度
     t0 = time.time()
     done = 0
     with torch.no_grad():
@@ -187,11 +188,17 @@ def main():
             grid = int(math.sqrt(pat_raw.size(1)))
             fg_raw = torch.zeros(x.size(0))
             fg_corr = torch.zeros(x.size(0))
+            base_disc = torch.full((x.size(0),), float('nan'))       # 离散面积基线 (P0)
+            m_raw = torch.full((x.size(0), K), float('nan'))         # 逐概念前景质量 (P0)
+            m_corr = torch.full((x.size(0), K), float('nan'))
+            kappa_raw = torch.full((x.size(0), K), float('nan'))     # 逐概念 κ (P0)
+            kappa_corr = torch.full((x.size(0), K), float('nan'))
             mass_raw = torch.zeros(x.size(0), K)
             for j, img_id in enumerate(ids):
+                # 离散 patch-center mask (P0: 与 fg_mass 同一离散网格, 面积占比连续基线的离散等价)
                 if img_id in bboxes:
                     bx, by, bx1, by1 = bbox_to_crop(bboxes[img_id], *sizes[j])
-                    bw, bh = bx1 - bx, by1 - by
+                    bw, bh = max(bx1 - bx, 0.0), max(by1 - by, 0.0)
                     mask = torch.zeros(grid, grid)
                     for r in range(grid):
                         for c in range(grid):
@@ -202,7 +209,18 @@ def main():
                     w = mask.reshape(-1)
                     fg_raw[j] = (sc_raw[j].abs().sum(-1) * w).sum() / (sc_raw[j].abs().sum(-1).sum() + 1e-8)
                     fg_corr[j] = (sc_corr[j].abs().sum(-1) * w).sum() / (sc_corr[j].abs().sum(-1).sum() + 1e-8)
+                    base_disc[j] = float(w.mean())              # 离散面积基线 (该图 bbox 内 patch 占比)
                 mass_raw[j] = sc_raw[j].abs().mean(0)
+                # P0-2 (外审 bbcb660): 逐概念空间分布 —— 256 patch 逐概念 softmax
+                P_raw = torch.softmax(sc_raw[j] / T_SOFTMAX, dim=0)       # (256, K)
+                P_corr = torch.softmax(sc_corr[j] / T_SOFTMAX, dim=0)
+                if img_id in bboxes:
+                    m_raw[j] = (P_raw * w[:, None]).sum(0)                # 逐概念前景质量 (K,)
+                    m_corr[j] = (P_corr * w[:, None]).sum(0)
+                    H_raw = -(P_raw * (P_raw + 1e-12).log()).sum(0) / math.log(grid * grid)
+                    H_corr = -(P_corr * (P_corr + 1e-12).log()).sum(0) / math.log(grid * grid)
+                    kappa_raw[j] = 1.0 - H_raw                            # 逐概念空间集中度 κ
+                    kappa_corr[j] = 1.0 - H_corr
             # L2: 区域词元聚合 (grid 4×4 平均池化, R=16)
             def region_pool(tokens):
                 B, L, D = tokens.shape
@@ -218,12 +236,18 @@ def main():
                     p = torch.softmax(sc.max(-1).values / 0.05, dim=-1)  # top-概念空间分布
                     ent_r.append(float((-(p * (p + 1e-12).log()).sum()) / math.log(sc.size(0))))
                 stats["raw"].append({"fg_mass": float(fg_raw[j]), "entropy": ent_r[0],
-                                     "ok": ok, "label": int(labels[j]),
+                                     "ok": ok, "label": int(labels[j]), "img_id": int(img_id),
+                                     "base_disc": float(base_disc[j]),
+                                     "m_k": m_raw[j].tolist(),
+                                     "kappa_k": kappa_raw[j].tolist(),
                                      "region_fid": float(F.cosine_similarity(
                                          reg_raw[j].mean(0), cls_raw[j], dim=0)),
                                      "region_tok": reg_raw[j].half().cpu()})
                 stats["selfcorr"].append({"fg_mass": float(fg_corr[j]), "entropy": ent_r[1],
-                                          "ok": ok, "label": int(labels[j]),
+                                          "ok": ok, "label": int(labels[j]), "img_id": int(img_id),
+                                          "base_disc": float(base_disc[j]),
+                                          "m_k": m_corr[j].tolist(),
+                                          "kappa_k": kappa_corr[j].tolist(),
                                           "region_fid": float(F.cosine_similarity(
                                               reg_corr[j].mean(0), cls_corr[j], dim=0)),
                                           "region_tok": reg_corr[j].half().cpu()})
@@ -239,6 +263,9 @@ def main():
         fg = np.array([r["fg_mass"] for r in rows])
         ent = np.array([r["entropy"] for r in rows])
         fid = np.array([r["region_fid"] for r in rows])
+        base = np.array([r.get("base_disc", float('nan')) for r in rows])
+        kap = np.array([np.nanmean(r.get("kappa_k", [float('nan')])) for r in rows])
+        mk = np.stack([np.asarray(r.get("m_k", [np.nan] * K)) for r in rows])   # (N, K)
         # 判别力: 区域概念响应 (N, R, K) 的逐概念 ANOVA F 中位数 (区域样本 = N×R)
         toks = torch.stack([r["region_tok"] for r in rows]).float()   # (N, R, 768)
         cs = torch.einsum("nrd,kd->nrk",
@@ -254,17 +281,40 @@ def main():
             ss_b += mm.size(0) * (mm.mean(0) - gm) ** 2
             ss_w += ((mm - mm.mean(0)) ** 2).sum(0)
         F_stats = (ss_b / (len(classes) - 1)) / (ss_w / (cs.size(0) - len(classes)) + 1e-12)
+        # P0 (外审 bbcb660): 逐概念 κ 分布 (GPT 要求: 不用聚合 abs-sum 掩盖逐概念信号)
+        kap_c = kap.mean(0)                                        # 逐概念平均 κ (K,)
+        mk_c = mk.mean(0)                                          # 逐概念平均前景质量 (K,)
         return {"n": len(rows), "fg_mass_mean": round(float(fg.mean()), 4),
                 "entropy_mean": round(float(ent.mean()), 4),
                 "region_fid_mean": round(float(fid.mean()), 4),
-                "anova_F_median": round(float(F_stats.median()), 2)}
+                "anova_F_median": round(float(F_stats.median()), 2),
+                "base_disc_mean": round(float(np.nanmean(base)), 4),
+                "per_concept_kappa_median": round(float(np.nanmedian(kap_c)), 4),
+                "per_concept_kappa_max": round(float(np.nanmax(kap_c)), 4),
+                "per_concept_kappa_ge0.1_count": int((kap_c >= 0.1).sum()),
+                "per_concept_fgmass_median": round(float(np.nanmedian(mk_c)), 4),
+                "per_concept_fgmass_max": round(float(np.nanmax(mk_c)), 4),
+                "per_concept_kappa": kap_c.tolist(),
+                "per_concept_fgmass": mk_c.tolist()}
+
+    # P0 (外审 bbcb660): 逐图配对差 + Bootstrap 95% CI (V-V − raw 逐图 fg_mass)
+    fr = np.array([r["fg_mass"] for r in stats["raw"] if r["ok"]])
+    fc = np.array([r["fg_mass"] for r in stats["selfcorr"] if r["ok"]])
+    paired = fc - fr
+    rng = np.random.default_rng(0)
+    boots = [float(paired[rng.integers(0, len(paired), len(paired))].mean()) for _ in range(5000)]
+    ci_lo, ci_hi = np.percentile(boots, [2.5, 97.5])
+    n_improved = int((paired > 0).sum())
 
     rep = {"dataset": a.dataset, "n_images": a.n_images, "alpha": a.alpha,
            "layer": a.layer, "regions": a.regions, "seed": a.seed,
            "note": "受 ResCLIP 启发的简化自相关修正, 非原方法复现; "
                    "fg_mass=概念质量在目标 bbox 内占比; entropy=patch 响应归一化熵 (低=聚焦); "
                    "region_fid=区域聚合特征与 CLS 全局余弦 (压缩保真); anova_F=区域概念响应判别力",
-           "raw": agg("raw"), "selfcorr": agg("selfcorr")}
+           "raw": agg("raw"), "selfcorr": agg("selfcorr"),
+           "paired_diff_vv_minus_raw": {"mean": round(float(paired.mean()), 4),
+                                        "bootstrap_95CI": [round(float(ci_lo), 4), round(float(ci_hi), 4)],
+                                        "n_improved": n_improved, "n_total": int(len(paired))}}
     print(json.dumps(rep, ensure_ascii=False, indent=1))
     os.makedirs(os.path.join("cache", "local"), exist_ok=True)
     out_pt = os.path.join("cache", "local", f"{a.dataset}_local_diag_L{a.layer}_a{a.alpha}.pt")
