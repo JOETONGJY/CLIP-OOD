@@ -593,6 +593,28 @@ SemanticAnchor（top-5 邻域 Gram 结构保持，model/semantic_anchor.py，单
 
 **D2 最终定位（按外审裁决流程）**：**域正交补受限残差是 CUB 上真实有效的结构约束**（3 seeds 精度方向保持、语义判据全过），但**不跨数据集成立**——降级为"CUB 数据集上有效、数据集边界明确的机制分析结果"，不进入第四章主方法；AWA2/LADA 的负收益与 B7 互证，作为第四章"概念校准收益数据集二分"研究问题的核心证据链。研发重心按外审指示转移至局部—全局概念增强（C4-CON-04）。
 
+## §2m. SRDA+ 跨视图残差表征适配器立项预注册（2026-12-05，外审 0d8b572 批准；判据先于训练写入）
+
+**立项依据**（外审 a7a5444→0d8b572 裁决）：原始 SRDA 只做特征减法（域抑制），缺少主动恢复判别信息的机制；批准新增可训练表征模块——语义保护的跨视图残差表征适配器。D1 负结果、D2 CUB 边界、局部止损均为本模块的设计输入。
+
+**数学规格**：
+- 低秩适配器：f_theta(z) = W_up*GELU(W_down*z)，r=32 首选，W_up 零初始化（初始行为=原始 SRDA）；
+- 残差结构三变体（独立对照）：Free: z_tilde = z_inv + f_theta(z_inv)；Q-Protected: z_tilde = z_inv + (I-QQ^T)*f_theta(z_inv)；Dual-Protected: z_tilde = z_inv + (I-QQ^T-B_safe*B_safe^T)*f_theta(z_inv)（第一版投影基隔离梯度）；
+- 性质（Dual）：归一化前 Q^T*z_tilde = Q^T*z_inv 且 B_safe^T*z_tilde = (1-gamma)*B_safe^T*z_inv——不破坏类别保护、不经残差重新引入已抑制域分量；
+- 跨视图一致性：L_view = mean ||c(x) - c(T_j(x))||^2（概念响应空间，冻结字典）；总损失 L = L_CE^orig + beta*L_CE^aug + alpha*L_DDO + lambda_v*L_view + lambda_r*||f_theta(z_inv)||^2；
+- 已知边界：Adapter/正交投影/跨视图一致性为基础思想，创新性在受保护结构组合与域泛化机制，需查新；若整体 L2 归一化，分量严格相等性质需重新限定。
+
+**筛选矩阵**（外审批准，7 臂；CUB/PACS/AWA2 × 1 seed 初筛；冻结概念字典 cal_rank=0，普通 DDO 分类基础，排除 P4/Hybrid-ISDA 干扰）：
+A DDO / B DDO+Aug / C SRDA+Aug（无 Adapter）/ D Free Adapter / E Q-Protected / F Dual-Protected / G Dual+View-Consistency。B-G 同源域增强配对、同分类监督与训练预算。G 优于其余时补随机保护空间与普通 Adapter+一致性对照。
+
+**训练数据管线**：配对视图缓存（clean + 7 光度视图，全训练集编码）——复用 build_traincore_views_cache.py 管线扩展到全训练集。
+
+**预注册判据**（CUB/PACS/AWA2 初筛，1 seed）：
+1. 主判据：G 臂 OOD Accuracy >= A 臂（DDO 基线）+ 0.5 pp（沿用 §2l 门槛）且 >= C 臂（SRDA-only）+ 0.3 pp——Adapter 结构有独立贡献；
+2. 语义判据（CUB）：Dual-Protected 相对 Free Adapter 的概念漂移更小；
+3. 止损线：若 Free/Dual Adapter 均未超过 A/B 基线 +0.3，SRDA+ 降级为消融实验素材，第四章主方法回归 SRDA+P4；
+4. 增强臂（B/C）与 A 的对比同时给出"增强训练本身"的贡献基线，避免把数据增强收益误归 Adapter。
+
 ## §3g. δ–ℓ 耦合诊断：RW-DDO 的 weight avoidance 判别（2026-11-20，外审驱动）
 
 **背景**：外审指出可学习残差存在梯度层面的"逃逸"倾向（∂L/∂δ_i = p_i(ℓ_i − Σp_jℓ_j) ⇒ 下调高损失描述符）；旧证据 corr(Δw, reliability)=+0.49/+0.51 不能排除两者并存。诊断脚本 `weight_loss_coupling_diagnosis.py`（缓存管线复用、save_model=False、分类器每 5 epoch 快照 → ℓ(t) 为真实同 epoch 值）；诊断 run 与主表 seed1 的 δ(t) 轨迹逐位一致（同 seed 复现），seed2/3 独立复现。
@@ -3019,3 +3041,27 @@ C3 只能回答“把语言几何从独立正则搬进交叉熵的类别间隔�
 **§2l 止损闭环确认（修正证据版，2026-12-03，外审 P0 修复后全网格重跑）**：bbox 坐标变换修复后，正确基线 = **变换后 bbox 面积占比 0.4325**（300 图，v1 的 0.3466 是错误坐标伪影）。修正证据下四源 fg_mass 全部与面积占比在 ±0.002 内一致：raw 0.4324、V-V 修正（层 23/15/7 × α 0.5/1.0 六配置）0.4324~0.4332、GradCAM 0.4152（低于均匀——梯度图有空间集中度（熵 0.972）但集中位置偏向背景）、相似度图 0.4316。V-V 修正在正确实现下依然无效（任意层/α 无差异）。**止损判定闭环确认**：冻结 CLIP 免训练空间证据（相似度族+梯度族+修正族）均与面积同分布，无前景定位能力。另：修正版 V-V (H,B,L,dh) 排列下输出与原始几乎逐位一致——末层注意力本身接近均匀，替换 V-V 对输出影响天然趋零，与"末层退化"预警自洽。`CUB_local_diag_L*_a*.pt` 七配置缓存入库。
 
 **§2l 止损闭环最终确认（P0 修复前向 + 逐概念证据 + 标准 GradCAM，2026-12-03）**：ln_pre/NLD↔LND permute 修复后的前向重跑全部诊断——raw 0.4108、L23 α1.0 V-V **0.4399**（唯一高于面积基线 0.4325 的配置，+0.0074）、L15/L7 ≈ raw、标准 GradCAM 0.3703、同 top-k 相似度图 0.3342——**全部低于或仅微超面积基线**（变换后面积占比 0.4325）。逐概念证据（GPT 要求）：312 概念逐概念前景质量 0.327~0.355 全落基线附近、逐概念 κ max 0.032、κ≥0.1 数 0/312——聚合与逐概念结论一致。**最终判定：冻结 CLIP 免训练局部证据不存在前景定位能力（四源 × 修复前向 × 逐概念三重确认），局部—全局方向止损降级维持**；L1 状态 STOP→RECHECK→STOP（修正证据版）。`tests_local_forward.py` 四项硬测试（前向等价/批独立性 fp32 对照/注意力+out_proj 手算 fp64 4.44e-16/合成热图）全 PASS。`gradcam_local_diag.py` 修正为标准 GradCAM + 同 top-k 对照 + 去 clamp_min。
+
+## §2m. SRDA+ 跨视图残差表征适配器立项预注册（2026-12-05，外审 0d8b572 批准；判据先于训练写入）
+
+**立项依据**（外审 a7a5444→0d8b572 裁决）：原始 SRDA 只做特征减法（域抑制），缺少主动恢复判别信息的机制；批准新增可训练表征模块——语义保护的跨视图残差表征适配器。D1 负结果、D2 CUB 边界、局部止损均为本模块的设计输入（不做减法之后的加法要受语义保护约束；跨视图一致性利用现有多视图缓存）。
+
+**数学规格**：
+- 低秩适配器：`f_θ(z) = W_up·GELU(W_down·z)`，r=32 首选，W_up 零初始化（初始行为=原始 SRDA）；
+- 残差结构三变体（独立对照）：Free `z̃ = z_inv + f_θ(z_inv)`；Q-Protected `z̃ = z_inv + (I−QQᵀ)f_θ(z_inv)`；Dual-Protected `z̃ = z_inv + (I−QQᵀ−B_safe·B_safeᵀ)f_θ(z_inv)`（第一版投影基隔离梯度）；
+- 性质（Dual）：归一化前 `Qᵀz̃ = Qᵀz_inv` 且 `B_safeᵀz̃ = (1−γ)B_safeᵀz_inv`——不破坏类别保护、不经残差重新引入已抑制域分量；
+- 跨视图一致性：`L_view = mean‖c(x) − c(T_j(x))‖²`（概念响应空间，冻结字典）；总损失 `L = L_CE^orig + β·L_CE^aug + α·L_DDO + λ_v·L_view + λ_r·‖f_θ(z_inv)‖²`；
+- 已知边界：Adapter/正交投影/跨视图一致性为基础思想，创新性在受保护结构组合与域泛化机制，需查新；若整体 L2 归一化，分量严格相等性质需重新限定。
+
+**筛选矩阵**（外审批准，7 臂；CUB/PACS/AWA2 × 1 seed 初筛；冻结概念字典 cal_rank=0，普通 DDO 分类基础，排除 P4/Hybrid-ISDA 干扰）：
+A DDO / B DDO+Aug / C SRDA+Aug（无 Adapter）/ D Free Adapter / E Q-Protected / F Dual-Protected / G Dual+View-Consistency。B–G 同源域增强配对、同分类监督与训练预算。G 优于其余时补随机保护空间与普通 Adapter+一致性对照。
+
+**训练数据管线**：配对视图缓存（clean + 7 光度视图，全训练集编码）——复用 `build_traincore_views_cache.py` 管线扩展到全训练集。
+
+**预注册判据**（CUB/PACS/AWA2 初筛，1 seed）：
+1. 主判据：G 臂 OOD Accuracy ≥ A 臂（DDO 基线）+ 0.5 pp（沿用 §2l 门槛）且 ≥ C 臂（SRDA-only）+ 0.3 pp——Adapter 结构有独立贡献；
+2. 语义判据（CUB）：Dual-Protected 相对 Free Adapter 的概念漂移（W 对齐距离或响应偏移）更小；
+3. 止损线：若 Free/Dual Adapter 均未超过 A/B 基线 +0.3，SRDA+ 降级为消融实验素材，第四章主方法回归 SRDA+P4；
+4. 增强臂（B/C）与 A 的对比同时给出"增强训练本身"的贡献基线，避免把数据增强收益误归 Adapter。
+
+## §3g. δ–ℓ 耦合诊断：RW-DDO 的 weight avoidance 判别（2026-11-20，外审驱动）

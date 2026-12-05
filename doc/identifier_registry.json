@@ -240,14 +240,14 @@
   {
    "id": "C4-LOC-01",
    "results_section": "§2l 补充",
-   "title": "局部空间证据止损诊断 (四源 + 逐概念, P0 修复前向)",
+   "title": "局部空间证据诊断 (P0 修复前向, RECHECK 中)",
    "aliases": [
     "C4-LOC",
     "L1"
    ],
    "chapter": "C4",
    "domain": "LOC",
-   "status": "止损触发: 冻结 CLIP 免训练局部证据无前景定位 (逐概念 κ max 0.032, 0/312 ≥0.1); 复活路径=可训练致密定位头/外部前景先验 (另行立项)"
+   "status": "前向 P0 修复后 L23 α1.0 fg 0.4399 微超基线 (+0.0074, 信号较弱); 中浅层/GradCAM/相似度均偏背景; RECHECK 中, L2-L4 暂不立项"
   },
   {
    "id": "C4-ALG-01",
@@ -271,6 +271,19 @@
    "chapter": "C4",
    "domain": "ALG",
    "status": "CUB 62.28; F3 严格 DG 混合"
+  },
+  {
+   "id": "C4-ALG-03",
+   "results_section": "§2m",
+   "title": "SRDA+ 跨视图残差表征适配器 (立项)",
+   "aliases": [
+    "SRDA+",
+    "srda_plus",
+    "Adapter"
+   ],
+   "chapter": "C4",
+   "domain": "ALG",
+   "status": "已立项待实现: 受保护低秩残差 + 跨视图一致性, 7 臂筛选矩阵 §2m 预注册"
   },
   {
    "id": "C3-EXP-01",
@@ -827,12 +840,12 @@
   },
   {
    "id": "C4-CON-03",
-   "name": "D2 域正交补受限残差 (P4+ 候选)",
+   "name": "D2 域正交补受限残差 (收口: CUB 特定)",
    "aliases": [
     "D2",
     "cal_residual"
    ],
-   "status": "λ0.03 帕累托双优 (单seed), 待完整验证"
+   "status": "完整验证终判: CUB 有效 (3/3 正, Pearson 全过) / AWA2-LADA 不成立; 不进主方法"
   },
   {
    "id": "C4-CON-04",
@@ -903,6 +916,10 @@
   "§2e": "C4-ALG-02",
   "P4": "C4-ALG-02",
   "cal_rank": "C4-ALG-02",
+  "§2m": "C4-ALG-03",
+  "SRDA+": "C4-ALG-03",
+  "srda_plus": "C4-ALG-03",
+  "Adapter": "C4-ALG-03",
   "§3h": "C3-EXP-01",
   "E1": "C3-EXP-01",
   "§3g": "C3-MECH-01",

@@ -236,7 +236,7 @@ def main():
                     p = torch.softmax(sc.max(-1).values / 0.05, dim=-1)  # top-概念空间分布
                     ent_r.append(float((-(p * (p + 1e-12).log()).sum()) / math.log(sc.size(0))))
                 stats["raw"].append({"fg_mass": float(fg_raw[j]), "entropy": ent_r[0],
-                                     "ok": ok, "label": int(labels[j]), "img_id": int(img_id),
+                                     "ok": ok, "label": int(labels[j]), "img_id": int(ids[j]),
                                      "base_disc": float(base_disc[j]),
                                      "m_k": m_raw[j].tolist(),
                                      "kappa_k": kappa_raw[j].tolist(),
@@ -244,7 +244,7 @@ def main():
                                          reg_raw[j].mean(0), cls_raw[j], dim=0)),
                                      "region_tok": reg_raw[j].half().cpu()})
                 stats["selfcorr"].append({"fg_mass": float(fg_corr[j]), "entropy": ent_r[1],
-                                          "ok": ok, "label": int(labels[j]), "img_id": int(img_id),
+                                          "ok": ok, "label": int(labels[j]), "img_id": int(ids[j]),
                                           "base_disc": float(base_disc[j]),
                                           "m_k": m_corr[j].tolist(),
                                           "kappa_k": kappa_corr[j].tolist(),
@@ -264,7 +264,9 @@ def main():
         ent = np.array([r["entropy"] for r in rows])
         fid = np.array([r["region_fid"] for r in rows])
         base = np.array([r.get("base_disc", float('nan')) for r in rows])
-        kap = np.array([np.nanmean(r.get("kappa_k", [float('nan')])) for r in rows])
+        # P0 (外审 0d8b572): κ 汇总维度修正 —— stack 保留 (N, K) 概念维 (v1 提前求均值成标量)
+        kap = np.stack([np.asarray(r.get("kappa_k", [float('nan')] * K)) for r in rows])
+        assert kap.shape == (len(rows), K), f"kappa 形状 {kap.shape} != ({len(rows)}, {K})"
         mk = np.stack([np.asarray(r.get("m_k", [np.nan] * K)) for r in rows])   # (N, K)
         # 判别力: 区域概念响应 (N, R, K) 的逐概念 ANOVA F 中位数 (区域样本 = N×R)
         toks = torch.stack([r["region_tok"] for r in rows]).float()   # (N, R, 768)
