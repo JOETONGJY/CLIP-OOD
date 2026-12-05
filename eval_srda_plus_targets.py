@@ -1,0 +1,201 @@
+"""§2o 事后目标域评估 (target_eval=none 协议的配套; 外审 cfcf21a 要求 6/7)。
+
+对 §2o 第一阶段 I0-I4 的结果 json + 完整 checkpoint 重建模型并评估目标域:
+  - 学习态全部来自 checkpoint (gamma/delta_B/domain_basis/aug_basis/cls_basis/双头/adapter,
+    load 后 assert 无意外键 —— 外审: 不能默认旧评估脚本能重建第四章完整模型);
+  - 冻结张量文本侧同源重建: concept E (concept2id→encode_text 归一化)、
+    diffs (get_dataset_classes 文本侧)、domain_concept_projection = diffs@Eᵀ (仅正则用);
+  - 前向与训练完全一致 (clip_cbm / clip_cbm_srda_plus), I0 取单头 logits, I1-I4 取不变头;
+  - 同脚本输出 R_joint (§2o 源域选参规则) 汇总, 供第二阶段 Adapter 结构锁定。
+
+用法: python eval_srda_plus_targets.py [--pattern "{CUB,PACS}_I*_aug_seed*.json"]
+输出: logs/results/srdaP_phase1_target_eval.json
+"""
+import argparse
+import glob
+import json
+import os
+import sys
+import time
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+for _s in (sys.stdout, sys.stderr):
+    if hasattr(_s, "reconfigure"):
+        _s.reconfigure(encoding="utf-8", errors="replace")
+
+import torch  # noqa: E402
+import torch.nn as nn  # noqa: E402
+
+CLIP = os.path.abspath(os.path.join("clip_weights", "ViT-L-14.pt"))
+MISSING_OK = {"concept_embeddings", "diffs", "domain_concept_projection"}
+
+
+def wire_model(meta, ds_assets, device):
+    """由结果 json + checkpoint 重建完整模型 (学习态来自 sd, 冻结张量同源重算)。"""
+    from main_spda import clip_cbm_srda_plus
+    from model.cbm_models import clip_cbm
+    rc = meta["run_config"]
+    sd = torch.load(meta["checkpoints"]["final"].replace("\\", "/"),
+                    map_location="cpu", weights_only=False)
+    E, diffs = ds_assets["E"], ds_assets["diffs"]
+    K, n_cls = E.size(0), sd["classifier.2.weight"].size(0)
+
+    if rc.get("CBM_type") == "clip_cbm":                       # I0: 单头 DDO
+        m = clip_cbm.__new__(clip_cbm)
+        nn.Module.__init__(m)
+        m.device = device
+        m.weight_mode = "none"
+        m.reliability_prior = None
+        m.classifier = nn.Sequential(nn.Flatten(), nn.LayerNorm(K), nn.Linear(K, n_cls))
+        head = "classifier"
+        dual = False
+    else:                                                      # I1-I4: 双头 subspace/spda_plus
+        m = clip_cbm_srda_plus.__new__(clip_cbm_srda_plus)
+        nn.Module.__init__(m)
+        m.device = device
+        m.weight_mode = "none"
+        m.c3_weight_mode = "none"                            # subspace.get_domain_weights 读取
+        m.reliability_prior = None
+        m.p4_grad_mode = "shared"
+        m.eta_ddo_inv = 1.0
+        m.ddo_proj_suppressed = False
+        m.cal_rank = 0
+        m.gate_type = "scalar"
+        m.fixed_gamma = torch.tensor(0.0)
+        m.classifier = nn.Sequential(nn.Flatten(), nn.LayerNorm(K), nn.Linear(K, n_cls))
+        m.inv_classifier = nn.Sequential(nn.Flatten(), nn.LayerNorm(K), nn.Linear(K, n_cls))
+        head = "inv_classifier"
+        dual = True
+        av = rc.get("adapter", "none")
+        if av and av != "none":
+            from model.adapter import ProtectedLowRankAdapter
+            ad = ProtectedLowRankAdapter(768, rank=rc.get("adapter_rank", 32), variant=av,
+                                         seed=rc.get("adapter_seed", 0),
+                                         detach_basis=not rc.get("adapter_no_detach_basis", False))
+            if av in ("q_protected", "dual_protected"):
+                ad.set_protected_bases(m.cls_basis if hasattr(m, "cls_basis") else
+                                       sd["cls_basis"])      # 仅占位, 值以 sd 为准
+            m.adapter = ad
+        else:
+            m.__class__ = __import__("main_spda").clip_cbm_spda   # 无 Adapter: 原始 SPDA 前向
+    m.register_buffer("concept_embeddings", E)
+    m.register_buffer("diffs", diffs)
+    m.register_buffer("domain_concept_projection",
+                      diffs.reshape(-1, diffs.size(-1)) @ E.T)
+    if "gamma_logit" in sd:                                    # I0 (clip_cbm) 无子空间参数
+        m.gamma_logit = nn.Parameter(sd["gamma_logit"].clone())
+    if "delta_B" in sd:
+        m.delta_B = nn.Parameter(sd["delta_B"].clone())
+    if "domain_basis" in sd:
+        m.register_buffer("domain_basis", sd["domain_basis"].clone())
+    if "aug_basis" in sd:
+        m.register_buffer("aug_basis", sd["aug_basis"].clone())
+    if "cls_basis" in sd:
+        m.register_buffer("cls_basis", sd["cls_basis"].clone())
+    if "descriptor_redundancy" in sd:
+        m.register_buffer("descriptor_redundancy", sd["descriptor_redundancy"].clone())
+    m.clip_model = __import__("types").SimpleNamespace(encode_image=lambda x: x)
+    m.to(device)
+    m.eval()
+    missing, unexpected = m.load_state_dict(sd, strict=False)
+    assert not unexpected, f"[wire] 意外键 {unexpected} (接线与 checkpoint 不匹配)"
+    bad_missing = [k for k in missing if k not in MISSING_OK]
+    assert not bad_missing, f"[wire] 学习态缺失 {bad_missing}"
+    return m, head, dual
+
+
+@torch.no_grad()
+def eval_target(m, head, dual, t_feats, t_labels, bs=4096):
+    correct = 0
+    for s in range(0, t_feats.size(0), bs):
+        out = m(t_feats[s:s + bs])
+        logits = out[1][1] if dual else out[1]
+        correct += int((logits.argmax(1) == t_labels[s:s + bs]).sum().item())
+    return 100.0 * correct / t_feats.size(0)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--pattern", default="*_I*_aug_seed*.json")
+    ap.add_argument("--out", default=os.path.join("logs", "results", "srdaP_phase1_target_eval.json"))
+    args = ap.parse_args()
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    t0 = time.time()
+
+    paths = sorted(glob.glob(os.path.join("logs", "results", args.pattern)))
+    paths = [p for p in paths if "smoke" not in p and "target_eval" not in p]
+    runs = [json.load(open(p, encoding="utf-8")) for p in paths]
+    for meta, p in zip(runs, paths):
+        meta["_path"] = p
+    datasets = sorted({m["dataset"] for m in runs})
+    print(f"[eval] {len(runs)} runs, datasets={datasets}", flush=True)
+
+    ds_assets = {}
+    for ds in datasets:
+        argv_backup = sys.argv
+        sys.argv = [sys.argv[0], "--dataset", ds, "--CLIP_type", CLIP, "--epochs", "1"]
+        from args import get_args as _get_args
+        from data import get_dataset_classes
+        ds_args = _get_args()
+        ds_args.device = device
+        ds_obj = get_dataset_classes(ds_args)[0]
+        sys.argv = argv_backup
+        if getattr(ds_obj, "clip_model", None) is not None:
+            ds_obj.clip_model = None
+            torch.cuda.empty_cache()
+        import clip  # noqa: E402
+        cm, _ = __import__("clip").load(CLIP, device=device)
+        with torch.no_grad():
+            E = cm.encode_text(clip.tokenize(list(ds_obj.concept2id.keys())).to(device)).float()
+        del cm
+        torch.cuda.empty_cache()
+        E = E / E.norm(dim=-1, keepdim=True)
+        diffs = ds_obj.domain_diffs.detach().float()
+        ds_assets[ds] = {"E": E, "diffs": diffs}
+        t = torch.load(os.path.join("cache", f"{ds}_target_test.pt"),
+                       map_location="cpu", weights_only=False)
+        tf = t["feats"].float()
+        ds_assets[ds]["t_feats"] = (tf / tf.norm(dim=-1, keepdim=True).clamp_min(1e-6)).to(device)
+        ds_assets[ds]["t_labels"] = t["labels"].long().to(device)
+        print(f"[{ds}] 文本侧重建完成 (K={E.size(0)}, diffs {tuple(diffs.shape)}) "
+              f"({round(time.time()-t0,1)}s)", flush=True)
+
+    rows = []
+    for meta in runs:
+        ds = meta["dataset"]
+        m, head, dual = wire_model(meta, ds_assets[ds], device)
+        acc = eval_target(m, head, dual, ds_assets[ds]["t_feats"], ds_assets[ds]["t_labels"])
+        sv = meta.get("source_val", {})
+        r_joint = (sv["clean"]["acc"] + sv["mean_aug_acc"]) / 2.0
+        rc = meta["run_config"]
+        rows.append({"run": os.path.basename(meta["_path"]).replace(".json", ""),
+                     "dataset": ds, "arm": rc.get("run_tag"), "seed": meta.get("seed"),
+                     "adapter": rc.get("adapter", "none"), "target_acc": round(acc, 2),
+                     "R_joint": round(r_joint, 2),
+                     "sv_clean": round(sv["clean"]["acc"], 2),
+                     "sv_aug": round(sv["mean_aug_acc"], 2)})
+        print(f"  [{rows[-1]['run']}] target={acc:.2f} R_joint={r_joint:.2f}", flush=True)
+
+    agg = {}
+    for r in rows:
+        key = (r["dataset"], r["arm"])
+        agg.setdefault(key, []).append(r)
+    table = {f"{d}/{a}": {"target_mean": round(sum(x["target_acc"] for x in v) / len(v), 2),
+                          "target_seeds": [x["target_acc"] for x in v],
+                          "R_joint_mean": round(sum(x["R_joint"] for x in v) / len(v), 2)}
+             for (d, a), v in sorted(agg.items())}
+
+    out = {"created": time.strftime("%Y-%m-%d %H:%M:%S"),
+           "protocol": "§2o: 完整模型重建 + 同一前向, 不变头 logits; R_joint=½(sv_clean+sv_aug)",
+           "runs": rows, "table": table}
+    with open(args.out, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+    print(f"[saved] {args.out} ({round(time.time()-t0,1)}s)", flush=True)
+    print("\n==== 汇总 (target_mean [seeds] | R_joint_mean) ====")
+    for k, v in table.items():
+        print(f"  {k}: {v['target_mean']} {v['target_seeds']} | R_joint {v['R_joint_mean']}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

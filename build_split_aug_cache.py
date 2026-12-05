@@ -112,6 +112,9 @@ def main():
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--batch", type=int, default=32)
     ap.add_argument("--smoke", action="store_true", help="只编码前 40 个 heldout 样本（其余行保持 0）")
+    ap.add_argument("--full_train", action="store_true",
+                    help="§2o 配对视图训练: 编码全训练集 (train_core+heldout_val), 覆盖已存在缓存 "
+                         "(split 不变; 旧行为只编码 heldout, train_core 填 0)")
     a = ap.parse_args()
     if a.selftest:
         return self_test()
@@ -137,7 +140,10 @@ def main():
 
     tr, va = stratified_split(labels, a.ratio, a.seed)
     print(f"[{a.dataset}] N={len(labels)} → train_core {len(tr)} / heldout_val {len(va)}")
-    use = va[:40] if a.smoke else va
+    if a.full_train:
+        use = list(range(len(labels)))                     # §2o: 全训练集编码
+    else:
+        use = va[:40] if a.smoke else va
 
     N, D = len(labels), 768
     clean = torch.zeros(N, D, dtype=torch.float16)
@@ -149,7 +155,9 @@ def main():
     done = 0
     with torch.no_grad():
         for s in range(0, len(use), a.batch):
-            chunk = use[s:s + a.batch].tolist()
+            chunk = use[s:s + a.batch]
+            if hasattr(chunk, "tolist"):
+                chunk = chunk.tolist()
             pils, ids = [], []
             for i in chunk:
                 line = ds.annos[i]
@@ -176,8 +184,8 @@ def main():
                 print(f"  {done}/{len(use)}  {time.time() - t0:.0f}s", flush=True)
 
     out = os.path.join("cache", f"{a.dataset}_train_aug.pt")
-    if os.path.exists(out) and not a.smoke:
-        print(f"[拒绝覆盖] {out} 已存在；如需重建请先手动删除")
+    if os.path.exists(out) and not (a.smoke or a.full_train):
+        print(f"[拒绝覆盖] {out} 已存在；如需重建请先手动删除 (或 --full_train)")
         return 1
     torch.save({"clean_feats": clean, "aug_feats": aug, "labels": labels,
                 "split": {"train_core": tr, "heldout_val": va}}, out)
@@ -185,8 +193,10 @@ def main():
             "n_samples": N, "n_classes": int(labels.max()) + 1,
             "feature_dim": D, "feature_dtype": "float16",
             "normalization": "L2-normalized (unit norm per feature vector)",
-            "computed_rows": "heldout_val" if not a.smoke else "heldout_val 的前 40 个（冒烟）",
-            "zero_rows": "train_core（以及冒烟时未编码的 heldout 行）填 0；只被 heldout 下标读取",
+            "computed_rows": ("全训练集 (train_core+heldout_val, §2o 配对视图训练)" if a.full_train
+                              else "heldout_val" if not a.smoke else "heldout_val 的前 40 个（冒烟）"),
+            "zero_rows": ("" if a.full_train else
+                          "train_core（以及冒烟时未编码的 heldout 行）填 0；只被 heldout 下标读取"),
             "augmentations": AUGS, "split": {"ratio": a.ratio, "seed": a.seed, "method": "stratified by class",
                                              "n_train_core": len(tr), "n_heldout_val": len(va)},
             "git": git_info(), "elapsed_seconds": round(time.time() - t0, 1),
