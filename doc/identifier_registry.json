@@ -180,6 +180,18 @@
    "status": "D1 负结果; D2@λ0.03 帕累托双优 (单seed)"
   },
   {
+   "id": "C4-EXP-06",
+   "results_section": "§2n",
+   "title": "SRDA+ 七臂筛选结果 (21 run)",
+   "aliases": [
+    "srdaP_screen",
+    "srdaP*"
+   ],
+   "chapter": "C4",
+   "domain": "EXP",
+   "status": "G 主判据 CUB+7.58/PACS+23.15 过, AWA2 −1.9 止损; 判据2 概念漂移负 (Dual 反大 6.9%); 待 3 seeds + 真实管线复验"
+  },
+  {
    "id": "C4-MECH-01",
    "results_section": "§2h",
    "title": "B4 梯度隔离四臂 + B5 不变头投影对照",
@@ -283,7 +295,7 @@
    ],
    "chapter": "C4",
    "domain": "ALG",
-   "status": "模块+七臂筛选 runner 已实现 (自测/冒烟过, DDO l1 同构修复); CUB/PACS/AWA2 筛选启动"
+   "status": "筛选完成 (§2n): CUB/PACS 大额正收益, AWA2 止损; 判据2 概念漂移未过; 待 3 seeds 验证与真实管线集成"
   },
   {
    "id": "C3-EXP-01",
@@ -886,6 +898,9 @@
   "d1*": "C4-EXP-05",
   "d2*": "C4-EXP-05",
   "λ扫描": "C4-EXP-05",
+  "§2n": "C4-EXP-06",
+  "srdaP_screen": "C4-EXP-06",
+  "srdaP*": "C4-EXP-06",
   "§2h": "C4-MECH-01",
   "B4": "C4-MECH-01",
   "B5": "C4-MECH-01",

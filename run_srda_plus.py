@@ -276,6 +276,12 @@ def run_arm(name, cfg, data, bases, args, device):
         out["q_dims"] = model.q_dims
         if cfg["adapter"] == "dual":
             out["b_safe_dims"] = model.b_safe_dims
+    if getattr(args, "save_ckpt", False) and cfg["adapter"]:
+        ckpt_dir = os.path.join("logs", "ckpt")
+        os.makedirs(ckpt_dir, exist_ok=True)
+        ckpt_path = os.path.join(ckpt_dir, f"{args.dataset}_srdaP_{name}_seed{args.seed}.pth")
+        torch.save({"state_dict": model.state_dict(), "cfg": dict(cfg)}, ckpt_path)
+        out["ckpt"] = ckpt_path
     return out
 
 
@@ -295,6 +301,8 @@ def main():
     ap.add_argument("--rank", type=int, default=RANK)
     ap.add_argument("--out_dir", default=os.path.join("logs", "results"))
     ap.add_argument("--tag", default="")
+    ap.add_argument("--save_ckpt", action="store_true", default=False,
+                    help="Adapter 臂训练后保存 checkpoint (logs/ckpt/, 供判据2概念漂移分析)")
     args = ap.parse_args()
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
