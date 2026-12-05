@@ -46,7 +46,9 @@ def main():
         if any(n.startswith(px) for px in SKIP_PREFIXES):
             dropped.append(n)
             continue
-        if n.endswith((".png", ".jpg")) and n.startswith("assets/"):
+        if n.endswith((".png", ".jpg")):
+            # 2026-12-03: 全部图片排除 (论文图随 conclusions 包分发; 代码快照只装代码与文档,
+            # 第三/四章图 GPT 已在历史快照与结论包收过)
             dropped.append(n)
             continue
         if n == "experiment_results/RESULTS.md":
