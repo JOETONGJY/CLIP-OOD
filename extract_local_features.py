@@ -51,6 +51,19 @@ def vv_attention_forward(attn, x, alpha):
     return F.linear(out, attn.out_proj.weight, attn.out_proj.bias)
 
 
+def bbox_to_crop(bbox, W, H, S=224):
+    """P0 修正 (外审 a7a5444 3.2): 预处理 = Resize(短边 S, BICUBIC) + CenterCrop(S)。"""
+    bx, by, bw, bh = bbox
+    scale = S / min(W, H)
+    offx = (W * scale - S) / 2.0
+    offy = (H * scale - S) / 2.0
+    x0 = bx * scale - offx
+    y0 = by * scale - offy
+    x1 = (bx + bw) * scale - offx
+    y1 = (by + bh) * scale - offy
+    return (max(x0, 0.0), max(y0, 0.0), min(x1, float(S)), min(y1, float(S)))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dataset", default="CUB")
@@ -117,10 +130,11 @@ def main():
             cls_tok = visual.class_embedding.to(h.dtype) + torch.zeros(
                 h.shape[0], 1, h.shape[2], dtype=h.dtype, device=h.device)
             h = torch.cat([cls_tok, h], dim=1) + visual.positional_embedding.to(h.dtype)
-            if hasattr(visual, "ln_pre") and visual.ln_pre is not None:
-                h = visual.ln_pre(h)
+            h = visual.ln_pre(h)                             # P0 (外审 bbcb660): 补 ln_pre
+            h = h.permute(1, 0, 2)                           # P0: NLD → LND (此前漏掉, Transformer 实际跑的是跨 batch 注意力)
             h = visual.transformer(h)
-            h = visual.ln_post(h)
+            h = h.permute(1, 0, 2)                           # P0: LND → NLD
+            h = visual.ln_post(h)                            # 逐 patch 稠密特征: ln_post+proj 施加于全部 token
             if visual.proj is not None:
                 h = h @ visual.proj
             return h
@@ -139,19 +153,6 @@ def main():
         for line in f:
             i, x, y, w, h = line.split()
             bboxes[int(i)] = (float(x), float(y), float(w), float(h))
-
-    def bbox_to_crop(bbox, W, H, S=224):
-        """P0 修正 (外审 a7a5444 3.2): 预处理 = Resize(短边 S, BICUBIC) + CenterCrop(S)。"""
-        bx, by, bw, bh = bbox
-        scale = S / min(W, H)
-        offx = (W * scale - S) / 2.0
-        offy = (H * scale - S) / 2.0
-        x0 = bx * scale - offx
-        y0 = by * scale - offy
-        x1 = (bx + bw) * scale - offx
-        y1 = (by + bh) * scale - offy
-        # 裁剪后坐标域 [0, S] (越界部分 clip)
-        return (max(x0, 0.0), max(y0, 0.0), min(x1, float(S)), min(y1, float(S)))
 
     def concept_scores(tokens):
         """tokens (B, L, 768) → 每位置概念得分 (B, L, K), L2 归一后点积。"""

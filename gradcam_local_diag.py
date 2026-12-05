@@ -57,17 +57,20 @@ def main():
     K = E.size(0)
 
     def tokens_all(x, k):
-        """截断到第 k 层 (0基, 含) 的完整 token 序列 (B, L+1, C), 不过 ln_post/proj。"""
+        """截断到第 k 层 (0基, 含) 的完整 token 序列 (B, L+1, C), 不过 ln_post/proj。
+        P0 (外审 bbcb660): 补 ln_pre 与 NLD↔LND permute (此前整个 Transformer 跑的是跨 batch 注意力)。"""
         h = visual.conv1(x)
         h = h.reshape(h.shape[0], h.shape[1], -1).permute(0, 2, 1)
         cls_tok = visual.class_embedding.to(h.dtype) + torch.zeros(
             h.shape[0], 1, h.shape[2], dtype=h.dtype, device=h.device)
         h = torch.cat([cls_tok, h], dim=1) + visual.positional_embedding.to(h.dtype)
+        h = visual.ln_pre(h)
+        h = h.permute(1, 0, 2)                               # NLD → LND
         for bi, blk in enumerate(visual.transformer.resblocks):
             if bi > k:
                 break
             h = blk(h)
-        return h
+        return h.permute(1, 0, 2)                            # LND → NLD
 
     n_total = len(ds.annos)
     g = torch.Generator().manual_seed(0)
@@ -120,7 +123,7 @@ def main():
         cs = pat_768 @ E.T                            # (B, 256, K) 每位置概念得分 (联合空间)
         cam_maps = torch.zeros(x.size(0), grid * grid, device=device)
         for j in range(x.size(0)):
-            cls_resp = (pat_768[j] @ E.T).mean(0)                  # P0 (外审 a7a5444 3.3): top-k 来自 CLS 全局响应 (768 维联合空间)
+            cls_resp = cls_n[j].float() @ E.T                      # P0 (外审 bbcb660 3.3): 真正的 CLS 概念响应 (v1 写的是 patch 均值, 名实不符)
             top = cls_resp.topk(a.topk).indices
             target = cs[j][:, top].mean()                          # 概念平均 patch 响应 (联合空间)
             grad_full = torch.autograd.grad(target, h_last, retain_graph=True)[0][j][1:]  # (256, 1024) 末层 patch 梯度 (本图)
