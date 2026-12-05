@@ -48,6 +48,13 @@ def build_runs(datasets, seeds, lambda_aug_ce):
                     "--ch4_mode", "full_align", "--adapter", "q_protected"]),
             ("I4", [sys.executable, "main_spda.py", *common, "--CBM_type", "clip_cbm_subspace",
                     "--ch4_mode", "full_align", "--adapter", "dual_protected"]),
+            # §2o 第二阶段 (Adapter×P4 2×2): I5/I6 开 P4 (cal16, 第四章定稿口径 λ_cal=0.01)
+            ("I5", [sys.executable, "main_spda.py", *common, "--CBM_type", "clip_cbm_subspace",
+                    "--ch4_mode", "full_align", "--adapter", "none",
+                    "--cal_rank", "16", "--lambda_cal", "0.01"]),
+            ("I6", [sys.executable, "main_spda.py", *common, "--CBM_type", "clip_cbm_subspace",
+                    "--ch4_mode", "full_align", "--adapter", "free",
+                    "--cal_rank", "16", "--lambda_cal", "0.01"]),
         ]
         for tag, cmd in spec:
             for seed in seeds:
@@ -61,9 +68,13 @@ def main():
     ap.add_argument("--datasets", default="CUB,PACS")
     ap.add_argument("--seeds", default="1,2,3")
     ap.add_argument("--lambda_aug_ce", type=float, default=0.5)
+    ap.add_argument("--arms", default="I0,I1,I2,I3,I4",
+                    help="逗号分隔; 第二阶段用 --arms I5,I6 (P4 cal16)")
     args = ap.parse_args()
     runs = build_runs(args.datasets.split(","), [int(s) for s in args.seeds.split(",")],
                       args.lambda_aug_ce)
+    selected = {a.strip() for a in args.arms.split(",")}
+    runs = [r for r in runs if r[0].split("_")[1] in selected]
     t0 = time.time()
     n_ok = n_skip = n_fail = 0
     for name, cmd in runs:
