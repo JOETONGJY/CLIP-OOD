@@ -59,7 +59,10 @@ def wire_model(meta, ds_assets, device):
         m.p4_grad_mode = "shared"
         m.eta_ddo_inv = 1.0
         m.ddo_proj_suppressed = False
-        m.cal_rank = 0
+        m.cal_rank = int(rc.get("cal_rank", 0))              # I5/I6: P4 校准 (cal_U/cal_V 来自 sd)
+        if m.cal_rank > 0 and "cal_U" in sd:
+            m.register_buffer("cal_U", sd["cal_U"].clone())
+            m.register_buffer("cal_V", sd["cal_V"].clone())
         m.gate_type = "scalar"
         m.fixed_gamma = torch.tensor(0.0)
         m.classifier = nn.Sequential(nn.Flatten(), nn.LayerNorm(K), nn.Linear(K, n_cls))

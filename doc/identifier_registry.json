@@ -194,8 +194,8 @@
   },
   {
    "id": "C4-EXP-07",
-   "results_section": "§2o",
-   "title": "SRDA+ 正式集成验证预注册 (I0-I6 两阶段矩阵)",
+   "results_section": "§2o/§2p",
+   "title": "SRDA+ 正式集成验证 (I0-I6 两阶段矩阵, 42 run)",
    "aliases": [
     "I0",
     "I1",
@@ -209,7 +209,7 @@
    ],
    "chapter": "C4",
    "domain": "EXP",
-   "status": "预注册: 第一阶段 Adapter 独立贡献 30 run + 第二阶段 Adapter×P4 2×2 12 run; 冒烟门前置"
+   "status": "判据1 两数据集大幅通过 (Adapter 对 SRDA +5.0~5.9, 各 3/3 seeds); 判据3 部分过 (Adapter×P4 冗余, 交互强负); R_joint 锁定 Free; 结构选择待外审 (I2/I3/I6)"
   },
   {
    "id": "C4-MECH-01",
@@ -315,7 +315,7 @@
    ],
    "chapter": "C4",
    "domain": "ALG",
-   "status": "正式集成已实现 (§2o): model/adapter.py 统一模块 + clip_cbm_srda_plus + 七项验收全过; 待冒烟门 + I 矩阵 (§2o)"
+   "status": "正式集成验证通过 (§2p): 独立收益两数据集 3/3 seeds 大额正 (+5.0~5.9), 修复 PACS 短板; 与 P4 冗余; 主方法结构 (I2/I3/I6) 待外审裁决"
   },
   {
    "id": "C3-EXP-01",
@@ -922,7 +922,7 @@
   "srdaP_screen": "C4-EXP-06",
   "srdaP*": "C4-EXP-06",
   "fairinit": "C4-EXP-06",
-  "§2o": "C4-EXP-07",
+  "§2o/§2p": "C4-EXP-07",
   "I0": "C4-EXP-07",
   "I1": "C4-EXP-07",
   "I2": "C4-EXP-07",
