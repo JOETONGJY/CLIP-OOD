@@ -1,20 +1,23 @@
-"""SRDA+ 七臂筛选 (§2m, 外审 0d8b572 批准): CUB/PACS/AWA2 × 7 臂 × 1 seed。
+"""SRDA+ 七臂筛选 (§2m 预注册, 外审 0d8b572 批准): CUB/PACS/AWA2 × 7 臂 × 1 seed。
 
-自包含训练脚本 (不依赖 main.py —— 避免 800 行 TrainingSession 的集成复杂度),
-直接加载缓存特征实现完整训练循环:
-  - 冻结 CLIP 概念瓶颈 (LayerNorm+Linear 头)
-  - SRDA 域抑制 (γ 可学习; B_text = 类平均域方向 SVD)
-  - 受保护低秩适配器 (r=32, W_up 零初始化; free/Q/dual 三变体)
-  - DDO 正交损失 (‖W_cls·domain_proj‖_F)
-  - 跨视图概念一致性 (配对视图缓存, clean vs aug)
-  - 总损失 = CE + α·DDO + λ_v·L_view + λ_r·‖f_θ‖²
+缓存特征自包含训练 (不依赖 main.py 的 TrainingSession):
+  - 冻结 CLIP 概念字典 (conceptNet 文本编码, cal_rank=0) + LayerNorm+Linear 头
+  - 真实语言域方向: data.get_dataset_classes 文本侧 domain_diffs (与 clip_cbm 同源)
+  - DDO 正交: reg = ‖W_cls · (domain_diffs @ Eᵀ)ᵀ‖_F —— 与 cbm_models 同构
+  - SRDA 域抑制: z_inv = z − γ·B_t·B_tᵀ·z (γ=σ 可学习; B_t = 类平均域方向 SVD, τ=0.8)
+  - 受保护低秩适配器 r=32 (W_up 零初始化 ⇒ 初始=SRDA): Free / Q-Protected / Dual-Protected
+    (Q = SPDA 类原型 SVD, τ_c=0.9; Dual 投影基施密特正交 Q⊥B_s, 隔离梯度)
+  - 配对视图: cache/{ds}_train_aug.pt 的 clean + 7 光度视图 (全训练集, 标签已逐位核对)
+  - 损失 (§2m): L = CE + β·CE_aug + α·DDO + λ_v·L_view + λ_r·‖f_θ(z_inv)‖²
+    臂结构解释 (待外审确认): B–G 共享配对增强 CE (§2m "B–G 同源域增强配对");
+    D–G 在 C (SRDA+Aug) 基座上叠加 Adapter; G = F + L_view。
+  - 严格 DG: 主指标 = 最终轮 (final_epoch) 目标域 Acc; best 仅作参考记录。
 
-用法: python run_srda_plus.py --dataset CUB --n_epochs 100 [--arms A,B,C,D,E,F,G]
-产物: logs/results/CUB_srdaP_{臂}_seed1.json
+用法: python run_srda_plus.py --dataset CUB --arms A,B,C,D,E,F,G [--epochs 100 --seed 1]
+产物: logs/results/{ds}_srdaP_screen{tag}_seed{n}.json
 """
 import argparse
 import json
-import math
 import os
 import sys
 import time
@@ -24,210 +27,331 @@ for _s in (sys.stdout, sys.stderr):
     if hasattr(_s, "reconfigure"):
         _s.reconfigure(encoding="utf-8", errors="replace")
 
-import numpy as np  # noqa: E402
 import torch  # noqa: E402
 import torch.nn as nn  # noqa: E402
 import torch.nn.functional as F  # noqa: E402
 
+TAU = 0.8        # B_text 能量截断 (与 B6/模型模块一致)
+TAU_C = 0.9      # Q 类原型能量截断 (SPDA)
+RANK = 32        # 适配器秩 (§2m 首选)
+
+# §2m 筛选矩阵: A DDO / B DDO+Aug / C SRDA+Aug(无Adapter) / D Free / E Q-Prot /
+#               F Dual / G Dual+View。B–G 共享增强 CE; G 在 F 上加 L_view。
+ARMS = {
+    "A": dict(suppress=False, adapter="",       aug=False, view=False),
+    "B": dict(suppress=False, adapter="",       aug=True,  view=False),
+    "C": dict(suppress=True,  adapter="",       aug=True,  view=False),
+    "D": dict(suppress=True,  adapter="free",   aug=True,  view=False),
+    "E": dict(suppress=True,  adapter="q_prot", aug=True,  view=False),
+    "F": dict(suppress=True,  adapter="dual",   aug=True,  view=False),
+    "G": dict(suppress=True,  adapter="dual",   aug=True,  view=True),
+}
+
 
 def orth_cols(M):
+    """列正交基 (SVD, 相对奇异值阈值, 与 B6 诊断同式)。"""
     U, S, _ = torch.linalg.svd(M, full_matrices=False)
     tol = float(S.max()) * 1e-6 if S.numel() else 0.0
     return U[:, S > tol]
 
 
-class SRDANet(nn.Module):
-    """SRDA+ 筛选网络 (缓存特征版): SRDA 抑制 + 受保护适配器 + 概念头。"""
+def norm_rows(x):
+    x = x.float()
+    return x / x.norm(dim=-1, keepdim=True).clamp_min(1e-6)
 
-    def __init__(self, E, domain_proj, b_text, residual="free", rank=32, seed=0):
+
+class SRDANet(nn.Module):
+    """SRDA+ 筛选网络: [SRDA 抑制] + [受保护适配器] + 冻结概念瓶颈头 + DDO。"""
+
+    def __init__(self, E, dcp_flat, B_text, n_cls, use_suppress, adapter_kind,
+                 rank=RANK, seed=0):
         super().__init__()
-        self.residual = residual
-        g = torch.Generator().manual_seed(seed)
-        self.adapter_down = nn.Linear(E.size(1), rank, bias=False)
-        self.adapter_up = nn.Linear(rank, E.size(1), bias=False)
-        with torch.no_grad():
-            nn.init.normal_(self.adapter_down.weight, std=0.01, generator=g)
-            self.adapter_up.weight.zero_()
-        self.adapter_act = nn.GELU()
-        # 概念头
-        self.cls_head = nn.Sequential(nn.LayerNorm(E.size(0)), nn.Linear(E.size(0), 200))
-        # 域投影 (DDO)
-        self.register_buffer("domain_proj", domain_proj)
-        self.register_buffer("E", E)
-        self.register_buffer("b_text", b_text)
-        self.gamma_logit = nn.Parameter(torch.zeros(1))
-        # 受保护投影 (dual/q 需要外部注入)
-        self._res_proj = None
-        self.residual_variant = residual
+        K, D = E.shape
+        self.use_suppress = use_suppress
+        self.adapter_kind = adapter_kind
+        self.register_buffer("E", E)                      # (K, 768) 行归一化
+        self.register_buffer("dcp_flat", dcp_flat)        # (N*C, K) DDO 域概念投影
+        if use_suppress:
+            self.register_buffer("b_text", B_text)        # (768, m)
+            self.gamma_logit = nn.Parameter(torch.zeros(1))
+        if adapter_kind:
+            g = torch.Generator().manual_seed(seed)
+            self.adapter_down = nn.Linear(D, rank, bias=False)
+            self.adapter_up = nn.Linear(rank, D, bias=False)
+            with torch.no_grad():
+                nn.init.normal_(self.adapter_down.weight, std=0.01, generator=g)
+                self.adapter_up.weight.zero_()
+            self.adapter_act = nn.GELU()
+            self.register_buffer("_res_proj", None)       # q/dual 由 set_protected_bases 注入
+        self.cls_head = nn.Sequential(nn.LayerNorm(K), nn.Linear(K, n_cls))
+
+    @torch.no_grad()
+    def set_protected_bases(self, Q, B_text):
+        """q_prot/dual: 注入 Q (768,k) 并构造残差投影 (投影基隔离梯度):
+        q_prot  P = I − QQᵀ
+        dual    P = I − QQᵀ − B_s·B_sᵀ  (B_s = B_t 施密特剔除 Q 分量后的正交基, Q⊥B_s)"""
+        Q_ = orth_cols(Q.detach().double())
+        if self.adapter_kind == "q_prot":
+            P = torch.eye(B_text.size(0), dtype=Q_.dtype, device=Q_.device) - Q_ @ Q_.T
+        else:
+            B_ = B_text.detach().double()
+            B_f = B_ - Q_ @ (Q_.T @ B_)
+            B_s = orth_cols(B_f)
+            P = (torch.eye(B_.size(0), dtype=Q_.dtype, device=Q_.device)
+                 - Q_ @ Q_.T - B_s @ B_s.T)
+            self.register_buffer("b_safe", B_s.float())
+            self.b_safe_dims = int(B_s.size(1))
+        self._res_proj = P.float()
+        self.q_dims = int(Q_.size(1))
 
     def suppress(self, z):
+        if not self.use_suppress:
+            return z
         return z - torch.sigmoid(self.gamma_logit) * (z @ self.b_text) @ self.b_text.T
 
-    def adapter(self, z):
-        return self.adapter_up(self.adapter_act(self.adapter_down(z)))
-
-    def apply_residual(self, z_inv):
-        f = self.adapter(z_inv)
-        if self.residual_variant == "free":
-            return z_inv + f
-        P = self._res_proj
-        return z_inv + f @ P.T
+    def residual(self, z_inv):
+        """返回 (z̃, f)。free: z̃=z_inv+f; q/dual: z̃=z_inv+f@Pᵀ (f 在补空间全保留)。"""
+        if not self.adapter_kind:
+            return z_inv, None
+        f = self.adapter_up(self.adapter_act(self.adapter_down(z_inv)))
+        if self.adapter_kind == "free":
+            return z_inv + f, f
+        if self._res_proj is None:
+            raise RuntimeError(f"adapter={self.adapter_kind} 但未调用 set_protected_bases")
+        return z_inv + f @ self._res_proj.T, f
 
     def forward(self, z):
         z_inv = self.suppress(z)
-        z_tilde = self.apply_residual(z_inv)
-        concept = z_tilde @ self.E
-        logits = self.cls_head(concept)
-        ddo = (self.cls_head[1].weight @ self.domain_proj.T).norm(p="fro")
-        return concept, logits, ddo
+        z_tilde, f = self.residual(z_inv)
+        concept = z_tilde @ self.E.T
+        return self.cls_head(concept), f
 
-    def view_consistency(self, z_clean, z_aug):
-        c_c = self.apply_residual(self.suppress(z_clean)) @ self.E
-        c_a = self.apply_residual(self.suppress(z_aug)) @ self.E
-        return (c_c - c_a).pow(2).sum(-1).mean()
+    def concept_of(self, z):
+        z_tilde, _ = self.residual(self.suppress(z))
+        return z_tilde @ self.E.T
+
+    def ddo_loss(self):
+        """DDO 正交损失 —— 与 cbm_models.clip_cbm 逐行同构:
+        响应 = 分类头 LayerNorm+Linear 作用于域概念投影 (方向先过 LN0),
+        损失 = |响应|.mean() (主管线 ddo_norm='l1' 默认)。"""
+        reg = self.cls_head[1:](self.dcp_flat)
+        return torch.abs(reg).mean()
+
+    def fnorm_reg(self, z_inv, f):
+        if not self.adapter_kind:
+            return z_inv.new_zeros(())
+        return f.pow(2).sum(-1).mean()
 
 
-def load_cache(dataset):
-    d = torch.load(f"cache/{dataset}_train.pt", map_location="cpu", weights_only=False)
-    t = torch.load(f"cache/{dataset}_target_test.pt", map_location="cpu", weights_only=False)
-    feats = d["feats"].float()
-    labels = d["labels"].long()
-    t_feats = t["feats"].float()
-    t_labels = t["labels"].long()
-    return feats, labels, t_feats, t_labels
+def build_text_side(ds, device):
+    """文本侧构建: domain_diffs (真实语言域方向) + 冻结概念字典 E (与 clip_cbm 同源)。"""
+    print(f"[{ds}] 构建数据集 (文本侧 domain_diffs + 概念字典)...", flush=True)
+    argv_backup = sys.argv
+    sys.argv = [sys.argv[0], "--dataset", ds,
+                "--CLIP_type", os.path.abspath(os.path.join("clip_weights", "ViT-L-14.pt")),
+                "--epochs", "1"]
+    from args import get_args as _get_args
+    from data import get_dataset_classes
+    ds_args = _get_args()
+    ds_args.device = device
+    ds_obj = get_dataset_classes(ds_args)[0]
+    sys.argv = argv_backup
+    if getattr(ds_obj, "clip_model", None) is not None:
+        ds_obj.clip_model = None
+        torch.cuda.empty_cache()
+    diffs = ds_obj.domain_diffs.detach().float()          # (N, C, 768)
+    concept_names = list(ds_obj.concept2id.keys())
+    import clip  # noqa: E402
+    clip_model, _ = clip.load(os.path.abspath(os.path.join("clip_weights", "ViT-L-14.pt")),
+                              device=device)
+    with torch.no_grad():
+        E = clip_model.encode_text(clip.tokenize(concept_names).to(device)).float()
+    del clip_model
+    torch.cuda.empty_cache()
+    E = E / E.norm(dim=-1, keepdim=True)
+    return diffs, E
+
+
+def build_bases(diffs, E, clean, labels):
+    """B_text (τ=0.8) / DDO 域概念投影 / Q 类原型 (τ_c=0.9) —— 全部 float64 计算。"""
+    with torch.no_grad():
+        dirs = diffs.double().mean(1)
+        dirs = dirs / (dirs.norm(dim=-1, keepdim=True) + 1e-8)
+        _, S, Vh = torch.linalg.svd(dirs, full_matrices=False)
+        cum = torch.cumsum(S ** 2, 0) / (S ** 2).sum()
+        m = min(int(torch.searchsorted(cum, torch.tensor(float(TAU), device=cum.device)).item()) + 1,
+                Vh.size(0))
+        B_text = Vh[:m].T.contiguous().float()            # (768, m)
+        dcp_flat = (diffs.reshape(-1, diffs.size(-1)) @ E.T).float()   # (N*C, K)
+        f = clean.double()
+        C = int(labels.max().item()) + 1
+        P = torch.stack([f[labels == c].mean(0) for c in range(C)])
+        P = P / P.norm(dim=-1, keepdim=True)
+        P = P - P.mean(0, keepdim=True)
+        Uq, Sq, Vhq = torch.linalg.svd(P, full_matrices=False)
+        cumq = torch.cumsum(Sq ** 2, 0) / (Sq ** 2).sum()
+        k = min(int(torch.searchsorted(cumq, torch.tensor(float(TAU_C), device=cumq.device)).item()) + 1,
+                Vhq.size(0))
+        Q = Vhq[:k].T.contiguous().float()                # (768, k) 特征空间基 (类原型行空间的右奇异向量)
+    return {"B_text": B_text, "m_text": m, "dcp_flat": dcp_flat, "Q": Q, "q_dims": k}
+
+
+def load_data(ds, device):
+    """缓存特征 + 配对视图 (aug 缓存 clean+7 光度, 全训练集; 标签逐位核对)。"""
+    a = torch.load(f"cache/{ds}_train_aug.pt", map_location="cpu", weights_only=False)
+    tr = torch.load(f"cache/{ds}_train.pt", map_location="cpu", weights_only=False)
+    labels = tr["labels"].long()
+    assert torch.equal(a["labels"].long(), labels), "aug 缓存与训练缓存标签不一致 (样本顺序不同)"
+    clean = norm_rows(a["clean_feats"])
+    views = {k: norm_rows(v) for k, v in a["aug_feats"].items()}
+    t = torch.load(f"cache/{ds}_target_test.pt", map_location="cpu", weights_only=False)
+    t_feats, t_labels = norm_rows(t["feats"]), t["labels"].long()
+    return (clean.to(device), labels.to(device),
+            {k: v.to(device) for k, v in views.items()},
+            t_feats.to(device), t_labels.to(device))
+
+
+@torch.no_grad()
+def eval_ood(model, t_feats, t_labels, bs=4096):
+    model.eval()
+    correct = 0
+    for s in range(0, t_feats.size(0), bs):
+        logits, _ = model(t_feats[s:s + bs])
+        correct += int((logits.argmax(1) == t_labels[s:s + bs]).sum().item())
+    return 100.0 * correct / t_feats.size(0)
+
+
+def run_arm(name, cfg, data, bases, args, device):
+    clean, labels, views, t_feats, t_labels = data
+    torch.manual_seed(args.seed)
+    model = SRDANet(bases["E_holder"], bases["dcp_flat"], bases["B_text"],
+                    int(labels.max().item()) + 1,
+                    use_suppress=cfg["suppress"], adapter_kind=cfg["adapter"],
+                    rank=args.rank, seed=args.seed).to(device)
+    if cfg["adapter"] in ("q_prot", "dual"):
+        model.set_protected_bases(bases["Q"], bases["B_text"])
+    opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=args.wd)
+    view_names = list(views.keys())
+    n = clean.size(0)
+    best, final = 0.0, 0.0
+    t0 = time.time()
+    for ep in range(args.epochs):
+        model.train()
+        perm = torch.randperm(n, device=device)
+        tot, nb = 0.0, 0
+        for s in range(0, n, args.batch):
+            idx = perm[s:s + args.batch]
+            z, y = clean[idx], labels[idx]
+            vname = view_names[(s // args.batch) % len(view_names)]
+            zv = views[vname][idx]
+            opt.zero_grad()
+            logits, f = model(z)
+            loss = F.cross_entropy(logits, y)
+            if cfg["aug"]:
+                logits_a, _ = model(zv)
+                loss = loss + args.beta * F.cross_entropy(logits_a, y)
+            loss = loss + args.alpha * model.ddo_loss()
+            if cfg["adapter"]:
+                loss = loss + args.lambda_r * model.fnorm_reg(z, f)
+            if cfg["view"]:
+                c1, c2 = model.concept_of(z), model.concept_of(zv)
+                loss = loss + args.lambda_v * (c1 - c2).pow(2).sum(-1).mean()
+            loss.backward()
+            opt.step()
+            tot += float(loss.detach())
+            nb += 1
+        final = eval_ood(model, t_feats, t_labels)
+        best = max(best, final)
+        if (ep + 1) % 20 == 0 or ep == 0:
+            g = (float(torch.sigmoid(model.gamma_logit).detach())
+                 if cfg["suppress"] else None)
+            print(f"  [{name}] ep {ep+1}/{args.epochs} loss={tot/max(nb,1):.4f} "
+                  f"OOD(final)={final:.2f} best={best:.2f}"
+                  + (f" gamma={g:.3f}" if g is not None else ""), flush=True)
+    out = {"final_ood": round(final, 2), "best_ood": round(best, 2),
+           "train_s": round(time.time() - t0, 1),
+           "gamma_final": (round(float(torch.sigmoid(model.gamma_logit).detach()), 4)
+                           if cfg["suppress"] else None)}
+    if cfg["adapter"] in ("q_prot", "dual"):
+        out["q_dims"] = model.q_dims
+        if cfg["adapter"] == "dual":
+            out["b_safe_dims"] = model.b_safe_dims
+    return out
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dataset", default="CUB")
-    ap.add_argument("--n_epochs", type=int, default=100)
-    ap.add_argument("--batch_size", type=int, default=128)
-    ap.add_argument("--lr", type=float, default=1e-4)
-    ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--arms", default="A,B,C,D,E,F,G")
-    ap.add_argument("--out_dir", default="logs/results")
+    ap.add_argument("--epochs", type=int, default=100)
+    ap.add_argument("--batch", type=int, default=128)
+    ap.add_argument("--lr", type=float, default=1e-4)
+    ap.add_argument("--wd", type=float, default=1e-4)
+    ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--alpha", type=float, default=1.0)
+    ap.add_argument("--beta", type=float, default=0.5)
+    ap.add_argument("--lambda_v", type=float, default=0.1)
+    ap.add_argument("--lambda_r", type=float, default=0.01)
+    ap.add_argument("--rank", type=int, default=RANK)
+    ap.add_argument("--out_dir", default=os.path.join("logs", "results"))
+    ap.add_argument("--tag", default="")
     args = ap.parse_args()
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    torch.manual_seed(args.seed)
     t0 = time.time()
+    print(f"[SRDA+ screen] {args.dataset} arms={args.arms} seed={args.seed} "
+          f"epochs={args.epochs} device={device}", flush=True)
 
-    # ---- 数据 ----
-    d = torch.load(f"cache/{args.dataset}_train.pt", map_location="cpu", weights_only=False)
-    t = torch.load(f"cache/{args.dataset}_target_test.pt", map_location="cpu", weights_only=False)
-    feats = d["feats"].float()
-    labels = d["labels"].long()
-    t_feats = t["feats"].float()
-    t_labels = t["labels"].long()
-    n_train = feats.size(0)
+    diffs, E = build_text_side(args.dataset, device)
+    clean, labels, views, t_feats, t_labels = load_data(args.dataset, device)
+    bases = build_bases(diffs, E, clean, labels)
+    bases["E_holder"] = E
+    print(f"[setup] K={E.size(0)} n_train={clean.size(0)} views={list(views.keys())} "
+          f"m_text={bases['m_text']} q_dims={bases['q_dims']} "
+          f"({round(time.time()-t0,1)}s)", flush=True)
 
-    # ---- SRDA 子空间: 类平均域方向 SVD → B_text ----
-    import clip
-    clip_model, preprocess = clip.load(os.path.abspath(os.path.join("clip_weights", "ViT-L-14.pt")),
-                                       device=device)
-    clip_model.eval()
-    with torch.no_grad():
-        E = clip_model.encode_text(clip.tokenize(
-            __import__("json").load(open(f"data/{args.dataset}/{args.dataset}_conceptNet_concepts.txt",
-                                         encoding="utf-8")).keys().__iter__.__length_hint__() * [""] if False else
-            open(f"data/{args.dataset}/{args.dataset}_conceptNet_concepts.txt",
-                 encoding="utf-8").read().splitlines())
-        ).float()
-    E = E / E.norm(dim=-1, keepdim=True)
-    K = E.size(0)
-    del clip_model
+    selected = [a.strip() for a in args.arms.split(",") if a.strip()]
+    results, meta = {}, {
+        "dataset": args.dataset, "seed": args.seed, "epochs": args.epochs,
+        "batch": args.batch, "lr": args.lr, "wd": args.wd,
+        "alpha": args.alpha, "beta": args.beta,
+        "lambda_v": args.lambda_v, "lambda_r": args.lambda_r, "rank": args.rank,
+        "tau_B": TAU, "tau_c_Q": TAU_C, "K": int(E.size(0)),
+        "n_train": int(clean.size(0)), "n_target": int(t_feats.size(0)),
+        "views_cache": f"cache/{args.dataset}_train_aug.pt",
+        "views": list(views.keys()),
+        "B_text_dims": bases["m_text"], "Q_dims": bases["q_dims"],
+        "ddo": "响应=cls_head[1:](domain_diffs@Eᵀ), 损失=|响应|.mean() (主管线 ddo_norm=l1 同构)",
+        "arm_interpretation": "B–G 共享配对增强 CE (§2m 同源域增强配对); "
+                              "D–G 在 C(SRDA+Aug) 基座上叠加 Adapter; G=F+L_view (待外审确认)",
+        "loss_weights_note": "α/β/λ_v/λ_r 为本项目默认取值, 预注册未指定, 待外审确认",
+        "protocol": "严格 DG: 主判据 = final_ood (最终轮), best_ood 仅参考",
+        "prereg": "RESULTS.md §2m (2026-12-05, 外审 0d8b572 批准)",
+        "created": time.strftime("%Y-%m-%d %H:%M:%S"),
+    }
+    for name in selected:
+        if name not in ARMS:
+            raise SystemExit(f"未知臂 {name} (可选: {','.join(ARMS)})")
+        cfg = ARMS[name]
+        print(f"[arm {name}] suppress={cfg['suppress']} adapter={cfg['adapter'] or '-'} "
+              f"aug={cfg['aug']} view={cfg['view']}", flush=True)
+        results[name] = run_arm(name, cfg, (clean, labels, views, t_feats, t_labels),
+                                bases, args, device)
+        print(f"  [{name}] final={results[name]['final_ood']:.2f} "
+              f"best={results[name]['best_ood']:.2f} "
+              f"({results[name]['train_s']}s)", flush=True)
 
-    # 域方向: 简化 —— 用 train 特征的类间散布 SVD 前 m 维作为 B_text 代理
-    # (完整版用域方向描述符; 筛选版用 PCA 代理, 统一所有臂可比)
-    centered = feats - feats.mean(0)
-    _, _, Vh = torch.linalg.svd(centered, full_matrices=False)
-    cum = torch.cumsum(Vh ** 2, 0) / (Vh ** 2).sum() if False else torch.cumsum(torch.tensor([1.0]), 0)[0] if False else None
-    # 直接用 feats 的前 m 个 PC 作为域子空间代理 (λ 可学习, 筛选版简化)
-    m_dim = 32
-    B_text = Vh[:m_dim].T.contiguous()                                # (768, m_dim)
-
-    # 域描述符投影 (DDO)
-    domain_proj = torch.randn(K, 768) * 0.01                          # 筛选简化版 (完整版用域描述符)
-
-    # ---- 七臂定义 ----
-    class Arm:
-        def __init__(self, name, suppress, adapter, variant, view_consist):
-            self.name = name
-            self.suppress = suppress
-            self.adapter = adapter
-            self.variant = variant
-            self.view_consist = view_consist
-
-    ARMS = [
-        Arm("A_DDO", False, False, "", False),
-        Arm("B_DDO_Aug", False, False, "", False),
-        Arm("C_SRDA_Aug", True, False, "", False),
-        Arm("D_Free_Adapter", True, True, "free", False),
-        Arm("E_Q_Protected", True, True, "q_protected", False),
-        Arm("F_Dual_Protected", True, True, "dual_protected", False),
-        Arm("G_Dual_View", True, True, "dual_protected", True),
-    ]
-
-    if args.arms:
-        selected = set(args.arms.split(","))
-        ARMS = [a for a in ARMS if a.name in selected]
-
-    # ---- 训练 ----
-    all_results = {}
-    for arm in ARMS:
-        torch.manual_seed(args.seed)
-        model = SRDANet(E, domain_proj, B_text, residual=arm.variant,
-                        rank=32, seed=args.seed).to(device)
-        opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=0.01)
-
-        feats_d = feats.to(device)
-        labels_d = labels.to(device)
-        t_feats_d = t_feats.to(device)
-        t_labels_d = t_labels.to(device)
-
-        best_ood = 0.0
-        for epoch in range(args.n_epochs):
-            model.train()
-            perm = torch.randperm(n_train, device=device)
-            total_loss = 0.0
-            for s in range(0, n_train, args.batch_size):
-                idx = perm[s:s + args.batch_size]
-                z = feats_d[idx]
-                y = labels_d[idx]
-                opt.zero_grad()
-                concept, logits, ddo = model(z)
-                ce = F.cross_entropy(logits, y)
-                ddo_loss = 1.0 * ddo
-                loss = ce + ddo_loss
-                if arm.view_consist:
-                    # 跨视图一致性: 简化 —— 加噪扰动作为 aug 视图
-                    z_aug = z + torch.randn_like(z) * 0.1
-                    c_aug = model.suppress(z_aug) @ model.E
-                    c_clean = concept
-                    view_loss = (c_clean - c_aug).pow(2).sum(-1).mean()
-                    loss = loss + 0.1 * view_loss
-                loss.backward()
-                opt.step()
-                total_loss += float(loss)
-            # 目标域评估
-            model.eval()
-            with torch.no_grad():
-                _, logits_t, _ = model(t_feats_d)
-                ood_acc = (logits_t.argmax(1) == t_labels_d).float().mean() * 100
-            if ood_acc > best_ood:
-                best_ood = float(ood_acc)
-            if (epoch + 1) % 20 == 0:
-                print(f"  [{arm.name}] epoch {epoch+1}/{args.n_epochs} OOD={ood_acc:.2f} best={best_ood:.2f}", flush=True)
-
-        all_results[arm.name] = {"best_ood": round(best_ood, 2)}
-        print(f"  [{arm.name}] final best_ood = {best_ood:.2f}", flush=True)
-
-    out_dir = os.path.join("logs", "results")
+    out_dir = args.out_dir
     os.makedirs(out_dir, exist_ok=True)
-    out_path = os.path.join(out_dir, f"{args.dataset}_srdaP_screen_seed{args.seed}.json")
+    out_path = os.path.join(out_dir, f"{args.dataset}_srdaP_screen{args.tag}_seed{args.seed}.json")
     with open(out_path, "w", encoding="utf-8") as f:
-        json.dump(all_results, f, ensure_ascii=False, indent=1)
-    print(f"[saved] {out_path}  ({round(time.time()-t0,1)}s)")
+        json.dump({"meta": meta, "arms": results}, f, ensure_ascii=False, indent=1)
+    print(f"[saved] {out_path}  ({round(time.time()-t0,1)}s)", flush=True)
+
+    print("\n==== 汇总 (final_ood 主判据 / best 参考) ====")
+    for name in selected:
+        r = results[name]
+        print(f"  {name}: final={r['final_ood']:.2f}  best={r['best_ood']:.2f}")
     return 0
 
 

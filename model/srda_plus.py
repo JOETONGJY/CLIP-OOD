@@ -67,6 +67,7 @@ class SRDAPlusCBM(nn.Module):
         self.srda_rank = int(srda_rank)
         self.adapter_seed = int(adapter_seed)
         self.device = args.device
+        device = self.device
         self.class_names = list(class_names)
         self.concept_names = list(concept_names)
         self.tau = tau
@@ -168,11 +169,11 @@ class SRDAPlusCBM(nn.Module):
         z_inv = self.suppress(z)
         z_tilde = self.apply_residual(z_inv)
         concept_preds = z_tilde @ self.concept_embeddings.T
-        cls_preds = self.cls_head(concept_preds)
-        # DDO 正交损失: 与 clip_cbm 同构
-        W = self.classifier[1].weight                            # (n_cls, K)
-        reg_loss = (W @ self.domain_concept_projection.reshape(
-            -1, self.domain_concept_projection.size(-1)).T).norm(p="fro")
+        cls_preds = self.classifier(concept_preds)
+        # DDO 正交损失: 与 clip_cbm 同构 (方向过分类头 LN+Linear, |响应|.mean())
+        reg = self.classifier[1:](self.domain_concept_projection.reshape(
+            -1, self.domain_concept_projection.size(-1)))
+        reg_loss = torch.abs(reg).mean()
         return concept_preds, cls_preds, reg_loss
 
     def view_consistency_loss(self, z_clean, z_aug):
@@ -186,7 +187,7 @@ class SRDAPlusCBM(nn.Module):
 
 
 def self_test():
-    """CPU 快速自测: Dual 保护的数学性质 (P 幂等/对称 + 残差分量)。"""
+    """CPU 自测: Dual 保护投影数学性质 (float64, 与模型构造同精度) + 真实 CLIP 前向冒烟。"""
     ok = True
     torch.manual_seed(0)
 
@@ -196,25 +197,26 @@ def self_test():
         print(("  OK  " if cond else "  BAD  ") + name + (f"  [{detail}]" if detail else ""))
 
     D, k_q, k_b = 64, 6, 14
-    # Q 和 B_t 分别从随机矩阵正交化 —— 但 B_t 先施密特剔除 Q 分量, 保证 Q⊥B_s
+    # 投影基构造路径用 float64 (模型 orth_cols/set_protected_bases 同精度);
+    # float32 数值误差 ~1e-7, 配 1e-10 判据必然误报 FAIL (v1 教训)。
     torch.manual_seed(0)
-    Q = torch.linalg.qr(torch.randn(D, k_q), mode='reduced')[0]     # (D, k_q)
-    B_raw = torch.randn(D, k_b)
+    Q = torch.linalg.qr(torch.randn(D, k_q, dtype=torch.float64), mode='reduced')[0]   # (D, k_q)
+    B_raw = torch.randn(D, k_b, dtype=torch.float64)
     B_s = torch.linalg.qr(B_raw - Q @ (Q.T @ B_raw), mode='reduced')[0]  # ⊥ Q 的正交基
 
     # P = I − QQᵀ − B_s·B_sᵀ
-    P = torch.eye(D) - Q @ Q.T - B_s @ B_s.T
+    P = torch.eye(D, dtype=torch.float64) - Q @ Q.T - B_s @ B_s.T
     check("P 幂等 (P@P=P)", float((P @ P - P).abs().max()) < 1e-10)
     check("P 对称 (P=Pᵀ)", float((P - P.T).abs().max()) < 1e-10)
     check("Qᵀ·P = 0 (P 消除 Q 分量)", float((Q.T @ P).abs().max()) < 1e-10)
     check("B_sᵀ·P = 0 (P 消除 B_s 分量)", float((B_s.T @ P).abs().max()) < 1e-10)
 
     # 残差验证: f @ P 的 Q/B_s 分量为零
-    f = torch.randn(D)
+    f = torch.randn(D, dtype=torch.float64)
     res = f @ P
     check("残差 Q 分量 = 0", float((Q.T @ res).abs().max()) < 1e-10)
     check("残差 B_s 分量 = 0", float((B_s.T @ res).abs().max()) < 1e-10)
-    check("残差在补空间 = f 在补空间", float((res - f @ P.T @ P.T).abs().max()) < 1e-10)
+    check("残差 = f@Pᵀ@Pᵀ (幂等一致性)", float((res - f @ P.T @ P.T).abs().max()) < 1e-10)
 
     # 4×4 池化验证
     tok = torch.randn(2, 256, 8)
@@ -229,6 +231,38 @@ def self_test():
     kappa = 1 - H                                               # (32,) 逐概念 κ
     check("κ 在 [0,1] 内", float(kappa.min()) >= 0 and float(kappa.max()) <= 1)
     print(f"  [κ 分布: min={float(kappa.min()):.3f} median={float(kappa.median()):.3f} max={float(kappa.max()):.3f}]")
+
+    # 真实 CLIP 前向冒烟: 覆盖 forward (concept/logits/reg 形状) + dual 受保护路径
+    # (v1 的 forward 引用不存在的 cls_head, 数学性质测试抓不住 —— 此测试专防这类断线)
+    ckpt = os.path.join("clip_weights", "ViT-L-14.pt")
+    if os.path.exists(ckpt):
+        try:
+            from types import SimpleNamespace
+            args = SimpleNamespace(device="cpu", CLIP_type=os.path.abspath(ckpt))
+            model = SRDAPlusCBM(args, class_names=["dog", "cat"],
+                                concept_names=["has fur", "has wheels", "is red"],
+                                domain_diffs=torch.randn(8, 2, 768),
+                                tau=0.8, srda_residual="dual_protected", srda_rank=8)
+            Q768 = torch.linalg.qr(torch.randn(768, 5, dtype=torch.float64),
+                                   mode='reduced')[0].float()
+            model.set_protected_bases(Q768)
+            model.eval()
+            with torch.no_grad():
+                concept, cls_preds, reg = model(torch.randn(2, 3, 224, 224))
+            check("forward: concept 形状 (B,K)", tuple(concept.shape) == (2, 3),
+                  str(tuple(concept.shape)))
+            check("forward: cls 形状 (B,n_cls)", tuple(cls_preds.shape) == (2, 2),
+                  str(tuple(cls_preds.shape)))
+            check("forward: reg 标量且有限", reg.dim() == 0 and float(reg.abs()) < 1e6,
+                  f"reg={float(reg):.4f}")
+            with torch.no_grad():
+                lv = model.view_consistency_loss(torch.randn(2, 768), torch.randn(2, 768))
+            check("view_consistency 标量", lv.dim() == 0, f"lv={float(lv):.4f}")
+            check("dual 投影基已注册", hasattr(model, "_res_proj"))
+        except Exception as e:                                 # noqa: BLE001
+            check("真实前向冒烟", False, repr(e))
+    else:
+        print("  SKIP 真实前向冒烟 (未找到 clip_weights/ViT-L-14.pt)")
 
     print("SELFTEST:", "PASS" if ok else "FAIL")
     return 0 if ok else 1

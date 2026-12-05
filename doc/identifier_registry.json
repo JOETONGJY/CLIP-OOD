@@ -283,7 +283,7 @@
    ],
    "chapter": "C4",
    "domain": "ALG",
-   "status": "已立项待实现: 受保护低秩残差 + 跨视图一致性, 7 臂筛选矩阵 §2m 预注册"
+   "status": "模块+七臂筛选 runner 已实现 (自测/冒烟过, DDO l1 同构修复); CUB/PACS/AWA2 筛选启动"
   },
   {
    "id": "C3-EXP-01",
