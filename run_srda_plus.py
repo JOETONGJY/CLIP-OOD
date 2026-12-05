@@ -18,6 +18,7 @@
 """
 import argparse
 import json
+import math
 import os
 import sys
 import time
@@ -64,7 +65,7 @@ class SRDANet(nn.Module):
     """SRDA+ 筛选网络: [SRDA 抑制] + [受保护适配器] + 冻结概念瓶颈头 + DDO。"""
 
     def __init__(self, E, dcp_flat, B_text, n_cls, use_suppress, adapter_kind,
-                 rank=RANK, seed=0):
+                 rank=RANK, seed=0, fair_init=False):
         super().__init__()
         K, D = E.shape
         self.use_suppress = use_suppress
@@ -84,6 +85,14 @@ class SRDANet(nn.Module):
             self.adapter_act = nn.GELU()
             self.register_buffer("_res_proj", None)       # q/dual 由 set_protected_bases 注入
         self.cls_head = nn.Sequential(nn.LayerNorm(K), nn.Linear(K, n_cls))
+        if fair_init:
+            # 外审 d1a67d7 P0: 分类头初始化与 Adapter 的随机数消耗解耦 —— 独立 generator,
+            # U(−1/√K, 1/√K) 与 nn.Linear 默认 (kaiming_uniform a=√5) 同分布, 各臂逐位一致
+            g_head = torch.Generator().manual_seed(seed)
+            bound = 1.0 / math.sqrt(K)
+            with torch.no_grad():
+                self.cls_head[1].weight.uniform_(-bound, bound, generator=g_head)
+                self.cls_head[1].bias.uniform_(-bound, bound, generator=g_head)
 
     @torch.no_grad()
     def set_protected_bases(self, Q, B_text):
@@ -227,7 +236,8 @@ def run_arm(name, cfg, data, bases, args, device):
     model = SRDANet(bases["E_holder"], bases["dcp_flat"], bases["B_text"],
                     int(labels.max().item()) + 1,
                     use_suppress=cfg["suppress"], adapter_kind=cfg["adapter"],
-                    rank=args.rank, seed=args.seed).to(device)
+                    rank=args.rank, seed=args.seed,
+                    fair_init=getattr(args, "fair_init", False)).to(device)
     if cfg["adapter"] in ("q_prot", "dual"):
         model.set_protected_bases(bases["Q"], bases["B_text"])
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=args.wd)
@@ -237,7 +247,11 @@ def run_arm(name, cfg, data, bases, args, device):
     t0 = time.time()
     for ep in range(args.epochs):
         model.train()
-        perm = torch.randperm(n, device=device)
+        if getattr(args, "fair_init", False):
+            g_perm = torch.Generator().manual_seed(args.seed * 100000 + ep)   # 独立排列 RNG (外审 P0)
+            perm = torch.randperm(n, generator=g_perm).to(device)
+        else:
+            perm = torch.randperm(n, device=device)
         tot, nb = 0.0, 0
         for s in range(0, n, args.batch):
             idx = perm[s:s + args.batch]
@@ -303,6 +317,8 @@ def main():
     ap.add_argument("--tag", default="")
     ap.add_argument("--save_ckpt", action="store_true", default=False,
                     help="Adapter 臂训练后保存 checkpoint (logs/ckpt/, 供判据2概念漂移分析)")
+    ap.add_argument("--fair_init", action="store_true", default=False,
+                    help="公平初始化 (外审 d1a67d7 P0): 分类头/数据排列独立 generator, 各臂初始分类头逐位一致")
     args = ap.parse_args()
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -337,6 +353,7 @@ def main():
                               "D–G 在 C(SRDA+Aug) 基座上叠加 Adapter; G=F+L_view (待外审确认)",
         "loss_weights_note": "α/β/λ_v/λ_r 为本项目默认取值, 预注册未指定, 待外审确认",
         "protocol": "严格 DG: 主判据 = final_ood (最终轮), best_ood 仅参考",
+        "fair_init": bool(getattr(args, "fair_init", False)),
         "prereg": "RESULTS.md §2m (2026-12-05, 外审 0d8b572 批准)",
         "created": time.strftime("%Y-%m-%d %H:%M:%S"),
     }

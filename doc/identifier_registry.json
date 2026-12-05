@@ -252,14 +252,14 @@
   {
    "id": "C4-LOC-01",
    "results_section": "§2l 补充",
-   "title": "局部空间证据诊断 (P0 修复前向, RECHECK 中)",
+   "title": "局部空间证据诊断 (P0 修复前向)",
    "aliases": [
     "C4-LOC",
     "L1"
    ],
    "chapter": "C4",
    "domain": "LOC",
-   "status": "前向 P0 修复后 L23 α1.0 fg 0.4399 微超基线 (+0.0074, 信号较弱); 中浅层/GradCAM/相似度均偏背景; RECHECK 中, L2-L4 暂不立项"
+   "status": "研发资源止损归档 (外审 d1a67d7 统一口径, 不宣称普遍无空间定位能力); L23 α1.0 弱信号 (+0.0074) 留档未探索; region_pool 勘误已修, 不再投入"
   },
   {
    "id": "C4-ALG-01",
@@ -295,7 +295,7 @@
    ],
    "chapter": "C4",
    "domain": "ALG",
-   "status": "筛选完成 (§2n): CUB/PACS 大额正收益, AWA2 止损; 判据2 概念漂移未过; 待 3 seeds 验证与真实管线集成"
+   "status": "筛选完成 (§2n, 探索性): CUB +7.58/PACS +23.15, AWA2 止损; 判据2 概念漂移未过; 架构=固定 B_t 抑制+Adapter 初筛, 正式版须继承完整 SRDA (main_spda) + 公平初始化复验"
   },
   {
    "id": "C3-EXP-01",

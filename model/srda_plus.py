@@ -6,8 +6,11 @@
      残差三变体 (--srda_residual):
        free            z̃ = z_inv + f_θ(z_inv)
        q_protected     z̃ = z_inv + (I−QQᵀ)·f_θ(z_inv)             (不破坏类别保护子空间)
-       dual_protected  z̃ = z_inv + (I−QQᵀ−B_t·B_tᵀ)·f_θ(z_inv)    (也不经残差重新引入已抑制域分量)
-     性质 (Dual, 归一化前): Qᵀz̃ = Qᵀz_inv 且 B_tᵀz̃ = (1−γ)·B_tᵀz_inv
+       dual_protected  z̃ = z_inv + (I−QQᵀ−B_s·B_sᵀ)·f_θ(z_inv)    (也不经残差重新引入已抑制域分量)
+     性质 (外审 d1a67d7 修正): 残差保护 ⇒ Qᵀ(z̃−z_inv)=0 且 B_sᵀ(z̃−z_inv)=0;
+     当抑制与保护共用同一安全域基时 B_sᵀz̃ = B_sᵀz_inv = (1−γ)B_sᵀz 成立。
+     已知边界: 本模块抑制基为冻结 B_t ≠ B_s, 前置抑制不保证 Qᵀz̃=Qᵀz (可能改类分量);
+     完整语义保护链须抑制基=B_safe —— 正式版继承完整 SRDA (B_adapt 可学习校准) 后自然成立。
   3. 跨视图概念一致性 (§2m): L_view = ‖c(z̃) − c(z̃_aug)‖² (概念响应空间, 冻结字典)。
 
 筛选期排除 (外审 §四): P4 (cal_rank=0)、第三章 Hybrid-ISDA、描述符加权。
@@ -117,31 +120,43 @@ class SRDAPlusCBM(nn.Module):
         self.gamma_logit = nn.Parameter(torch.tensor(float(gamma_init), device=device))
 
         # ---- 受保护低秩适配器 (可训练; W_up 零初始化 ⇒ 初始=原始 SRDA) ----
+        # 初始化在 CPU 完成 (torch.Generator 默认 CPU 设备, 与 CUDA 张量混用会报错), 再搬移
+        # (外审 d1a67d7: v1 直接 device=device 建层 + CPU generator, CUDA 路径存在设备不匹配)
         g_init = torch.Generator().manual_seed(self.adapter_seed)
-        self.adapter_down = nn.Linear(768, srda_rank, bias=False, device=device)
-        self.adapter_up = nn.Linear(srda_rank, 768, bias=False, device=device)
+        self.adapter_down = nn.Linear(768, srda_rank, bias=False)
+        self.adapter_up = nn.Linear(srda_rank, 768, bias=False)
         with torch.no_grad():
             nn.init.normal_(self.adapter_down.weight, std=0.01, generator=g_init)
             self.adapter_up.weight.zero_()
+        self.adapter_down.to(device)
+        self.adapter_up.to(device)
         self.adapter_act = nn.GELU()
 
     @torch.no_grad()
     def set_protected_bases(self, Q):
-        """Dual/Q-Protected 模式: 注入类别保护子空间 Q (768, k) 并构造联合投影
-        P = I − QQᵀ − B_t·B_tᵀ (施密特: B_t 先剔 Q 分量再正交化, 保证 Q⊥B_s)。
+        """注入类别保护子空间 Q (768, k) 并构造残差投影 (投影基隔离梯度)。
+        q_protected:  P = I − QQᵀ                              (只保类别原型)
+        dual_protected: P = I − QQᵀ − B_s·B_sᵀ                 (B_s = B_t 施密特剔 Q 后的安全域基, Q⊥B_s)
+        (外审 d1a67d7: v1 对两种模式都构造联合投影, Q-Protected 名实不符 —— 已分支修复。)
         Q 来源: SPDA spda_setup 同构造 (源域类原型 SVD, τ_c=0.9)。
         """
         Q_ = orth_cols(Q.detach().double())
-        B_ = self.b_text.double()
-        B_f = B_ - Q_ @ (Q_.T @ B_)
-        B_s = orth_cols(B_f)
-        P = (torch.eye(B_.size(0), dtype=Q_.dtype, device=Q_.device)
-             - Q_ @ Q_.T - B_s @ B_s.T)
-        self.register_buffer("_q_basis", Q_.float())
-        self.register_buffer("_bsafe_basis", B_s.float())
+        D = self.b_text.size(0)
+        if self.srda_residual == "q_protected":
+            P = torch.eye(D, dtype=Q_.dtype, device=Q_.device) - Q_ @ Q_.T
+            self.dual_dims = {"q": int(Q_.size(1)), "b_safe": 0}
+            print(f"[SRDA+ q] Q {Q_.size(1)} 维 投影已注册 (梯度隔离)")
+        else:
+            B_ = self.b_text.double()
+            B_f = B_ - Q_ @ (Q_.T @ B_)
+            B_s = orth_cols(B_f)
+            P = (torch.eye(D, dtype=Q_.dtype, device=Q_.device)
+                 - Q_ @ Q_.T - B_s @ B_s.T)
+            self.register_buffer("_q_basis", Q_.float())
+            self.register_buffer("_bsafe_basis", B_s.float())
+            self.dual_dims = {"q": int(Q_.size(1)), "b_safe": int(B_s.size(1))}
+            print(f"[SRDA+ dual] Q {Q_.size(1)} 维 + B_safe {B_s.size(1)} 维 联合投影已注册 (梯度隔离)")
         self.register_buffer("_res_proj", P.float())
-        self.dual_dims = {"q": int(Q_.size(1)), "b_safe": int(B_s.size(1))}
-        print(f"[SRDA+ dual] Q {Q_.size(1)} 维 + B_safe {B_s.size(1)} 维 联合投影已注册 (梯度隔离)")
 
     def needs_protected_bases(self):
         return self.srda_residual in ("q_protected", "dual_protected")
@@ -259,6 +274,18 @@ def self_test():
                 lv = model.view_consistency_loss(torch.randn(2, 768), torch.randn(2, 768))
             check("view_consistency 标量", lv.dim() == 0, f"lv={float(lv):.4f}")
             check("dual 投影基已注册", hasattr(model, "_res_proj"))
+            Qq = model._q_basis
+            res_d = torch.randn(4, 768) @ model._res_proj
+            check("dual 残差 Q 分量 = 0 (模型类, fp32)", float((Qq.T @ res_d.T).abs().max()) < 1e-5)
+            model_q = SRDAPlusCBM(args, class_names=["dog", "cat"],
+                                  concept_names=["has fur", "has wheels", "is red"],
+                                  domain_diffs=torch.randn(8, 2, 768),
+                                  tau=0.8, srda_residual="q_protected", srda_rank=8)
+            model_q.set_protected_bases(Q768)
+            with torch.no_grad():
+                _, cls_q, _ = model_q(torch.randn(2, 3, 224, 224))
+            check("q_protected: b_safe=0 且 forward 可用 (外审 d1a67d7 修复)",
+                  model_q.dual_dims["b_safe"] == 0 and tuple(cls_q.shape) == (2, 2))
         except Exception as e:                                 # noqa: BLE001
             check("真实前向冒烟", False, repr(e))
     else:

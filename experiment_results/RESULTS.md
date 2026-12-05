@@ -622,6 +622,11 @@ A DDO / B DDO+Aug / C SRDA+Aug（无 Adapter）/ D Free Adapter / E Q-Protected 
 4. DDO 同构修复：响应 = 分类头 LayerNorm+Linear 作用于域概念投影、损失 = |响应|.mean()（主管线 ddo_norm='l1' 默认）；初版裸 Frobenius 范数量级 ~130 压过 CE ~5.3 导致不学习，冒烟暴露后已修。严格 DG：主判据 = final_ood（最终轮），best 仅参考。
 自测：`python model/srda_plus.py` 全过（float64 投影数学性质 + 真实 CLIP 前向冒烟）。另：本节曾因编辑事故在文件尾部重复一份（含残留 §3g 标题行），2026-12-05 已删除，以本节为唯一权威版本。
 
+**外审 d1a67d7 裁决与数学/架构更正（2026-12-05；判据不变）**：
+1. **公式更正（属实）**：上文"性质（Dual）"中 `B_safeᵀz̃ = (1−γ)B_safeᵀz_inv` 写法有误——只有当抑制与残差保护**共用同一安全域基**时才有 `B_safeᵀz̃ = B_safeᵀz_inv = (1−γ)B_safeᵀz`。正确陈述：残差保护 ⇒ `Qᵀ(z̃−z_inv)=0` 且 `B_sᵀ(z̃−z_inv)=0`（无条件成立）；本筛选抑制基为固定 B_t ≠ B_s，故前置抑制不保证 `Qᵀz̃=Qᵀz`（外审合成测试：抑制致 Q 分量变化范数 0.343）——完整语义保护链须抑制基=B_safe，在正式版继承完整 SRDA 后自然成立。`model/srda_plus.py` 文档已同步更正。
+2. **架构定位（外审裁定）**：本筛选 = **"固定语言域抑制（B_t）+ Adapter"初筛**，非完整 SRDA（B_adapt 可学习校准 + 抑制前 Q 保护过滤 + 双头）的升级验证；筛选正向后须将 Adapter 真正接入 main_spda.py 与原始 SRDA / SRDA+P4 匹配对照。
+3. **臂结构（Q2）与 DDO L1 同构修复获外审认可**，无需修改；21 runs 保留为探索性筛选。
+
 ## §2n. SRDA+ 七臂筛选结果（2026-12-05；预注册 §2m + 实现注记，判据先于训练写入）
 
 **运行口径**：`run_srda_plus.py`，3 数据集 × 7 臂 × seed1 = 21 臂零失败；冻结概念字典 + 纯 DDO（|cls_head[1:](域概念投影)|.mean()，主管线 ddo_norm='l1' 同构）；配对视图 = cache/{ds}_train_aug.pt clean+7 光度；final_ood 主判据（严格 DG）；每臂落盘 + 断点续跑（首启曾因进程被误关中断，续跑恢复，臂 A/B/C/D 结果无损）。产物：`logs/results/{ds}_srdaP_screen_seed1.json`。**harness 绝对数值与主表口径不可比**（A=51.20；batch 256 对照 A=50.44，`CUB_srdaP_screenb256_seed1.json`；主管线 60.74 锚点为 SPDA+P4 堆叠+目标域选模口径，且 §2m 明确排除 P4/SPDA 堆叠）——臂间比较内部有效。
@@ -647,6 +652,25 @@ A DDO / B DDO+Aug / C SRDA+Aug（无 Adapter）/ D Free Adapter / E Q-Protected 
 **机制记录**：SRDA 抑制单独在 PACS +11.04（C 臂）——本 harness 中删除式抑制对 PACS 意外有效，与主表"删除式抑制结构性边界"（§2c-2b 口径）并叙前必须经真实管线复验；AWA2 C 臂 γ 训练后漂至 0.676（其余全部 0.49~0.54）——抑制被推强而零收益，与 B6"初始语言子空间对 AWA2 视觉域偏移对齐有限"一致。AWA2 负收益与 B7（语义特异性二分）、D2（校准收益二分）互证，**"模块收益数据集二分"证据链第三次复现**（CUB/PACS 正、AWA2 负）。
 
 **下一步（待外审裁决）**：① CUB/PACS 3 seeds 完整验证（单 seed 初筛只给进入验证资格——D2 教训）；② 通过后向真实管线（main_cached/cbm_models）集成复验，harness 结论不直接进论文；③ AWA2 边界归档不再投入；④ 判据 2 负结果与保护变体取舍（Dual 的 Method 定位：结构性质保留陈述 vs 改 Free 为主变体）由外审裁决。
+
+**外审 d1a67d7 裁决与补充记录（2026-12-05，判据不变）**：
+- **定位**：本节 21 runs 为探索性筛选（见 §2m 更正 2）；按外审七模式决策表，"D/E/F/G 均优于 C"在 CUB/PACS 成立、AWA2 不成立 → **Adapter 方向进入完整 SRDA 集成**（接入 main_spda.py，与原始 SRDA/SRDA+P4 匹配对照 + 多 seed）。
+- **公平初始化混杂（外审 P0，已实证并修复）**：v1 中 D–G 臂先建 Adapter 再建分类头，消耗全局 RNG，同 seed 下 C 与 D–G 初始分类头不同（本地复测初始 logits max|Δ|=3.59，外审合成测试权重差 0.57057）——**故 D−C/E−C 等跨组比较混入初始化差异**（A/B/C 之间、D–G 之间内部可比）。已加 `--fair_init`：分类头独立 generator + 数据排列独立 generator，修复后初始 logits |Δ(D−C)| = 0.000000（A−C 的 2.51 为抑制路径本身的方法差异，非混杂）。正式实验启用该开关。
+- **消融阶梯（final_ood，外审要求的六项分解）**：
+
+  | 分解 | CUB | PACS | AWA2 |
+  |---|---|---|---|
+  | B−A（增强） | +0.29 | +2.79 | +0.04 |
+  | C−B（域抑制） | +0.40 | +8.25 | 0.00 |
+  | D−C（Adapter，含初始化混杂） | +6.10 | +12.01 | −1.73 |
+  | E−D（类别保护） | +0.66 | 0.00 | −0.24 |
+  | F−E（域安全约束） | −0.13 | +0.10 | +0.11 |
+  | G−F（跨视图一致性） | +0.26 | 0.00 | −0.08 |
+
+- **判据 2 交付状态更正**：D/F checkpoint（`logs/ckpt/`）与概念漂移测量（`CUB_srdaP_criterion2_drift.json`）已存档（外审 d1a67d7 收包时未见）；A/B/C/E/G 未存权重，如实标记。
+- **λ_v 设计注记（外审 6.4）**：跨视图损失为概念维平方**和**（非均值），K 不同（312/48/133）的数据集间有效强度不可比；正式 runner 改均值并记录各损失项量级与梯度贡献。G−F 增量 0.00~+0.26（噪声内），暂不扩参数网格。
+- **协议注记（外审 6.3）**：本筛选为全量源域训练 + 固定 final epoch 的探索性协议（每 epoch 评估目标域仅作监测，选模用 final）；正式验证复用 train_core/heldout_val + target_eval final_only/none + 源域验证选参（第三章已有基础设施）。
+- **局部代码勘误（外审第七节，属实）**：`extract_local_features.py` region_pool 的 `mean(2)` 仍为条带池化，上轮 commit message"真 4×4 池化"与实际代码不符——本轮已修复为 `reshape(B, r, blk, r, blk, D).mean(dim=(3,4))` 并补 Test3d（真实 `vv_attention_forward` 落测：α=0 等价标准前向 / α=1 形状有限 / α=0.5 线性分解，全过）。§2l 止损结论不受影响（其证据链基于逐概念 κ/fg_mass/GradCAM，非 region 熵）；局部—全局按**研发资源止损归档**（不宣称普遍无空间定位能力，L23 弱信号作为未探索线索留档），不再投入实验。
 
 ## §3g. δ–ℓ 耦合诊断：RW-DDO 的 weight avoidance 判别（2026-11-20，外审驱动）
 

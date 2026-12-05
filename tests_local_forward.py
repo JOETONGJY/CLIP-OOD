@@ -164,6 +164,20 @@ def main():
     check("Test3c: 手算注意力+out_proj 与官方 MHA 输出一致 (fp16/fp64 双容差)",
           d_att < 5e-2 and d64 < 1e-8, f"fp16 max|Δ|={d_att:.2e}, fp64 max|Δ|={d64:.2e}")
 
+    # ---- Test 3d (外审 d1a67d7): 真实 V-V 修正函数落测 (v1 只测合成 MHA, 未调用 extract_local_features 的实现) ----
+    sys.path.insert(0, ROOT)
+    from extract_local_features import vv_attention_forward  # noqa: E402
+
+    vv0 = vv_attention_forward(attn, ln_x, alpha=0.0)
+    d_vv0 = float((vv0 - official_attn).abs().max())
+    vv1 = vv_attention_forward(attn, ln_x, alpha=1.0)
+    ok_vv1 = vv1.shape == official_attn.shape and bool(torch.isfinite(vv1).all())
+    vv_half = vv_attention_forward(attn, ln_x, alpha=0.5)
+    d_mix = float((vv_half - (0.5 * vv0 + 0.5 * vv1)).abs().max())   # out_proj 线性 ⇒ α 混合可分解
+    check("Test3d: 真实 V-V α=0 等价标准注意力前向", d_vv0 < 5e-2, f"max|Δ|={d_vv0:.2e}")
+    check("Test3d: 真实 V-V α=1 形状正确且有限值", ok_vv1)
+    check("Test3d: 真实 V-V α=0.5 线性分解一致", d_mix < 5e-2, f"max|Δ|={d_mix:.2e}")
+
     # ---- Test 4: 空间指标合成测试 (含 bbox 变换) ----
     sys.path.insert(0, ROOT)
     from extract_local_features import bbox_to_crop  # noqa: E402

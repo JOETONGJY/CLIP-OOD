@@ -221,12 +221,12 @@ def main():
                     H_corr = -(P_corr * (P_corr + 1e-12).log()).sum(0) / math.log(grid * grid)
                     kappa_raw[j] = 1.0 - H_raw                            # 逐概念空间集中度 κ
                     kappa_corr[j] = 1.0 - H_corr
-            # L2: 区域词元聚合 (grid 4×4 平均池化, R=16)
+            # L2: 区域词元聚合 (真 r×r 空间块平均, R=16; 外审 d1a67d7 勘误: 旧版 mean(2) 是对列取均值的条带池化)
             def region_pool(tokens):
                 B, L, D = tokens.shape
-                return tokens.reshape(B, grid, grid, D).mean(2).reshape(B, grid * grid, D) \
-                    if grid * grid == a.regions else \
-                    tokens.reshape(B, a.regions, -1, D).mean(2)
+                r = int(round(a.regions ** 0.5))
+                blk = L // (r * r)
+                return tokens.reshape(B, r, blk, r, blk, D).mean(dim=(3, 4)).reshape(B, r * r, D)
             reg_raw = region_pool(pat_raw)
             reg_corr = region_pool(pat_corr)
             for j in range(x.size(0)):
