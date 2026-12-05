@@ -311,7 +311,10 @@ def main():
           f"({round(time.time()-t0,1)}s)", flush=True)
 
     selected = [a.strip() for a in args.arms.split(",") if a.strip()]
-    results, meta = {}, {
+    out_dir = args.out_dir
+    os.makedirs(out_dir, exist_ok=True)
+    out_path = os.path.join(out_dir, f"{args.dataset}_srdaP_screen{args.tag}_seed{args.seed}.json")
+    meta = {
         "dataset": args.dataset, "seed": args.seed, "epochs": args.epochs,
         "batch": args.batch, "lr": args.lr, "wd": args.wd,
         "alpha": args.alpha, "beta": args.beta,
@@ -329,23 +332,45 @@ def main():
         "prereg": "RESULTS.md §2m (2026-12-05, 外审 0d8b572 批准)",
         "created": time.strftime("%Y-%m-%d %H:%M:%S"),
     }
+    results = {}
+    if os.path.exists(out_path):
+        try:
+            with open(out_path, encoding="utf-8") as f:
+                prev = json.load(f)
+            results = prev.get("arms", {}) or {}
+            meta = prev.get("meta", meta)
+        except Exception:                                      # noqa: BLE001
+            results = {}
+        done = [k for k, v in results.items()
+                if isinstance(v, dict) and "final_ood" in v]
+        if done:
+            print(f"[resume] {out_path} 已完成臂 {done} (跳过)", flush=True)
+
+    def _save():
+        with open(out_path, "w", encoding="utf-8") as f:
+            json.dump({"meta": meta, "arms": results}, f, ensure_ascii=False, indent=1)
+
     for name in selected:
         if name not in ARMS:
             raise SystemExit(f"未知臂 {name} (可选: {','.join(ARMS)})")
+        if isinstance(results.get(name), dict) and "final_ood" in results[name]:
+            print(f"[skip] {name} 已完成 (final={results[name]['final_ood']})", flush=True)
+            continue
         cfg = ARMS[name]
         print(f"[arm {name}] suppress={cfg['suppress']} adapter={cfg['adapter'] or '-'} "
               f"aug={cfg['aug']} view={cfg['view']}", flush=True)
-        results[name] = run_arm(name, cfg, (clean, labels, views, t_feats, t_labels),
-                                bases, args, device)
-        print(f"  [{name}] final={results[name]['final_ood']:.2f} "
-              f"best={results[name]['best_ood']:.2f} "
-              f"({results[name]['train_s']}s)", flush=True)
+        try:
+            results[name] = run_arm(name, cfg, (clean, labels, views, t_feats, t_labels),
+                                    bases, args, device)
+            print(f"  [{name}] final={results[name]['final_ood']:.2f} "
+                  f"best={results[name]['best_ood']:.2f} "
+                  f"({results[name]['train_s']}s)", flush=True)
+        except Exception as e:                                 # noqa: BLE001
+            results[name] = {"error": repr(e)}
+            print(f"  [{name}] FAILED: {e!r}", flush=True)
+        _save()                                                # 每臂落盘 (§2k 断点教训)
 
-    out_dir = args.out_dir
-    os.makedirs(out_dir, exist_ok=True)
-    out_path = os.path.join(out_dir, f"{args.dataset}_srdaP_screen{args.tag}_seed{args.seed}.json")
-    with open(out_path, "w", encoding="utf-8") as f:
-        json.dump({"meta": meta, "arms": results}, f, ensure_ascii=False, indent=1)
+    _save()
     print(f"[saved] {out_path}  ({round(time.time()-t0,1)}s)", flush=True)
 
     print("\n==== 汇总 (final_ood 主判据 / best 参考) ====")
