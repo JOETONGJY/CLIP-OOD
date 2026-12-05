@@ -629,7 +629,7 @@ A DDO / B DDO+Aug / C SRDA+Aug（无 Adapter）/ D Free Adapter / E Q-Protected 
 
 ## §2n. SRDA+ 七臂筛选结果（2026-12-05；预注册 §2m + 实现注记，判据先于训练写入）
 
-**运行口径**：`run_srda_plus.py`，3 数据集 × 7 臂 × seed1 = 21 臂零失败；冻结概念字典 + 纯 DDO（|cls_head[1:](域概念投影)|.mean()，主管线 ddo_norm='l1' 同构）；配对视图 = cache/{ds}_train_aug.pt clean+7 光度；final_ood 主判据（严格 DG）；每臂落盘 + 断点续跑（首启曾因进程被误关中断，续跑恢复，臂 A/B/C/D 结果无损）。产物：`logs/results/{ds}_srdaP_screen_seed1.json`。**harness 绝对数值与主表口径不可比**（A=51.20；batch 256 对照 A=50.44，`CUB_srdaP_screenb256_seed1.json`；主管线 60.74 锚点为 SPDA+P4 堆叠+目标域选模口径，且 §2m 明确排除 P4/SPDA 堆叠）——臂间比较内部有效。
+**运行口径**：`run_srda_plus.py`，3 数据集 × 7 臂 × seed1 = 21 臂零失败；冻结概念字典 + 纯 DDO（|cls_head[1:](域概念投影)|.mean()，主管线 ddo_norm='l1' 同构）；配对视图 = cache/{ds}_train_aug.pt clean+7 光度；final_ood 主判据（严格 DG）；每臂落盘 + 断点续跑（首启曾因进程被误关中断，续跑恢复，臂 A/B/C/D 结果无损）。产物：`logs/results/{ds}_srdaP_screen_seed1.json`。**harness 绝对数值与主表口径不可比**（A=51.20；batch 256 对照 A=50.44，`CUB_srdaP_screenb256_seed1.json`；主管线 60.74 锚点为 SPDA+P4 堆叠+固定 final 协议（勘误：非目标域选模），且 §2m 明确排除 P4/SPDA 堆叠）——臂间比较内部有效。
 
 **主表（final_ood 主判据 [best 仅参考]）**：
 
@@ -645,7 +645,7 @@ A DDO / B DDO+Aug / C SRDA+Aug（无 Adapter）/ D Free Adapter / E Q-Protected 
 
 **预注册判据判读（§2m 判据 1-4）**：
 1. **主判据（G≥A+0.5 且 G≥C+0.3）**：CUB **通过**（+7.58 / +6.89）；PACS **通过**（+23.15 / +12.11）；AWA2 **不通过**（−1.90 / −1.94，D-G 全部低于基线）。
-2. **语义判据（CUB：Dual 概念漂移 < Free）不通过**：ckpt 复跑（D/F 与筛选轮 final_ood 逐位一致，runner 确定性验证）实测概念偏移（目标域）：Free L2 1.458 / cos 0.973；Dual L2 1.558 / cos 0.968——**Dual 漂移反而 +6.9%**（训练集同型：1.657→1.770）。结构性质本身成立：Dual 残差 100% 落在受保护补空间（P 幂等实证），Free 残差 89.6% 自发写入 Q∪B_s 方向——Adapter 自然要写类原型方向，强制迁出并不降低概念漂移。保护三变体精度差 ≤0.26（筛选分辨率下不可分）。
+2. **语义判据（CUB：Dual 概念漂移 < Free）不通过**：ckpt 复跑（D/F 与筛选轮 final_ood 逐位一致，runner 确定性验证）实测概念偏移（目标域）：Free L2 1.458 / cos 0.973；Dual L2 1.558 / cos 0.968——**Dual 漂移反而 +6.9%**（训练集同型：1.657→1.770）。结构性质本身成立：Dual 残差 100% 落在受保护补空间（P 幂等实证），Free 残差 89.6% 自发写入 Q∪B_s 方向——Adapter 自然要写类原型方向，强制迁出并不降低概念漂移。保护变体间精度差 −0.13~+0.66（CUB E−D=+0.66 最大），单 seed 不下结论。
 3. **止损线（Free/Dual 均 ≤ A/B+0.3 → 降级）**：AWA2 **触发**（84.87~85.11 < 87.14），按预注册 AWA2 止损；CUB/PACS 远高于线（57.99+/91.7+ vs 51.79/71.74）。
 4. **增强贡献基线（B−A）**：+0.29 / +2.79 / +0.04——增强单独贡献小，CUB/PACS 大额收益归于 Adapter 结构本身（防"增强收益误归 Adapter" ✓）。
 
@@ -668,9 +668,9 @@ A DDO / B DDO+Aug / C SRDA+Aug（无 Adapter）/ D Free Adapter / E Q-Protected 
   | G−F（跨视图一致性） | +0.26 | 0.00 | −0.08 |
 
 - **判据 2 交付状态更正**：D/F checkpoint（`logs/ckpt/`）与概念漂移测量（`CUB_srdaP_criterion2_drift.json`）已存档（外审 d1a67d7 收包时未见）；A/B/C/E/G 未存权重，如实标记。
-- **λ_v 设计注记（外审 6.4）**：跨视图损失为概念维平方**和**（非均值），K 不同（312/48/133）的数据集间有效强度不可比；正式 runner 改均值并记录各损失项量级与梯度贡献。G−F 增量 0.00~+0.26（噪声内），暂不扩参数网格。
+- **λ_v 设计注记（外审 6.4）**：跨视图损失为概念维平方**和**（非均值），K 不同（312/48/133）的数据集间有效强度不可比；正式 runner 改均值并记录各损失项量级与梯度贡献。G−F 单 seed 增量 0.00~+0.26（幅度小，单 seed 不足以称噪声范围），暂不扩参数网格。
 - **协议注记（外审 6.3）**：本筛选为全量源域训练 + 固定 final epoch 的探索性协议（每 epoch 评估目标域仅作监测，选模用 final）；正式验证复用 train_core/heldout_val + target_eval final_only/none + 源域验证选参（第三章已有基础设施）。
-- **局部代码勘误（外审第七节，属实）**：`extract_local_features.py` region_pool 的 `mean(2)` 仍为条带池化，上轮 commit message"真 4×4 池化"与实际代码不符——本轮已修复为 `reshape(B, r, blk, r, blk, D).mean(dim=(3,4))` 并补 Test3d（真实 `vv_attention_forward` 落测：α=0 等价标准前向 / α=1 形状有限 / α=0.5 线性分解，全过）。§2l 止损结论不受影响（其证据链基于逐概念 κ/fg_mass/GradCAM，非 region 熵）；局部—全局按**研发资源止损归档**（不宣称普遍无空间定位能力，L23 弱信号作为未探索线索留档），不再投入实验。
+- **局部代码勘误（外审第七节，属实；第三轮修正）**：`extract_local_features.py` region_pool 勘误史——v1 `mean(2)` 条带池化；v2（cfcf21a"已修复"）`blk=L//(r*r)` 维度错误，256 patch 被排成 4096 会 reshape 报错（外审实测，commit message 再次与代码不符）；v3（本轮）`blk=isqrt(L)//r`、`mean(dim=(2,4))`，提升为模块级函数并补 **Test5 空间编号测试**（16×16 行优先编号 → 4×4 区域，region0 实测 25.50 = 正确块成员；条带版应为 120、按行连续版应为 7.5）——修复首次由针对性测试背书。Test3d（真实 `vv_attention_forward` 落测）维持全过。§2l 止损结论不受影响（其证据链基于逐概念 κ/fg_mass/GradCAM，非 region 熵）；局部—全局按**研发资源止损归档**（不宣称普遍无空间定位能力，L23 弱信号作为未探索线索留档），不再投入实验。
 
 ## §3g. δ–ℓ 耦合诊断：RW-DDO 的 weight avoidance 判别（2026-11-20，外审驱动）
 

@@ -51,6 +51,20 @@ def vv_attention_forward(attn, x, alpha):
     return F.linear(out, attn.out_proj.weight, attn.out_proj.bias)
 
 
+def region_pool(tokens, regions):
+    """区域词元聚合: 真 r×r 空间块平均 (外审 d1a67d7/cfcf21a 两轮勘误后的正确实现)。
+    L=grid² 个 patch (行优先), r×r 个区域, blk=grid//r:
+    区域 (i,j) 含行 [i·blk,(i+1)·blk) × 列 [j·blk,(j+1)·blk) 的 patch。
+    v1 mean(2)=条带池化; v2 blk=L//(r*r) 维度错误 (256 patch 被排成 4096, reshape 报错)。"""
+    B, L, D = tokens.shape
+    grid = math.isqrt(L)
+    r = math.isqrt(regions)
+    assert grid * grid == L and r * r == regions and grid % r == 0, \
+        f"region_pool 形状不匹配: L={L} regions={regions}"
+    blk = grid // r
+    return tokens.reshape(B, r, blk, r, blk, D).mean(dim=(2, 4)).reshape(B, r * r, D)
+
+
 def bbox_to_crop(bbox, W, H, S=224):
     """P0 修正 (外审 a7a5444 3.2): 预处理 = Resize(短边 S, BICUBIC) + CenterCrop(S)。"""
     bx, by, bw, bh = bbox
@@ -221,14 +235,9 @@ def main():
                     H_corr = -(P_corr * (P_corr + 1e-12).log()).sum(0) / math.log(grid * grid)
                     kappa_raw[j] = 1.0 - H_raw                            # 逐概念空间集中度 κ
                     kappa_corr[j] = 1.0 - H_corr
-            # L2: 区域词元聚合 (真 r×r 空间块平均, R=16; 外审 d1a67d7 勘误: 旧版 mean(2) 是对列取均值的条带池化)
-            def region_pool(tokens):
-                B, L, D = tokens.shape
-                r = int(round(a.regions ** 0.5))
-                blk = L // (r * r)
-                return tokens.reshape(B, r, blk, r, blk, D).mean(dim=(3, 4)).reshape(B, r * r, D)
-            reg_raw = region_pool(pat_raw)
-            reg_corr = region_pool(pat_corr)
+            # L2: 区域词元聚合 (真 r×r 空间块平均; 实现见模块级 region_pool)
+            reg_raw = region_pool(pat_raw, a.regions)
+            reg_corr = region_pool(pat_corr, a.regions)
             for j in range(x.size(0)):
                 ok = ids[j] >= 0
                 ent_r = []

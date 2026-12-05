@@ -223,6 +223,23 @@ def main():
     check("Test4d: 均匀热图熵 = 1.0; 1/4 区域均匀集中熵 = 0.75",
           abs(e_uni - 1.0) < 0.02 and abs(e_fg - 0.75) < 0.02, f"uni={e_uni:.4f} fg={e_fg:.4f}")
 
+    # ---- Test 5 (外审 cfcf21a): region_pool 空间编号测试 ----
+    # (v2"修复"只对形状有效但 blk=L//(r*r) 实际 reshape 报错; 此测试以行优先编号验证每个区域的成员正确性)
+    sys.path.insert(0, ROOT)
+    from extract_local_features import region_pool  # noqa: E402
+
+    ids_map = torch.arange(256, dtype=torch.float32).reshape(1, 256, 1)  # 行优先空间编号
+    reg = region_pool(ids_map, 16)                                       # (1, 16, 1)
+    grid_n, r_n, blk_n = 16, 4, 4
+    exp = torch.stack([torch.stack([
+        ids_map[0, (rb * blk_n + i) * grid_n + cb * blk_n + j, 0]
+        for i in range(blk_n) for j in range(blk_n)]).mean()
+        for rb in range(r_n) for cb in range(r_n)])
+    d_reg = float((reg[0, :, 0] - exp).abs().max())
+    check("Test5: region_pool 空间分块成员正确 (16×16 → 4×4, 区域0=25.5 非 120/7.5)",
+          d_reg < 1e-6 and abs(float(reg[0, 0, 0]) - 25.5) < 1e-6,
+          f"max|Δ|={d_reg:.2e}, region0={float(reg[0, 0, 0]):.2f}")
+
     print("SELFTEST:", "PASS" if ok else "FAIL")
     return 0 if ok else 1
 

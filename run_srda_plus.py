@@ -293,7 +293,7 @@ def run_arm(name, cfg, data, bases, args, device):
     if getattr(args, "save_ckpt", False) and cfg["adapter"]:
         ckpt_dir = os.path.join("logs", "ckpt")
         os.makedirs(ckpt_dir, exist_ok=True)
-        ckpt_path = os.path.join(ckpt_dir, f"{args.dataset}_srdaP_{name}_seed{args.seed}.pth")
+        ckpt_path = os.path.join(ckpt_dir, f"{args.dataset}_srdaP_{name}_seed{args.seed}{args.tag}.pth")
         torch.save({"state_dict": model.state_dict(), "cfg": dict(cfg)}, ckpt_path)
         out["ckpt"] = ckpt_path
     return out
@@ -362,8 +362,18 @@ def main():
         try:
             with open(out_path, encoding="utf-8") as f:
                 prev = json.load(f)
+            prev_meta = prev.get("meta", {}) or {}
+            # 外审 cfcf21a: resume 硬校验 —— 只看 final_ood 就跳过会误读旧配置结果 (如同名文件 + --fair_init)
+            mismatch = {k: (prev_meta.get(k), meta[k]) for k in
+                        ("dataset", "seed", "epochs", "batch", "lr", "wd", "alpha", "beta",
+                         "lambda_v", "lambda_r", "rank", "fair_init", "views_cache")
+                        if prev_meta.get(k) != meta[k]}
+            if mismatch:
+                raise SystemExit(f"[resume] 配置不一致, 拒绝续跑: {mismatch} —— 请改 --tag 或删除旧结果文件")
             results = prev.get("arms", {}) or {}
-            meta = prev.get("meta", meta)
+            meta = prev_meta
+        except SystemExit:
+            raise
         except Exception:                                      # noqa: BLE001
             results = {}
         done = [k for k, v in results.items()
