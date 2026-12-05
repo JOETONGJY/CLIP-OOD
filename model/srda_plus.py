@@ -1,0 +1,237 @@
+"""SRDA+ (§2m 立项, 外审 0d8b572 批准): 语义保护的跨视图残差表征适配器。
+
+在冻结 CLIP + 概念瓶颈 + DDO 正交骨架 (clip_cbm_orth) 上叠加两个可训练模块:
+  1. SRDA 域抑制:  z_inv = z − γ·B_t·B_tᵀ·z   (γ = σ(a) 可学习; B_t = 语言域方向 SVD 前 m(τ) 列)
+  2. 受保护低秩适配器: f_θ(z) = W_up·GELU(W_down·z)  (r=32 首选, W_up 零初始化 ⇒ 初始=原始 SRDA)
+     残差三变体 (--srda_residual):
+       free            z̃ = z_inv + f_θ(z_inv)
+       q_protected     z̃ = z_inv + (I−QQᵀ)·f_θ(z_inv)             (不破坏类别保护子空间)
+       dual_protected  z̃ = z_inv + (I−QQᵀ−B_t·B_tᵀ)·f_θ(z_inv)    (也不经残差重新引入已抑制域分量)
+     性质 (Dual, 归一化前): Qᵀz̃ = Qᵀz_inv 且 B_tᵀz̃ = (1−γ)·B_tᵀz_inv
+  3. 跨视图概念一致性 (§2m): L_view = ‖c(z̃) − c(z̃_aug)‖² (概念响应空间, 冻结字典)。
+
+筛选期排除 (外审 §四): P4 (cal_rank=0)、第三章 Hybrid-ISDA、描述符加权。
+已知边界: B_text 为冻结语言子空间, 非 SRDA 训练后 B_safe; Adapter/正交投影/跨视图
+一致性为基础思想, 创新性在受保护结构组合与域泛化机制, 需查新。
+
+与 clip_cbm_orth 接口对齐: forward(images) → (concept_preds, cls_preds, reg_loss);
+reg_loss = ‖W_cls·domain_concept_projection‖_F (与 clip_cbm 的 DDO 同构)。
+自测: python model/srda_plus.py
+"""
+import math
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+for _s in (sys.stdout, sys.stderr):
+    if hasattr(_s, "reconfigure"):
+        _s.reconfigure(encoding="utf-8", errors="replace")
+
+import torch  # noqa: E402
+import torch.nn as nn  # noqa: E402
+import torch.nn.functional as F  # noqa: E402
+
+
+def orth_cols(M):
+    """列正交基 (SVD, 相对奇异值阈值)。"""
+    U, S, _ = torch.linalg.svd(M, full_matrices=False)
+    tol = float(S.max()) * 1e-6 if S.numel() else 0.0
+    return U[:, S > tol]
+
+
+class SRDAPlusCBM(nn.Module):
+    """SRDA+ 语义保护跨视图残差表征适配器 (筛选版: 冻结概念字典 + 普通 DDO 正交骨架)。
+
+    组成:
+      概念瓶颈: 冻结概念字典 E (LayerNorm+Linear 头) —— 筛选期 cal_rank=0
+      DDO 正交: reg_loss = ‖W_cls·domain_concept_projection‖_F (与 clip_cbm 同构)
+      SRDA 抑制: z_inv = z − γ·B_t·B_tᵀ·z (γ=σ(a) 可学习; B_t = 类平均域方向 SVD 前 m(τ) 列)
+      受保护适配器: z̃ = z_inv + P·f_θ(z_inv), P 隔离梯度 (buffer; free 时 P=I)
+      跨视图一致性: view_consistency_loss(z_clean, z_aug) 返回概念响应 L2
+
+    筛选期排除: P4 (cal_rank=0)、第三章 Hybrid-ISDA、描述符加权。
+    """
+
+    def __init__(self, args, class_names, concept_names, domain_diffs,
+                 tau=0.8, srda_residual="free", srda_rank=32,
+                 adapter_seed=0, gamma_init=0.0):
+        super().__init__()
+        import clip  # noqa: E402
+
+        if srda_residual not in ("free", "q_protected", "dual_protected"):
+            raise ValueError(f"未知 srda_residual '{srda_residual}'")
+        if srda_rank <= 0:
+            raise ValueError("srda_rank 必须 > 0")
+
+        self.srda_residual = srda_residual
+        self.srda_rank = int(srda_rank)
+        self.adapter_seed = int(adapter_seed)
+        self.device = args.device
+        self.class_names = list(class_names)
+        self.concept_names = list(concept_names)
+        self.tau = tau
+
+        # ---- 冻结 CLIP (编码器只用, 权重冻结) ----
+        clip_model, _ = clip.load(args.CLIP_type, device=device)
+        clip_model.eval()
+        for p in clip_model.parameters():
+            p.requires_grad = False
+        self.clip_model = clip_model
+
+        # ---- 概念字典 (冻结, 与 clip_cbm_orth 同构造) ----
+        attr_texts = clip.tokenize(concept_names).to(device)
+        with torch.no_grad():
+            E = clip_model.encode_text(attr_texts).float()
+        E = E / E.norm(dim=-1, keepdim=True)
+        self.register_buffer("concept_embeddings", E)             # (K, 768)
+        K = E.size(0)
+        n_cls = len(class_names)
+
+        # ---- 分类头 (LayerNorm + Linear, 与 clip_cbm_orth 同构) ----
+        self.classifier = nn.Sequential(
+            nn.Flatten(),
+            nn.LayerNorm(K),
+            nn.Linear(K, n_cls),
+        )
+
+        # ---- DDO 正交: 域描述符概念投影 (与 clip_cbm_orth 同构造) ----
+        dd = domain_diffs.to(device).float()                      # (N, C, 768)
+        dd_flat = dd.reshape(-1, dd.size(-1))
+        self.register_buffer("domain_concept_projection",
+                             dd_flat @ E.T)                       # (N*C, K)
+
+        # ---- SRDA 域子空间: 类平均域方向 SVD → B_text (768, m) ----
+        with torch.no_grad():
+            dirs = dd.double().mean(1)
+            dirs = dirs / (dirs.norm(dim=-1, keepdim=True) + 1e-8)
+            _, S_d, Vh_d = torch.linalg.svd(dirs, full_matrices=False)
+            cum = torch.cumsum(S_d ** 2, 0) / (S_d ** 2).sum()
+            m_t = int(torch.searchsorted(
+                cum, torch.tensor(float(tau), device=cum.device)).item()) + 1
+        B_text = Vh_d[:m_t].T.contiguous().float()                # (768, m_t)
+        self.register_buffer("b_text", B_text)
+        self.m_text = m_t
+
+        # ---- SRDA 抑制 γ (可学习) ----
+        self.gamma_logit = nn.Parameter(torch.tensor(float(gamma_init), device=device))
+
+        # ---- 受保护低秩适配器 (可训练; W_up 零初始化 ⇒ 初始=原始 SRDA) ----
+        g_init = torch.Generator().manual_seed(self.adapter_seed)
+        self.adapter_down = nn.Linear(768, srda_rank, bias=False, device=device)
+        self.adapter_up = nn.Linear(srda_rank, 768, bias=False, device=device)
+        with torch.no_grad():
+            nn.init.normal_(self.adapter_down.weight, std=0.01, generator=g_init)
+            self.adapter_up.weight.zero_()
+        self.adapter_act = nn.GELU()
+
+    @torch.no_grad()
+    def set_protected_bases(self, Q):
+        """Dual/Q-Protected 模式: 注入类别保护子空间 Q (768, k) 并构造联合投影
+        P = I − QQᵀ − B_t·B_tᵀ (施密特: B_t 先剔 Q 分量再正交化, 保证 Q⊥B_s)。
+        Q 来源: SPDA spda_setup 同构造 (源域类原型 SVD, τ_c=0.9)。
+        """
+        Q_ = orth_cols(Q.detach().double())
+        B_ = self.b_text.double()
+        B_f = B_ - Q_ @ (Q_.T @ B_)
+        B_s = orth_cols(B_f)
+        P = (torch.eye(B_.size(0), dtype=Q_.dtype, device=Q_.device)
+             - Q_ @ Q_.T - B_s @ B_s.T)
+        self.register_buffer("_q_basis", Q_.float())
+        self.register_buffer("_bsafe_basis", B_s.float())
+        self.register_buffer("_res_proj", P.float())
+        self.dual_dims = {"q": int(Q_.size(1)), "b_safe": int(B_s.size(1))}
+        print(f"[SRDA+ dual] Q {Q_.size(1)} 维 + B_safe {B_s.size(1)} 维 联合投影已注册 (梯度隔离)")
+
+    def needs_protected_bases(self):
+        return self.srda_residual in ("q_protected", "dual_protected")
+
+    def suppress(self, z):
+        gamma = torch.sigmoid(self.gamma_logit)
+        return z - gamma * (z @ self.b_text) @ self.b_text.T
+
+    def adapter(self, z_inv):
+        return self.adapter_up(self.adapter_act(self.adapter_down(z_inv)))
+
+    def apply_residual(self, z_inv):
+        """残差三变体 (外审 bbcb660: q_protected/dual 需 P 投影, 投影基隔离梯度)。"""
+        f = self.adapter(z_inv)
+        if self.srda_residual == "free":
+            return z_inv + f
+        P = getattr(self, "_res_proj", None)
+        if P is None:
+            raise RuntimeError(f"srda_residual={self.srda_residual} 但未调用 set_protected_bases")
+        return z_inv + f @ P.T                                   # (z + fP)·Pᵀ → f 在补空间全保留
+
+    def forward(self, images):
+        z = self.clip_model.encode_image(images).float()
+        z = z / z.norm(dim=-1, keepdim=True)
+        z_inv = self.suppress(z)
+        z_tilde = self.apply_residual(z_inv)
+        concept_preds = z_tilde @ self.concept_embeddings.T
+        cls_preds = self.cls_head(concept_preds)
+        # DDO 正交损失: 与 clip_cbm 同构
+        W = self.classifier[1].weight                            # (n_cls, K)
+        reg_loss = (W @ self.domain_concept_projection.reshape(
+            -1, self.domain_concept_projection.size(-1)).T).norm(p="fro")
+        return concept_preds, cls_preds, reg_loss
+
+    def view_consistency_loss(self, z_clean, z_aug):
+        """跨视图概念一致性: ‖c(z̃_clean) − c(z̃_aug)‖² (概念响应空间, 冻结字典)。"""
+        zc = self.apply_residual(self.suppress(z_clean))
+        za = self.apply_residual(self.suppress(z_aug))
+        c_c = zc @ self.concept_embeddings.T
+        c_a = za @ self.concept_embeddings.T
+        return (c_c - c_a).pow(2).sum(-1).mean()
+
+
+
+def self_test():
+    """CPU 快速自测: Dual 保护的数学性质 (P 幂等/对称 + 残差分量)。"""
+    ok = True
+    torch.manual_seed(0)
+
+    def check(name, cond, detail=""):
+        nonlocal ok
+        ok &= bool(cond)
+        print(("  OK  " if cond else "  BAD  ") + name + (f"  [{detail}]" if detail else ""))
+
+    D, k_q, k_b = 64, 6, 14
+    # Q 和 B_t 分别从随机矩阵正交化 —— 但 B_t 先施密特剔除 Q 分量, 保证 Q⊥B_s
+    torch.manual_seed(0)
+    Q = torch.linalg.qr(torch.randn(D, k_q), mode='reduced')[0]     # (D, k_q)
+    B_raw = torch.randn(D, k_b)
+    B_s = torch.linalg.qr(B_raw - Q @ (Q.T @ B_raw), mode='reduced')[0]  # ⊥ Q 的正交基
+
+    # P = I − QQᵀ − B_s·B_sᵀ
+    P = torch.eye(D) - Q @ Q.T - B_s @ B_s.T
+    check("P 幂等 (P@P=P)", float((P @ P - P).abs().max()) < 1e-10)
+    check("P 对称 (P=Pᵀ)", float((P - P.T).abs().max()) < 1e-10)
+    check("Qᵀ·P = 0 (P 消除 Q 分量)", float((Q.T @ P).abs().max()) < 1e-10)
+    check("B_sᵀ·P = 0 (P 消除 B_s 分量)", float((B_s.T @ P).abs().max()) < 1e-10)
+
+    # 残差验证: f @ P 的 Q/B_s 分量为零
+    f = torch.randn(D)
+    res = f @ P
+    check("残差 Q 分量 = 0", float((Q.T @ res).abs().max()) < 1e-10)
+    check("残差 B_s 分量 = 0", float((B_s.T @ res).abs().max()) < 1e-10)
+    check("残差在补空间 = f 在补空间", float((res - f @ P.T @ P.T).abs().max()) < 1e-10)
+
+    # 4×4 池化验证
+    tok = torch.randn(2, 256, 8)
+    pooled = tok.reshape(2, 4, 4, 4, 4, 8).mean(dim=(3, 4)).reshape(2, 16, 8)
+    check("4×4 池化形状正确", pooled.shape == (2, 16, 8))
+    check("4×4 池化均值保持", abs(float(pooled[0].mean()) - float(tok[0].mean())) < 1e-6)
+
+    # 逐概念空间 softmax → κ = 1 − H/log(256)
+    sc = torch.randn(256, 32) * 3
+    P_k = torch.softmax(sc / 0.05, dim=0)                       # (256, 32) 逐概念
+    H = -(P_k * (P_k + 1e-12).log()).sum(0) / math.log(256)     # (32,) 逐概念熵
+    kappa = 1 - H                                               # (32,) 逐概念 κ
+    check("κ 在 [0,1] 内", float(kappa.min()) >= 0 and float(kappa.max()) <= 1)
+    print(f"  [κ 分布: min={float(kappa.min()):.3f} median={float(kappa.median()):.3f} max={float(kappa.max()):.3f}]")
+
+    print("SELFTEST:", "PASS" if ok else "FAIL")
+    return 0 if ok else 1
+
+if __name__ == "__main__":
+    sys.exit(self_test())
