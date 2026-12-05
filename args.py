@@ -52,6 +52,16 @@ def get_args():
                              'random_orth=同维随机正交子空间对照 (cal_proj_seed); free=历史行为')
     parser.add_argument('--cal_proj_seed', type=int, default=0,
                         help='D2: random_orth 对照子空间的种子')
+    # §2o SRDA+ 正式集成 (2026-12-05, 外审 cfcf21a 批准; 仅 main_spda 管线消费)
+    parser.add_argument('--adapter', type=str, default='none',
+                        choices=['none', 'free', 'q_protected', 'dual_protected'],
+                        help='SRDA+ 受保护低秩 Adapter 变体 (仅作用于不变分支; none=原始 SRDA)')
+    parser.add_argument('--adapter_rank', type=int, default=32, help='Adapter 低秩秩 r (§2m 首选 32)')
+    parser.add_argument('--adapter_seed', type=int, default=0, help='Adapter 初始化 generator 种子')
+    parser.add_argument('--adapter_no_detach_basis', action='store_true', default=False,
+                        help='Dual 残差投影基不 detach (默认 detach, 隔离梯度, SRDA 梯度路径不变)')
+    parser.add_argument('--lambda_aug_ce', type=float, default=0.0,
+                        help='§2o 匹配增强训练: 配对光度视图 CE 权重 (与 args.beta 的属性 BCE 无关, 勿混用)')
     parser.add_argument('--lambda_rel', type=float, default=0.0,
                         help='A1 语义关系约束权重: top-k 邻域 Gram 结构保持; 0=关闭')
     parser.add_argument('--anchor_topk', type=int, default=5,

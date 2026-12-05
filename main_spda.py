@@ -27,9 +27,10 @@ import os
 
 import numpy as np
 import torch
+from torch.utils.data import DataLoader
 
 from main import logger
-from main_cached import CachedTrainingSession
+from main_cached import CachedTrainingSession, FeatureDataset
 from model.cbm_models import clip_cbm_subspace
 
 
@@ -119,7 +120,136 @@ class clip_cbm_spda(clip_cbm_subspace):
         return concept_activations_inv, (logits_ori, logits_inv), regularizer
 
 
+class clip_cbm_srda_plus(clip_cbm_spda):
+    """SRDA+ (§2o 正式集成, 外审 cfcf21a 批准): 原始 SRDA (可学习 B_adapt/B_safe + 双头)
+    + 受保护低秩 Adapter 仅作用于不变分支。
+
+    - Adapter 禁用时 forward 与 clip_cbm_spda 逐位等价 (验收测试 T1);
+    - Dual 投影使用当前前向实际 B_safe (非固定初始基), 投影基第一版 detach (SRDA 梯度路径不变);
+    - forward 与父类的唯一差异: 不变分支输入 z_inv → adapter(z_inv, B_safe)。
+    """
+
+    def adapter_setup(self, variant, rank=32, seed=0, detach_basis=True):
+        """注册 Adapter (必须在 _init_optimizer 之前调用, 参数才会进优化器)。"""
+        from model.adapter import ProtectedLowRankAdapter
+        if variant in ("q_protected", "dual_protected") and not hasattr(self, "cls_basis"):
+            raise RuntimeError("adapter_setup 需先 spda_setup (类别保护子空间 Q)")
+        self.adapter = ProtectedLowRankAdapter(768, rank=rank, variant=variant,
+                                               seed=seed, detach_basis=detach_basis)
+        if variant in ("q_protected", "dual_protected"):
+            self.adapter.set_protected_bases(self.cls_basis)
+        self.adapter.to(self.device)
+        logger.info(f"[SRDA+] Adapter: {variant} r={rank} detach_basis={detach_basis} "
+                    f"(参数 {sum(p.numel() for p in self.adapter.parameters()):,})")
+
+    def forward(self, images):
+        visual_features = self.clip_model.encode_image(images).float()
+        z = visual_features / visual_features.norm(dim=-1, keepdim=True)
+
+        B_adapt = torch.linalg.qr(self.domain_basis + self.delta_B)[0]   # (768, m)
+        B_filt = B_adapt - self.cls_basis @ (self.cls_basis.T @ B_adapt)
+        B_safe = torch.linalg.qr(B_filt)[0]
+
+        gamma = self.get_gamma()
+        z_inv = z - gamma * (z @ B_safe) @ B_safe.T
+        self._last_suppression_basis = B_safe
+
+        # SRDA+ (§2o): 受保护 Adapter 仅作用于不变分支 (原始头/对齐正则路径不变);
+        # 禁用时 (self.adapter 不存在) 与父类逐位等价。
+        z_inv_head = z_inv
+        if getattr(self, "adapter", None) is not None:
+            z_inv_head, _ = self.adapter(z_inv, B_safe=B_safe)
+
+        P_a = B_adapt @ B_adapt.T
+        with torch.no_grad():
+            P_t = self.domain_basis @ self.domain_basis.T
+            P_v = self.aug_basis @ self.aug_basis.T
+            self._align_anchor_ref = P_t
+            self._align_visual_ref = P_v
+        self._anchor_loss = torch.norm(P_a - self._align_anchor_ref, p="fro") ** 2
+        self._visual_loss = torch.norm(P_a - self._align_visual_ref, p="fro") ** 2
+
+        E_eff = self._effective_E()
+        mode = self.p4_grad_mode
+        if mode == 'no_ori':
+            concept_activations = z @ E_eff.T               # 仅记录用
+            concept_activations_inv = z_inv_head @ E_eff.T
+            logits_ori = self.classifier(concept_activations).detach()
+            logits_inv = self.inv_classifier(concept_activations_inv)
+            regularizer = self.eta_ddo_inv * torch.abs(
+                self.inv_classifier[1:](self._ddo_proj_for_inv(E_eff)))
+        elif mode in ('detach', 'frozen'):
+            E_ori = E_eff.detach() if mode == 'detach' else self.concept_embeddings
+            concept_activations = z @ E_ori.T
+            concept_activations_inv = z_inv_head @ E_eff.T
+            logits_ori = self.classifier(concept_activations)
+            logits_inv = self.inv_classifier(concept_activations_inv)
+            regularizer = torch.abs(self.classifier[1:](self.diffs @ E_ori.T))
+            reg_inv = torch.abs(self.inv_classifier[1:](self._ddo_proj_for_inv(E_eff)))
+            regularizer = regularizer + self.eta_ddo_inv * reg_inv
+        else:
+            concept_activations = z @ E_eff.T
+            concept_activations_inv = z_inv_head @ E_eff.T
+            logits_ori = self.classifier(concept_activations)
+            logits_inv = self.inv_classifier(concept_activations_inv)
+            ddo_proj = self._domain_projection(E_eff)
+            regularizer = torch.abs(self.classifier[1:](ddo_proj))
+            reg_proj = self._ddo_proj_for_inv(E_eff) if self.ddo_proj_suppressed else ddo_proj
+            reg_inv = torch.abs(self.inv_classifier[1:](reg_proj))
+            regularizer = regularizer + self.eta_ddo_inv * reg_inv
+        weights, _ = self.get_domain_weights()
+        if weights is not None:
+            regularizer = regularizer * weights.view(-1, 1, 1)
+
+        return concept_activations_inv, (logits_ori, logits_inv), regularizer
+
+
+class AugPairFeatureDataset(FeatureDataset):
+    """训练缓存 + 同序配对光度视图 (cache/{ds}_train_aug.pt, clean+7 光度):
+    __getitem__ 返回 (feats, label, attrs, feats_aug), 视图逐访问均匀随机。
+    与训练缓存标签逐位断言一致; index 子集 (train_core) 时视图同步取子集, 配对不因 P1 子集化错位。"""
+
+    def __init__(self, cache_path, aug_path, index=None):
+        super().__init__(cache_path)
+        a = torch.load(aug_path, map_location="cpu", weights_only=False)
+        assert torch.equal(a["labels"].long(), self.labels.long()), \
+            "aug 缓存与训练缓存标签不一致: 样本顺序不同, 不能配对"
+        self.view_names = list(a["aug_feats"].keys())
+        self.views = list(a["aug_feats"].values())
+        if index is not None:
+            index = torch.as_tensor(index, dtype=torch.long)
+            self.feats = self.feats[index]
+            self.labels = self.labels[index]
+            self.attrs = self.attrs[index]
+            self.views = [v[index] for v in self.views]
+        self.n_views = len(self.views)
+
+    def __getitem__(self, idx):
+        feats, label, attrs = super().__getitem__(idx)
+        v = self.views[int(torch.randint(self.n_views, (1,)))]
+        return feats, label, attrs, v[idx]
+
+
 class SPDACachedSession(CachedTrainingSession):
+    def _prepare_datasets(self):
+        super()._prepare_datasets()
+        # §2o SRDA+ 匹配增强训练 (外审 cfcf21a): lambda_aug_ce>0 时训练 loader 换配对视图数据集,
+        # 所有启用臂共享同一协议; 视图缓存与训练缓存标签逐位断言, train_core 子集同步取子集。
+        if getattr(self.args, 'lambda_aug_ce', 0.0) > 0:
+            name = self.args.dataset
+            split_path = getattr(self.args, 'train_subset_cache', '')
+            index = None
+            if split_path:
+                aug = torch.load(split_path, map_location="cpu", weights_only=False)
+                index = aug["split"]["train_core"]
+            ds = AugPairFeatureDataset(os.path.join("cache", f"{name}_train.pt"),
+                                       os.path.join("cache", f"{name}_train_aug.pt"),
+                                       index=index)
+            self.train_loader = DataLoader(ds, batch_size=self.args.batch_size,
+                                           shuffle=True, num_workers=0)
+            logger.info(f"[SRDA+ aug] 配对视图训练 loader: {ds.n_views} 视图 × {len(ds):,} 样本 "
+                        f"(index={'train_core' if index is not None else 'full'})")
+
     def _init_model(self):
         super()._init_model()      # 构建 clip_cbm_subspace(full_align) + 恒等编码器
         # 源域缓存特征 → 类别原型
@@ -163,8 +293,19 @@ class SPDACachedSession(CachedTrainingSession):
         self.model.__class__ = clip_cbm_spda
         self.model.spda_setup(feats, labels, tau_c=0.9,
                               protect_k=getattr(self.args, 'protect_k', 0))
-        # 命名: 结果落 {DS}_spda_seed{n}.json, 避免覆盖 full_align 基线
-        self.args.ch4_mode = 'spda'
+        # §2o SRDA+ Adapter (外审 cfcf21a 批准): 在 _init_optimizer 之前注册, 参数才会进优化器
+        av = getattr(self.args, 'adapter', 'none')
+        if av and av != 'none':
+            self.model.__class__ = clip_cbm_srda_plus
+            detach_basis = not getattr(self.args, 'adapter_no_detach_basis', False)
+            self.model.adapter_setup(av, rank=getattr(self.args, 'adapter_rank', 32),
+                                     seed=int(getattr(self.args, 'adapter_seed', 0)),
+                                     detach_basis=detach_basis)
+            self.srda_plus_info = {"variant": av, "rank": int(getattr(self.args, 'adapter_rank', 32)),
+                                   "detach_basis": detach_basis,
+                                   "lambda_aug_ce": float(getattr(self.args, 'lambda_aug_ce', 0.0))}
+        # 命名: 结果落 {DS}_spda_seed{n}.json / {DS}_spda_plus_seed{n}.json, 避免覆盖基线
+        self.args.ch4_mode = 'spda_plus' if (av and av != 'none') else 'spda'
 
 
 if __name__ == "__main__":

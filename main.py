@@ -419,6 +419,7 @@ class TrainingSession:
         # 不能用于机制分析 (外审指出)。ddo_own_unw = 本臂训练方向集上的未加权 DDO 损失 (不跨方法可比);
         # 跨方法可比的统一口径是每个 epoch 结束后在【原始完整方向集】上另算的 ddo_full_eval (见 epoch_metrics)。
         sums = {'total': 0.0, 'cls': 0.0, 'concept': 0.0, 'orth': 0.0, 'ddo_own_unw': 0.0, 'kl': 0.0,
+                'aug_ce': 0.0,
                 'cal': 0.0,
                 'clean_ce': 0.0, 'pen_mean': 0.0, 'pen_std': 0.0, 'wcpen': 0.0, 'mrob': 0.0}
         ld_on = self.ld_mode != "none"
@@ -432,7 +433,10 @@ class TrainingSession:
             dynamic_ncols=True
         )
 
-        for batch_idx, (images, labels, attr_labels) in enumerate(progress_bar):
+        for batch_idx, batch in enumerate(progress_bar):
+            # 3 元组为全部历史实验行为; 4 元组 = §2o 配对视图数据集 (lambda_aug_ce>0, main_spda)
+            images, labels, attr_labels = batch[0], batch[1], batch[2]
+            feats_aug = batch[3].to(self.device, non_blocking=True) if len(batch) > 3 else None
             images = images.to(self.device, non_blocking=True)
             labels = labels.to(self.device, non_blocking=True)
             attr_labels = attr_labels.to(self.device, non_blocking=True).float()
@@ -522,6 +526,14 @@ class TrainingSession:
             if getattr(self, 'sem_anchor', None) is not None:
                 rel_loss = self.sem_anchor(self.model._effective_E())
 
+            # §2o SRDA+ 匹配增强训练: 配对光度视图过同一前向, CE 计入总损失 (所有启用臂共享协议;
+            # 权重是 --lambda_aug_ce, 与 args.beta 的属性 BCE 完全无关 —— 外审 cfcf21a 参数冲突警告)
+            aug_ce_loss = torch.tensor(0.0, device=images.device)
+            if feats_aug is not None and getattr(self.args, 'lambda_aug_ce', 0.0) > 0:
+                _, cls_preds_aug, _ = self.model(feats_aug)
+                logits_aug = cls_preds_aug[1] if isinstance(cls_preds_aug, tuple) else cls_preds_aug
+                aug_ce_loss = self.loss_fns['cls'](logits_aug, labels)
+
             total_loss = (
                     cls_loss
                     + self.args.alpha * orth_loss
@@ -531,6 +543,7 @@ class TrainingSession:
                     + align_loss
                     + cal_loss
                     + getattr(self.args, 'lambda_rel', 0.0) * rel_loss
+                    + getattr(self.args, 'lambda_aug_ce', 0.0) * aug_ce_loss
             )
 
             # 双头一致性: KL(p_inv || p_orig), full_mc 默认 0.1, 亦可 --cons_weight 指定
@@ -562,6 +575,7 @@ class TrainingSession:
             # 自身训练方向集上的未加权损失 (不跨方法可比: 方向集随实验臂变化)
             sums['ddo_own_unw'] += (float(_reg_u.abs().mean()) if _reg_u is not None else float(orth_loss)) * batch_size
             sums['kl'] += float(kl_loss) * batch_size
+            sums['aug_ce'] += float(aug_ce_loss) * batch_size
 
             progress_bar.set_postfix({
                 'Loss': f"{total_loss.item():.4f}",

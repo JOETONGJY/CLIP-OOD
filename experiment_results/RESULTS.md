@@ -672,6 +672,42 @@ A DDO / B DDO+Aug / C SRDA+Aug（无 Adapter）/ D Free Adapter / E Q-Protected 
 - **协议注记（外审 6.3）**：本筛选为全量源域训练 + 固定 final epoch 的探索性协议（每 epoch 评估目标域仅作监测，选模用 final）；正式验证复用 train_core/heldout_val + target_eval final_only/none + 源域验证选参（第三章已有基础设施）。
 - **局部代码勘误（外审第七节，属实；第三轮修正）**：`extract_local_features.py` region_pool 勘误史——v1 `mean(2)` 条带池化；v2（cfcf21a"已修复"）`blk=L//(r*r)` 维度错误，256 patch 被排成 4096 会 reshape 报错（外审实测，commit message 再次与代码不符）；v3（本轮）`blk=isqrt(L)//r`、`mean(dim=(2,4))`，提升为模块级函数并补 **Test5 空间编号测试**（16×16 行优先编号 → 4×4 区域，region0 实测 25.50 = 正确块成员；条带版应为 120、按行连续版应为 7.5）——修复首次由针对性测试背书。Test3d（真实 `vv_attention_forward` 落测）维持全过。§2l 止损结论不受影响（其证据链基于逐概念 κ/fg_mass/GradCAM，非 region 熵）；局部—全局按**研发资源止损归档**（不宣称普遍无空间定位能力，L23 弱信号作为未探索线索留档），不再投入实验。
 
+**fair_init 公平复筛（2026-12-05，外审 cfcf21a 批准；tag=_fairinit，其余超参不变；产物 `logs/results/{ds}_srdaP_screen_fairinit_seed1.json` + ckpt）**：
+
+| 臂 | CUB final (v1→fair, Δ) | PACS final (v1→fair, Δ) |
+|---|---|---|
+| A | 51.30 (51.20, +0.10) | 68.80 (68.65, +0.15) |
+| B | 51.56 (51.49, +0.07) | 71.78 (71.44, +0.34) |
+| C | 51.53 (51.89, −0.36) | 80.08 (79.69, +0.39) |
+| D | **60.55** (57.99, +2.56) | 91.94 (91.70, +0.24) |
+| E | **61.14** (58.65, +2.49) | — (不复筛) |
+| F | 60.62 (58.52, +2.10) | 92.19 (91.80, +0.39) |
+| G | 60.12 (58.78, +1.34) | — |
+
+**结论：公平初始化后 Adapter 增益不缩反增**——基线三臂几乎不动（Δ≤0.36），Adapter 四臂全部上升 +1.34~+2.56：v1 的随机头恰好不利于 Adapter 臂，混杂方向是**掩盖增益**。公平阶梯：D−C=+9.02（v1 +6.10）、E−D=+0.59、F−E=−0.52、G−F=−0.50、G−A=+8.82；PACS D−C=+11.86、F−D=+0.25。主判据（G≥A+0.5 且 ≥C+0.3）公平条件下大幅通过。保护变体分离仍不显著（CUB E 最高 61.14，F/G 略低；跨视图一致性 G−F=−0.50，与初筛"无足够收益"一致）。AWA2 不复筛（止损维持）。
+**判据 2 公平复测（`CUB_srdaP_criterion2_drift_fairinit.json`，fair ckpt）**：Free L2 1.473 / Dual L2 1.547（Dual 反大 5.0%），Free 残差 90.3% 落 Q∪B_s、Dual 100%——判据 2 负结果在公平条件下保持。
+
+## §2o. SRDA+ 正式集成验证预注册（2026-12-05，外审 cfcf21a 批准；判据先于训练写入）
+
+**集成实现（已完成，七项验收测试全过）**：统一 Adapter 模块 `model/adapter.py`（ProtectedLowRankAdapter：free / q_protected / dual_protected；dual 使用**当前前向实际 B_safe** 投影，第一版 detach 投影基、SRDA 梯度路径不变；forward 第二返回值 = 已投影残差，供残差范数监控）；`main_spda.py` 新增 `clip_cbm_srda_plus`（Adapter 仅作用于不变分支，禁用时与原始 SRDA **逐位等价**）与 `AugPairFeatureDataset`（配对光度视图 loader，与训练缓存标签逐位断言，train_core 子集同步取子集）；新参数 `--adapter/--adapter_rank/--adapter_seed/--adapter_no_detach_basis/--lambda_aug_ce`（增强 CE 权重与 args.beta 属性 BCE 严格分离——外审参数冲突警告）；Adapter 注册先于优化器创建；完整 state_dict 按 run 保存。验收测试 `tests_srda_plus_integration.py`：T1 禁用等价 max|Δ|=0 / T2 零初始化 logits 一致 / T3 optimizer 覆盖 / T4 step 更新 / T5 dual 正交 q=8.5e-10 / T6 保存恢复一致 / T7 评价同前向——全过。跨视图一致性第一阶段关闭（可选策略；初筛与复筛 G−F 均 ≈0）。已知边界：筛选 runner（run_srda_plus.py）为已归档探索性代码（保留原样以复现 §2n），正式管线统一走 `model/adapter.py` 单一实现。
+
+**集成矩阵（外审裁决版）**：
+- 第一阶段（Adapter 独立贡献；CUB/PACS × 3 seeds = 30 runs）：I0 DDO+Aug / I1 原始 SRDA+Aug / I2 SRDA+Free / I3 SRDA+Q-Protected / I4 SRDA+Dual-Protected。冻结概念字典（cal_rank=0），rank=32，lambda_aug_ce 全臂匹配，公平初始化。
+- 第二阶段（Adapter×P4 2×2 因子；新增 12 runs）：I5 SRDA+P4+Aug / I6 SRDA+P4+第一阶段锁定的 Adapter（I1/I* 复用）。交互效应 S=(Acc_I6−Acc_I5)−(Acc_I*−Acc_I1) 仅作辅助分析，最终看 I6 绝对 OOD Accuracy。
+- 补齐匹配的无增强 DDO/SRDA 参考（禁止挪用不同训练协议的历史数字）。
+- **Adapter 结构由源域验证规则预锁定**（本注记即锁定规则：R_joint 最高者），不得按第一阶段目标域结果挑选。
+
+**协议**：train_core/heldout_val + target_eval none（目标域仅在源域选择锁定后事后评估）；Q/B_aug 严格 train_core 来源（--train_subset_cache + --aug_subspace_file _traincore 版）；源域选参 R_joint = ½Acc_clean + ½Acc_aug；缓存/划分/概念字典哈希与逐 epoch 损失、残差范数、最终 γ、子空间维度写入结果 json。
+
+**预注册判据（旧 §2m 判据与负结果完整保留，不追改）**：
+1. Adapter 独立收益：相对匹配 SRDA（I1）平均 ≥ +0.5 pp，且至少 2/3 seeds 正向；
+2. 强基线比较：相对匹配 DDO+Aug（I0）不出现明显退化；
+3. 联合收益：I6 相对匹配 I5 平均 ≥ +0.5 pp；
+4. 保护结构价值：Q/Dual 与 Free 公平比较，精度与实际概念评价共同决定去留（不以数学性质替代语义质量）；
+5. 最终方法锁定后在六数据集完整评价一次（含 AWA2，不因早期负结果从主表剔除）。
+
+**冒烟门**：集成管线 CUB 冒烟（Adapter 全变体 + lambda_aug_ce>0 + train_core 协议 + target_eval none，2-3 epoch）通过后方可启动 I 矩阵。
+
 ## §3g. δ–ℓ 耦合诊断：RW-DDO 的 weight avoidance 判别（2026-11-20，外审驱动）
 
 **背景**：外审指出可学习残差存在梯度层面的"逃逸"倾向（∂L/∂δ_i = p_i(ℓ_i − Σp_jℓ_j) ⇒ 下调高损失描述符）；旧证据 corr(Δw, reliability)=+0.49/+0.51 不能排除两者并存。诊断脚本 `weight_loss_coupling_diagnosis.py`（缓存管线复用、save_model=False、分类器每 5 epoch 快照 → ℓ(t) 为真实同 epoch 值）；诊断 run 与主表 seed1 的 δ(t) 轨迹逐位一致（同 seed 复现），seed2/3 独立复现。
