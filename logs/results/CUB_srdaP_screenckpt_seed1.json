@@ -1,0 +1,56 @@
+{
+ "meta": {
+  "dataset": "CUB",
+  "seed": 1,
+  "epochs": 100,
+  "batch": 128,
+  "lr": 0.0001,
+  "wd": 0.0001,
+  "alpha": 1.0,
+  "beta": 0.5,
+  "lambda_v": 0.1,
+  "lambda_r": 0.01,
+  "rank": 32,
+  "tau_B": 0.8,
+  "tau_c_Q": 0.9,
+  "K": 312,
+  "n_train": 5990,
+  "n_target": 3047,
+  "views_cache": "cache/CUB_train_aug.pt",
+  "views": [
+   "solarize",
+   "equalize",
+   "posterize",
+   "autocontrast",
+   "grayscale",
+   "blur",
+   "colorjitter"
+  ],
+  "B_text_dims": 32,
+  "Q_dims": 33,
+  "ddo": "响应=cls_head[1:](domain_diffs@Eᵀ), 损失=|响应|.mean() (主管线 ddo_norm=l1 同构)",
+  "arm_interpretation": "B–G 共享配对增强 CE (§2m 同源域增强配对); D–G 在 C(SRDA+Aug) 基座上叠加 Adapter; G=F+L_view (待外审确认)",
+  "loss_weights_note": "α/β/λ_v/λ_r 为本项目默认取值, 预注册未指定, 待外审确认",
+  "protocol": "严格 DG: 主判据 = final_ood (最终轮), best_ood 仅参考",
+  "prereg": "RESULTS.md §2m (2026-12-05, 外审 0d8b572 批准)",
+  "created": "2026-12-05 20:29:03"
+ },
+ "arms": {
+  "D": {
+   "final_ood": 57.99,
+   "best_ood": 60.03,
+   "train_s": 23.2,
+   "gamma_final": 0.5339,
+   "ckpt": "logs\\ckpt\\CUB_srdaP_D_seed1.pth"
+  },
+  "F": {
+   "final_ood": 58.52,
+   "best_ood": 59.96,
+   "train_s": 23.5,
+   "gamma_final": 0.5422,
+   "q_dims": 33,
+   "b_safe_dims": 32,
+   "ckpt": "logs\\ckpt\\CUB_srdaP_F_seed1.pth"
+  }
+ }
+}

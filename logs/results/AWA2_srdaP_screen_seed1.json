@@ -1,0 +1,87 @@
+{
+ "meta": {
+  "dataset": "AWA2",
+  "seed": 1,
+  "epochs": 100,
+  "batch": 128,
+  "lr": 0.0001,
+  "wd": 0.0001,
+  "alpha": 1.0,
+  "beta": 0.5,
+  "lambda_v": 0.1,
+  "lambda_r": 0.01,
+  "rank": 32,
+  "tau_B": 0.8,
+  "tau_c_Q": 0.9,
+  "K": 133,
+  "n_train": 29841,
+  "n_target": 5319,
+  "views_cache": "cache/AWA2_train_aug.pt",
+  "views": [
+   "solarize",
+   "equalize",
+   "posterize",
+   "autocontrast",
+   "grayscale",
+   "blur",
+   "colorjitter"
+  ],
+  "B_text_dims": 34,
+  "Q_dims": 27,
+  "ddo": "响应=cls_head[1:](domain_diffs@Eᵀ), 损失=|响应|.mean() (主管线 ddo_norm=l1 同构)",
+  "arm_interpretation": "B–G 共享配对增强 CE (§2m 同源域增强配对); D–G 在 C(SRDA+Aug) 基座上叠加 Adapter; G=F+L_view (待外审确认)",
+  "loss_weights_note": "α/β/λ_v/λ_r 为本项目默认取值, 预注册未指定, 待外审确认",
+  "protocol": "严格 DG: 主判据 = final_ood (最终轮), best_ood 仅参考",
+  "prereg": "RESULTS.md §2m (2026-12-05, 外审 0d8b572 批准)",
+  "created": "2026-12-05 20:18:32"
+ },
+ "arms": {
+  "A": {
+   "final_ood": 86.8,
+   "best_ood": 87.16,
+   "train_s": 29.3,
+   "gamma_final": null
+  },
+  "B": {
+   "final_ood": 86.84,
+   "best_ood": 87.29,
+   "train_s": 39.2,
+   "gamma_final": null
+  },
+  "C": {
+   "final_ood": 86.84,
+   "best_ood": 86.84,
+   "train_s": 52.1,
+   "gamma_final": 0.6763
+  },
+  "D": {
+   "final_ood": 85.11,
+   "best_ood": 86.56,
+   "train_s": 68.6,
+   "gamma_final": 0.5143
+  },
+  "E": {
+   "final_ood": 84.87,
+   "best_ood": 86.78,
+   "train_s": 72.9,
+   "gamma_final": 0.5139,
+   "q_dims": 27
+  },
+  "F": {
+   "final_ood": 84.98,
+   "best_ood": 86.71,
+   "train_s": 71.7,
+   "gamma_final": 0.5168,
+   "q_dims": 27,
+   "b_safe_dims": 34
+  },
+  "G": {
+   "final_ood": 84.9,
+   "best_ood": 86.67,
+   "train_s": 104.8,
+   "gamma_final": 0.4909,
+   "q_dims": 27,
+   "b_safe_dims": 34
+  }
+ }
+}

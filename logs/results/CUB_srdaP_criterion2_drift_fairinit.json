@@ -1,0 +1,17 @@
+{
+ "created": "2026-12-05",
+ "prereg": "RESULTS.md §2m 判据2 (fair_init 公平复筛版)",
+ "basis": "fair_init 复筛 ckpt (tag=_fairinit), 与复筛轮 final_ood 同源",
+ "arms": {
+  "D": {
+   "concept_offset_l2": 1.4733,
+   "concept_offset_cos": 0.9741,
+   "residual_in_protected_frac": 0.9031
+  },
+  "F": {
+   "concept_offset_l2": 1.5474,
+   "concept_offset_cos": 0.9703,
+   "residual_in_protected_frac": 1.0
+  }
+ }
+}

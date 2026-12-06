@@ -1,0 +1,33 @@
+{
+ "created": "2026-12-05",
+ "prereg": "RESULTS.md §2m 判据2",
+ "basis": "ckpt 复跑 final_ood 与筛选轮逐位一致 (D 57.99/60.03, F 58.52/59.96)",
+ "P_source": "F 臂 _res_proj (Q=33+B_s=32 维联合投影), 两臂共用同一套基",
+ "note": "判据2 = Dual 概念漂移应 < Free; 实测 Dual 反大 ~6.9% → 不通过",
+ "arms": {
+  "D": {
+   "target": {
+    "concept_offset_l2": 1.458,
+    "concept_offset_cos": 0.9734,
+    "residual_in_protected_frac": 0.8956
+   },
+   "train": {
+    "concept_offset_l2": 1.6574,
+    "concept_offset_cos": 0.9682,
+    "residual_in_protected_frac": 0.8936
+   }
+  },
+  "F": {
+   "target": {
+    "concept_offset_l2": 1.5582,
+    "concept_offset_cos": 0.9676,
+    "residual_in_protected_frac": 1.0
+   },
+   "train": {
+    "concept_offset_l2": 1.7696,
+    "concept_offset_cos": 0.9588,
+    "residual_in_protected_frac": 1.0
+   }
+  }
+ }
+}
