@@ -40,27 +40,41 @@ def build_runs(datasets, seeds, lambda_aug_ce, suffix="aug"):
                   "--no_legacy_ckpt", "--save_head", "--CLIP_type", CLIP]
         spec = [
             ("I0", [sys.executable, "main_cached.py", *common, "--CBM_type", "clip_cbm",
-                    "--weight_mode", "none"]),
+                    "--weight_mode", "none"], {"adapter": "none", "cal_rank": 0}),
             ("I1", [sys.executable, "main_spda.py", *common, "--CBM_type", "clip_cbm_subspace",
-                    "--ch4_mode", "full_align", "--adapter", "none"]),
+                    "--ch4_mode", "full_align", "--adapter", "none"],
+             {"adapter": "none", "cal_rank": 0}),
             ("I2", [sys.executable, "main_spda.py", *common, "--CBM_type", "clip_cbm_subspace",
-                    "--ch4_mode", "full_align", "--adapter", "free"]),
+                    "--ch4_mode", "full_align", "--adapter", "free"],
+             {"adapter": "free", "cal_rank": 0}),
             ("I3", [sys.executable, "main_spda.py", *common, "--CBM_type", "clip_cbm_subspace",
-                    "--ch4_mode", "full_align", "--adapter", "q_protected"]),
+                    "--ch4_mode", "full_align", "--adapter", "q_protected"],
+             {"adapter": "q_protected", "cal_rank": 0}),
             ("I4", [sys.executable, "main_spda.py", *common, "--CBM_type", "clip_cbm_subspace",
-                    "--ch4_mode", "full_align", "--adapter", "dual_protected"]),
+                    "--ch4_mode", "full_align", "--adapter", "dual_protected"],
+             {"adapter": "dual_protected", "cal_rank": 0}),
             # §2o 第二阶段 (Adapter×P4 2×2): I5/I6 开 P4 (cal16, 第四章定稿口径 λ_cal=0.01)
             ("I5", [sys.executable, "main_spda.py", *common, "--CBM_type", "clip_cbm_subspace",
                     "--ch4_mode", "full_align", "--adapter", "none",
-                    "--cal_rank", "16", "--lambda_cal", "0.01"]),
+                    "--cal_rank", "16", "--lambda_cal", "0.01"],
+             {"adapter": "none", "cal_rank": 16}),
             ("I6", [sys.executable, "main_spda.py", *common, "--CBM_type", "clip_cbm_subspace",
                     "--ch4_mode", "full_align", "--adapter", "free",
-                    "--cal_rank", "16", "--lambda_cal", "0.01"]),
+                    "--cal_rank", "16", "--lambda_cal", "0.01"],
+             {"adapter": "free", "cal_rank": 16}),
+            # §2r I7 (DDO+Free 核心对照): 同一 Adapter 接 DDO 基座 (main_cached 单头管线)
+            ("I7", [sys.executable, "main_cached.py", *common, "--CBM_type", "clip_cbm",
+                    "--weight_mode", "none", "--adapter", "free"],
+             {"adapter": "free", "cal_rank": 0}),
         ]
-        for tag, cmd in spec:
+        for tag, cmd, extra in spec:
             for seed in seeds:
+                expect = {"dataset": ds, "seed": seed, "epochs": 100,
+                          "lambda_aug_ce": lambda_aug_ce, "CBM_type": cmd[cmd.index("--CBM_type") + 1],
+                          **extra}
                 runs.append((f"{ds}_{tag}_{suffix}_seed{seed}",
-                             [*cmd, "--seed", str(seed), "--run_tag", f"{tag}_{suffix}"]))
+                             [*cmd, "--seed", str(seed), "--run_tag", f"{tag}_{suffix}"],
+                             expect))
     return runs
 
 
@@ -80,13 +94,10 @@ def main():
     runs = [r for r in runs if r[0].split("_")[1] in selected]
     t0 = time.time()
     n_ok = n_skip = n_fail = 0
-    for name, cmd in runs:
+    for name, cmd, expect in runs:
         result_path = os.path.join("logs", "results", f"{name}.json")
         if os.path.exists(result_path):
             # §2q (外审): resume 前核对配置 —— 只看文件存在会误读不同配置的旧结果
-            expect = dict(zip(
-                ("dataset", "seed", "epochs", "lambda_aug_ce"),
-                (name.split("_")[0], int(name.rsplit("seed", 1)[1]), 100, args.lambda_aug_ce)))
             try:
                 prev = json.load(open(result_path, encoding="utf-8"))
                 rc = prev.get("run_config", {})

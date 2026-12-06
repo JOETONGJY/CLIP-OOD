@@ -766,6 +766,19 @@ A DDO / B DDO+Aug / C SRDA+Aug（无 Adapter）/ D Free Adapter / E Q-Protected 
 
 **判据复核（r2 确认版）**：判据 1 **通过**——对 I1 增益 CUB I2/I3/I4 = +4.44/+5.36/+5.52、PACS = +5.30/+5.26/+5.29，各 3/3 seeds 正向（量级较 v1 略降 ~0.5 pp，方向与显著性完全一致）；判据 2 通过（CUB +6~+7，PACS 平价）；判据 3 同型复现（PACS +0.78 ✓ / CUB −0.12 ✗）；判据 4 R_joint 锁定不变（r2 下 Free 76.58 仍为 CUB 最高——与 v1 选择一致）；交互效应 r2 = CUB −4.56 / PACS −4.52（强负复现，**Adapter×P4 冗余结论确认**）。**Adapter 独立收益正式升级为"严格配对随机过程确认版"**；rng_audit/model_diag 字段已在 r2 json 中逐 run 记录（§2o 承诺字段补齐验证完成）。
 
+## §2r. DDO+Free 核心对照预注册 + CUB 语义评价 + 六数据集协议冻结（2026-12-06，外审裁决；判据先于训练写入）
+
+**外审裁决**：主方法锁定 **I2（SRDA+Free）** 进入跨数据集评价。本轮最关键缺口：I0–I6 回答了"原始 SRDA 加 Adapter 有无收益"，未回答"同一 Adapter 加到更简单 DDO 上，SRDA 这一步还能带来什么"——尤其在 PACS（I2 87.66 vs DDO+Aug 87.87 平价）。
+
+**P1 · DDO+Free 核心对照（新增臂 I7，6 runs = CUB/PACS × 3 seeds，r2 RNG 协议）**：rank-32 Free Adapter 接在归一化视觉特征与冻结概念字典之间（`clip_cbm_ddo_adapter`，main_cached 管线），沿用 I0 的分类头/DDO 损失/增强 CE/训练预算；同 seed 对齐初始分类头、样本排列与视图序列（§2q 机制）。**开跑前置校验（T9）**：残差为零时新臂与 I0 logits 逐位一致。
+**判读规则（现在锁定，不追改）**：主比较 = **I2 − I7**，同时报告两基座各自加 Adapter 的增益（I2−I1、I7−I0）与逐 seed 差值。门槛沿用：每数据集平均差 ≥ +0.5 pp 且 ≥ 2/3 seeds 同向 → 该数据集支持"完整 SRDA 基座的额外价值"；仅 CUB 达到 → 优势限定 CUB；两处均未达 → 第四章实验结论收敛为"低秩残差能改善原始 SRDA，并量化了域抑制的适用边界"。该对照评价**整个 SRDA 基座**（安全投影 vs 双头的细分归因留待更细消融）。
+
+**P2 · CUB 语义评价（与 P1 并行，用已有 r2 checkpoint）**：交付一张表（每臂一行：目标域准确率、源域测试集属性 Pearson/AUROC、目标域概念漂移 L2/余弦；3 seeds 配对）。重点两组：① I2/I3/I4——保护约束能否改善实际概念读数（I3 CUB 精度 3/3 seeds 高于 I2，若语义也一致改善可写为有证据支持的语义变体，主方法仍按预注册用 Free）；② I1/I2/I5/I6——精度相近时 Adapter 与 P4 各自的概念保真代价。属性评价读取**实际进入不变头的概念向量**；CUB 照片测试集测逐样本属性对齐，CUB-P 目标域测同样本残差加入前后漂移。
+
+**P3 · 六数据集主表协议冻结**：数据集 = **CUB、PACS、AWA2、LADA、LADV、OfficeHome**（DomainNet 按历史定位后置为第七基准）。主表固定 **I0 / I1 / I2 / I5** 四行；CUB/PACS 复用 r2；AWA2/LADA/LADV/OfficeHome 各跑四臂 × 3 seeds = **48 runs**（OfficeHome 需首次全量 aug 缓存构建 + _traincore 子空间）。AWA2 保留在主表（检验早期负收益能否在正式协议复现，如实报告不剔除）。
+
+**第一批交付**：表 A（DDO/SRDA × Adapter 准确率与配对差值）+ 表 B（CUB 准确率与语义指标）。
+
 ## §3g. δ–ℓ 耦合诊断：RW-DDO 的 weight avoidance 判别（2026-11-20，外审驱动）
 
 **背景**：外审指出可学习残差存在梯度层面的"逃逸"倾向（∂L/∂δ_i = p_i(ℓ_i − Σp_jℓ_j) ⇒ 下调高损失描述符）；旧证据 corr(Δw, reliability)=+0.49/+0.51 不能排除两者并存。诊断脚本 `weight_loss_coupling_diagnosis.py`（缓存管线复用、save_model=False、分类器每 5 epoch 快照 → ℓ(t) 为真实同 epoch 值）；诊断 run 与主表 seed1 的 δ(t) 轨迹逐位一致（同 seed 复现），seed2/3 独立复现。

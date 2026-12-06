@@ -34,6 +34,7 @@ import torch.nn as nn
 from torch.utils.data import DataLoader, Dataset, TensorDataset
 
 from main import TrainingSession
+from model.cbm_models import clip_cbm
 
 
 def _sha256(path):
@@ -45,6 +46,33 @@ class _IdentityEncoder(nn.Module):
     """encode_image 恒等桩: 输入已是缓存特征(必须是 nn.Module 才能替换注册的子模块)"""
     def encode_image(self, x):
         return x
+
+
+class clip_cbm_ddo_adapter(clip_cbm):
+    """§2r I7 (DDO+Free 核心对照, 外审裁决): 与 clip_cbm 唯一差异 = 归一化特征后插入 Adapter。
+    禁用时逐位等价 (T9); DDO 基座对照仅支持 free 变体 (无保护子空间可保)。"""
+
+    def adapter_setup(self, variant, rank=32, seed=0):
+        if variant != "free":
+            raise ValueError("DDO 基座对照仅支持 free 变体 (§2r: 无保护子空间可保)")
+        from model.adapter import ProtectedLowRankAdapter
+        from main import logger
+        self.adapter = ProtectedLowRankAdapter(768, rank=rank, variant=variant, seed=seed)
+        self.adapter.to(self.device)
+        logger.info(f"[I7 DDO+Free] Adapter: free r={rank} "
+                    f"(参数 {sum(p.numel() for p in self.adapter.parameters()):,})")
+
+    def forward(self, images):
+        visual_features = self.clip_model.encode_image(images).float()
+        z = visual_features / visual_features.norm(dim=-1, keepdim=True)
+        z_head = z
+        if getattr(self, "adapter", None) is not None:
+            z_head, r = self.adapter(z)
+            self._last_adapter_res_norm = float(r.norm(dim=-1).mean().detach())
+        concept_activations = z_head @ self.concept_embeddings.T
+        # 与 clip_cbm.forward 逐位镜像 (第三位返回 diffs 占位; 正交项对本管线梯度无贡献,
+        # "DDO 基线"实际实现 = CBM+CE+增强, §2r 注记)
+        return concept_activations, self.classifier(concept_activations), self.diffs
 
 
 class FeatureDataset(Dataset):
@@ -231,6 +259,15 @@ class CachedTrainingSession(TrainingSession):
 
     def _init_model(self):
         super()._init_model()          # 原逻辑: 真 CLIP 编码文本/concept/SVD
+        # §2r I7 (DDO+Free 核心对照): clip_cbm + Adapter, 在 _init_optimizer 之前注册参数
+        if getattr(self.args, 'CBM_type', '') == 'clip_cbm' \
+                and getattr(self.args, 'adapter', 'none') != 'none':
+            self.model.__class__ = clip_cbm_ddo_adapter
+            a_seed = int(getattr(self.args, 'adapter_seed', -1))
+            if a_seed < 0:                             # §2q: 默认随训练 seed 派生
+                a_seed = int(getattr(self.args, 'seed', 0))
+            self.model.adapter_setup(getattr(self.args, 'adapter', 'free'),
+                                     rank=getattr(self.args, 'adapter_rank', 32), seed=a_seed)
         self.model.clip_model = _IdentityEncoder()   # 替换后显存释放, 训练零 GPU 负载
 
 

@@ -163,6 +163,37 @@ def self_test():
     check("T8: Adapter 构造不消耗全局 RNG (fork_rng 隔离)",
           bool(torch.equal(state_before, state_after)))
 
+    # ---- T9 (§2r): DDO+Free 零残差与 clip_cbm 逐位等价 (I7 对照臂前置校验) ----
+    from model.cbm_models import clip_cbm  # noqa: E402
+    from main_cached import clip_cbm_ddo_adapter  # noqa: E402
+
+    def _wire_cbm(obj):
+        nn.Module.__init__(obj)
+        obj.device = 'cpu'
+        g2 = torch.Generator().manual_seed(5)
+        obj.register_buffer("concept_embeddings",
+                            torch.nn.functional.normalize(torch.randn(16, 768, generator=g2), dim=-1))
+        obj.register_buffer("diffs", torch.nn.functional.normalize(
+            torch.randn(6, 16, 768, generator=g2), dim=-1))
+        obj.classifier = nn.Sequential(nn.Flatten(), nn.LayerNorm(16), nn.Linear(16, 3))
+        obj.weight_mode = "none"
+        obj.reliability_prior = None
+        obj.clip_model = types.SimpleNamespace(encode_image=lambda x: x)
+        return obj
+
+    cbm0 = _wire_cbm(clip_cbm.__new__(clip_cbm))
+    cbm7 = _wire_cbm(clip_cbm_ddo_adapter.__new__(clip_cbm_ddo_adapter))
+    for a in ("concept_embeddings", "diffs", "classifier", "clip_model"):
+        setattr(cbm7, a, getattr(cbm0, a))                   # 共享同一权重 ⇒ 等价断言有效
+    cbm7.adapter_setup("free", rank=8, seed=0)               # W_up 零初始化 ⇒ 残差恒 0
+    cbm0.eval()
+    cbm7.eval()
+    with torch.no_grad():
+        o0 = cbm0(z)
+        o7 = cbm7(z)
+    d_t9 = max(float((a - b).abs().max()) for a, b in zip(o0, o7))
+    check("T9: DDO+Free 零残差与 clip_cbm 逐位等价 (I7 前置校验)", d_t9 == 0.0, f"max|Δ|={d_t9:.2e}")
+
     print("SELFTEST:", "PASS" if ok else "FAIL")
     return 0 if ok else 1
 
