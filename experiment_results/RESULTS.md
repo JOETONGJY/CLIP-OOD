@@ -806,6 +806,8 @@ A DDO / B DDO+Aug / C SRDA+Aug（无 Adapter）/ D Free Adapter / E Q-Protected 
 
 **§2r 交付两表完毕，待外审裁决**：① 主方法结构（CUB 视角 I5 双优 / PACS 视角 I2 或 I7 最简最优——是否分数据集呈现或以 CUB 为准）；② "SRDA 基座额外价值限定 CUB"的论文措辞；③ 语义评价的类级属性口径（同序假设未验证，bestcol 为上界）是否需升级为逐样本属性（原版 image_attribute_labels.txt 在库，需 image-id 映射）。
 
+**Git 状态归档注记（2026-12-06，回应外审 dirty-run 问询）**：§2o/§2q 全部 90 runs 中 85 个 clean；5 个 dirty = **I7 对照臂**（CUB seed2/3 + PACS ×3，commit e56ec58 + 未提交工作区）——原因：I7 实现先跑后提，运行时工作区即后续提交 f184b45 的内容；已验证 `git diff e56ec58 f184b45` 中训练相关文件（main_cached.py 的 clip_cbm_ddo_adapter 等）与运行时一致，且 f184b45 之后 I7 相关文件零变化。**dirty runs 的有效代码状态 = f184b45，归档完毕**。I0-I6 全部 clean。其余 60 个 Hybrid-ISDA dirty runs 属第三章小论文会话范围，不在本线。
+
 ## §3g. δ–ℓ 耦合诊断：RW-DDO 的 weight avoidance 判别（2026-11-20，外审驱动）
 
 **背景**：外审指出可学习残差存在梯度层面的"逃逸"倾向（∂L/∂δ_i = p_i(ℓ_i − Σp_jℓ_j) ⇒ 下调高损失描述符）；旧证据 corr(Δw, reliability)=+0.49/+0.51 不能排除两者并存。诊断脚本 `weight_loss_coupling_diagnosis.py`（缓存管线复用、save_model=False、分类器每 5 epoch 快照 → ℓ(t) 为真实同 epoch 值）；诊断 run 与主表 seed1 的 δ(t) 轨迹逐位一致（同 seed 复现），seed2/3 独立复现。
