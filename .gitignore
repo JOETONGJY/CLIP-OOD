@@ -4,7 +4,7 @@ __pycache__/
 *.egg-info/
 
 # 运行产物 / 大文件（不入库）
-logs/
+logs/*
 wandb/
 mock_data/
 clip_weights/
@@ -54,3 +54,11 @@ experiment_results/**/driver_log.txt
 
 # 实验矩阵驱动脚本的训练日志 (体积大, 可复现; 2026-11-25)
 experiment_results/**/driver_logs/
+
+# §2p/§2q/§2r 起放行 SRDA+ 关键结果 json (供外审在 GitHub 复核; 其余 logs 仍不入库)
+logs/*
+!logs/results
+logs/results/*
+!logs/results/*_aug_seed*.json
+!logs/results/*_r2_seed*.json
+!logs/results/*srdaP*.json
