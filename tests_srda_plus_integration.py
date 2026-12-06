@@ -152,6 +152,17 @@ def self_test():
     d_t7 = float((l7a[1] - l7b[1]).abs().max())
     check("T7: eval 模式双重前向逐位确定 (评价与训练同前向)", d_t7 == 0.0, f"max|Δ|={d_t7:.2e}")
 
+    # ---- T8 (§2q, 外审 aab0086 P0): Adapter 构造零消耗全局随机数 ----
+    from model.adapter import ProtectedLowRankAdapter  # noqa: E402
+    g_t8 = torch.Generator().manual_seed(9)              # Q 的生成放窗口外 (测试自身的 randn 不计入)
+    Q_t8 = torch.linalg.qr(torch.randn(768, 5, generator=g_t8))[0]
+    state_before = torch.random.get_rng_state()
+    ad_t8 = ProtectedLowRankAdapter(768, rank=8, variant="dual_protected", seed=3,
+                                    detach_basis=True).set_protected_bases(Q_t8)
+    state_after = torch.random.get_rng_state()
+    check("T8: Adapter 构造不消耗全局 RNG (fork_rng 隔离)",
+          bool(torch.equal(state_before, state_after)))
+
     print("SELFTEST:", "PASS" if ok else "FAIL")
     return 0 if ok else 1
 

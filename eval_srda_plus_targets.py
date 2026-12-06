@@ -13,6 +13,7 @@
 """
 import argparse
 import glob
+import hashlib
 import json
 import os
 import sys
@@ -28,6 +29,14 @@ import torch.nn as nn  # noqa: E402
 
 CLIP = os.path.abspath(os.path.join("clip_weights", "ViT-L-14.pt"))
 MISSING_OK = {"concept_embeddings", "diffs", "domain_concept_projection"}
+
+
+def sha256_file(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
 
 
 def wire_model(meta, ds_assets, device):
@@ -119,7 +128,7 @@ def eval_target(m, head, dual, t_feats, t_labels, bs=4096):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--pattern", default="*_I*_aug_seed*.json")
+    ap.add_argument("--pattern", default="*_I*_aug*seed*.json")
     ap.add_argument("--out", default=os.path.join("logs", "results", "srdaP_phase1_target_eval.json"))
     args = ap.parse_args()
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -158,6 +167,10 @@ def main():
         t = torch.load(os.path.join("cache", f"{ds}_target_test.pt"),
                        map_location="cpu", weights_only=False)
         tf = t["feats"].float()
+        assert bool(torch.isfinite(tf).all()), f"[{ds}] 目标缓存含非有限值"
+        assert int((tf.norm(dim=-1) == 0).sum()) == 0, f"[{ds}] 目标缓存存在零行"
+        ds_assets[ds]["target_cache_sha256"] = sha256_file(
+            os.path.join("cache", f"{ds}_target_test.pt"))
         ds_assets[ds]["t_feats"] = (tf / tf.norm(dim=-1, keepdim=True).clamp_min(1e-6)).to(device)
         ds_assets[ds]["t_labels"] = t["labels"].long().to(device)
         print(f"[{ds}] 文本侧重建完成 (K={E.size(0)}, diffs {tuple(diffs.shape)}) "
@@ -176,7 +189,8 @@ def main():
                      "adapter": rc.get("adapter", "none"), "target_acc": round(acc, 2),
                      "R_joint": round(r_joint, 2),
                      "sv_clean": round(sv["clean"]["acc"], 2),
-                     "sv_aug": round(sv["mean_aug_acc"], 2)})
+                     "sv_aug": round(sv["mean_aug_acc"], 2),
+                     "ckpt_sha256": sha256_file(meta["checkpoints"]["final"].replace("\\", "/"))})
         print(f"  [{rows[-1]['run']}] target={acc:.2f} R_joint={r_joint:.2f}", flush=True)
 
     agg = {}
@@ -190,6 +204,7 @@ def main():
 
     out = {"created": time.strftime("%Y-%m-%d %H:%M:%S"),
            "protocol": "§2o: 完整模型重建 + 同一前向, 不变头 logits; R_joint=½(sv_clean+sv_aug)",
+           "target_cache_sha256": {ds: ds_assets[ds]["target_cache_sha256"] for ds in datasets},
            "runs": rows, "table": table}
     with open(args.out, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)

@@ -860,6 +860,27 @@ class TrainingSession:
         with self._lock:
             self._run()
 
+    def _model_diag(self):
+        """§2q (外审 aab0086): 结果 json 记录模型终态诊断 —— 最终 γ、抑制基维度、Adapter 残差范数。"""
+        diag = {}
+        try:
+            if hasattr(self.model, 'get_gamma'):
+                g = self.model.get_gamma()
+                diag['gamma_final'] = float(g.detach()) if torch.is_tensor(g) else float(g)
+            lsb = getattr(self.model, '_last_suppression_basis', None)
+            if lsb is not None:
+                diag['suppression_basis_dims'] = list(lsb.shape)
+            arn = getattr(self.model, '_last_adapter_res_norm', None)
+            if arn is not None:
+                diag['adapter_res_norm_lastbatch'] = float(arn)
+            ad = getattr(self.model, 'adapter', None)
+            if ad is not None:
+                diag['adapter_variant'] = ad.variant
+                diag['adapter_rank'] = ad.rank
+        except Exception as e:                                 # noqa: BLE001
+            diag['error'] = repr(e)
+        return diag
+
     def _make_run_name(self):
         # run_name: 数据集_方法tag_seed (多 seed 汇总脚本按此命名约定找文件)
         if self.args.CBM_type == 'clip_cbm_subspace':
@@ -1132,6 +1153,9 @@ class TrainingSession:
                 # 2026-11-25: 完整有效配置 (全部命令行参数, 含 lr / weight_decay / batch_size /
                 # epochs / seed / alpha / 各损失系数) 与代码版本, 外审要求不能再靠文件名反推
                 'run_config': {k: jsonable(v) for k, v in sorted(vars(self.args).items())},
+                # §2q (外审 aab0086): RNG 公平性审计 + 模型终态诊断 (γ / 抑制基维度 / Adapter 残差范数)
+                'rng_audit': getattr(self, 'rng_audit', None),
+                'model_diag': self._model_diag(),
                 'git': git_info(),
                 'status': 'completed' if completed else 'incomplete',
                 'completed_epochs': self._completed_epochs,

@@ -57,7 +57,9 @@ def get_args():
                         choices=['none', 'free', 'q_protected', 'dual_protected'],
                         help='SRDA+ 受保护低秩 Adapter 变体 (仅作用于不变分支; none=原始 SRDA)')
     parser.add_argument('--adapter_rank', type=int, default=32, help='Adapter 低秩秩 r (§2m 首选 32)')
-    parser.add_argument('--adapter_seed', type=int, default=0, help='Adapter 初始化 generator 种子')
+    parser.add_argument('--adapter_seed', type=int, default=-1,
+                        help='Adapter 初始化 generator 种子; -1 (默认) = 随训练 seed 派生 '
+                             '(§2q: 同训练 seed 下 Free/Q/Dual 初始化一致)')
     parser.add_argument('--adapter_no_detach_basis', action='store_true', default=False,
                         help='Dual 残差投影基不 detach (默认 detach, 隔离梯度, SRDA 梯度路径不变)')
     parser.add_argument('--lambda_aug_ce', type=float, default=0.0,

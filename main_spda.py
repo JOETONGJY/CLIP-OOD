@@ -157,7 +157,9 @@ class clip_cbm_srda_plus(clip_cbm_spda):
         # 禁用时 (self.adapter 不存在) 与父类逐位等价。
         z_inv_head = z_inv
         if getattr(self, "adapter", None) is not None:
-            z_inv_head, _ = self.adapter(z_inv, B_safe=B_safe)
+            z_inv_head, r = self.adapter(z_inv, B_safe=B_safe)
+            # §2q: 已投影残差范数 (最近一个 batch 的 batch 均值), 供结果 json 记录
+            self._last_adapter_res_norm = float(r.norm(dim=-1).mean().detach())
 
         P_a = B_adapt @ B_adapt.T
         with torch.no_grad():
@@ -208,13 +210,22 @@ class AugPairFeatureDataset(FeatureDataset):
     __getitem__ 返回 (feats, label, attrs, feats_aug), 视图逐访问均匀随机。
     与训练缓存标签逐位断言一致; index 子集 (train_core) 时视图同步取子集, 配对不因 P1 子集化错位。"""
 
-    def __init__(self, cache_path, aug_path, index=None):
+    def __init__(self, cache_path, aug_path, index=None, view_seed=0):
         super().__init__(cache_path)
         a = torch.load(aug_path, map_location="cpu", weights_only=False)
         assert torch.equal(a["labels"].long(), self.labels.long()), \
             "aug 缓存与训练缓存标签不一致: 样本顺序不同, 不能配对"
+        assert len(a["aug_feats"]) == 7, \
+            f"aug 缓存视图数 {len(a['aug_feats'])} != 7 (§2o 配对视图协议)"
         self.view_names = list(a["aug_feats"].keys())
         self.views = list(a["aug_feats"].values())
+        for name, v in zip(self.view_names, self.views):
+            nf = v.float().norm(dim=-1)
+            n_zero = int((nf == 0).sum())
+            assert n_zero == 0, \
+                f"aug 缓存 {name} 有 {n_zero}/{len(nf)} 个零行 (P1 旧格式? 用 " \
+                f"build_split_aug_cache.py --full_train 重建)"
+            assert bool(torch.isfinite(v).all()), f"aug 缓存 {name} 含非有限值"
         if index is not None:
             index = torch.as_tensor(index, dtype=torch.long)
             self.feats = self.feats[index]
@@ -222,10 +233,12 @@ class AugPairFeatureDataset(FeatureDataset):
             self.attrs = self.attrs[index]
             self.views = [v[index] for v in self.views]
         self.n_views = len(self.views)
+        # §2q RNG 公平性: 视图抽取用独立 generator (同 seed 各臂序列一致, 不消耗全局随机数)
+        self.view_gen = torch.Generator().manual_seed(int(view_seed))
 
     def __getitem__(self, idx):
         feats, label, attrs = super().__getitem__(idx)
-        v = self.views[int(torch.randint(self.n_views, (1,)))]
+        v = self.views[int(torch.randint(self.n_views, (1,), generator=self.view_gen))]
         return feats, label, attrs, v[idx]
 
 
@@ -278,10 +291,13 @@ class SPDACachedSession(CachedTrainingSession):
         if av and av != 'none':
             self.model.__class__ = clip_cbm_srda_plus
             detach_basis = not getattr(self.args, 'adapter_no_detach_basis', False)
+            a_seed = int(getattr(self.args, 'adapter_seed', -1))
+            if a_seed < 0:                                   # §2q: 默认随训练 seed 派生 (同 seed 下 Free/Q/Dual 同初始化)
+                a_seed = int(getattr(self.args, 'seed', 0))
             self.model.adapter_setup(av, rank=getattr(self.args, 'adapter_rank', 32),
-                                     seed=int(getattr(self.args, 'adapter_seed', 0)),
-                                     detach_basis=detach_basis)
+                                     seed=a_seed, detach_basis=detach_basis)
             self.srda_plus_info = {"variant": av, "rank": int(getattr(self.args, 'adapter_rank', 32)),
+                                   "adapter_seed": a_seed,
                                    "detach_basis": detach_basis,
                                    "lambda_aug_ce": float(getattr(self.args, 'lambda_aug_ce', 0.0))}
         # 命名: 结果落 {DS}_spda_seed{n}.json / {DS}_spda_plus_seed{n}.json, 避免覆盖基线

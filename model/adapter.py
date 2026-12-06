@@ -47,13 +47,16 @@ class ProtectedLowRankAdapter(nn.Module):
         self.variant = variant
         self.rank = int(rank)
         self.detach_basis = bool(detach_basis)
-        # 初始化在 CPU 完成 (torch.Generator 默认 CPU 设备, 与 CUDA 张量混用会报错), 再整模块搬移
-        g = torch.Generator().manual_seed(int(seed))
-        self.down = nn.Linear(dim, rank, bias=False)
-        self.up = nn.Linear(rank, dim, bias=False)
-        with torch.no_grad():
-            nn.init.normal_(self.down.weight, std=0.01, generator=g)
-            self.up.weight.zero_()
+        # 初始化完全隔离于全局随机数 (外审 aab0086 P0: nn.Linear 构造的默认初始化会消耗全局 RNG,
+        # 使 Adapter 臂与无 Adapter 臂的数据排列/视图序列错位 —— fork_rng 快照恢复 ⇒ 零净消耗;
+        # 专用 generator 保证同 seed 下 Free/Q/Dual 初始化逐位一致)
+        with torch.random.fork_rng(devices=[]):
+            g = torch.Generator().manual_seed(int(seed))
+            self.down = nn.Linear(dim, rank, bias=False)
+            self.up = nn.Linear(rank, dim, bias=False)
+            with torch.no_grad():
+                nn.init.normal_(self.down.weight, std=0.01, generator=g)
+                self.up.weight.zero_()
         self.act = nn.GELU()
         self.register_buffer("q_basis", None)        # q/dual 由 set_protected_bases 注入
         self.dims = {"q": 0, "b_safe_dynamic": 0}

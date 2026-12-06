@@ -194,8 +194,8 @@
   },
   {
    "id": "C4-EXP-07",
-   "results_section": "§2o/§2p",
-   "title": "SRDA+ 正式集成验证 (I0-I6 两阶段矩阵, 42 run)",
+   "results_section": "§2o/§2p/§2q",
+   "title": "SRDA+ 正式集成验证 (I0-I6 两阶段矩阵, 42 run + r2 重跑)",
    "aliases": [
     "I0",
     "I1",
@@ -205,11 +205,12 @@
     "I5",
     "I6",
     "i_matrix",
-    "srdaP_int"
+    "srdaP_int",
+    "augr2"
    ],
    "chapter": "C4",
    "domain": "EXP",
-   "status": "判据1 两数据集大幅通过 (Adapter 对 SRDA +5.0~5.9, 各 3/3 seeds); 判据3 部分过 (Adapter×P4 冗余, 交互强负); R_joint 锁定 Free; 结构选择待外审 (I2/I3/I6)"
+   "status": "§2p 判据1 两数据集大幅通过 (+5.0~5.9, 3/3 seeds); Adapter×P4 冗余 (交互强负); R_joint 锁定 Free; §2q RNG 公平性修正后 r2 全量重跑确认中"
   },
   {
    "id": "C4-MECH-01",
@@ -922,7 +923,7 @@
   "srdaP_screen": "C4-EXP-06",
   "srdaP*": "C4-EXP-06",
   "fairinit": "C4-EXP-06",
-  "§2o/§2p": "C4-EXP-07",
+  "§2o/§2p/§2q": "C4-EXP-07",
   "I0": "C4-EXP-07",
   "I1": "C4-EXP-07",
   "I2": "C4-EXP-07",
@@ -932,6 +933,7 @@
   "I6": "C4-EXP-07",
   "i_matrix": "C4-EXP-07",
   "srdaP_int": "C4-EXP-07",
+  "augr2": "C4-EXP-07",
   "§2h": "C4-MECH-01",
   "B4": "C4-MECH-01",
   "B5": "C4-MECH-01",

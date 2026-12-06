@@ -14,6 +14,7 @@ aug_subspace _traincore / lambda_aug_ce 匹配增强 / no_legacy_ckpt / save_hea
 用法: python run_i_matrix_phase1.py [--datasets CUB,PACS] [--seeds 1,2,3]
 """
 import argparse
+import json
 import os
 import subprocess
 import sys
@@ -27,7 +28,7 @@ for _s in (sys.stdout, sys.stderr):
 CLIP = os.path.abspath(os.path.join("clip_weights", "ViT-L-14.pt"))
 
 
-def build_runs(datasets, seeds, lambda_aug_ce):
+def build_runs(datasets, seeds, lambda_aug_ce, suffix="aug"):
     runs = []
     for ds in datasets:
         common = ["--dataset", ds, "--batch_size", "128", "--epochs", "100",
@@ -58,8 +59,8 @@ def build_runs(datasets, seeds, lambda_aug_ce):
         ]
         for tag, cmd in spec:
             for seed in seeds:
-                runs.append((f"{ds}_{tag}_aug_seed{seed}",
-                             [*cmd, "--seed", str(seed), "--run_tag", f"{tag}_aug"]))
+                runs.append((f"{ds}_{tag}_{suffix}_seed{seed}",
+                             [*cmd, "--seed", str(seed), "--run_tag", f"{tag}_{suffix}"]))
     return runs
 
 
@@ -70,9 +71,11 @@ def main():
     ap.add_argument("--lambda_aug_ce", type=float, default=0.5)
     ap.add_argument("--arms", default="I0,I1,I2,I3,I4",
                     help="逗号分隔; 第二阶段用 --arms I5,I6 (P4 cal16)")
+    ap.add_argument("--run_suffix", default="aug",
+                    help="run_tag 后缀; §2q 公平性重跑用 r2 (新 tag, 不覆盖旧结果)")
     args = ap.parse_args()
     runs = build_runs(args.datasets.split(","), [int(s) for s in args.seeds.split(",")],
-                      args.lambda_aug_ce)
+                      args.lambda_aug_ce, suffix=args.run_suffix)
     selected = {a.strip() for a in args.arms.split(",")}
     runs = [r for r in runs if r[0].split("_")[1] in selected]
     t0 = time.time()
@@ -80,7 +83,20 @@ def main():
     for name, cmd in runs:
         result_path = os.path.join("logs", "results", f"{name}.json")
         if os.path.exists(result_path):
-            print(f"[skip] {name} (结果已存在)", flush=True)
+            # §2q (外审): resume 前核对配置 —— 只看文件存在会误读不同配置的旧结果
+            expect = dict(zip(
+                ("dataset", "seed", "epochs", "lambda_aug_ce"),
+                (name.split("_")[0], int(name.rsplit("seed", 1)[1]), 100, args.lambda_aug_ce)))
+            try:
+                prev = json.load(open(result_path, encoding="utf-8"))
+                rc = prev.get("run_config", {})
+                bad = {k: (rc.get(k), v) for k, v in expect.items() if rc.get(k) != v}
+            except Exception:                                  # noqa: BLE001
+                bad = {"json": "unreadable"}
+            if bad:
+                print(f"[refuse] {name} 配置不一致 {bad} —— 请改 --run_suffix 或删除旧文件", flush=True)
+                sys.exit(1)
+            print(f"[skip] {name} (结果已存在, 配置核对通过)", flush=True)
             n_skip += 1
             continue
         print(f"[run] {name}", flush=True)

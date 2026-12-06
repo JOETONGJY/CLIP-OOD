@@ -738,6 +738,20 @@ A DDO / B DDO+Aug / C SRDA+Aug（无 Adapter）/ D Free Adapter / E Q-Protected 
 
 **待外审裁决（§2o 判据之外的流程决定）**：① 主方法结构选择——I2（SRDA+Free，最简洁，PACS 最优）/ I3（目标域 CUB 最高）/ I6（R_joint 最高、理论三层完整）三者精度差异均在噪声量级，需外审按"OOD 第一+简洁性+故事完整度"裁决；② 语义指标（§2o 判据 4 的概念评价部分）留待最终评价阶段统一补测；③ 第二阶段后是否追加六数据集重建与评价的排期。
 
+## §2q. RNG 公平性修正与 I 矩阵重跑预注册（2026-12-06，外审 aab0086 裁决；判据不变）
+
+**外审发现（属实，外审本地实测复现）**：§2p 的 42 runs 虽已匹配初始分类头，但 Adapter 构造中 `nn.Linear` 的默认初始化消耗全局 RNG，使 Adapter 臂（I2-I4/I6）与无 Adapter 臂（I0/I1/I5）的 DataLoader 排列与视图抽取序列错位——配对随机过程不完整，不能排除排列差异对结果的影响。另 42 runs 的 adapter_seed 全为 0（三个训练 seed 共用同一 Adapter 初始矩阵）。**§2p 结果保留为"初始头匹配、排列未配对"版本如实存档（tag `_aug`），不作废。**
+
+**修正（全部实现，验收测试 8/8 含新增 T8）**：
+1. `model/adapter.py` 构造全程 `fork_rng` 隔离——零净消耗全局随机数（T8：构造前后全局 RNG state 逐位相等）；
+2. 训练排列独立 generator（seed 派生 1000003·seed+7，同 seed 各臂同排列，DataLoader generator 注入）；
+3. 视图抽取独立 generator（1000003·seed+11，同 seed 各臂同视图序列）；
+4. adapter_seed 默认随训练 seed 派生（默认 -1 → args.seed；同 seed 下 Free/Q/Dual 初始化一致）；
+5. 结果 json 新增 `rng_audit`（排列/视图 generator 种子 + 初始 state SHA256）与 `model_diag`（最终 γ / 抑制基维度 / Adapter 已投影残差范数——补齐 §2o 预注册承诺的字段）；
+6. 评估 json 记录 checkpoint 与目标缓存 SHA256、目标缓存硬检查；AugPairFeatureDataset 加载硬检查（7 视图/零行=0/有限值）；I 矩阵 runner resume 前核对配置。
+
+**重跑预注册**：全部 I0-I6 42 runs 以 `--run_suffix r2` 重跑（新 tag `_augr2`，不覆盖 §2p）。判据与协议（§2o）不变；若 r2 下 +5 pp 量级收益保持，Adapter 独立收益结论升级为"严格配对随机过程确认版"。链后重建 AWA2/LADA/LADV 全量视图缓存（AWA2 零行 23877/29841）为六数据集评价做数据准备；DomainNet 无 _aug 缓存与划分，排期待外审。
+
 ## §3g. δ–ℓ 耦合诊断：RW-DDO 的 weight avoidance 判别（2026-11-20，外审驱动）
 
 **背景**：外审指出可学习残差存在梯度层面的"逃逸"倾向（∂L/∂δ_i = p_i(ℓ_i − Σp_jℓ_j) ⇒ 下调高损失描述符）；旧证据 corr(Δw, reliability)=+0.49/+0.51 不能排除两者并存。诊断脚本 `weight_loss_coupling_diagnosis.py`（缓存管线复用、save_model=False、分类器每 5 epoch 快照 → ℓ(t) 为真实同 epoch 值）；诊断 run 与主表 seed1 的 δ(t) 轨迹逐位一致（同 seed 复现），seed2/3 独立复现。

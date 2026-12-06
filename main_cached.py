@@ -113,8 +113,13 @@ class CachedTrainingSession(TrainingSession):
         subset_path = getattr(self.args, "train_subset_cache", "")
         if subset_path:                                           # P1: 只用 train_core 子集训练
             train_ds, self.train_subset_info = self._make_train_subset(train_ds, train_cache, subset_path)
+        # §2q RNG 公平性 (外审 aab0086 P0): 数据排列用独立 generator, 与全局随机数解耦 ——
+        # 同一训练 seed 的所有臂共享同一样本排列 (Adapter 初始化亦零消耗全局 RNG, 见 model/adapter.py)
+        self._shuffle_seed = int(getattr(self.args, "seed", 0)) * 1000003 + 7
+        self._shuffle_gen = torch.Generator().manual_seed(self._shuffle_seed)
         self.train_loader = DataLoader(
-            train_ds, batch_size=self.args.batch_size, shuffle=True, num_workers=0)
+            train_ds, batch_size=self.args.batch_size, shuffle=True, num_workers=0,
+            generator=self._shuffle_gen)
         self.source_test_loader = DataLoader(
             FeatureDataset(os.path.join("cache", f"{name}_source_test.pt")),
             batch_size=self.args.batch_size, shuffle=False, num_workers=0)
@@ -150,13 +155,23 @@ class CachedTrainingSession(TrainingSession):
                 aug_index = torch.as_tensor(
                     torch.load(subset_path, map_location="cpu", weights_only=False)
                     ["split"]["train_core"], dtype=torch.long)
+            view_seed = int(getattr(self.args, "seed", 0)) * 1000003 + 11
             aug_ds = AugPairFeatureDataset(train_cache,
                                            os.path.join("cache", f"{name}_train_aug.pt"),
-                                           index=aug_index)
+                                           index=aug_index, view_seed=view_seed)
             self.train_loader = DataLoader(aug_ds, batch_size=self.args.batch_size,
-                                           shuffle=True, num_workers=0)
+                                           shuffle=True, num_workers=0,
+                                           generator=self._shuffle_gen)
+            self.rng_audit = {"shuffle_seed": self._shuffle_seed, "view_seed": view_seed,
+                              "shuffle_state_sha256": hashlib.sha256(
+                                  self._shuffle_gen.get_state().numpy().tobytes()).hexdigest(),
+                              "view_state_sha256": hashlib.sha256(
+                                  aug_ds.view_gen.get_state().numpy().tobytes()).hexdigest(),
+                              "note": "排列/视图抽取走独立 generator, 同 seed 各臂序列一致; "
+                                      "哈希为初始状态"}
             logger.info(f"[SRDA+ aug] 配对视图训练 loader: {aug_ds.n_views} 视图 × "
-                        f"{len(aug_ds):,} 样本 (index={'train_core' if aug_index is not None else 'full'})")
+                        f"{len(aug_ds):,} 样本 (index={'train_core' if aug_index is not None else 'full'}; "
+                        f"rng_audit 已记录)")
 
     def _make_train_subset(self, full_ds, train_cache, subset_path):
         """P1 (2026-11-26): 只用划分文件 split["train_core"] 的样本训练。
