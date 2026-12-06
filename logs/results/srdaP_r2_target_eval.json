@@ -1,5 +1,5 @@
 {
- "created": "2026-12-06 18:02:20",
+ "created": "2026-12-06 22:02:11",
  "protocol": "§2o: 完整模型重建 + 同一前向, 不变头 logits; R_joint=½(sv_clean+sv_aug)",
  "target_cache_sha256": {
   "CUB": "3caa3a29f54cd67e555bbc1130c8bddb6ab2fe223ac0d0d3fd32b5fde900320d",
@@ -547,6 +547,42 @@
    "ckpt_sha256": "7f4b21eff559defd78cdfa0a2a32edd7abb535e37433caf9a4989d7a1ac80104"
   },
   {
+   "run": "CUB_I7ddo_r2_seed1",
+   "dataset": "CUB",
+   "arm": "I7ddo_r2",
+   "seed": 1,
+   "adapter": "free",
+   "target_acc": 62.26,
+   "R_joint": 76.26,
+   "sv_clean": 82.75,
+   "sv_aug": 69.76,
+   "ckpt_sha256": "6304cd79b84127be5c75f009c21d077e83e9132bf8bb5c0a3babe56e3bd5e0a0"
+  },
+  {
+   "run": "CUB_I7ddo_r2_seed2",
+   "dataset": "CUB",
+   "arm": "I7ddo_r2",
+   "seed": 2,
+   "adapter": "free",
+   "target_acc": 62.59,
+   "R_joint": 76.11,
+   "sv_clean": 82.42,
+   "sv_aug": 69.81,
+   "ckpt_sha256": "2728c9c96fbfd8a724f8f1331ca2a607f7d8342961c7167b150233ac242ef25f"
+  },
+  {
+   "run": "CUB_I7ddo_r2_seed3",
+   "dataset": "CUB",
+   "arm": "I7ddo_r2",
+   "seed": 3,
+   "adapter": "free",
+   "target_acc": 61.44,
+   "R_joint": 76.18,
+   "sv_clean": 82.58,
+   "sv_aug": 69.77,
+   "ckpt_sha256": "43b3912a8ed61685ecb4935bc4e1d78c3ea4f2f52ca591096c989440abe7c2ec"
+  },
+  {
    "run": "PACS_I0_aug_seed1",
    "dataset": "PACS",
    "arm": "I0_aug",
@@ -1085,6 +1121,42 @@
    "sv_clean": 100.0,
    "sv_aug": 99.89,
    "ckpt_sha256": "126bd9091fdf42e9aa0da364a137eddaf65c7874c875377b6bb83b33561c5198"
+  },
+  {
+   "run": "PACS_I7ddo_r2_seed1",
+   "dataset": "PACS",
+   "arm": "I7ddo_r2",
+   "seed": 1,
+   "adapter": "free",
+   "target_acc": 86.91,
+   "R_joint": 99.92,
+   "sv_clean": 100.0,
+   "sv_aug": 99.84,
+   "ckpt_sha256": "1ee45a31f7b435b0b7b92c168d553bf3dd0fdb758c9240802015c92f620fc419"
+  },
+  {
+   "run": "PACS_I7ddo_r2_seed2",
+   "dataset": "PACS",
+   "arm": "I7ddo_r2",
+   "seed": 2,
+   "adapter": "free",
+   "target_acc": 88.72,
+   "R_joint": 99.95,
+   "sv_clean": 100.0,
+   "sv_aug": 99.89,
+   "ckpt_sha256": "9a51a6f653dc0f0c760bbfb9ab19b76a9bacb44ae5b30029ceb0319a358eae2d"
+  },
+  {
+   "run": "PACS_I7ddo_r2_seed3",
+   "dataset": "PACS",
+   "arm": "I7ddo_r2",
+   "seed": 3,
+   "adapter": "free",
+   "target_acc": 87.84,
+   "R_joint": 99.95,
+   "sv_clean": 100.0,
+   "sv_aug": 99.89,
+   "ckpt_sha256": "9d8c8c7d12fe9bf232e299a383f88b40d53bc5120b4ea7e8a0f611caad9cf75b"
   }
  ],
  "table": {
@@ -1223,6 +1295,15 @@
    ],
    "R_joint_mean": 75.54
   },
+  "CUB/I7ddo_r2": {
+   "target_mean": 62.1,
+   "target_seeds": [
+    62.26,
+    62.59,
+    61.44
+   ],
+   "R_joint_mean": 76.18
+  },
   "PACS/I0_aug": {
    "target_mean": 87.86,
    "target_seeds": [
@@ -1355,6 +1436,15 @@
     88.33,
     89.5,
     86.67
+   ],
+   "R_joint_mean": 99.94
+  },
+  "PACS/I7ddo_r2": {
+   "target_mean": 87.82,
+   "target_seeds": [
+    86.91,
+    88.72,
+    87.84
    ],
    "R_joint_mean": 99.94
   }

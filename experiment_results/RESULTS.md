@@ -818,6 +818,21 @@ A DDO / B DDO+Aug / C SRDA+Aug（无 Adapter）/ D Free Adapter / E Q-Protected 
 
 **DDO+Free 重跑预注册（判读规则沿用 §2r 不变）**：6 runs 以 run_tag `I7ddo_r2` 重跑（旧 I7_r2 保留、改标签"普通CBM+Free 对照"）。运行时有效性检查：I7ddo 的 ddo 损失应随训练变化、ddo_eq 有值（否则对照无效）。判读输出：表 A 重制（I0/I1/I2/I7ddo 四格 + 配对差值），与 §2r 同规则判定 SRDA 基座额外价值的数据集范围。
 
+**§2s 结果（2026-12-06，6/6 零失败；运行时有效性检查通过：ddo 损失有学习动态 CUB 0.41→0.75 / PACS 0.39→0.30，ddo_eq 0.7533/0.2985 有值；事后评估脚本 glob 修复后纳入）**：
+
+**表 A 重制 · 四格对照（目标域 Acc，r2，3 seeds 均值 [逐 seed]）**：
+
+| 基座 \ Adapter | 无 | Free |
+|---|---|---|
+| DDO+Aug | I0: CUB 55.55 / PACS 87.87 | **I7ddo: CUB 62.10 [62.26/62.59/61.44] / PACS 87.82 [86.91/88.72/87.84]** |
+| SRDA+Aug | I1: CUB 57.16 / PACS 82.36 | I2: CUB 61.60 [62.32/62.98/60.75] / PACS 87.66 [89.21/86.08/87.70] |
+
+**主比较 I2−I7ddo 逐 seed**：CUB [+0.06/+0.39/−0.69]、PACS [+2.30/−2.64/−0.14]；基座增益 I2−I1 vs I7ddo−I0：CUB +4.44 vs **+6.55**、PACS +5.30 vs −0.05。
+**判读（按 §2r 预注册规则）**：**两处均未达 +0.5 门槛 → "SRDA 基座的额外价值"不成立**——CUB 上 I2−I7ddo = **−0.50**（真 DDO+Free 反而略优，推翻 §2r 基于 CBM+Free 对照的 +2.73 解读），PACS −0.16 平价。
+**修正后的实验结论（按外审预设措辞）**："低秩残差能改善原始 SRDA，并量化了域抑制的适用边界"——具体即：① **Adapter 独立收益稳固**（I2−I1：CUB +4.44 / PACS +5.30，3/3 seeds，不受本次勘误影响）；② **CUB 上 DDO+Free (62.10) ≥ SRDA+Free (61.60)**——SRDA 抑制对 Adapter 无附加价值甚至略负；③ **PACS 上 SRDA 崩溃 (82.36) 由 Adapter 修复至强基线平价** (87.66~87.87)——Adapter 的价值在 PACS 是"修复"而非"增强"。
+**统一观察（重要）**：两数据集的"好配置"收敛到同一平台——CUB 61.6~62.7（I2/I3/I4/I5/I6/I7ddo）、PACS 87.6~87.9（I0/I2/I3/I4/I7ddo）——**基座选择（DDO vs SRDA）在 Adapter/校准加入后被抹平，Adapter 是性能平台的主导因素**。SRDA 的独立价值需从精度以外的维度（概念语义/可解释性）论证：表 B 显示 P4 系 (I5/I6) 漂移 0.31~0.45 远低于 Adapter 系 (1.56~1.68)，CUB 上 I5 精度-语义双优。
+**待外审裁决（更新）**：① 主方法结构——精度平台无差异，选择依据转向语义/简洁性/叙事（I2 SRDA+Free vs I5 SRDA+P4 vs I7ddo DDO+Free）；② "低秩残差改善原始 SRDA + 域抑制适用边界"的收敛措辞确认；③ 六数据集主表（I0/I1/I2/I5）是否调整（I7ddo 是否入表）。
+
 ## §3g. δ–ℓ 耦合诊断：RW-DDO 的 weight avoidance 判别（2026-11-20，外审驱动）
 
 **背景**：外审指出可学习残差存在梯度层面的"逃逸"倾向（∂L/∂δ_i = p_i(ℓ_i − Σp_jℓ_j) ⇒ 下调高损失描述符）；旧证据 corr(Δw, reliability)=+0.49/+0.51 不能排除两者并存。诊断脚本 `weight_loss_coupling_diagnosis.py`（缓存管线复用、save_model=False、分类器每 5 epoch 快照 → ℓ(t) 为真实同 epoch 值）；诊断 run 与主表 seed1 的 δ(t) 轨迹逐位一致（同 seed 复现），seed2/3 独立复现。

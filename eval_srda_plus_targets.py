@@ -146,7 +146,7 @@ def main():
     t0 = time.time()
 
     patterns = [args.pattern] if args.pattern else \
-        ["*_I?_aug_seed*.json", "*_I?_r2_seed*.json"]
+        ["*_I?_aug_seed*.json", "*_I?_r2_seed*.json", "*_I7ddo_r2_seed*.json"]
     paths = sorted({p for pat in patterns
                     for p in glob.glob(os.path.join("logs", "results", pat))})
     paths = [p for p in paths if "smoke" not in p and "target_eval" not in p]
