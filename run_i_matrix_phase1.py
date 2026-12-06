@@ -66,6 +66,10 @@ def build_runs(datasets, seeds, lambda_aug_ce, suffix="aug"):
             ("I7", [sys.executable, "main_cached.py", *common, "--CBM_type", "clip_cbm",
                     "--weight_mode", "none", "--adapter", "free"],
              {"adapter": "free", "cal_rank": 0}),
+            # §2s DDO+Free 重跑 (v1 I7 类继承缺陷勘误, RESULTS §2s): tag 区分, 旧 I7_r2 保留为普通CBM+Free 对照
+            ("I7ddo", [sys.executable, "main_cached.py", *common, "--CBM_type", "clip_cbm",
+                       "--weight_mode", "none", "--adapter", "free"],
+             {"adapter": "free", "cal_rank": 0}),
         ]
         for tag, cmd, extra in spec:
             for seed in seeds:

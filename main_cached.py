@@ -34,7 +34,7 @@ import torch.nn as nn
 from torch.utils.data import DataLoader, Dataset, TensorDataset
 
 from main import TrainingSession
-from model.cbm_models import clip_cbm
+from model.cbm_models import clip_cbm, clip_cbm_orth
 
 
 def _sha256(path):
@@ -48,9 +48,12 @@ class _IdentityEncoder(nn.Module):
         return x
 
 
-class clip_cbm_ddo_adapter(clip_cbm):
-    """§2r I7 (DDO+Free 核心对照, 外审裁决): 与 clip_cbm 唯一差异 = 归一化特征后插入 Adapter。
-    禁用时逐位等价 (T9); DDO 基座对照仅支持 free 变体 (无保护子空间可保)。"""
+class clip_cbm_ddo_adapter(clip_cbm_orth):
+    """§2r I7 (DDO+Free 核心对照): 继承 clip_cbm_orth (真 DDO 载体, 与 I0 同类同参)。
+    forward = clip_cbm_orth.forward 逐行镜像, 唯一差异 = normalize 后插入 Adapter。
+    v1 缺陷 (外审 aab0086 会话发现): 曾继承普通 clip_cbm 且 forward 返回 diffs 占位,
+    导致 I7 丢失 DDO 正则 (ddo 恒 0.0278、ddo_eq=null), I2−I7 被误读为 SRDA vs DDO 基座比较。
+    禁用时逐位等价 (T9 对 clip_cbm_orth 接线); DDO 基座对照仅支持 free 变体。"""
 
     def adapter_setup(self, variant, rank=32, seed=0):
         if variant != "free":
@@ -64,15 +67,37 @@ class clip_cbm_ddo_adapter(clip_cbm):
 
     def forward(self, images):
         visual_features = self.clip_model.encode_image(images).float()
-        z = visual_features / visual_features.norm(dim=-1, keepdim=True)
-        z_head = z
+        visual_features = visual_features / visual_features.norm(dim=-1, keepdim=True)
+
+        # §2r I7: Adapter 插入 —— 本类与 clip_cbm_orth.forward 的唯一差异点
+        z_head = visual_features
         if getattr(self, "adapter", None) is not None:
-            z_head, r = self.adapter(z)
+            z_head, r = self.adapter(visual_features)
             self._last_adapter_res_norm = float(r.norm(dim=-1).mean().detach())
+
         concept_activations = z_head @ self.concept_embeddings.T
-        # 与 clip_cbm.forward 逐位镜像 (第三位返回 diffs 占位; 正交项对本管线梯度无贡献,
-        # "DDO 基线"实际实现 = CBM+CE+增强, §2r 注记)
-        return concept_activations, self.classifier(concept_activations), self.diffs
+
+        if getattr(self, "l2_closed_skip_forward", False):
+            self._reg_unweighted = None
+            return concept_activations, self.classifier(concept_activations), None
+
+        if getattr(self, '_ddo_dirs_ln_free', False):
+            regularizer = self._affine_linear(self.domain_concept_projection,
+                                              self.classifier[1], self.classifier[2],
+                                              with_bias=not getattr(self, '_ddo_bias_free', False))
+            if getattr(self, '_ddo_split_scale', 1.0) != 1.0:
+                regularizer = regularizer * self._ddo_split_scale
+        else:
+            regularizer = self.classifier[1:](self.domain_concept_projection)
+
+        weights, _ = self.get_domain_weights()
+        self._reg_unweighted = regularizer.detach()
+        if weights is not None:
+            if weights.dim() == 2:                     # CA-Fixed: (204, C) 逐类别加权
+                regularizer = regularizer * weights.unsqueeze(-1)
+            else:
+                regularizer = regularizer * weights.view(-1, 1, 1)
+        return concept_activations, self.classifier(concept_activations), regularizer
 
 
 class FeatureDataset(Dataset):

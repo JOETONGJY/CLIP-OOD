@@ -808,6 +808,16 @@ A DDO / B DDO+Aug / C SRDA+Aug（无 Adapter）/ D Free Adapter / E Q-Protected 
 
 **Git 状态归档注记（2026-12-06，回应外审 dirty-run 问询）**：§2o/§2q 全部 90 runs 中 85 个 clean；5 个 dirty = **I7 对照臂**（CUB seed2/3 + PACS ×3，commit e56ec58 + 未提交工作区）——原因：I7 实现先跑后提，运行时工作区即后续提交 f184b45 的内容；已验证 `git diff e56ec58 f184b45` 中训练相关文件（main_cached.py 的 clip_cbm_ddo_adapter 等）与运行时一致，且 f184b45 之后 I7 相关文件零变化。**dirty runs 的有效代码状态 = f184b45，归档完毕**。I0-I6 全部 clean。其余 60 个 Hybrid-ISDA dirty runs 属第三章小论文会话范围，不在本线。
 
+## §2s. I7 对照臂缺陷勘误与 DDO+Free 重跑预注册（2026-12-06，外审发现并验证；判读规则不变）
+
+**外审发现（属实，已双重验证）**：main.py 的 model_factory 将 `CBM_type=clip_cbm` 映射到 **clip_cbm_orth**（真 DDO 载体），而 §2r 的 clip_cbm_ddo_adapter 继承普通 clip_cbm 且 forward 返回 diffs 占位——`__class__` 换型后 **I7 丢失 DDO 正则**。证据：I0 的 ddo 损失随训练变化（0.41→1.06）且 final ddo_eq=1.059 有值；I7 恒 0.0278、ddo_eq=null（CUB/PACS 六组逐 seed 一致）。**§2r 原"事实注记"（称 I0 正交项零梯度）有误，就此更正**——当时只核对了 plain clip_cbm 的 forward，漏查 model_factory 映射。
+
+**影响界定**：I7 v1 实为"**普通 CBM+Free**"对照——数字保留（CUB 58.87 / PACS 88.17），作为 CBM+Adapter 参照仍有效；**I2−I7 原读法（SRDA 基座额外价值）失效**；I0–I6 与 I2−I1 的 Adapter 独立收益证据链不受影响。T9 同源修正（等价对象改为 clip_cbm_orth 接线，全过）。
+
+**修正实现**：clip_cbm_ddo_adapter 改继承 clip_cbm_orth，forward 逐行镜像（真 DDO 正则保持）+ Adapter 插入（唯一差异点，T9 重接线验证）。
+
+**DDO+Free 重跑预注册（判读规则沿用 §2r 不变）**：6 runs 以 run_tag `I7ddo_r2` 重跑（旧 I7_r2 保留、改标签"普通CBM+Free 对照"）。运行时有效性检查：I7ddo 的 ddo 损失应随训练变化、ddo_eq 有值（否则对照无效）。判读输出：表 A 重制（I0/I1/I2/I7ddo 四格 + 配对差值），与 §2r 同规则判定 SRDA 基座额外价值的数据集范围。
+
 ## §3g. δ–ℓ 耦合诊断：RW-DDO 的 weight avoidance 判别（2026-11-20，外审驱动）
 
 **背景**：外审指出可学习残差存在梯度层面的"逃逸"倾向（∂L/∂δ_i = p_i(ℓ_i − Σp_jℓ_j) ⇒ 下调高损失描述符）；旧证据 corr(Δw, reliability)=+0.49/+0.51 不能排除两者并存。诊断脚本 `weight_loss_coupling_diagnosis.py`（缓存管线复用、save_model=False、分类器每 5 epoch 快照 → ℓ(t) 为真实同 epoch 值）；诊断 run 与主表 seed1 的 δ(t) 轨迹逐位一致（同 seed 复现），seed2/3 独立复现。

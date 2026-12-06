@@ -163,8 +163,9 @@ def self_test():
     check("T8: Adapter 构造不消耗全局 RNG (fork_rng 隔离)",
           bool(torch.equal(state_before, state_after)))
 
-    # ---- T9 (§2r): DDO+Free 零残差与 clip_cbm 逐位等价 (I7 对照臂前置校验) ----
-    from model.cbm_models import clip_cbm  # noqa: E402
+    # ---- T9 (§2r, §2s 修正): DDO+Free 零残差与 clip_cbm_orth 逐位等价 ----
+    # (v1 曾对普通 clip_cbm 接线等价 —— 但 I0 实际走 clip_cbm_orth (真 DDO), 对照基座搞错, 外审发现)
+    from model.cbm_models import clip_cbm_orth  # noqa: E402
     from main_cached import clip_cbm_ddo_adapter  # noqa: E402
 
     def _wire_cbm(obj):
@@ -173,17 +174,16 @@ def self_test():
         g2 = torch.Generator().manual_seed(5)
         obj.register_buffer("concept_embeddings",
                             torch.nn.functional.normalize(torch.randn(16, 768, generator=g2), dim=-1))
-        obj.register_buffer("diffs", torch.nn.functional.normalize(
-            torch.randn(6, 16, 768, generator=g2), dim=-1))
+        obj.register_buffer("domain_concept_projection", torch.randn(24, 16, generator=g2) * 0.1)
         obj.classifier = nn.Sequential(nn.Flatten(), nn.LayerNorm(16), nn.Linear(16, 3))
         obj.weight_mode = "none"
         obj.reliability_prior = None
         obj.clip_model = types.SimpleNamespace(encode_image=lambda x: x)
         return obj
 
-    cbm0 = _wire_cbm(clip_cbm.__new__(clip_cbm))
+    cbm0 = _wire_cbm(clip_cbm_orth.__new__(clip_cbm_orth))
     cbm7 = _wire_cbm(clip_cbm_ddo_adapter.__new__(clip_cbm_ddo_adapter))
-    for a in ("concept_embeddings", "diffs", "classifier", "clip_model"):
+    for a in ("concept_embeddings", "domain_concept_projection", "classifier", "clip_model"):
         setattr(cbm7, a, getattr(cbm0, a))                   # 共享同一权重 ⇒ 等价断言有效
     cbm7.adapter_setup("free", rank=8, seed=0)               # W_up 零初始化 ⇒ 残差恒 0
     cbm0.eval()
@@ -192,7 +192,7 @@ def self_test():
         o0 = cbm0(z)
         o7 = cbm7(z)
     d_t9 = max(float((a - b).abs().max()) for a, b in zip(o0, o7))
-    check("T9: DDO+Free 零残差与 clip_cbm 逐位等价 (I7 前置校验)", d_t9 == 0.0, f"max|Δ|={d_t9:.2e}")
+    check("T9: DDO+Free 零残差与 clip_cbm_orth 逐位等价 (真 DDO 基座, I7 前置校验)", d_t9 == 0.0, f"max|Δ|={d_t9:.2e}")
 
     print("SELFTEST:", "PASS" if ok else "FAIL")
     return 0 if ok else 1
