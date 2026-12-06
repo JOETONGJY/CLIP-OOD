@@ -853,6 +853,37 @@
    "status": "协议研究 (regret=0 CUB)"
   },
   {
+   "id": "C3-ALG-03",
+   "name": "Hybrid-ISDA 混合椭球 (语言+视觉联合)",
+   "aliases": [
+    "Hybrid-ISDA",
+    "hybrid",
+    "混合椭球"
+   ],
+   "status": "小论文主线候选; 四数据集混合−语言 +0.85~+2.10 全 3/3 正, 对 DDO 全 3/3 正; 记录 experiment_results/Hybrid-ISDA/"
+  },
+  {
+   "id": "C3-ALG-04",
+   "name": "VisCov-ISDA 视觉协方差椭球对照",
+   "aliases": [
+    "VisCov-ISDA",
+    "VisCov",
+    "视觉协方差",
+    "vis_full"
+   ],
+   "status": "对照臂; 规则一在 CUB/AWA2/LADV 高于语言椭球; 两椭球均大幅高于同谱随机 (+8.3/+8.8); 记录 experiment_results/VisCov-ISDA/"
+  },
+  {
+   "id": "C3-ALG-05",
+   "name": "HybridRand-ISDA 混合+随机语言对照",
+   "aliases": [
+    "HybridRand-ISDA",
+    "hybrid_rand",
+    "lang_rank"
+   ],
+   "status": "对照臂; 检验 hybrid 中语言成分贡献; 记录 experiment_results/HybridRand-ISDA/"
+  },
+  {
    "id": "C4-CON-01",
    "name": "SRDA / SPDA 语义保护域对齐",
    "aliases": [
@@ -1055,6 +1086,16 @@
   "创新点7": "C3-CON-07",
   "R_aug": "C3-CON-07",
   "R_joint": "C3-CON-07",
+  "Hybrid-ISDA": "C3-ALG-03",
+  "hybrid": "C3-ALG-03",
+  "混合椭球": "C3-ALG-03",
+  "VisCov-ISDA": "C3-ALG-04",
+  "VisCov": "C3-ALG-04",
+  "视觉协方差": "C3-ALG-04",
+  "vis_full": "C3-ALG-04",
+  "HybridRand-ISDA": "C3-ALG-05",
+  "hybrid_rand": "C3-ALG-05",
+  "lang_rank": "C3-ALG-05",
   "SPDA": "C4-CON-01",
   "cal_residual": "C4-CON-03",
   "局部分支": "C4-CON-04",
