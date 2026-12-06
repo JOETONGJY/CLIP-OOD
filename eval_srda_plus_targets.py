@@ -58,6 +58,16 @@ def wire_model(meta, ds_assets, device):
         m.classifier = nn.Sequential(nn.Flatten(), nn.LayerNorm(K), nn.Linear(K, n_cls))
         head = "classifier"
         dual = False
+        av = rc.get("adapter", "none")                         # §2r I7: clip_cbm + Free Adapter
+        if av and av != "none":
+            # 与训练同路径: __class__ 换型到带 Adapter 的 forward (基类 clip_cbm.forward 不调用 adapter,
+            # 只挂 .adapter 会导致评估时 Adapter 被静默跳过 —— §2r 首评 10.45 假象的根因)
+            from main_cached import clip_cbm_ddo_adapter
+            m.__class__ = clip_cbm_ddo_adapter
+            from model.adapter import ProtectedLowRankAdapter
+            ad = ProtectedLowRankAdapter(768, rank=rc.get("adapter_rank", 32), variant=av,
+                                         seed=0)
+            m.adapter = ad
     else:                                                      # I1-I4: 双头 subspace/spda_plus
         m = clip_cbm_srda_plus.__new__(clip_cbm_srda_plus)
         nn.Module.__init__(m)
