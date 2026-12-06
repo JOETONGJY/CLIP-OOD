@@ -128,13 +128,17 @@ def eval_target(m, head, dual, t_feats, t_labels, bs=4096):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--pattern", default="*_I*_aug*seed*.json")
+    ap.add_argument("--pattern", default="",
+                    help="自定义 glob; 缺省 = I 矩阵 aug + r2 两套命名")
     ap.add_argument("--out", default=os.path.join("logs", "results", "srdaP_phase1_target_eval.json"))
     args = ap.parse_args()
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     t0 = time.time()
 
-    paths = sorted(glob.glob(os.path.join("logs", "results", args.pattern)))
+    patterns = [args.pattern] if args.pattern else \
+        ["*_I?_aug_seed*.json", "*_I?_r2_seed*.json"]
+    paths = sorted({p for pat in patterns
+                    for p in glob.glob(os.path.join("logs", "results", pat))})
     paths = [p for p in paths if "smoke" not in p and "target_eval" not in p]
     runs = [json.load(open(p, encoding="utf-8")) for p in paths]
     for meta, p in zip(runs, paths):

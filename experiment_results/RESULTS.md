@@ -752,6 +752,20 @@ A DDO / B DDO+Aug / C SRDA+Aug（无 Adapter）/ D Free Adapter / E Q-Protected 
 
 **重跑预注册**：全部 I0-I6 42 runs 以 `--run_suffix r2` 重跑（新 tag `_augr2`，不覆盖 §2p）。判据与协议（§2o）不变；若 r2 下 +5 pp 量级收益保持，Adapter 独立收益结论升级为"严格配对随机过程确认版"。链后重建 AWA2/LADA/LADV 全量视图缓存（AWA2 零行 23877/29841）为六数据集评价做数据准备；DomainNet 无 _aug 缓存与划分，排期待外审。
 
+**r2 重跑结果（2026-12-06，42/42 零失败；完整模型事后评估 `srdaP_r2_target_eval.json`，含 SHA256 审计）——§2p 全部结论复现**：
+
+| 臂 | CUB v1→r2 | PACS v1→r2 |
+|---|---|---|
+| I0 DDO+Aug | 55.53→55.55 | 87.86→87.87 |
+| I1 原始SRDA+Aug | 57.00→57.16 | 82.00→82.36 |
+| I2 SRDA+Free | 62.02→61.60 | 87.94→87.66 |
+| I3 SRDA+Q-Prot | 62.65→62.52 | 87.81→87.62 |
+| I4 SRDA+Dual | 62.51→62.68 | 87.74→87.65 |
+| I5 SRDA+P4+Aug | 62.32→62.27 | 85.58→85.61 |
+| I6 SRDA+P4+Free | 62.13→62.15 | 86.60→86.39 |
+
+**判据复核（r2 确认版）**：判据 1 **通过**——对 I1 增益 CUB I2/I3/I4 = +4.44/+5.36/+5.52、PACS = +5.30/+5.26/+5.29，各 3/3 seeds 正向（量级较 v1 略降 ~0.5 pp，方向与显著性完全一致）；判据 2 通过（CUB +6~+7，PACS 平价）；判据 3 同型复现（PACS +0.78 ✓ / CUB −0.12 ✗）；判据 4 R_joint 锁定不变（r2 下 Free 76.58 仍为 CUB 最高——与 v1 选择一致）；交互效应 r2 = CUB −4.56 / PACS −4.52（强负复现，**Adapter×P4 冗余结论确认**）。**Adapter 独立收益正式升级为"严格配对随机过程确认版"**；rng_audit/model_diag 字段已在 r2 json 中逐 run 记录（§2o 承诺字段补齐验证完成）。
+
 ## §3g. δ–ℓ 耦合诊断：RW-DDO 的 weight avoidance 判别（2026-11-20，外审驱动）
 
 **背景**：外审指出可学习残差存在梯度层面的"逃逸"倾向（∂L/∂δ_i = p_i(ℓ_i − Σp_jℓ_j) ⇒ 下调高损失描述符）；旧证据 corr(Δw, reliability)=+0.49/+0.51 不能排除两者并存。诊断脚本 `weight_loss_coupling_diagnosis.py`（缓存管线复用、save_model=False、分类器每 5 epoch 快照 → ℓ(t) 为真实同 epoch 值）；诊断 run 与主表 seed1 的 δ(t) 轨迹逐位一致（同 seed 复现），seed2/3 独立复现。

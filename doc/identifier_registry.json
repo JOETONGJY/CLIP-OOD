@@ -210,7 +210,7 @@
    ],
    "chapter": "C4",
    "domain": "EXP",
-   "status": "§2p 判据1 两数据集大幅通过 (+5.0~5.9, 3/3 seeds); Adapter×P4 冗余 (交互强负); R_joint 锁定 Free; §2q RNG 公平性修正后 r2 全量重跑确认中"
+   "status": "§2q r2 确认版: 判据1 复现通过 (CUB +4.4~5.5 / PACS +5.3, 各 3/3 seeds), 交互强负复现 (Adapter×P4 冗余), R_joint 锁定 Free 不变; 结构选择待外审 (I2/I3/I6)"
   },
   {
    "id": "C4-MECH-01",
