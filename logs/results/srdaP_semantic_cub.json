@@ -1,7 +1,58 @@
 {
- "created": "2026-12-06 18:03:08",
+ "created": "2026-12-07 10:35:05",
  "protocol": "§2r P2: 不变头概念向量 (z̃@E_effᵀ); 属性=原版 CUB 类级连续属性按标签广播 (概念↔属性列同序假设未验证, 同时报 bestcol 上界); 漂移基准=同一 E_eff 冻结读数",
  "runs": [
+  {
+   "run": "CUB_I0_r2_seed1",
+   "arm": "I0",
+   "seed": 1,
+   "target_acc": 55.76,
+   "drift_l2_tgt": 0.0,
+   "drift_cos_tgt": 1.0,
+   "pearson_diag_mean": 0.2234,
+   "pearson_diag_median": 0.2325,
+   "pearson_bestcol_mean": 0.3756,
+   "pearson_bestcol_median": 0.375,
+   "attr_auroc_mean": 0.5974,
+   "auroc_concepts_used": 312,
+   "pearson_img_mean": 0.1222,
+   "attr_auroc_img_mean": 0.6498,
+   "ckpt_sha256": "8977842c9770420819c74475d86fb38dba9ba553a83831bedce088cbda6c7bf6"
+  },
+  {
+   "run": "CUB_I0_r2_seed2",
+   "arm": "I0",
+   "seed": 2,
+   "target_acc": 55.1,
+   "drift_l2_tgt": 0.0,
+   "drift_cos_tgt": 1.0,
+   "pearson_diag_mean": 0.2234,
+   "pearson_diag_median": 0.2325,
+   "pearson_bestcol_mean": 0.3756,
+   "pearson_bestcol_median": 0.375,
+   "attr_auroc_mean": 0.5974,
+   "auroc_concepts_used": 312,
+   "pearson_img_mean": 0.1222,
+   "attr_auroc_img_mean": 0.6498,
+   "ckpt_sha256": "966926821d92a5b1296ea57e8e14a7c674321c506b560faeddc99e11ec825b84"
+  },
+  {
+   "run": "CUB_I0_r2_seed3",
+   "arm": "I0",
+   "seed": 3,
+   "target_acc": 55.79,
+   "drift_l2_tgt": 0.0,
+   "drift_cos_tgt": 1.0,
+   "pearson_diag_mean": 0.2234,
+   "pearson_diag_median": 0.2325,
+   "pearson_bestcol_mean": 0.3756,
+   "pearson_bestcol_median": 0.375,
+   "attr_auroc_mean": 0.5974,
+   "auroc_concepts_used": 312,
+   "pearson_img_mean": 0.1222,
+   "attr_auroc_img_mean": 0.6498,
+   "ckpt_sha256": "5d1a7604cd6d6312f164f5828d45402c6f24cd97d70cfcafd25d8a50957675fd"
+  },
   {
    "run": "CUB_I1_r2_seed1",
    "arm": "I1",
@@ -15,6 +66,8 @@
    "pearson_bestcol_median": 0.3762,
    "attr_auroc_mean": 0.6002,
    "auroc_concepts_used": 312,
+   "pearson_img_mean": 0.1228,
+   "attr_auroc_img_mean": 0.6491,
    "ckpt_sha256": "b33b580314a022b05fc1abbc7012326e80d0999ecf081b41a8a0c70a15b827ce"
   },
   {
@@ -30,6 +83,8 @@
    "pearson_bestcol_median": 0.3766,
    "attr_auroc_mean": 0.6003,
    "auroc_concepts_used": 312,
+   "pearson_img_mean": 0.123,
+   "attr_auroc_img_mean": 0.6493,
    "ckpt_sha256": "29b4cd124a59858e01051619a3a005c70bf6c31b644b828e425ecf1af0d8679f"
   },
   {
@@ -45,6 +100,8 @@
    "pearson_bestcol_median": 0.3763,
    "attr_auroc_mean": 0.6002,
    "auroc_concepts_used": 312,
+   "pearson_img_mean": 0.1229,
+   "attr_auroc_img_mean": 0.6492,
    "ckpt_sha256": "9eb689da1d0109a317859d3f98315573d7b6722f141fff7b0b6183edc841cdf3"
   },
   {
@@ -60,6 +117,8 @@
    "pearson_bestcol_median": 0.3044,
    "attr_auroc_mean": 0.5721,
    "auroc_concepts_used": 312,
+   "pearson_img_mean": 0.0808,
+   "attr_auroc_img_mean": 0.6025,
    "ckpt_sha256": "f58ad162c6fdd90c07c2f302c176d3be4049b3f6bf7ee5cb79b44c9d2df6a86d"
   },
   {
@@ -75,6 +134,8 @@
    "pearson_bestcol_median": 0.3141,
    "attr_auroc_mean": 0.5798,
    "auroc_concepts_used": 312,
+   "pearson_img_mean": 0.0817,
+   "attr_auroc_img_mean": 0.607,
    "ckpt_sha256": "960c23b7f3cd6f0c9cdcd4d582a475a57915e94eb5e65a1be33b75601afde57e"
   },
   {
@@ -90,6 +151,8 @@
    "pearson_bestcol_median": 0.3161,
    "attr_auroc_mean": 0.5713,
    "auroc_concepts_used": 312,
+   "pearson_img_mean": 0.0866,
+   "attr_auroc_img_mean": 0.6141,
    "ckpt_sha256": "a037d16a77f71fa6da0f6f63c91ced7c46b3a180c0ac1a79b42839e0ba36a9fd"
   },
   {
@@ -105,6 +168,8 @@
    "pearson_bestcol_median": 0.3066,
    "attr_auroc_mean": 0.5712,
    "auroc_concepts_used": 312,
+   "pearson_img_mean": 0.0822,
+   "attr_auroc_img_mean": 0.6038,
    "ckpt_sha256": "04a3709177265ae4c77c0528a0bcb7d6cafe558540f965d6a13b6699649b89d1"
   },
   {
@@ -120,6 +185,8 @@
    "pearson_bestcol_median": 0.3139,
    "attr_auroc_mean": 0.5795,
    "auroc_concepts_used": 312,
+   "pearson_img_mean": 0.081,
+   "attr_auroc_img_mean": 0.6051,
    "ckpt_sha256": "a45b713f53a07888307665a33a2627a60aa13659a5d2103fd9f9b63899a6367f"
   },
   {
@@ -135,6 +202,8 @@
    "pearson_bestcol_median": 0.3172,
    "attr_auroc_mean": 0.5718,
    "auroc_concepts_used": 312,
+   "pearson_img_mean": 0.0889,
+   "attr_auroc_img_mean": 0.6155,
    "ckpt_sha256": "77b3d18f1651da7d7c455469b7afaf64f56eb7cf6882fb9fc011154e7a472f8a"
   },
   {
@@ -150,6 +219,8 @@
    "pearson_bestcol_median": 0.311,
    "attr_auroc_mean": 0.5746,
    "auroc_concepts_used": 312,
+   "pearson_img_mean": 0.0857,
+   "attr_auroc_img_mean": 0.6109,
    "ckpt_sha256": "042145e0ae05e82b77f0000509f9ae734bf84e94c639f5f7c7aa09e3f9661689"
   },
   {
@@ -165,6 +236,8 @@
    "pearson_bestcol_median": 0.3182,
    "attr_auroc_mean": 0.5811,
    "auroc_concepts_used": 312,
+   "pearson_img_mean": 0.0838,
+   "attr_auroc_img_mean": 0.6093,
    "ckpt_sha256": "2bb8c9986ea595bbd0c777d96ac1cd72f7d3ab3e626977ecd113c750faf5f8b0"
   },
   {
@@ -180,6 +253,8 @@
    "pearson_bestcol_median": 0.3222,
    "attr_auroc_mean": 0.572,
    "auroc_concepts_used": 312,
+   "pearson_img_mean": 0.093,
+   "attr_auroc_img_mean": 0.6237,
    "ckpt_sha256": "2a277a137a5f19ebdd47bd1f16f63a4973113c88266e642dff4557fe66fe2629"
   },
   {
@@ -195,6 +270,8 @@
    "pearson_bestcol_median": 0.3623,
    "attr_auroc_mean": 0.5849,
    "auroc_concepts_used": 312,
+   "pearson_img_mean": 0.1069,
+   "attr_auroc_img_mean": 0.633,
    "ckpt_sha256": "fbce6aafb4f9ee0528b2b1f0889f9e04ef2562110178ba7dc160024ee96b45ac"
   },
   {
@@ -210,6 +287,8 @@
    "pearson_bestcol_median": 0.3552,
    "attr_auroc_mean": 0.5817,
    "auroc_concepts_used": 312,
+   "pearson_img_mean": 0.1019,
+   "attr_auroc_img_mean": 0.6298,
    "ckpt_sha256": "16a0042571817d150bc6ad26b66c991540c02e7cb4e100f8f2345b6e0a659bea"
   },
   {
@@ -225,6 +304,8 @@
    "pearson_bestcol_median": 0.3654,
    "attr_auroc_mean": 0.5846,
    "auroc_concepts_used": 312,
+   "pearson_img_mean": 0.1061,
+   "attr_auroc_img_mean": 0.6346,
    "ckpt_sha256": "7585d393784f466cb363cf10ebde899ef6fbd2446f3937b37a757e5f51ca132a"
   },
   {
@@ -240,6 +321,8 @@
    "pearson_bestcol_median": 0.3129,
    "attr_auroc_mean": 0.57,
    "auroc_concepts_used": 312,
+   "pearson_img_mean": 0.083,
+   "attr_auroc_img_mean": 0.601,
    "ckpt_sha256": "914f9dc0049f712172f7a6d8c084f3e9943036a81a004909df758516e1b4ae50"
   },
   {
@@ -255,6 +338,8 @@
    "pearson_bestcol_median": 0.319,
    "attr_auroc_mean": 0.571,
    "auroc_concepts_used": 312,
+   "pearson_img_mean": 0.0801,
+   "attr_auroc_img_mean": 0.602,
    "ckpt_sha256": "36deb3f45dd8dd8a002977326dd668030293157ecff79b63d87ad58ae8e8c46f"
   },
   {
@@ -270,17 +355,82 @@
    "pearson_bestcol_median": 0.3084,
    "attr_auroc_mean": 0.5657,
    "auroc_concepts_used": 312,
+   "pearson_img_mean": 0.084,
+   "attr_auroc_img_mean": 0.6037,
    "ckpt_sha256": "996f33e263299f272abe8239c9b2cf53b06d7913f8dc7e3444cf46b999b36459"
+  },
+  {
+   "run": "CUB_I7ddo_r2_seed1",
+   "arm": "I7ddo",
+   "seed": 1,
+   "target_acc": 62.26,
+   "drift_l2_tgt": 1.5376,
+   "drift_cos_tgt": 0.9755,
+   "pearson_diag_mean": 0.1672,
+   "pearson_diag_median": 0.1683,
+   "pearson_bestcol_mean": 0.3308,
+   "pearson_bestcol_median": 0.3316,
+   "attr_auroc_mean": 0.5756,
+   "auroc_concepts_used": 312,
+   "pearson_img_mean": 0.088,
+   "attr_auroc_img_mean": 0.611,
+   "ckpt_sha256": "6304cd79b84127be5c75f009c21d077e83e9132bf8bb5c0a3babe56e3bd5e0a0"
+  },
+  {
+   "run": "CUB_I7ddo_r2_seed2",
+   "arm": "I7ddo",
+   "seed": 2,
+   "target_acc": 62.59,
+   "drift_l2_tgt": 1.512,
+   "drift_cos_tgt": 0.9733,
+   "pearson_diag_mean": 0.1545,
+   "pearson_diag_median": 0.1533,
+   "pearson_bestcol_mean": 0.3128,
+   "pearson_bestcol_median": 0.3075,
+   "attr_auroc_mean": 0.5753,
+   "auroc_concepts_used": 312,
+   "pearson_img_mean": 0.0813,
+   "attr_auroc_img_mean": 0.6026,
+   "ckpt_sha256": "2728c9c96fbfd8a724f8f1331ca2a607f7d8342961c7167b150233ac242ef25f"
+  },
+  {
+   "run": "CUB_I7ddo_r2_seed3",
+   "arm": "I7ddo",
+   "seed": 3,
+   "target_acc": 61.44,
+   "drift_l2_tgt": 1.4909,
+   "drift_cos_tgt": 0.9748,
+   "pearson_diag_mean": 0.1621,
+   "pearson_diag_median": 0.1651,
+   "pearson_bestcol_mean": 0.3054,
+   "pearson_bestcol_median": 0.3033,
+   "attr_auroc_mean": 0.5754,
+   "auroc_concepts_used": 312,
+   "pearson_img_mean": 0.0802,
+   "attr_auroc_img_mean": 0.6041,
+   "ckpt_sha256": "43b3912a8ed61685ecb4935bc4e1d78c3ea4f2f52ca591096c989440abe7c2ec"
   }
  ],
  "table": {
+  "I0": {
+   "target_acc": 55.55,
+   "drift_l2_tgt": 0.0,
+   "drift_cos_tgt": 1.0,
+   "pearson_diag_mean": 0.2234,
+   "pearson_bestcol_mean": 0.3756,
+   "attr_auroc_mean": 0.5974,
+   "pearson_img_mean": 0.1222,
+   "attr_auroc_img_mean": 0.6498
+  },
   "I1": {
    "target_acc": 57.1567,
    "drift_l2_tgt": 1.5646,
    "drift_cos_tgt": 0.9806,
    "pearson_diag_mean": 0.2277,
    "pearson_bestcol_mean": 0.3785,
-   "attr_auroc_mean": 0.6002
+   "attr_auroc_mean": 0.6002,
+   "pearson_img_mean": 0.1229,
+   "attr_auroc_img_mean": 0.6492
   },
   "I2": {
    "target_acc": 61.6033,
@@ -288,7 +438,9 @@
    "drift_cos_tgt": 0.9726,
    "pearson_diag_mean": 0.1612,
    "pearson_bestcol_mean": 0.3114,
-   "attr_auroc_mean": 0.5744
+   "attr_auroc_mean": 0.5744,
+   "pearson_img_mean": 0.083,
+   "attr_auroc_img_mean": 0.6079
   },
   "I3": {
    "target_acc": 62.52,
@@ -296,7 +448,9 @@
    "drift_cos_tgt": 0.9681,
    "pearson_diag_mean": 0.1608,
    "pearson_bestcol_mean": 0.3137,
-   "attr_auroc_mean": 0.5742
+   "attr_auroc_mean": 0.5742,
+   "pearson_img_mean": 0.084,
+   "attr_auroc_img_mean": 0.6081
   },
   "I4": {
    "target_acc": 62.6833,
@@ -304,7 +458,9 @@
    "drift_cos_tgt": 0.9639,
    "pearson_diag_mean": 0.1682,
    "pearson_bestcol_mean": 0.3224,
-   "attr_auroc_mean": 0.5759
+   "attr_auroc_mean": 0.5759,
+   "pearson_img_mean": 0.0875,
+   "attr_auroc_img_mean": 0.6146
   },
   "I5": {
    "target_acc": 62.27,
@@ -312,7 +468,9 @@
    "drift_cos_tgt": 0.9987,
    "pearson_diag_mean": 0.1918,
    "pearson_bestcol_mean": 0.352,
-   "attr_auroc_mean": 0.5837
+   "attr_auroc_mean": 0.5837,
+   "pearson_img_mean": 0.105,
+   "attr_auroc_img_mean": 0.6325
   },
   "I6": {
    "target_acc": 62.15,
@@ -320,7 +478,19 @@
    "drift_cos_tgt": 0.9954,
    "pearson_diag_mean": 0.1516,
    "pearson_bestcol_mean": 0.3158,
-   "attr_auroc_mean": 0.5689
+   "attr_auroc_mean": 0.5689,
+   "pearson_img_mean": 0.0824,
+   "attr_auroc_img_mean": 0.6022
+  },
+  "I7ddo": {
+   "target_acc": 62.0967,
+   "drift_l2_tgt": 1.5135,
+   "drift_cos_tgt": 0.9745,
+   "pearson_diag_mean": 0.1613,
+   "pearson_bestcol_mean": 0.3163,
+   "attr_auroc_mean": 0.5754,
+   "pearson_img_mean": 0.0832,
+   "attr_auroc_img_mean": 0.6059
   }
  }
 }

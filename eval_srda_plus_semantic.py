@@ -30,7 +30,7 @@ from eval_srda_plus_targets import wire_model, sha256_file  # noqa: E402
 CLIP = os.path.abspath(os.path.join("clip_weights", "ViT-L-14.pt"))
 
 
-def build_per_image_attrs(ds_obj, st_labels, device):
+def build_per_image_attrs(st_dataset, st_labels, device):
     """§2r 升级 (外审指示): CUB 逐图片属性映射。
     images.txt (id→relpath) + image_attribute_labels.txt (id×312 is_present) →
     按 annos 路径 basename 匹配缓存样本 → (N, 312) 二值逐图片属性矩阵。
@@ -54,7 +54,7 @@ def build_per_image_attrs(ds_obj, st_labels, device):
             n_lines += 1
     # 缓存样本路径 → image_id (basename 匹配)
     rows, missed = [], []
-    for j, anno in enumerate(ds_obj.annos):
+    for j, anno in enumerate(st_dataset.annos):
         base = os.path.basename(anno.split(",")[0])
         i = id2path.get(base)
         if i is None:
@@ -79,7 +79,9 @@ def build_ds_assets(device):
     from data import get_dataset_classes
     ds_args = _get_args()
     ds_args.device = device
-    ds_obj = get_dataset_classes(ds_args)[0]
+    ds_objs = get_dataset_classes(ds_args)
+    ds_obj = ds_objs[0]
+    st_dataset = ds_objs[2]                                   # 源域测试集 (annos 与 source 缓存同序)
     sys.argv = argv_backup
     if getattr(ds_obj, "clip_model", None) is not None:
         ds_obj.clip_model = None
@@ -102,7 +104,7 @@ def build_ds_assets(device):
                                  "class_attribute_labels_continuous.txt"), delimiter=" ")
     ca = torch.from_numpy(ca.astype(np.float32))            # (200, 312)
     st_attrs = ca[st_labels].to(device)
-    per_image = build_per_image_attrs(ds_obj, st_labels, device)
+    per_image = build_per_image_attrs(st_dataset, st_labels, device)
     # 类标签从 0 开始 (dataset __getitem__ label = class_id-1), 直接索引
     t = torch.load(os.path.join("cache", "CUB_target_test.pt"), map_location="cpu",
                    weights_only=False)
@@ -123,7 +125,8 @@ def concept_readings(m, feats, bs=4096):
         c_inv = m(z)[0]                                       # forward 第一返回
         z_inv = z                                             # 冻结读数用原始特征
         cs.append(c_inv)
-        cs0.append(z @ m._effective_E().T)
+        E_eff = m._effective_E() if hasattr(m, "_effective_E") else m.concept_embeddings
+        cs0.append(z @ E_eff.T)
     return torch.cat(cs), torch.cat(cs0)
 
 
@@ -234,8 +237,9 @@ def main():
     table = {}
     for arm, v in sorted(agg.items()):
         table[arm] = {k: round(sum(x[k] for x in v) / len(v), 4)
-                      for k in ("target_acc", "drift_l2_tgt", "drift_cos_tgt",
-                                "pearson_diag_mean", "pearson_bestcol_mean", "attr_auroc_mean")}
+                      for k in ("target_acc", "drift_l2_tgt", "drift_cos_tgt", "pearson_diag_mean",
+                                "pearson_bestcol_mean", "attr_auroc_mean",
+                                "pearson_img_mean", "attr_auroc_img_mean")}
     out = {"created": time.strftime("%Y-%m-%d %H:%M:%S"),
            "protocol": "§2r P2: 不变头概念向量 (z̃@E_effᵀ); 属性=原版 CUB 类级连续属性按标签广播 "
                        "(概念↔属性列同序假设未验证, 同时报 bestcol 上界); 漂移基准=同一 E_eff 冻结读数",
@@ -246,7 +250,8 @@ def main():
     print("\n==== 汇总 (per-arm 均值) ====")
     for k, v in table.items():
         print(f"  {k}: acc={v['target_acc']} drift_l2={v['drift_l2_tgt']} cos={v['drift_cos_tgt']} "
-              f"P_diag={v['pearson_diag_mean']} P_best={v['pearson_bestcol_mean']} AUROC={v['attr_auroc_mean']}")
+              f"P_diag={v['pearson_diag_mean']} P_img={v['pearson_img_mean']} "
+              f"AUROC_img={v['attr_auroc_img_mean']}")
     return 0
 
 
