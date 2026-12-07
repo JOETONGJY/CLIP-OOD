@@ -30,6 +30,48 @@ from eval_srda_plus_targets import wire_model, sha256_file  # noqa: E402
 CLIP = os.path.abspath(os.path.join("clip_weights", "ViT-L-14.pt"))
 
 
+def build_per_image_attrs(ds_obj, st_labels, device):
+    """§2r 升级 (外审指示): CUB 逐图片属性映射。
+    images.txt (id→relpath) + image_attribute_labels.txt (id×312 is_present) →
+    按 annos 路径 basename 匹配缓存样本 → (N, 312) 二值逐图片属性矩阵。
+    返回 None 表示映射失败 (覆盖不足时回退类级属性)。"""
+    attr_dir = os.path.join("data", "CUB", "CUB_200_2011", "attributes")
+    images_txt = os.path.join("data", "CUB", "CUB_200_2011", "images.txt")
+    id2path = {}
+    for line in open(images_txt, encoding="utf-8"):
+        i, p = line.strip().split(" ", 1)
+        id2path[os.path.basename(p)] = int(i)
+    n_img = len(id2path)
+    per_img = torch.zeros(n_img, 312)
+    n_lines = 0
+    for line in open(os.path.join(attr_dir, "image_attribute_labels.txt"), encoding="utf-8"):
+        parts = line.split()
+        if len(parts) < 3:
+            continue
+        i, a, present = int(parts[0]), int(parts[1]), int(parts[2])
+        if 1 <= i <= n_img and 1 <= a <= 312:
+            per_img[i - 1, a - 1] = float(present)
+            n_lines += 1
+    # 缓存样本路径 → image_id (basename 匹配)
+    rows, missed = [], []
+    for j, anno in enumerate(ds_obj.annos):
+        base = os.path.basename(anno.split(",")[0])
+        i = id2path.get(base)
+        if i is None:
+            missed.append(base)
+        rows.append(i)
+    if missed:
+        print(f"[per-image] 警告: {len(missed)} 个样本路径未匹配 images.txt (示例 {missed[:3]})")
+        return None
+    idx = torch.tensor([r if r is not None else 1 for r in rows], dtype=torch.long)
+    attrs = per_img[idx - 1]                                     # (N, 312) 二值
+    coverage = float((attrs.sum(1) > 0).float().mean())
+    print(f"[per-image] 属性覆盖: {n_lines} 条标注, 样本属性非零率 {coverage:.3f}")
+    if coverage < 0.5:
+        return None
+    return attrs.to(device)
+
+
 def build_ds_assets(device):
     argv_backup = sys.argv
     sys.argv = [sys.argv[0], "--dataset", "CUB", "--CLIP_type", CLIP, "--epochs", "1"]
@@ -59,14 +101,16 @@ def build_ds_assets(device):
     ca = np.loadtxt(os.path.join("data", "CUB", "CUB_200_2011", "attributes",
                                  "class_attribute_labels_continuous.txt"), delimiter=" ")
     ca = torch.from_numpy(ca.astype(np.float32))            # (200, 312)
-    st_attrs = ca[st_labels - (st_labels.min())].to(device) if False else ca[st_labels].to(device)
+    st_attrs = ca[st_labels].to(device)
+    per_image = build_per_image_attrs(ds_obj, st_labels, device)
     # 类标签从 0 开始 (dataset __getitem__ label = class_id-1), 直接索引
     t = torch.load(os.path.join("cache", "CUB_target_test.pt"), map_location="cpu",
                    weights_only=False)
     tf_ = t["feats"].float()
     t_feats = (tf_ / tf_.norm(dim=-1, keepdim=True).clamp_min(1e-6)).to(device)
     t_labels = t["labels"].long().to(device)
-    return {"E": E, "diffs": diffs, "st_feats": st_feats, "st_attrs": st_attrs.to(device),
+    return {"E": E, "diffs": diffs, "st_feats": st_feats, "st_attrs": st_attrs,
+            "st_attrs_per_image": per_image, "st_labels_dev": st_labels.to(device),
             "t_feats": t_feats, "t_labels": t_labels}
 
 
@@ -130,7 +174,7 @@ def attr_auroc(c, a):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--arms", default="I1,I2,I3,I4,I5,I6")
+    ap.add_argument("--arms", default="I0,I1,I2,I3,I4,I5,I6,I7ddo")
     ap.add_argument("--suffix", default="r2")
     ap.add_argument("--out", default=os.path.join("logs", "results", "srdaP_semantic_cub.json"))
     args = ap.parse_args()
@@ -163,6 +207,13 @@ def main():
             p_mean, p_med, _ = pearson_diag(c_src, a_src)
             b_mean, b_med = pearson_bestcol(c_src, a_src)
             auc, n_used = attr_auroc(c_src, a_src)
+            a_pi = assets.get("st_attrs_per_image")
+            if a_pi is not None:
+                pi_mean, pi_med, _ = pearson_diag(c_src, a_pi)
+                pi_auc, pi_n = attr_auroc(c_src, a_pi)
+            else:
+                pi_mean = pi_auc = None
+                pi_n = 0
             run = f"CUB_{arm}_{args.suffix}_seed{seed}"
             row = {"run": run, "arm": arm, "seed": seed,
                    "target_acc": acc_map.get(run),
@@ -170,6 +221,8 @@ def main():
                    "pearson_diag_mean": round(p_mean, 4), "pearson_diag_median": round(p_med, 4),
                    "pearson_bestcol_mean": round(b_mean, 4), "pearson_bestcol_median": round(b_med, 4),
                    "attr_auroc_mean": round(auc, 4), "auroc_concepts_used": n_used,
+                   "pearson_img_mean": (round(pi_mean, 4) if pi_mean is not None else None),
+                   "attr_auroc_img_mean": (round(pi_auc, 4) if pi_auc is not None else None),
                    "ckpt_sha256": sha256_file(meta["checkpoints"]["final"].replace("\\", "/"))}
             rows.append(row)
             print(f"  [{run}] drift_l2={dl2:.3f} cos={dcos:.4f} | "
