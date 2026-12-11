@@ -302,6 +302,17 @@ m2.register_buffer("domain_concept_projection", diffs @ E.T)
 m2.clip_model = _Stub()
 m2.to("cpu")
 m2.eval()
+# 载入前对账: 重建出的知识库 buffer 必须与 checkpoint 原始值一致 (load 会覆盖重建值,
+# 不先对账则无法证明同源性 —— 外审三轮 T7 覆盖缺口)
+recon_ok, bad_keys = True, []
+for bname, buf in m2.knowledge.named_buffers():
+    key = f"knowledge.{bname}"
+    if key not in sd_file or not torch.allclose(
+            sd_file[key].detach().float().cpu(), buf.detach().float().cpu(),
+            rtol=1e-4, atol=1e-6):
+        recon_ok = False
+        bad_keys.append(key)
+check(7, "重建知识库 buffer 与 checkpoint 对账一致 (load 之前)", recon_ok, f"{bad_keys[:3]}")
 missing, unexpected = m2.load_state_dict(sd_file, strict=False)
 check(7, "wire 式重建: 无意外键, 缺失仅限冻结张量",
       not unexpected and set(missing) <= {"concept_embeddings", "diffs",

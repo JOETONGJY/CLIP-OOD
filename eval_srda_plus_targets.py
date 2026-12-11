@@ -86,8 +86,10 @@ def wire_model(meta, ds_assets, device):
             text_class_ids=ds_assets.get("vtj_class_ids") if kt == "vtj" else None)
         m.knowledge = build_knowledge_module(kt, dim=int(E.size(1)), **kwd)
         for bname, bv in m.knowledge.named_buffers():          # 同源性审计: 重建 vs checkpoint
-            key = f"knowledge.{bname}"
-            assert key in sd and torch.allclose(sd[key].float(), bv.float(), rtol=1e-4, atol=1e-6), \
+            key = f"knowledge.{bname}"                          # 统一 CPU 比较 (vtj 文本编码在 GPU)
+            assert key in sd and torch.allclose(
+                sd[key].detach().float().cpu(), bv.detach().float().cpu(),
+                rtol=1e-4, atol=1e-6), \
                 f"[wire] 知识库 buffer 同源性破坏: {key} (缓存/种子与训练不一致?)"
         m.adapter = ProtectedLowRankAdapter(int(E.size(1)), rank=rc.get("adapter_rank", 32),
                                             variant="free", seed=0)
