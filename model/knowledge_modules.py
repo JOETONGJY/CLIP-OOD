@@ -17,15 +17,17 @@ import torch
 import torch.nn as nn
 
 
-def spherical_kmeans(feats, K, seed=0, iters=50):
+def spherical_kmeans(feats, K, seed=0, iters=50, stats=None):
     """球面 k-means (L2 归一化特征 + 余弦分配)。feats: (N, D) 已归一化。返回 (K, D) 中心。
-    N < K 时 raise (不允许静默产生无支撑聚类)。"""
+    N < K 时 raise (不允许静默产生无支撑聚类)。stats 传入 dict 时回填审计:
+    {"reinit_count": 空簇重初始化次数}。"""
     N = feats.size(0)
     if N < K:
         raise ValueError(f"spherical_kmeans: N={N} < K={K}")
     g = torch.Generator().manual_seed(int(seed))
     idx = torch.randperm(N, generator=g)[:K]
     centers = feats[idx].clone()
+    reinit = 0
     for _ in range(iters):
         assign = (feats @ centers.T).argmax(dim=1)
         new_centers = torch.zeros_like(centers)
@@ -37,10 +39,13 @@ def spherical_kmeans(feats, K, seed=0, iters=50):
             else:
                 j = int(torch.randint(N, (1,), generator=g))
                 new_centers[k] = feats[j] / feats[j].norm().clamp_min(1e-8)
+                reinit += 1
         shift = float((new_centers - centers).norm())
         centers = new_centers
         if shift < 1e-6:
             break
+    if stats is not None:
+        stats["reinit_count"] = reinit
     return centers
 
 

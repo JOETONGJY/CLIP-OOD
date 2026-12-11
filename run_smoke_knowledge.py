@@ -17,7 +17,7 @@ COMMON = ["--dataset", "CUB", "--batch_size", "128", "--epochs", "2",
 
 for kt in ["identity", "capacity", "mpg", "vtj", "cdg"]:
     tag = f"SMOKE_k{kt}"
-    cmd = [PY, "-u", "main_cached.py", *COMMON, "--knowledge_type", kt,
+    cmd = [PY, "-u", "main_knowledge.py", *COMMON, "--knowledge_type", kt,
            "--run_tag", tag]
     print(f"\n{'='*70}\n[smoke] {kt} -> {tag}\n{' '.join(cmd)}\n", flush=True)
     t0 = time.time()

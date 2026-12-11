@@ -313,59 +313,25 @@ class CachedTrainingSession(TrainingSession):
 
     def _compute_knowledge_bank(self, kt):
         """P0-F: 从 train_core (r2 协议) 构建知识库统计, 返回 knowledge_kwargs。
-        特征 = {DS}_train.pt (fp16→fp32 L2 归一化), train_core 子集来自划分文件 (与训练同一份);
-        球面 k-means / SVD 种子固定 (bank_seed), 与训练 seed 解耦 ⇒ 各臂共享同一知识库。"""
-        import numpy as np
-        from model.knowledge_modules import spherical_kmeans
+        委托 model/knowledge_bank.build_knowledge_bank (训练与事后评估共用单一来源);
+        审计 json 写入 cache/knowledge_bank_{DS}_{kt}.json (SHA256/β 迹匹配/空簇/prompt)。"""
+        from model.knowledge_bank import build_knowledge_bank
         name = self.args.dataset
-        train_cache = os.path.join("cache", f"{name}_train.pt")
-        d = torch.load(train_cache, map_location="cpu", weights_only=False)
-        feats = d["feats"].float()
-        feats = feats / feats.norm(dim=-1, keepdim=True).clamp_min(1e-8)
-        labels = torch.as_tensor(d["labels"]).long()
         subset_path = getattr(self.args, "train_subset_cache", "")
-        if subset_path:
-            idx = torch.as_tensor(torch.load(subset_path, map_location="cpu",
-                                             weights_only=False)["split"]["train_core"],
-                                  dtype=torch.long)
-        else:
-            idx = torch.arange(labels.size(0))
-        feats, labels = feats[idx], labels[idx]
-        classes = sorted(int(c) for c in labels.unique().tolist())
-        cls_idx = {c: (labels == c).nonzero(as_tuple=True)[0] for c in classes}
-        means = torch.stack([feats[cls_idx[c]].mean(0) for c in classes])      # (C, 768)
-        bank_seed = int(getattr(self.args, "knowledge_bank_seed", 42))
-        print(f"[knowledge-bank] {kt}: train_core n={labels.size(0):,} C={len(classes)} "
-              f"cache_sha256={_sha256(train_cache)[:16]} bank_seed={bank_seed}")
-        if kt == "cdg":
-            r = int(getattr(self.args, "knowledge_rank", 8))
-            cov_list = []                                             # 各类样本数不等, 逐类计算
-            for i, c in enumerate(classes):
-                Xc = feats[cls_idx[c]] - means[i]
-                cov_list.append(Xc.T @ Xc / max(Xc.size(0) - 1, 1))
-            covs = torch.stack(cov_list)                              # (C, 768, 768)
-            evals, evecs = torch.linalg.eigh(covs)                    # 升序
-            tail = evals[:, :-r].clamp_min(0)                         # 尾部 (各向同性残差)
-            sigma_c = tail.mean(dim=1).clamp_min(0).sqrt()            # σ_c = sqrt(尾部均值)
-            kwd = {"class_means": means,
-                   "lowrank_U": evecs[:, :, -r:].contiguous(),        # (C, 768, r)
-                   "lowrank_L": evals[:, -r:].clamp_min(0),           # (C, r)
-                   "sigma_c": sigma_c}
-        elif kt == "mpg":
-            K = int(getattr(self.args, "knowledge_k", 4))
-            protos = []
-            for c in classes:                                         # 逐类球面 k-means
-                fc = feats[cls_idx[c]]
-                fc = fc / fc.norm(dim=-1, keepdim=True).clamp_min(1e-8)
-                protos.append(spherical_kmeans(fc, K, seed=bank_seed + c))
-            kwd = {"prototypes": torch.cat(protos, dim=0)}            # (C*K, 768)
-        elif kt == "vtj":
-            id2name = {v: k for k, v in self.train_dataset.classname2id.items()}
-            kwd = {"visual_prototypes": means,
-                   "text_embeddings": self.model.encode_class_text(
-                       [id2name[c] for c in classes])}
-        else:                                                         # identity / capacity
-            kwd = {}
+        id2name = {v: k for k, v in self.train_dataset.classname2id.items()}
+        kwd, audit, audit_path = build_knowledge_bank(
+            kt, train_cache=os.path.join("cache", f"{name}_train.pt"),
+            subset_path=subset_path, dataset=name,
+            knowledge_k=getattr(self.args, "knowledge_k", 4),
+            knowledge_rank=getattr(self.args, "knowledge_rank", 8),
+            bank_seed=getattr(self.args, "knowledge_bank_seed", 42),
+            encode_text_fn=(self.model.encode_class_text if kt == "vtj" else None),
+            class_names=([id2name[c] for c in sorted(
+                {v for v in self.train_dataset.classname2id.values()})] if kt == "vtj" else None))
+        print(f"[knowledge-bank] {kt}: train_core n={audit['n_train_core']:,} "
+              f"C={audit['n_classes']} cache_sha256={audit['train_cache_sha256'][:16]} "
+              f"bank_seed={audit['bank_seed']} audit={audit_path}"
+              + (f" beta={audit['beta_trace_match']:.4f}" if "beta_trace_match" in audit else ""))
         return kwd
 
 

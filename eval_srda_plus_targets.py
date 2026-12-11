@@ -49,7 +49,51 @@ def wire_model(meta, ds_assets, device):
     E, diffs = ds_assets["E"], ds_assets["diffs"]
     K, n_cls = E.size(0), sd["classifier.2.weight"].size(0)
 
-    if rc.get("CBM_type") == "clip_cbm":                       # I0: 单头 DDO
+    kt = rc.get("knowledge_type", "none")
+    if kt not in (None, "", "none"):                           # §2v 知识利用臂 (headonly 双头)
+        from model.knowledge_cbm import clip_cbm_knowledge
+        from model.knowledge_modules import build_knowledge_module
+        from model.knowledge_bank import build_knowledge_bank
+        from model.adapter import ProtectedLowRankAdapter
+        m = clip_cbm_knowledge.__new__(clip_cbm_knowledge)
+        nn.Module.__init__(m)
+        m.device = device
+        m.ch4_mode = "headonly"
+        m.weight_mode = "none"
+        m.c3_weight_mode = "none"
+        m.reliability_prior = None
+        m.domain_residual = None
+        m.fixed_weights = None
+        m.p4_grad_mode = "shared"
+        m.eta_ddo_inv = 1.0
+        m.ddo_proj_suppressed = False
+        m.cal_rank = 0
+        m.gate_type = "scalar"
+        m.fixed_gamma = torch.tensor(0.0)
+        m.classifier = nn.Sequential(nn.Flatten(), nn.LayerNorm(K), nn.Linear(K, n_cls))
+        m.inv_classifier = nn.Sequential(nn.Flatten(), nn.LayerNorm(K), nn.Linear(K, n_cls))
+        # 知识库同源重建 (与训练同一 builder/种子); 与 checkpoint buffer 逐键对账
+        name = meta["dataset"]
+        subset = rc.get("train_subset_cache", "")
+        kwd, _audit, _ = build_knowledge_bank(
+            kt, train_cache=os.path.join("cache", f"{name}_train.pt"),
+            subset_path=subset if subset and os.path.exists(subset) else "",
+            dataset=name, knowledge_k=rc.get("knowledge_k", 4),
+            knowledge_rank=rc.get("knowledge_rank", 8),
+            bank_seed=rc.get("knowledge_bank_seed", 42),
+            class_names=ds_assets.get("vtj_class_names") if kt == "vtj" else None,
+            text_embeddings=ds_assets.get("t_class_text") if kt == "vtj" else None,
+            text_class_ids=ds_assets.get("vtj_class_ids") if kt == "vtj" else None)
+        m.knowledge = build_knowledge_module(kt, dim=int(E.size(1)), **kwd)
+        for bname, bv in m.knowledge.named_buffers():          # 同源性审计: 重建 vs checkpoint
+            key = f"knowledge.{bname}"
+            assert key in sd and torch.allclose(sd[key].float(), bv.float(), rtol=1e-4, atol=1e-6), \
+                f"[wire] 知识库 buffer 同源性破坏: {key} (缓存/种子与训练不一致?)"
+        m.adapter = ProtectedLowRankAdapter(int(E.size(1)), rank=rc.get("adapter_rank", 32),
+                                            variant="free", seed=0)
+        head = "inv_classifier"
+        dual = True
+    elif rc.get("CBM_type") == "clip_cbm":                     # I0: 单头 DDO
         m = clip_cbm.__new__(clip_cbm)
         nn.Module.__init__(m)
         m.device = device
@@ -178,6 +222,19 @@ def main():
         E = E / E.norm(dim=-1, keepdim=True)
         diffs = ds_obj.domain_diffs.detach().float()
         ds_assets[ds] = {"E": E, "diffs": diffs}
+        # §2v: 该数据集存在 vtj 知识臂时, 预编码类名文本 (CLIP 同源; 供知识库同源重建)
+        kts = {m2.get("run_config", {}).get("knowledge_type", "none")
+               for m2 in runs if m2["dataset"] == ds}
+        if "vtj" in kts:
+            id2name = {v: k for k, v in ds_obj.classname2id.items()}
+            ids = sorted(id2name.keys())
+            names = [id2name[c] for c in ids]
+            with torch.no_grad():
+                tc = cm.encode_text(clip.tokenize(names).to(device)).float()
+            tc = tc / tc.norm(dim=-1, keepdim=True).clamp_min(1e-8)
+            ds_assets[ds]["t_class_text"] = tc
+            ds_assets[ds]["vtj_class_names"] = names
+            ds_assets[ds]["vtj_class_ids"] = ids
         t = torch.load(os.path.join("cache", f"{ds}_target_test.pt"),
                        map_location="cpu", weights_only=False)
         tf = t["feats"].float()
