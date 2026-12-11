@@ -293,7 +293,77 @@ class CachedTrainingSession(TrainingSession):
                 a_seed = int(getattr(self.args, 'seed', 0))
             self.model.adapter_setup(getattr(self.args, 'adapter', 'free'),
                                      rank=getattr(self.args, 'adapter_rank', 32), seed=a_seed)
+        # §2v 知识利用臂 (V2.2.1): 换型 + 知识模块/Adapter 注册 (_init_optimizer 之前);
+        # 知识库统计只读 train_core 缓存 (r2 协议), VTJ 文本编码须在 IdentityEncoder 替换前
+        kt = getattr(self.args, 'knowledge_type', 'none')
+        if kt != 'none':
+            assert self.args.CBM_type == 'clip_cbm_subspace' \
+                and getattr(self.args, 'ch4_mode', '') == 'headonly', \
+                "知识臂需 CBM_type=clip_cbm_subspace + ch4_mode=headonly"
+            from model.knowledge_cbm import clip_cbm_knowledge
+            self.model.__class__ = clip_cbm_knowledge
+            kw = self._compute_knowledge_bank(kt)
+            a_seed = int(getattr(self.args, 'adapter_seed', -1))
+            if a_seed < 0:                             # 与 I7 臂同规则: 默认随训练 seed 派生
+                a_seed = int(getattr(self.args, 'seed', 0))
+            self.model.knowledge_setup(kt, knowledge_kwargs=kw,
+                                       adapter_rank=getattr(self.args, 'adapter_rank', 32),
+                                       adapter_seed=a_seed)
         self.model.clip_model = _IdentityEncoder()   # 替换后显存释放, 训练零 GPU 负载
+
+    def _compute_knowledge_bank(self, kt):
+        """P0-F: 从 train_core (r2 协议) 构建知识库统计, 返回 knowledge_kwargs。
+        特征 = {DS}_train.pt (fp16→fp32 L2 归一化), train_core 子集来自划分文件 (与训练同一份);
+        球面 k-means / SVD 种子固定 (bank_seed), 与训练 seed 解耦 ⇒ 各臂共享同一知识库。"""
+        import numpy as np
+        from model.knowledge_modules import spherical_kmeans
+        name = self.args.dataset
+        train_cache = os.path.join("cache", f"{name}_train.pt")
+        d = torch.load(train_cache, map_location="cpu", weights_only=False)
+        feats = d["feats"].float()
+        feats = feats / feats.norm(dim=-1, keepdim=True).clamp_min(1e-8)
+        labels = torch.as_tensor(d["labels"]).long()
+        subset_path = getattr(self.args, "train_subset_cache", "")
+        if subset_path:
+            idx = torch.as_tensor(torch.load(subset_path, map_location="cpu",
+                                             weights_only=False)["split"]["train_core"],
+                                  dtype=torch.long)
+        else:
+            idx = torch.arange(labels.size(0))
+        feats, labels = feats[idx], labels[idx]
+        classes = sorted(int(c) for c in labels.unique().tolist())
+        cls_idx = {c: (labels == c).nonzero(as_tuple=True)[0] for c in classes}
+        means = torch.stack([feats[cls_idx[c]].mean(0) for c in classes])      # (C, 768)
+        bank_seed = int(getattr(self.args, "knowledge_bank_seed", 42))
+        print(f"[knowledge-bank] {kt}: train_core n={labels.size(0):,} C={len(classes)} "
+              f"cache_sha256={_sha256(train_cache)[:16]} bank_seed={bank_seed}")
+        if kt == "cdg":
+            r = int(getattr(self.args, "knowledge_rank", 8))
+            Xc = torch.stack([feats[cls_idx[c]] - means[i] for i, c in enumerate(classes)])
+            covs = torch.einsum("cnd,cne->cde", Xc, Xc) / max(Xc.size(1) - 1, 1)
+            evals, evecs = torch.linalg.eigh(covs)                    # 升序
+            tail = evals[:, :-r].clamp_min(0)                         # 尾部 (各向同性残差)
+            sigma_c = tail.mean(dim=1).clamp_min(0).sqrt()            # σ_c = sqrt(尾部均值)
+            kwd = {"class_means": means,
+                   "lowrank_U": evecs[:, :, -r:].contiguous(),        # (C, 768, r)
+                   "lowrank_L": evals[:, -r:].clamp_min(0),           # (C, r)
+                   "sigma_c": sigma_c}
+        elif kt == "mpg":
+            K = int(getattr(self.args, "knowledge_k", 4))
+            protos = []
+            for c in classes:                                         # 逐类球面 k-means
+                fc = feats[cls_idx[c]]
+                fc = fc / fc.norm(dim=-1, keepdim=True).clamp_min(1e-8)
+                protos.append(spherical_kmeans(fc, K, seed=bank_seed + c))
+            kwd = {"prototypes": torch.cat(protos, dim=0)}            # (C*K, 768)
+        elif kt == "vtj":
+            id2name = {v: k for k, v in self.train_dataset.classname2id.items()}
+            kwd = {"visual_prototypes": means,
+                   "text_embeddings": self.model.encode_class_text(
+                       [id2name[c] for c in classes])}
+        else:                                                         # identity / capacity
+            kwd = {}
+        return kwd
 
 
 if __name__ == "__main__":

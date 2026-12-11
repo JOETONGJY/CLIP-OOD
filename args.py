@@ -64,6 +64,17 @@ def get_args():
                         help='Dual 残差投影基不 detach (默认 detach, 隔离梯度, SRDA 梯度路径不变)')
     parser.add_argument('--lambda_aug_ce', type=float, default=0.0,
                         help='§2o 匹配增强训练: 配对光度视图 CE 权重 (与 args.beta 的属性 BCE 无关, 勿混用)')
+    # §2v 知识利用臂 (V2.2.1, 仅 main_cached; 需 CBM_type=clip_cbm_subspace + ch4_mode=headonly)
+    parser.add_argument('--knowledge_type', type=str, default='none',
+                        choices=['none', 'identity', 'cdg', 'mpg', 'vtj', 'capacity'],
+                        help='不变分支知识模块 (SRDA 位置替换): none=关闭 / identity=恒等基准 / '
+                             'cdg=类条件分布 / mpg=多原型 / vtj=视觉-文本联合 / capacity=无知识容量对照')
+    parser.add_argument('--knowledge_k', type=int, default=4,
+                        help='MPG 每类原型数 K (消融维度 2/4/8)')
+    parser.add_argument('--knowledge_rank', type=int, default=8,
+                        help='CDG 类内协方差低秩秩 r (设计 A3: r=8)')
+    parser.add_argument('--knowledge_bank_seed', type=int, default=42,
+                        help='知识库构建种子 (k-means/采样库), 与训练 seed 解耦')
     parser.add_argument('--lambda_rel', type=float, default=0.0,
                         help='A1 语义关系约束权重: top-k 邻域 Gram 结构保持; 0=关闭')
     parser.add_argument('--anchor_topk', type=int, default=5,
