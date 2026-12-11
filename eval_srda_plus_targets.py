@@ -190,7 +190,8 @@ def main():
     t0 = time.time()
 
     patterns = [args.pattern] if args.pattern else \
-        ["*_I?_aug_seed*.json", "*_I?_r2_seed*.json", "*_I7ddo_r2_seed*.json"]
+        ["*_I?_aug_seed*.json", "*_I?_r2_seed*.json", "*_I7ddo_r2_seed*.json",
+         "*_K*_aug_seed*.json"]            # §2v 知识臂 (run_tag K*_aug)
     paths = sorted({p for pat in patterns
                     for p in glob.glob(os.path.join("logs", "results", pat))})
     paths = [p for p in paths if "smoke" not in p and "target_eval" not in p]
@@ -217,20 +218,20 @@ def main():
         cm, _ = __import__("clip").load(CLIP, device=device)
         with torch.no_grad():
             E = cm.encode_text(clip.tokenize(list(ds_obj.concept2id.keys())).to(device)).float()
+            # §2v: 该数据集存在 vtj 知识臂时, 类名文本必须在 del cm 之前编码 (CLIP 同源)
+            kts = {m2.get("run_config", {}).get("knowledge_type", "none")
+                   for m2 in runs if m2["dataset"] == ds}
+            if "vtj" in kts:
+                id2name = {v: k for k, v in ds_obj.classname2id.items()}
+                ids = sorted(id2name.keys())
+                names = [id2name[c] for c in ids]
+                tc = cm.encode_text(clip.tokenize(names).to(device)).float()
         del cm
         torch.cuda.empty_cache()
         E = E / E.norm(dim=-1, keepdim=True)
         diffs = ds_obj.domain_diffs.detach().float()
         ds_assets[ds] = {"E": E, "diffs": diffs}
-        # §2v: 该数据集存在 vtj 知识臂时, 预编码类名文本 (CLIP 同源; 供知识库同源重建)
-        kts = {m2.get("run_config", {}).get("knowledge_type", "none")
-               for m2 in runs if m2["dataset"] == ds}
         if "vtj" in kts:
-            id2name = {v: k for k, v in ds_obj.classname2id.items()}
-            ids = sorted(id2name.keys())
-            names = [id2name[c] for c in ids]
-            with torch.no_grad():
-                tc = cm.encode_text(clip.tokenize(names).to(device)).float()
             tc = tc / tc.norm(dim=-1, keepdim=True).clamp_min(1e-8)
             ds_assets[ds]["t_class_text"] = tc
             ds_assets[ds]["vtj_class_names"] = names

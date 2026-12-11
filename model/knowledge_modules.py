@@ -171,7 +171,10 @@ class CDGKnowledge(KnowledgeModuleBase):
         g = torch.Generator().manual_seed(int(bank_seed))
         eps = torch.randn(C, half, r, generator=g)
         eps0 = torch.randn(C, half, dim, generator=g)
-        scale = torch.clamp(self.eigvals - self.sigma.unsqueeze(-1), min=0).sqrt()  # (C, r)
+        # 低秩尺度: sqrt(clamp(λ_j − σ_c², 0)) —— self.sigma 存的是标准差 (bank 端
+        # sigma_c = sqrt(尾部特征值均值)), 平方后方为设计定义的各向同性残差方差 σ_c²
+        scale = torch.clamp(self.eigvals - self.sigma.square().unsqueeze(-1),
+                            min=0).sqrt()                    # (C, r)
         pert = torch.einsum("cwr,cmr->cmw", self.U,
                             scale.unsqueeze(1) * eps)            # (C, M/2, 768)
         isor = self.sigma.view(C, 1, 1) * eps0

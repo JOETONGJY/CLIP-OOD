@@ -7,6 +7,7 @@ import time
 PY = sys.executable
 COMMON = ["--dataset", "CUB", "--batch_size", "128", "--epochs", "2",
           "--alpha", "1", "--beta", "0", "--tau", "0.8", "--protect_k", "0",
+          "--weight_mode", "none",
           "--train_subset_cache", "cache/CUB_train_aug.pt",
           "--source_val_cache", "cache/CUB_train_aug.pt",
           "--aug_subspace_file", "cache/aug_subspace_CUB_traincore.pt",

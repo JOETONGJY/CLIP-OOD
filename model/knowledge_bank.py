@@ -90,8 +90,8 @@ def build_knowledge_bank(kt, train_cache, subset_path, dataset,
             "aug 缓存与 train 缓存样本顺序/标签不一致"
         covs_diff = []
         for i, c in enumerate(classes):
-            sel = cls_idx[c]
-            d_parts = []
+            sel = idx[cls_idx[c]]                    # train_core 局部下标 → 全局原始下标
+            d_parts = []                             # (clean/aug 均为完整训练集索引空间)
             for _vn, v in aug["aug_feats"].items():
                 zv = v[sel].float()
                 zv = zv / zv.norm(dim=-1, keepdim=True).clamp_min(1e-8)
