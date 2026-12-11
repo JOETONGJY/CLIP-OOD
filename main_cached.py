@@ -339,8 +339,11 @@ class CachedTrainingSession(TrainingSession):
               f"cache_sha256={_sha256(train_cache)[:16]} bank_seed={bank_seed}")
         if kt == "cdg":
             r = int(getattr(self.args, "knowledge_rank", 8))
-            Xc = torch.stack([feats[cls_idx[c]] - means[i] for i, c in enumerate(classes)])
-            covs = torch.einsum("cnd,cne->cde", Xc, Xc) / max(Xc.size(1) - 1, 1)
+            cov_list = []                                             # 各类样本数不等, 逐类计算
+            for i, c in enumerate(classes):
+                Xc = feats[cls_idx[c]] - means[i]
+                cov_list.append(Xc.T @ Xc / max(Xc.size(0) - 1, 1))
+            covs = torch.stack(cov_list)                              # (C, 768, 768)
             evals, evecs = torch.linalg.eigh(covs)                    # 升序
             tail = evals[:, :-r].clamp_min(0)                         # 尾部 (各向同性残差)
             sigma_c = tail.mean(dim=1).clamp_min(0).sqrt()            # σ_c = sqrt(尾部均值)
