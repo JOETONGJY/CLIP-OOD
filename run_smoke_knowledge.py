@@ -12,7 +12,7 @@ COMMON = ["--dataset", "CUB", "--batch_size", "128", "--epochs", "2",
           "--source_val_cache", "cache/CUB_train_aug.pt",
           "--aug_subspace_file", "cache/aug_subspace_CUB_traincore.pt",
           "--target_eval", "none", "--lambda_aug_ce", "0.5",
-          "--no_legacy_ckpt", "--save_head", "--CLIP_type", "ViT-L/14",
+          "--no_legacy_ckpt", "--save_head", "--overwrite_run", "--CLIP_type", "ViT-L/14",
           "--CBM_type", "clip_cbm_subspace", "--ch4_mode", "headonly",
           "--seed", "901"]
 
