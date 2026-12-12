@@ -1043,7 +1043,9 @@ class TrainingSession:
                 if target_metrics is not None:
                     logger.info(f"Target Acc: {target_metrics['target_acc']:.2f}%")
                 else:
-                    logger.info("Target Acc: (not evaluated; --target_eval final_only)")
+                    logger.info(f"Target Acc: (not evaluated; --target_eval "
+                                f"{getattr(self.args, 'target_eval', 'per_epoch')}; "
+                                "目标域特征缓存未读取)")
                 if eval_target_every_epoch:
                     logger.info(
                         f"Best Target Acc: {self.best_metrics['target_acc']:.2f}% @ Epoch {self.best_metrics['epoch'] + 1}")

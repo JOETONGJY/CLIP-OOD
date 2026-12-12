@@ -35,6 +35,12 @@ def _protocol(meta):
 
 
 def main():
+    # --- 工作区 clean 硬校验 (外审: 执行证据必须对应明确代码版本; 只查已跟踪文件,
+    #     untracked 运行产物不影响代码版本) ---
+    dirty = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"],
+                           capture_output=True, text=True).stdout.strip()
+    assert not dirty, f"[T9.1] 工作区存在未提交修改, 拒绝执行 (证据须绑定干净版本):\n{dirty}"
+
     # --- 数据集文本侧 (concept2id/classname2id/domain_diffs 同源) ---
     sys.argv = [sys.argv[0], "--dataset", "CUB", "--CLIP_type", CLIP, "--epochs", "1"]
     from args import get_args as _ga
@@ -79,6 +85,15 @@ def main():
         cpath = os.path.join("checkpoints", f"CUB_SMOKE_k{kt}_seed901_final.pth")
         meta = json.load(open(jpath, encoding="utf-8"))
         rc = meta["run_config"]
+        # --- 外审硬校验: 执行状态 / 协议完整性 / checkpoint 路径一致 ---
+        assert meta.get("status") == "completed", f"[T9.1] {kt} status={meta.get('status')}"
+        assert int(meta.get("completed_epochs", -1)) == int(rc.get("epochs", -1)), \
+            f"[T9.1] {kt} completed_epochs={meta.get('completed_epochs')} != epochs={rc.get('epochs')}"
+        assert rc.get("target_eval") == "none", f"[T9.1] {kt} target_eval={rc.get('target_eval')}"
+        ck_json = meta["checkpoints"]["final"].replace("\\", "/")
+        assert os.path.abspath(ck_json) == os.path.abspath(cpath), \
+            f"[T9.1] {kt} json checkpoint 路径 {ck_json} != 实际校验文件 {cpath}"
+        md = meta.get("model_diag", {})
         ds_assets = {"E": E, "diffs": diffs, "t_class_text": t_class,
                      "vtj_class_names": vtj_names, "vtj_class_ids": vtj_ids}
         m, head, dual = wire_model(meta, ds_assets, DEV)
@@ -99,6 +114,11 @@ def main():
                             "lambda_aug_ce", "target_eval", "weight_mode", "train_subset_cache")},
             "protocol": _protocol(meta),
             "result_json_sha256": sha256_file(jpath),
+            "hard_checks": {"status": "completed", "completed_epochs": int(meta["completed_epochs"]),
+                            "target_eval": "none", "checkpoint_path_consistent": True},
+            "adapter_actual": {"variant": md.get("adapter_variant"),
+                               "rank": md.get("adapter_rank"),
+                               "res_norm_lastbatch": md.get("adapter_res_norm_lastbatch")},
             "rebuild": "OK", "head": head, "dual": dual,
             "knowledge_bank_buffers": int(n_bank),
             "forward_finite": finite, "pred_range_ok": pred_ok,
