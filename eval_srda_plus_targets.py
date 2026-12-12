@@ -86,11 +86,19 @@ def wire_model(meta, ds_assets, device):
             text_class_ids=ds_assets.get("vtj_class_ids") if kt == "vtj" else None)
         m.knowledge = build_knowledge_module(kt, dim=int(E.size(1)), **kwd)
         for bname, bv in m.knowledge.named_buffers():          # 同源性审计: 重建 vs checkpoint
-            key = f"knowledge.{bname}"                          # 统一 CPU 比较 (vtj 文本编码在 GPU)
-            assert key in sd and torch.allclose(
-                sd[key].detach().float().cpu(), bv.detach().float().cpu(),
-                rtol=1e-4, atol=1e-6), \
-                f"[wire] 知识库 buffer 同源性破坏: {key} (缓存/种子与训练不一致?)"
+            key = f"knowledge.{bname}"
+            assert key in sd, f"[wire] 缺知识库 buffer: {key}"
+            sd_v, bv_v = sd[key].detach().float().cpu(), bv.detach().float().cpu()
+            if bname == "t_c":
+                # vtj 文本嵌入: 训练侧 CUDA 编码 vs 重建 CPU 编码, fp32 跨设备核噪声
+                # 实测 max ~5.3e-4; 对账目标是防 prompt 错序/错类 (~1.0 量级), 放宽至 1e-3
+                diff = float((sd_v - bv_v).abs().max())
+                print(f"[wire] {key} 跨设备对账: max_abs_diff={diff:.2e} (容差 atol=1e-3)")
+                assert diff < 1e-3, \
+                    f"[wire] {key} 跨设备差异超容差: {diff:.2e} (prompt/类别顺序或编码源不一致?)"
+            else:
+                assert torch.allclose(sd_v, bv_v, rtol=1e-4, atol=1e-6), \
+                    f"[wire] 知识库 buffer 同源性破坏: {key} (缓存/种子与训练不一致?)"
         m.adapter = ProtectedLowRankAdapter(int(E.size(1)), rank=rc.get("adapter_rank", 32),
                                             variant="free", seed=0)
         head = "inv_classifier"
@@ -148,8 +156,9 @@ def wire_model(meta, ds_assets, device):
             m.__class__ = __import__("main_spda").clip_cbm_spda   # 无 Adapter: 原始 SPDA 前向
     m.register_buffer("concept_embeddings", E)
     m.register_buffer("diffs", diffs)
-    m.register_buffer("domain_concept_projection",
-                      diffs.reshape(-1, diffs.size(-1)) @ E.T)
+    # 与训练侧逐位一致: domain_diffs 可为 3-D (prompts, classes, dim), 不做 reshape
+    # (reshape 是无损视图, 历史 I0-I7 评估不消费正则值, 此前未暴露)
+    m.register_buffer("domain_concept_projection", diffs @ E.T)
     if "gamma_logit" in sd:                                    # I0 (clip_cbm) 无子空间参数
         m.gamma_logit = nn.Parameter(sd["gamma_logit"].clone())
     if "delta_B" in sd:

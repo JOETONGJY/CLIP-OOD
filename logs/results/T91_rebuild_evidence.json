@@ -1,0 +1,232 @@
+{
+  "dataset": "CUB",
+  "device": "cpu",
+  "clip": "F:\\CLIP-OOD\\clip_weights\\ViT-L-14.pt",
+  "git_head": "aef73cd5d8ed4b7a30bef13cd47d0e7cd5976743",
+  "source_test_cache_sha256": "f1d62a5beb4dd5552e1eaead290c442487ee0ad3b593cd23c2de6492d3f3c3e6",
+  "n_forward": 512,
+  "note": "不读目标域, 不输出目标域精度 (外审 T9.1 规格)",
+  "runs": {
+    "identity": {
+      "checkpoint": "checkpoints\\CUB_SMOKE_kidentity_seed901_final.pth",
+      "checkpoint_sha256": "dad64aa7dff0f8d7ebeb63b37045d84e20cbab6c1832ce675fc612f72ab8e778",
+      "run_config": {
+        "dataset": "CUB",
+        "seed": 901,
+        "epochs": 2,
+        "CBM_type": "clip_cbm_subspace",
+        "ch4_mode": "headonly",
+        "knowledge_type": "identity",
+        "knowledge_k": 4,
+        "knowledge_rank": 8,
+        "knowledge_bank_seed": 42,
+        "adapter": "none",
+        "adapter_rank": 32,
+        "lambda_aug_ce": 0.5,
+        "target_eval": "none",
+        "weight_mode": "none",
+        "train_subset_cache": "cache/CUB_train_aug.pt"
+      },
+      "protocol": "final",
+      "result_json_sha256": "9f20c7183f284dd8f01886678917929b62d5a29b0769f006d7d128b51f4e20e3",
+      "rebuild": "OK",
+      "head": "inv_classifier",
+      "dual": true,
+      "knowledge_bank_buffers": 0,
+      "forward_finite": true,
+      "pred_range_ok": true,
+      "shapes": {
+        "concept": [
+          512,
+          312
+        ],
+        "ori": [
+          512,
+          200
+        ],
+        "inv": [
+          512,
+          200
+        ]
+      },
+      "verdict": "PASS"
+    },
+    "capacity": {
+      "checkpoint": "checkpoints\\CUB_SMOKE_kcapacity_seed901_final.pth",
+      "checkpoint_sha256": "b916d0101f02b991ec5f181a7c349e34f97ab93cf3819b4967465d0e259e9bd7",
+      "run_config": {
+        "dataset": "CUB",
+        "seed": 901,
+        "epochs": 2,
+        "CBM_type": "clip_cbm_subspace",
+        "ch4_mode": "headonly",
+        "knowledge_type": "capacity",
+        "knowledge_k": 4,
+        "knowledge_rank": 8,
+        "knowledge_bank_seed": 42,
+        "adapter": "none",
+        "adapter_rank": 32,
+        "lambda_aug_ce": 0.5,
+        "target_eval": "none",
+        "weight_mode": "none",
+        "train_subset_cache": "cache/CUB_train_aug.pt"
+      },
+      "protocol": "final",
+      "result_json_sha256": "e51294e70194b39776a0d30192828668dcad9958d38db55b736f20e4501810d0",
+      "rebuild": "OK",
+      "head": "inv_classifier",
+      "dual": true,
+      "knowledge_bank_buffers": 0,
+      "forward_finite": true,
+      "pred_range_ok": true,
+      "shapes": {
+        "concept": [
+          512,
+          312
+        ],
+        "ori": [
+          512,
+          200
+        ],
+        "inv": [
+          512,
+          200
+        ]
+      },
+      "verdict": "PASS"
+    },
+    "mpg": {
+      "checkpoint": "checkpoints\\CUB_SMOKE_kmpg_seed901_final.pth",
+      "checkpoint_sha256": "674d62aebddabb4257d576e4f70b52c4f60ddd76bcfaea0cc9cdd7365bad1063",
+      "run_config": {
+        "dataset": "CUB",
+        "seed": 901,
+        "epochs": 2,
+        "CBM_type": "clip_cbm_subspace",
+        "ch4_mode": "headonly",
+        "knowledge_type": "mpg",
+        "knowledge_k": 4,
+        "knowledge_rank": 8,
+        "knowledge_bank_seed": 42,
+        "adapter": "none",
+        "adapter_rank": 32,
+        "lambda_aug_ce": 0.5,
+        "target_eval": "none",
+        "weight_mode": "none",
+        "train_subset_cache": "cache/CUB_train_aug.pt"
+      },
+      "protocol": "final",
+      "result_json_sha256": "34ae8a14308d160a2511ec51f1de5a0fe5538ad5c87df23a9febf594a3b5b8c5",
+      "rebuild": "OK",
+      "head": "inv_classifier",
+      "dual": true,
+      "knowledge_bank_buffers": 614400,
+      "forward_finite": true,
+      "pred_range_ok": true,
+      "shapes": {
+        "concept": [
+          512,
+          312
+        ],
+        "ori": [
+          512,
+          200
+        ],
+        "inv": [
+          512,
+          200
+        ]
+      },
+      "verdict": "PASS"
+    },
+    "vtj": {
+      "checkpoint": "checkpoints\\CUB_SMOKE_kvtj_seed901_final.pth",
+      "checkpoint_sha256": "86ca715528cc5001bedefd88e8a12c4a0f9d1fd81a2145e755484c784e0ca334",
+      "run_config": {
+        "dataset": "CUB",
+        "seed": 901,
+        "epochs": 2,
+        "CBM_type": "clip_cbm_subspace",
+        "ch4_mode": "headonly",
+        "knowledge_type": "vtj",
+        "knowledge_k": 4,
+        "knowledge_rank": 8,
+        "knowledge_bank_seed": 42,
+        "adapter": "none",
+        "adapter_rank": 32,
+        "lambda_aug_ce": 0.5,
+        "target_eval": "none",
+        "weight_mode": "none",
+        "train_subset_cache": "cache/CUB_train_aug.pt"
+      },
+      "protocol": "final",
+      "result_json_sha256": "b53d853677be0afe3554f61173553e3a539e4bb9f184e5f113c4156eae53fcdd",
+      "rebuild": "OK",
+      "head": "inv_classifier",
+      "dual": true,
+      "knowledge_bank_buffers": 307200,
+      "forward_finite": true,
+      "pred_range_ok": true,
+      "shapes": {
+        "concept": [
+          512,
+          312
+        ],
+        "ori": [
+          512,
+          200
+        ],
+        "inv": [
+          512,
+          200
+        ]
+      },
+      "verdict": "PASS"
+    },
+    "cdg": {
+      "checkpoint": "checkpoints\\CUB_SMOKE_kcdg_seed901_final.pth",
+      "checkpoint_sha256": "914e3d3f5942a9fa0705fbb77b4f0ce611c6222afdc6a337a5b4cdba8a4e48e9",
+      "run_config": {
+        "dataset": "CUB",
+        "seed": 901,
+        "epochs": 2,
+        "CBM_type": "clip_cbm_subspace",
+        "ch4_mode": "headonly",
+        "knowledge_type": "cdg",
+        "knowledge_k": 4,
+        "knowledge_rank": 8,
+        "knowledge_bank_seed": 42,
+        "adapter": "none",
+        "adapter_rank": 32,
+        "lambda_aug_ce": 0.5,
+        "target_eval": "none",
+        "weight_mode": "none",
+        "train_subset_cache": "cache/CUB_train_aug.pt"
+      },
+      "protocol": "final",
+      "result_json_sha256": "2b3385bb7a491bb5d47f4274a9f097dca4d8a38e90c8d484d82d29d680a2d32e",
+      "rebuild": "OK",
+      "head": "inv_classifier",
+      "dual": true,
+      "knowledge_bank_buffers": 2766600,
+      "forward_finite": true,
+      "pred_range_ok": true,
+      "shapes": {
+        "concept": [
+          512,
+          312
+        ],
+        "ori": [
+          512,
+          200
+        ],
+        "inv": [
+          512,
+          200
+        ]
+      },
+      "verdict": "PASS"
+    }
+  },
+  "overall": "PASS"
+}
