@@ -1,0 +1,38 @@
+[eval] 14 runs, datasets=['CUB', 'PACS']
+[reliability cache] hit: cache/reliability\reliability_e3abc74fcd065d5f.pt
+[CUB] 文本侧重建完成 (K=312, diffs (204, 200, 768)) (15.0s)
+[reliability cache] hit: cache/reliability\reliability_9ef1090ba175463c.pt
+[PACS] 文本侧重建完成 (K=48, diffs (204, 7, 768)) (26.7s)
+  [CUB_Kcapacity_aug_seed1] target=62.06 R_joint=75.71
+  [CUB_Kcdg_aug_seed1] target=62.19 R_joint=75.68
+  [CUB_Kidentity_aug_seed1] target=61.90 R_joint=75.74
+  [CUB_Kmpg2_aug_seed1] target=62.26 R_joint=75.66
+  [CUB_Kmpg4_aug_seed1] target=62.26 R_joint=75.64
+  [CUB_Kmpg8_aug_seed1] target=62.23 R_joint=75.65
+[wire] knowledge.t_c 跨设备对账: max_abs_diff=0.00e+00 (容差 atol=1e-3)
+  [CUB_Kvtj_aug_seed1] target=62.32 R_joint=75.62
+  [PACS_Kcapacity_aug_seed1] target=90.09 R_joint=99.95
+  [PACS_Kcdg_aug_seed1] target=89.75 R_joint=99.97
+  [PACS_Kidentity_aug_seed1] target=89.89 R_joint=99.95
+  [PACS_Kmpg2_aug_seed1] target=89.79 R_joint=99.97
+  [PACS_Kmpg4_aug_seed1] target=89.84 R_joint=99.97
+  [PACS_Kmpg8_aug_seed1] target=89.75 R_joint=99.97
+[wire] knowledge.t_c 跨设备对账: max_abs_diff=0.00e+00 (容差 atol=1e-3)
+  [PACS_Kvtj_aug_seed1] target=89.99 R_joint=99.95
+[saved] logs/results/K14_target_eval.json (32.0s)
+
+==== 汇总 (target_mean [seeds] | R_joint_mean) ====
+  CUB/Kcapacity_aug: 62.06 [62.06] | R_joint 75.71
+  CUB/Kcdg_aug: 62.19 [62.19] | R_joint 75.68
+  CUB/Kidentity_aug: 61.9 [61.9] | R_joint 75.74
+  CUB/Kmpg2_aug: 62.26 [62.26] | R_joint 75.66
+  CUB/Kmpg4_aug: 62.26 [62.26] | R_joint 75.64
+  CUB/Kmpg8_aug: 62.23 [62.23] | R_joint 75.65
+  CUB/Kvtj_aug: 62.32 [62.32] | R_joint 75.62
+  PACS/Kcapacity_aug: 90.09 [90.09] | R_joint 99.95
+  PACS/Kcdg_aug: 89.75 [89.75] | R_joint 99.97
+  PACS/Kidentity_aug: 89.89 [89.89] | R_joint 99.95
+  PACS/Kmpg2_aug: 89.79 [89.79] | R_joint 99.97
+  PACS/Kmpg4_aug: 89.84 [89.84] | R_joint 99.97
+  PACS/Kmpg8_aug: 89.75 [89.75] | R_joint 99.97
+  PACS/Kvtj_aug: 89.99 [89.99] | R_joint 99.95
