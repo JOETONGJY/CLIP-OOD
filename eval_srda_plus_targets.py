@@ -103,6 +103,34 @@ def wire_model(meta, ds_assets, device):
                                             variant="free", seed=0)
         head = "inv_classifier"
         dual = True
+    elif rc.get("ch4_mode") == "headonly" and kt in (None, "", "none") \
+            and rc.get("adapter", "none") == "none":
+        # §2w HNF (headonly-no-Free): 纯 headonly 双头基座 —— 无知识无 Adapter,
+        # 用原始 clip_cbm_subspace 双头结构重建, 不得借用 SRDA/SPDA 投影前向
+        # (headonly 无 domain_basis/delta_B, spda forward 依赖这些状态)
+        from model.cbm_models import clip_cbm_subspace
+        m = clip_cbm_subspace.__new__(clip_cbm_subspace)
+        nn.Module.__init__(m)
+        m.device = device
+        m.ch4_mode = "headonly"
+        m.weight_mode = "none"
+        m.c3_weight_mode = "none"
+        m.reliability_prior = None
+        m.domain_residual = None
+        m.fixed_weights = None
+        m.p4_grad_mode = "shared"
+        m.eta_ddo_inv = 1.0
+        m.ddo_proj_suppressed = False
+        m.cal_rank = 0
+        m.gate_type = "scalar"
+        m.fixed_gamma = torch.tensor(0.0)
+        m.gamma_logit = None
+        m.domain_basis = None                       # suppress() 依赖: None ⇒ 恒等
+        m.subspace_dim = 0
+        m.classifier = nn.Sequential(nn.Flatten(), nn.LayerNorm(K), nn.Linear(K, n_cls))
+        m.inv_classifier = nn.Sequential(nn.Flatten(), nn.LayerNorm(K), nn.Linear(K, n_cls))
+        head = "inv_classifier"
+        dual = True
     elif rc.get("CBM_type") == "clip_cbm":                     # I0: 单头 DDO
         m = clip_cbm.__new__(clip_cbm)
         nn.Module.__init__(m)
@@ -202,7 +230,9 @@ def main():
 
     patterns = [args.pattern] if args.pattern else \
         ["*_I?_aug_seed*.json", "*_I?_r2_seed*.json", "*_I7ddo_r2_seed*.json",
-         "*_K*_aug_seed*.json"]            # §2v 知识臂 (run_tag K*_aug)
+         "*_K*_aug_seed*.json",             # §2v 知识臂 (run_tag K*_aug)
+         "*_G2K*_aug_seed*.json",           # §2w 解除静音消融 (g0=-2)
+         "*_HNF_aug_seed*.json"]            # §2w headonly-no-Free 对照
     paths = sorted({p for pat in patterns
                     for p in glob.glob(os.path.join("logs", "results", pat))})
     paths = [p for p in paths if "smoke" not in p and "target_eval" not in p]

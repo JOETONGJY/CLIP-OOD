@@ -83,8 +83,15 @@ def check_run(name, kt, k, seed=1):
     if not (os.path.isfile(ck) and os.path.getsize(ck) > 0):
         return "stop", "完成但 checkpoint 缺失"
     rc = meta.get("run_config", {})
-    mism = [f"{key}: {rc.get(key)} != {want}" for key, want in EXPECTED.items()
-            if rc.get(key) is not None and str(rc.get(key)) != str(want)]
+    mism = []
+    # 外审: 必需字段缺失直接 stop
+    for key, want in EXPECTED.items():
+        if key not in rc:
+            mism.append(f"{key}: 字段缺失 (预期 {want})")
+        elif str(rc[key]) != str(want):
+            mism.append(f"{key}: {rc[key]} != {want}")
+    if int(meta.get("completed_epochs", -1)) != int(EXPECTED["epochs"]):
+        mism.append(f"completed_epochs: {meta.get('completed_epochs')} != {EXPECTED['epochs']}")
     if rc.get("seed") != seed:
         mism.append(f"seed: {rc.get('seed')} != {seed}")
     if rc.get("knowledge_type") != kt:

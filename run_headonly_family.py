@@ -46,7 +46,7 @@ HNF_RUN = (f"{DS}_HNF_aug_seed1",
 EXPECTED = {"epochs": 100, "batch_size": 128, "alpha": 1, "beta": 0, "tau": 0.8,
             "protect_k": 0, "weight_mode": "none", "lambda_aug_ce": 0.5,
             "target_eval": "none", "CBM_type": "clip_cbm_subspace",
-            "ch4_mode": "headonly"}
+            "ch4_mode": "headonly", "gate_init": -4.0}
 
 
 def git_clean_or_die():
@@ -87,8 +87,15 @@ def check_run(name, seed):
     if not (os.path.isfile(ck) and os.path.getsize(ck) > 0):
         return "stop", "完成但 checkpoint 缺失"
     rc = meta.get("run_config", {})
-    mism = [f"{key}: {rc.get(key)} != {want}" for key, want in EXPECTED.items()
-            if rc.get(key) is not None and str(rc.get(key)) != str(want)]
+    mism = []
+    # 外审: 必需字段缺失直接 stop
+    for key, want in EXPECTED.items():
+        if key not in rc:
+            mism.append(f"{key}: 字段缺失 (预期 {want})")
+        elif str(rc[key]) != str(want):
+            mism.append(f"{key}: {rc[key]} != {want}")
+    if int(meta.get("completed_epochs", -1)) != int(EXPECTED["epochs"]):
+        mism.append(f"completed_epochs: {meta.get('completed_epochs')} != {EXPECTED['epochs']}")
     if rc.get("seed") != seed:
         mism.append(f"seed: {rc.get('seed')} != {seed}")
     if mism:

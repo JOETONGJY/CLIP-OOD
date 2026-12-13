@@ -41,7 +41,7 @@ CONFIGS = [  # (tag, knowledge_type, knowledge_k)
 EXPECTED = {"epochs": 100, "batch_size": 128, "alpha": 1, "beta": 0, "tau": 0.8,
             "protect_k": 0, "weight_mode": "none", "lambda_aug_ce": 0.5,
             "target_eval": "none", "CBM_type": "clip_cbm_subspace",
-            "ch4_mode": "headonly", "adapter_rank": 32}
+            "ch4_mode": "headonly", "adapter_rank": 32, "gate_init": -4.0}
 
 
 def build_runs(datasets, seed=1):
@@ -99,10 +99,14 @@ def check_run(name, kt, k, seed=1):
         return "stop", "JSON 已完成但 final checkpoint 缺失或为空"
     rc = meta.get("run_config", {})
     mism = []
+    # 外审: 必需字段缺失直接 stop (不允许静默跳过校验)
     for key, want in EXPECTED.items():
-        got = rc.get(key)
-        if got is not None and str(got) != str(want):
-            mism.append(f"{key}: {got} != {want}")
+        if key not in rc:
+            mism.append(f"{key}: 字段缺失 (预期 {want})")
+        elif str(rc[key]) != str(want):
+            mism.append(f"{key}: {rc[key]} != {want}")
+    if int(meta.get("completed_epochs", -1)) != int(EXPECTED["epochs"]):
+        mism.append(f"completed_epochs: {meta.get('completed_epochs')} != {EXPECTED['epochs']}")
     if rc.get("seed") != seed:
         mism.append(f"seed: {rc.get('seed')} != {seed}")
     if rc.get("knowledge_type") != kt:

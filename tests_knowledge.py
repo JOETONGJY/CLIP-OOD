@@ -456,6 +456,32 @@ km2 = spherical_kmeans(zf, 4, seed=0)
 check(3, "spherical_kmeans 形状/确定性/空簇统计回填",
       km.shape == (4, Dm) and torch.equal(km, km2) and "reinit_count" in st)
 
+# ---------- T11 HNF wire 分支 (headonly-no-Free 重建, 外审 P0 验收) ----------
+print("T11 HNF wire 分支")
+model_h = clip_cbm_subspace(args=args, class_names=class_names, concept_names=concept_names,
+                            domain_diffs=diffs, ch4_mode="headonly").to("cpu")
+model_h.clip_model = _Stub()
+with torch.no_grad():
+    c0, l0, _ = model_h(zf)
+hnf_ckpt = os.path.join(tmp, "hnf_final.pth")
+torch.save(model_h.state_dict(), hnf_ckpt)
+meta_h = {"run_config": {"CBM_type": "clip_cbm_subspace", "ch4_mode": "headonly",
+                         "knowledge_type": "none", "adapter": "none", "adapter_rank": 32},
+          "checkpoints": {"final": hnf_ckpt}}
+from eval_srda_plus_targets import wire_model  # noqa: E402
+m_h, head_h, dual_h = wire_model(meta_h, {"E": model_h.concept_embeddings,
+                                          "diffs": diffs}, "cpu")
+check(11, "HNF 重建走 headonly 分支 (双头 inv, 非 spda)",
+      head_h == "inv_classifier" and dual_h and m_h.ch4_mode == "headonly"
+      and m_h.inv_classifier is not None)
+check(11, "HNF 无 Adapter/知识模块 (纯双头基座)",
+      not hasattr(m_h, "adapter") and not hasattr(m_h, "knowledge")
+      and m_h.domain_basis is None)
+with torch.no_grad():
+    c1, l1, _ = m_h(zf)
+check(11, "HNF 重建后 concept/原始 logits/不变 logits 逐位一致",
+      torch.equal(c0, c1) and torch.equal(l0[0], l1[0]) and torch.equal(l0[1], l1[1]))
+
 print(f"\n{'='*60}\nPASS {len(PASS)} / FAIL {len(FAIL)}")
 if FAIL:
     print("FAILED:", *FAIL, sep="\n  - ")
