@@ -157,13 +157,19 @@ class RunLock:
 
 
 def git_info(cwd=None):
-    """当前代码版本: {"commit": <40位哈希>, "dirty": <工作区是否有未提交改动>}; 取不到返回 None"""
+    """当前代码版本: {"commit": <40位哈希>, "dirty": <是否有改动>,
+    "tracked_dirty": <已跟踪文件是否有未提交修改>, "dirty_files": <porcelain 逐条>};
+    取不到返回 None。外审要求区分: untracked 生成文件 (cache/log) 不影响代码版本,
+    tracked 修改才构成版本歧义。"""
     try:
         commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=cwd,
                                          stderr=subprocess.DEVNULL).decode().strip()
-        dirty = bool(subprocess.check_output(["git", "status", "--porcelain"], cwd=cwd,
-                                             stderr=subprocess.DEVNULL).decode().strip())
-        return {"commit": commit, "dirty": dirty}
+        out = subprocess.check_output(["git", "status", "--porcelain"], cwd=cwd,
+                                      stderr=subprocess.DEVNULL).decode().strip()
+        files = [ln for ln in out.splitlines() if ln.strip()]
+        tracked_dirty = any(not ln.startswith("??") for ln in files)
+        return {"commit": commit, "dirty": bool(files), "tracked_dirty": tracked_dirty,
+                "dirty_files": files[:50]}
     except Exception:
         return None
 

@@ -27,8 +27,9 @@ class clip_cbm_knowledge(clip_cbm_subspace):
     KNOWLEDGE_TYPES = tuple(sorted(_KNOWLEDGE_CLS))
 
     def knowledge_setup(self, knowledge_type, knowledge_kwargs=None,
-                        adapter_rank=32, adapter_seed=0):
-        """换型后调用: 注册知识模块 + Free Adapter (须在 _init_optimizer 之前)。"""
+                        adapter_rank=32, adapter_seed=0, gate_init=-4.0):
+        """换型后调用: 注册知识模块 + Free Adapter (须在 _init_optimizer 之前)。
+        gate_init 透传精炼门控初始值 (§2v 解除静音消融: -2; 默认 -4 = K14 行为)。"""
         if self.ch4_mode != "headonly":
             raise ValueError(f"clip_cbm_knowledge 需 ch4_mode='headonly' (实际 {self.ch4_mode})")
         if self.c3_weight_mode != "none":
@@ -41,7 +42,7 @@ class clip_cbm_knowledge(clip_cbm_subspace):
             raise ValueError(f"未知知识类型 {knowledge_type} (可选 {self.KNOWLEDGE_TYPES})")
         self.knowledge_type = knowledge_type
         D = int(self.concept_embeddings.size(1))                 # 视觉特征维 (ViT-L/14 = 768)
-        self.knowledge = build_knowledge_module(knowledge_type, dim=D,
+        self.knowledge = build_knowledge_module(knowledge_type, dim=D, gate_init=gate_init,
                                                 **(knowledge_kwargs or {}))
         self.knowledge.to(self.device)
         self.adapter = ProtectedLowRankAdapter(D, rank=int(adapter_rank),

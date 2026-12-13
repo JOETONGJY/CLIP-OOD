@@ -75,6 +75,9 @@ def get_args():
                         help='CDG 类内协方差低秩秩 r (设计 A3: r=8)')
     parser.add_argument('--knowledge_bank_seed', type=int, default=42,
                         help='知识库构建种子 (k-means/采样库), 与训练 seed 解耦')
+    parser.add_argument('--gate_init', type=float, default=-4.0,
+                        help='精炼门控 g0 初始化 (§2v 解除静音消融: -2; 默认 -4 与 K14 一致; '
+                             '仅改门控初始值, W2 零初始化与其余结构不动 —— 外审批准范围)')
     parser.add_argument('--lambda_rel', type=float, default=0.0,
                         help='A1 语义关系约束权重: top-k 邻域 Gram 结构保持; 0=关闭')
     parser.add_argument('--anchor_topk', type=int, default=5,

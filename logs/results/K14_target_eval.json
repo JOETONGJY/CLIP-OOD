@@ -1,278 +1,354 @@
 {
- "created": "2026-12-13 15:09:15",
- "protocol": "§2o: 完整模型重建 + 同一前向, 不变头 logits; R_joint=½(sv_clean+sv_aug)",
- "target_cache_sha256": {
-  "CUB": "3caa3a29f54cd67e555bbc1130c8bddb6ab2fe223ac0d0d3fd32b5fde900320d",
-  "PACS": "2407494704ba6cc4e97d3ece2db207352955b799a5ca48dd4205758f8e2b53c5"
- },
- "runs": [
-  {
-   "run": "CUB_Kcapacity_aug_seed1",
-   "dataset": "CUB",
-   "arm": "Kcapacity_aug",
-   "seed": 1,
-   "adapter": "none",
-   "target_acc": 62.06,
-   "R_joint": 75.71,
-   "sv_clean": 82.17,
-   "sv_aug": 69.26,
-   "ckpt_sha256": "08e4da78997d45edb1c91b8224a0b8ef4b479929a3708b5c3b179a9980ac186c"
+  "created": "2026-12-13 15:09:15",
+  "protocol": "§2o: 完整模型重建 + 同一前向, 不变头 logits; R_joint=½(sv_clean+sv_aug)",
+  "target_cache_sha256": {
+    "CUB": "3caa3a29f54cd67e555bbc1130c8bddb6ab2fe223ac0d0d3fd32b5fde900320d",
+    "PACS": "2407494704ba6cc4e97d3ece2db207352955b799a5ca48dd4205758f8e2b53c5"
   },
-  {
-   "run": "CUB_Kcdg_aug_seed1",
-   "dataset": "CUB",
-   "arm": "Kcdg_aug",
-   "seed": 1,
-   "adapter": "none",
-   "target_acc": 62.19,
-   "R_joint": 75.68,
-   "sv_clean": 82.25,
-   "sv_aug": 69.11,
-   "ckpt_sha256": "3644932bdbc6b85b5867569b0884369c1a3b5839a1b1d6dc066242efcaea6129"
+  "runs": [
+    {
+      "run": "CUB_Kcapacity_aug_seed1",
+      "dataset": "CUB",
+      "arm": "Kcapacity_aug",
+      "seed": 1,
+      "adapter": "none",
+      "target_acc": 62.06,
+      "R_joint": 75.71,
+      "sv_clean": 82.17,
+      "sv_aug": 69.26,
+      "ckpt_sha256": "08e4da78997d45edb1c91b8224a0b8ef4b479929a3708b5c3b179a9980ac186c",
+      "adapter_actual": {
+        "variant": "free",
+        "rank": 32,
+        "res_norm_lastbatch": 0.431830495595932
+      }
+    },
+    {
+      "run": "CUB_Kcdg_aug_seed1",
+      "dataset": "CUB",
+      "arm": "Kcdg_aug",
+      "seed": 1,
+      "adapter": "none",
+      "target_acc": 62.19,
+      "R_joint": 75.68,
+      "sv_clean": 82.25,
+      "sv_aug": 69.11,
+      "ckpt_sha256": "3644932bdbc6b85b5867569b0884369c1a3b5839a1b1d6dc066242efcaea6129",
+      "adapter_actual": {
+        "variant": "free",
+        "rank": 32,
+        "res_norm_lastbatch": 0.4311453700065613
+      }
+    },
+    {
+      "run": "CUB_Kidentity_aug_seed1",
+      "dataset": "CUB",
+      "arm": "Kidentity_aug",
+      "seed": 1,
+      "adapter": "none",
+      "target_acc": 61.9,
+      "R_joint": 75.74,
+      "sv_clean": 82.42,
+      "sv_aug": 69.07,
+      "ckpt_sha256": "4ae7cdc779d34d9d5fece4c352b765fc0afa6c69597685b35f973a2261be8bff",
+      "adapter_actual": {
+        "variant": "free",
+        "rank": 32,
+        "res_norm_lastbatch": 0.4471682906150818
+      }
+    },
+    {
+      "run": "CUB_Kmpg2_aug_seed1",
+      "dataset": "CUB",
+      "arm": "Kmpg2_aug",
+      "seed": 1,
+      "adapter": "none",
+      "target_acc": 62.26,
+      "R_joint": 75.66,
+      "sv_clean": 82.17,
+      "sv_aug": 69.15,
+      "ckpt_sha256": "40e2d1214667cdd3fbd14213424aac1985dc02087671b003400f13bf50afff97",
+      "adapter_actual": {
+        "variant": "free",
+        "rank": 32,
+        "res_norm_lastbatch": 0.42932194471359253
+      }
+    },
+    {
+      "run": "CUB_Kmpg4_aug_seed1",
+      "dataset": "CUB",
+      "arm": "Kmpg4_aug",
+      "seed": 1,
+      "adapter": "none",
+      "target_acc": 62.26,
+      "R_joint": 75.64,
+      "sv_clean": 82.17,
+      "sv_aug": 69.11,
+      "ckpt_sha256": "daf78b36d71fac7de549cdbda9754aefed284f87bba064d4d1d7e21e09aa82e9",
+      "adapter_actual": {
+        "variant": "free",
+        "rank": 32,
+        "res_norm_lastbatch": 0.4299178123474121
+      }
+    },
+    {
+      "run": "CUB_Kmpg8_aug_seed1",
+      "dataset": "CUB",
+      "arm": "Kmpg8_aug",
+      "seed": 1,
+      "adapter": "none",
+      "target_acc": 62.23,
+      "R_joint": 75.65,
+      "sv_clean": 82.17,
+      "sv_aug": 69.13,
+      "ckpt_sha256": "3bf92d73db4c54879df0ed3499d79b1f464d0a0d4d0c2ef081bdb19b4d94cf72",
+      "adapter_actual": {
+        "variant": "free",
+        "rank": 32,
+        "res_norm_lastbatch": 0.430086612701416
+      }
+    },
+    {
+      "run": "CUB_Kvtj_aug_seed1",
+      "dataset": "CUB",
+      "arm": "Kvtj_aug",
+      "seed": 1,
+      "adapter": "none",
+      "target_acc": 62.32,
+      "R_joint": 75.62,
+      "sv_clean": 82.08,
+      "sv_aug": 69.17,
+      "ckpt_sha256": "c2f4e9520e91d66d8011f8e8ad30812701b3cb5a6db77dc2afe27fa6f4c80642",
+      "adapter_actual": {
+        "variant": "free",
+        "rank": 32,
+        "res_norm_lastbatch": 0.42854493856430054
+      }
+    },
+    {
+      "run": "PACS_Kcapacity_aug_seed1",
+      "dataset": "PACS",
+      "arm": "Kcapacity_aug",
+      "seed": 1,
+      "adapter": "none",
+      "target_acc": 90.09,
+      "R_joint": 99.95,
+      "sv_clean": 100.0,
+      "sv_aug": 99.89,
+      "ckpt_sha256": "fa2565fe86b91696ba4c2355dacee45e5253c3b95598c3432cfc2c4a6bda1a80",
+      "adapter_actual": {
+        "variant": "free",
+        "rank": 32,
+        "res_norm_lastbatch": 0.5012109279632568
+      }
+    },
+    {
+      "run": "PACS_Kcdg_aug_seed1",
+      "dataset": "PACS",
+      "arm": "Kcdg_aug",
+      "seed": 1,
+      "adapter": "none",
+      "target_acc": 89.75,
+      "R_joint": 99.97,
+      "sv_clean": 100.0,
+      "sv_aug": 99.95,
+      "ckpt_sha256": "a2905abadfd564f9b5bf4cf25076a3cce7900ebe1b485a51ee28eece80eb3c2a",
+      "adapter_actual": {
+        "variant": "free",
+        "rank": 32,
+        "res_norm_lastbatch": 0.5077356696128845
+      }
+    },
+    {
+      "run": "PACS_Kidentity_aug_seed1",
+      "dataset": "PACS",
+      "arm": "Kidentity_aug",
+      "seed": 1,
+      "adapter": "none",
+      "target_acc": 89.89,
+      "R_joint": 99.95,
+      "sv_clean": 100.0,
+      "sv_aug": 99.89,
+      "ckpt_sha256": "046761bbdeddda6a41d758f97920b52f2f8327b7e02ac2b57ae2aec3fa1a757a",
+      "adapter_actual": {
+        "variant": "free",
+        "rank": 32,
+        "res_norm_lastbatch": 0.5053620338439941
+      }
+    },
+    {
+      "run": "PACS_Kmpg2_aug_seed1",
+      "dataset": "PACS",
+      "arm": "Kmpg2_aug",
+      "seed": 1,
+      "adapter": "none",
+      "target_acc": 89.79,
+      "R_joint": 99.97,
+      "sv_clean": 100.0,
+      "sv_aug": 99.95,
+      "ckpt_sha256": "13f632f1aaf095a946ada13f38e895b281e9f19406ee6ac3bc1a2dd1dd0c8e61",
+      "adapter_actual": {
+        "variant": "free",
+        "rank": 32,
+        "res_norm_lastbatch": 0.5056357979774475
+      }
+    },
+    {
+      "run": "PACS_Kmpg4_aug_seed1",
+      "dataset": "PACS",
+      "arm": "Kmpg4_aug",
+      "seed": 1,
+      "adapter": "none",
+      "target_acc": 89.84,
+      "R_joint": 99.97,
+      "sv_clean": 100.0,
+      "sv_aug": 99.95,
+      "ckpt_sha256": "de7b70f8d6e20368a212fee66898cf40fa72c24e87db1f21efaf515acdd00793",
+      "adapter_actual": {
+        "variant": "free",
+        "rank": 32,
+        "res_norm_lastbatch": 0.5052276253700256
+      }
+    },
+    {
+      "run": "PACS_Kmpg8_aug_seed1",
+      "dataset": "PACS",
+      "arm": "Kmpg8_aug",
+      "seed": 1,
+      "adapter": "none",
+      "target_acc": 89.75,
+      "R_joint": 99.97,
+      "sv_clean": 100.0,
+      "sv_aug": 99.95,
+      "ckpt_sha256": "62b83d43dc8940e886780602450af34908ca2939ce349de05e4212f39023412a",
+      "adapter_actual": {
+        "variant": "free",
+        "rank": 32,
+        "res_norm_lastbatch": 0.5050915479660034
+      }
+    },
+    {
+      "run": "PACS_Kvtj_aug_seed1",
+      "dataset": "PACS",
+      "arm": "Kvtj_aug",
+      "seed": 1,
+      "adapter": "none",
+      "target_acc": 89.99,
+      "R_joint": 99.95,
+      "sv_clean": 100.0,
+      "sv_aug": 99.89,
+      "ckpt_sha256": "bd3d496dc287d23374068194edbe65537549c848271b240f6d50e92f5411cdfe",
+      "adapter_actual": {
+        "variant": "free",
+        "rank": 32,
+        "res_norm_lastbatch": 0.5007150769233704
+      }
+    }
+  ],
+  "table": {
+    "CUB/Kcapacity_aug": {
+      "target_mean": 62.06,
+      "target_seeds": [
+        62.06
+      ],
+      "R_joint_mean": 75.71
+    },
+    "CUB/Kcdg_aug": {
+      "target_mean": 62.19,
+      "target_seeds": [
+        62.19
+      ],
+      "R_joint_mean": 75.68
+    },
+    "CUB/Kidentity_aug": {
+      "target_mean": 61.9,
+      "target_seeds": [
+        61.9
+      ],
+      "R_joint_mean": 75.74
+    },
+    "CUB/Kmpg2_aug": {
+      "target_mean": 62.26,
+      "target_seeds": [
+        62.26
+      ],
+      "R_joint_mean": 75.66
+    },
+    "CUB/Kmpg4_aug": {
+      "target_mean": 62.26,
+      "target_seeds": [
+        62.26
+      ],
+      "R_joint_mean": 75.64
+    },
+    "CUB/Kmpg8_aug": {
+      "target_mean": 62.23,
+      "target_seeds": [
+        62.23
+      ],
+      "R_joint_mean": 75.65
+    },
+    "CUB/Kvtj_aug": {
+      "target_mean": 62.32,
+      "target_seeds": [
+        62.32
+      ],
+      "R_joint_mean": 75.62
+    },
+    "PACS/Kcapacity_aug": {
+      "target_mean": 90.09,
+      "target_seeds": [
+        90.09
+      ],
+      "R_joint_mean": 99.95
+    },
+    "PACS/Kcdg_aug": {
+      "target_mean": 89.75,
+      "target_seeds": [
+        89.75
+      ],
+      "R_joint_mean": 99.97
+    },
+    "PACS/Kidentity_aug": {
+      "target_mean": 89.89,
+      "target_seeds": [
+        89.89
+      ],
+      "R_joint_mean": 99.95
+    },
+    "PACS/Kmpg2_aug": {
+      "target_mean": 89.79,
+      "target_seeds": [
+        89.79
+      ],
+      "R_joint_mean": 99.97
+    },
+    "PACS/Kmpg4_aug": {
+      "target_mean": 89.84,
+      "target_seeds": [
+        89.84
+      ],
+      "R_joint_mean": 99.97
+    },
+    "PACS/Kmpg8_aug": {
+      "target_mean": 89.75,
+      "target_seeds": [
+        89.75
+      ],
+      "R_joint_mean": 99.97
+    },
+    "PACS/Kvtj_aug": {
+      "target_mean": 89.99,
+      "target_seeds": [
+        89.99
+      ],
+      "R_joint_mean": 99.95
+    }
   },
-  {
-   "run": "CUB_Kidentity_aug_seed1",
-   "dataset": "CUB",
-   "arm": "Kidentity_aug",
-   "seed": 1,
-   "adapter": "none",
-   "target_acc": 61.9,
-   "R_joint": 75.74,
-   "sv_clean": 82.42,
-   "sv_aug": 69.07,
-   "ckpt_sha256": "4ae7cdc779d34d9d5fece4c352b765fc0afa6c69597685b35f973a2261be8bff"
-  },
-  {
-   "run": "CUB_Kmpg2_aug_seed1",
-   "dataset": "CUB",
-   "arm": "Kmpg2_aug",
-   "seed": 1,
-   "adapter": "none",
-   "target_acc": 62.26,
-   "R_joint": 75.66,
-   "sv_clean": 82.17,
-   "sv_aug": 69.15,
-   "ckpt_sha256": "40e2d1214667cdd3fbd14213424aac1985dc02087671b003400f13bf50afff97"
-  },
-  {
-   "run": "CUB_Kmpg4_aug_seed1",
-   "dataset": "CUB",
-   "arm": "Kmpg4_aug",
-   "seed": 1,
-   "adapter": "none",
-   "target_acc": 62.26,
-   "R_joint": 75.64,
-   "sv_clean": 82.17,
-   "sv_aug": 69.11,
-   "ckpt_sha256": "daf78b36d71fac7de549cdbda9754aefed284f87bba064d4d1d7e21e09aa82e9"
-  },
-  {
-   "run": "CUB_Kmpg8_aug_seed1",
-   "dataset": "CUB",
-   "arm": "Kmpg8_aug",
-   "seed": 1,
-   "adapter": "none",
-   "target_acc": 62.23,
-   "R_joint": 75.65,
-   "sv_clean": 82.17,
-   "sv_aug": 69.13,
-   "ckpt_sha256": "3bf92d73db4c54879df0ed3499d79b1f464d0a0d4d0c2ef081bdb19b4d94cf72"
-  },
-  {
-   "run": "CUB_Kvtj_aug_seed1",
-   "dataset": "CUB",
-   "arm": "Kvtj_aug",
-   "seed": 1,
-   "adapter": "none",
-   "target_acc": 62.32,
-   "R_joint": 75.62,
-   "sv_clean": 82.08,
-   "sv_aug": 69.17,
-   "ckpt_sha256": "c2f4e9520e91d66d8011f8e8ad30812701b3cb5a6db77dc2afe27fa6f4c80642"
-  },
-  {
-   "run": "PACS_Kcapacity_aug_seed1",
-   "dataset": "PACS",
-   "arm": "Kcapacity_aug",
-   "seed": 1,
-   "adapter": "none",
-   "target_acc": 90.09,
-   "R_joint": 99.95,
-   "sv_clean": 100.0,
-   "sv_aug": 99.89,
-   "ckpt_sha256": "fa2565fe86b91696ba4c2355dacee45e5253c3b95598c3432cfc2c4a6bda1a80"
-  },
-  {
-   "run": "PACS_Kcdg_aug_seed1",
-   "dataset": "PACS",
-   "arm": "Kcdg_aug",
-   "seed": 1,
-   "adapter": "none",
-   "target_acc": 89.75,
-   "R_joint": 99.97,
-   "sv_clean": 100.0,
-   "sv_aug": 99.95,
-   "ckpt_sha256": "a2905abadfd564f9b5bf4cf25076a3cce7900ebe1b485a51ee28eece80eb3c2a"
-  },
-  {
-   "run": "PACS_Kidentity_aug_seed1",
-   "dataset": "PACS",
-   "arm": "Kidentity_aug",
-   "seed": 1,
-   "adapter": "none",
-   "target_acc": 89.89,
-   "R_joint": 99.95,
-   "sv_clean": 100.0,
-   "sv_aug": 99.89,
-   "ckpt_sha256": "046761bbdeddda6a41d758f97920b52f2f8327b7e02ac2b57ae2aec3fa1a757a"
-  },
-  {
-   "run": "PACS_Kmpg2_aug_seed1",
-   "dataset": "PACS",
-   "arm": "Kmpg2_aug",
-   "seed": 1,
-   "adapter": "none",
-   "target_acc": 89.79,
-   "R_joint": 99.97,
-   "sv_clean": 100.0,
-   "sv_aug": 99.95,
-   "ckpt_sha256": "13f632f1aaf095a946ada13f38e895b281e9f19406ee6ac3bc1a2dd1dd0c8e61"
-  },
-  {
-   "run": "PACS_Kmpg4_aug_seed1",
-   "dataset": "PACS",
-   "arm": "Kmpg4_aug",
-   "seed": 1,
-   "adapter": "none",
-   "target_acc": 89.84,
-   "R_joint": 99.97,
-   "sv_clean": 100.0,
-   "sv_aug": 99.95,
-   "ckpt_sha256": "de7b70f8d6e20368a212fee66898cf40fa72c24e87db1f21efaf515acdd00793"
-  },
-  {
-   "run": "PACS_Kmpg8_aug_seed1",
-   "dataset": "PACS",
-   "arm": "Kmpg8_aug",
-   "seed": 1,
-   "adapter": "none",
-   "target_acc": 89.75,
-   "R_joint": 99.97,
-   "sv_clean": 100.0,
-   "sv_aug": 99.95,
-   "ckpt_sha256": "62b83d43dc8940e886780602450af34908ca2939ce349de05e4212f39023412a"
-  },
-  {
-   "run": "PACS_Kvtj_aug_seed1",
-   "dataset": "PACS",
-   "arm": "Kvtj_aug",
-   "seed": 1,
-   "adapter": "none",
-   "target_acc": 89.99,
-   "R_joint": 99.95,
-   "sv_clean": 100.0,
-   "sv_aug": 99.89,
-   "ckpt_sha256": "bd3d496dc287d23374068194edbe65537549c848271b240f6d50e92f5411cdfe"
+  "metadata_corrections": {
+    "date": "2026-12-13",
+    "issue": "runs[].adapter 为 CLI 原始参数 (知识臂换型前默认 none), 不代表实际模型; 外审要求修正口径",
+    "correction": "新增 runs[].adapter_actual, 取自各 run 结果 json 的 model_diag (adapter_variant/adapter_rank)",
+    "note": "eval_srda_plus_targets.py 已同步修正, 后续评估自动携带 adapter_actual"
   }
- ],
- "table": {
-  "CUB/Kcapacity_aug": {
-   "target_mean": 62.06,
-   "target_seeds": [
-    62.06
-   ],
-   "R_joint_mean": 75.71
-  },
-  "CUB/Kcdg_aug": {
-   "target_mean": 62.19,
-   "target_seeds": [
-    62.19
-   ],
-   "R_joint_mean": 75.68
-  },
-  "CUB/Kidentity_aug": {
-   "target_mean": 61.9,
-   "target_seeds": [
-    61.9
-   ],
-   "R_joint_mean": 75.74
-  },
-  "CUB/Kmpg2_aug": {
-   "target_mean": 62.26,
-   "target_seeds": [
-    62.26
-   ],
-   "R_joint_mean": 75.66
-  },
-  "CUB/Kmpg4_aug": {
-   "target_mean": 62.26,
-   "target_seeds": [
-    62.26
-   ],
-   "R_joint_mean": 75.64
-  },
-  "CUB/Kmpg8_aug": {
-   "target_mean": 62.23,
-   "target_seeds": [
-    62.23
-   ],
-   "R_joint_mean": 75.65
-  },
-  "CUB/Kvtj_aug": {
-   "target_mean": 62.32,
-   "target_seeds": [
-    62.32
-   ],
-   "R_joint_mean": 75.62
-  },
-  "PACS/Kcapacity_aug": {
-   "target_mean": 90.09,
-   "target_seeds": [
-    90.09
-   ],
-   "R_joint_mean": 99.95
-  },
-  "PACS/Kcdg_aug": {
-   "target_mean": 89.75,
-   "target_seeds": [
-    89.75
-   ],
-   "R_joint_mean": 99.97
-  },
-  "PACS/Kidentity_aug": {
-   "target_mean": 89.89,
-   "target_seeds": [
-    89.89
-   ],
-   "R_joint_mean": 99.95
-  },
-  "PACS/Kmpg2_aug": {
-   "target_mean": 89.79,
-   "target_seeds": [
-    89.79
-   ],
-   "R_joint_mean": 99.97
-  },
-  "PACS/Kmpg4_aug": {
-   "target_mean": 89.84,
-   "target_seeds": [
-    89.84
-   ],
-   "R_joint_mean": 99.97
-  },
-  "PACS/Kmpg8_aug": {
-   "target_mean": 89.75,
-   "target_seeds": [
-    89.75
-   ],
-   "R_joint_mean": 99.97
-  },
-  "PACS/Kvtj_aug": {
-   "target_mean": 89.99,
-   "target_seeds": [
-    89.99
-   ],
-   "R_joint_mean": 99.95
-  }
- }
 }

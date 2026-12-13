@@ -308,7 +308,8 @@ class CachedTrainingSession(TrainingSession):
                 a_seed = int(getattr(self.args, 'seed', 0))
             self.model.knowledge_setup(kt, knowledge_kwargs=kw,
                                        adapter_rank=getattr(self.args, 'adapter_rank', 32),
-                                       adapter_seed=a_seed)
+                                       adapter_seed=a_seed,
+                                       gate_init=getattr(self.args, 'gate_init', -4.0))
         self.model.clip_model = _IdentityEncoder()   # 替换后显存释放, 训练零 GPU 负载
 
     def _compute_knowledge_bank(self, kt):

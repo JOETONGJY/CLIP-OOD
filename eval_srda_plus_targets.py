@@ -267,9 +267,17 @@ def main():
         sv = meta.get("source_val", {})
         r_joint = (sv["clean"]["acc"] + sv["mean_aug_acc"]) / 2.0
         rc = meta["run_config"]
+        # 外审 P0: adapter 字段是 CLI 原始参数 (知识臂为换型前默认 none), 会造成审计误读;
+        # adapter_actual 记录 wire 重建后模型实际接入的 Adapter (知识臂固定 free)
+        has_adapter = hasattr(m, "adapter") and m.adapter is not None
+        md = meta.get("model_diag", {})
         rows.append({"run": os.path.basename(meta["_path"]).replace(".json", ""),
                      "dataset": ds, "arm": rc.get("run_tag"), "seed": meta.get("seed"),
-                     "adapter": rc.get("adapter", "none"), "target_acc": round(acc, 2),
+                     "adapter": rc.get("adapter", "none"),
+                     "adapter_actual": {"variant": ("free" if has_adapter else None),
+                                        "rank": rc.get("adapter_rank", 32) if has_adapter else None,
+                                        "res_norm_lastbatch": md.get("adapter_res_norm_lastbatch")},
+                     "target_acc": round(acc, 2),
                      "R_joint": round(r_joint, 2),
                      "sv_clean": round(sv["clean"]["acc"], 2),
                      "sv_aug": round(sv["mean_aug_acc"], 2),

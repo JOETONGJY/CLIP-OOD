@@ -52,9 +52,10 @@ def spherical_kmeans(feats, K, seed=0, iters=50, stats=None):
 class RefinementMLP(nn.Module):
     """门控残差精炼 MLP (A/B/C 共用): [z; q−z] 1536→32→768 带 bias = 74,528 参数 (批准配置)。
     identity-preserving: W2 weight+bias 零初始化 ⇒ 初始 z' = z; 门控 g=σ(g0) 逐通道,
-    g0 负偏置 -4 → g≈0.018 (训练可学习)。"""
+    g0 负偏置 -4 → g≈0.018 (训练可学习)。gate_init 可调 (§2v 解除静音消融: -2,
+    外审批准; 其余结构/超参一律不动)。"""
 
-    def __init__(self, dim=768, bottleneck=32):
+    def __init__(self, dim=768, bottleneck=32, gate_init=-4.0):
         super().__init__()
         self.W1 = nn.Linear(dim * 2, bottleneck)                # bias=True (批准配置)
         self.W2 = nn.Linear(bottleneck, dim)                    # bias=True
@@ -62,7 +63,7 @@ class RefinementMLP(nn.Module):
         nn.init.zeros_(self.W1.bias)
         nn.init.zeros_(self.W2.weight)                          # W2 weight+bias 均置零
         nn.init.zeros_(self.W2.bias)
-        self.g0 = nn.Parameter(torch.full((dim,), -4.0))
+        self.g0 = nn.Parameter(torch.full((dim,), float(gate_init)))
 
     def forward(self, z, q):
         g = torch.sigmoid(self.g0)
@@ -72,9 +73,10 @@ class RefinementMLP(nn.Module):
 
 class CapacityControlMLP(nn.Module):
     """无知识容量对照臂主体: 768→48→768 带 bias = 74,544 + 门控 768 = 75,312 参数
-    (≈ A/B 的 75,296, 差 16; 输入仅 z, 无知识库)。W2 零初始化 ⇒ 初始 z'=z。"""
+    (≈ A/B 的 75,296, 差 16; 输入仅 z, 无知识库)。W2 零初始化 ⇒ 初始 z'=z。
+    gate_init 与 RefinementMLP 同规则 (§2v 解除静音消融传 -2)。"""
 
-    def __init__(self, dim=768, bottleneck=48):
+    def __init__(self, dim=768, bottleneck=48, gate_init=-4.0):
         super().__init__()
         self.W1 = nn.Linear(dim, bottleneck)
         self.W2 = nn.Linear(bottleneck, dim)
@@ -82,7 +84,7 @@ class CapacityControlMLP(nn.Module):
         nn.init.zeros_(self.W1.bias)
         nn.init.zeros_(self.W2.weight)
         nn.init.zeros_(self.W2.bias)
-        self.g0 = nn.Parameter(torch.full((dim,), -4.0))
+        self.g0 = nn.Parameter(torch.full((dim,), float(gate_init)))
 
     def forward(self, z):
         g = torch.sigmoid(self.g0)
@@ -95,11 +97,11 @@ class KnowledgeModuleBase(nn.Module):
 
     refine_backed = True
 
-    def __init__(self, dim=768):
+    def __init__(self, dim=768, gate_init=-4.0):
         super().__init__()
         self.dim = dim
         if self.refine_backed:
-            self.refine = RefinementMLP(dim)
+            self.refine = RefinementMLP(dim, gate_init=gate_init)
 
     def _knowledge(self, z):
         raise NotImplementedError
@@ -129,9 +131,9 @@ class CapacityControlKnowledge(KnowledgeModuleBase):
 
     refine_backed = False
 
-    def __init__(self, dim=768):
+    def __init__(self, dim=768, gate_init=-4.0):
         super().__init__(dim)
-        self.mlp = CapacityControlMLP(dim)
+        self.mlp = CapacityControlMLP(dim, gate_init=gate_init)
 
     def _knowledge(self, z):
         return torch.zeros_like(z)
@@ -154,8 +156,8 @@ class CDGKnowledge(KnowledgeModuleBase):
     """
 
     def __init__(self, class_means, lowrank_U, lowrank_L, sigma_c,
-                 dim=768, M=8, tau_s=1.0, tau_p=0.07, bank_seed=42):
-        super().__init__(dim)
+                 dim=768, M=8, tau_s=1.0, tau_p=0.07, bank_seed=42, gate_init=-4.0):
+        super().__init__(dim, gate_init=gate_init)
         C, r = lowrank_U.size(0), lowrank_U.size(-1)
         if M % 2 != 0 or M < 2:
             raise ValueError(f"CDG 要求 M 为偶数且 ≥2 (实际 M={M})")
@@ -196,8 +198,8 @@ class MPGKnowledge(KnowledgeModuleBase):
     """候选 B · 类别多原型引导 (球面 k-means 多原型库, 库外部构建传入)。
     全库余弦注意力检索 (无标签); tau 固定 0.07; 参数 = 75,296。"""
 
-    def __init__(self, prototypes, dim=768, tau=0.07):
-        super().__init__(dim)
+    def __init__(self, prototypes, dim=768, tau=0.07, gate_init=-4.0):
+        super().__init__(dim, gate_init=gate_init)
         P = prototypes.float()
         P = P / P.norm(dim=-1, keepdim=True).clamp_min(1e-8)
         self.register_buffer("P", P)                             # (C*K, 768) 冻结
@@ -213,8 +215,9 @@ class VTJKnowledge(KnowledgeModuleBase):
     k_c = Norm(sigmoid(a)·Norm(p_c) + (1−sigmoid(a))·Norm(t_c)), a 可学习标量 (init 0 → α=0.5)。
     a 经检索 softmax 获得 non-trivial 梯度 (验收 T4); 参数 = 75,297。"""
 
-    def __init__(self, visual_prototypes, text_embeddings, dim=768, tau=0.07):
-        super().__init__(dim)
+    def __init__(self, visual_prototypes, text_embeddings, dim=768, tau=0.07,
+                 gate_init=-4.0):
+        super().__init__(dim, gate_init=gate_init)
         self.a = nn.Parameter(torch.tensor(0.0))
         p = visual_prototypes.float()
         p = p / p.norm(dim=-1, keepdim=True).clamp_min(1e-8)
@@ -240,20 +243,22 @@ _KNOWLEDGE_CLS = {"identity": IdentityKnowledge, "cdg": CDGKnowledge,
                   "capacity": CapacityControlKnowledge}
 
 
-def build_knowledge_module(kind, dim=768, **kwargs):
-    """工厂: kind ∈ {identity, cdg, mpg, vtj, capacity}。kwargs 按类型分发。"""
+def build_knowledge_module(kind, dim=768, gate_init=-4.0, **kwargs):
+    """工厂: kind ∈ {identity, cdg, mpg, vtj, capacity}。kwargs 按类型分发。
+    gate_init 仅作用于含精炼网络/容量 MLP 的模块 (§2v 解除静音消融: -2)。"""
     if kind not in _KNOWLEDGE_CLS:
         raise ValueError(f"未知知识模块类型: {kind} (可选 {sorted(_KNOWLEDGE_CLS)})")
     if kind == "cdg":
         return CDGKnowledge(class_means=kwargs["class_means"],
                             lowrank_U=kwargs["lowrank_U"],
                             lowrank_L=kwargs["lowrank_L"],
-                            sigma_c=kwargs["sigma_c"], dim=dim)
+                            sigma_c=kwargs["sigma_c"], dim=dim, gate_init=gate_init)
     if kind == "mpg":
-        return MPGKnowledge(prototypes=kwargs["prototypes"], dim=dim)
+        return MPGKnowledge(prototypes=kwargs["prototypes"], dim=dim, gate_init=gate_init)
     if kind == "vtj":
         return VTJKnowledge(visual_prototypes=kwargs["visual_prototypes"],
-                            text_embeddings=kwargs["text_embeddings"], dim=dim)
+                            text_embeddings=kwargs["text_embeddings"], dim=dim,
+                            gate_init=gate_init)
     if kind == "capacity":
-        return CapacityControlKnowledge(dim)
+        return CapacityControlKnowledge(dim, gate_init=gate_init)
     return IdentityKnowledge(dim)

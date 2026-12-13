@@ -121,6 +121,12 @@ def main():
     ap.add_argument("--dry_run", action="store_true",
                     help="只执行全局预检并列出将启动的 runs, 不训练")
     args = ap.parse_args()
+    # 外审工程要求: 后续实验必须固定干净的 git commit (tracked 未提交修改拒绝启动)
+    dirty = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"],
+                           capture_output=True, text=True).stdout.strip()
+    if dirty:
+        print(f"[matrix] 工作区存在未提交修改, 拒绝启动:\n{dirty}", flush=True)
+        sys.exit(2)
     datasets = args.datasets.split(",")
     runs = build_runs(datasets)
     print(f"[matrix] {len(runs)} runs (冻结协议, seed=1, epochs=100)", flush=True)
