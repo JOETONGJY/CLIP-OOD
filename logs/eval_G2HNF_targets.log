@@ -1,0 +1,278 @@
+[eval] 183 runs, datasets=['AWA2', 'CUB', 'LADA', 'LADV', 'OfficeHome', 'PACS']
+[reliability cache] hit: cache/reliability\reliability_f7f5f567cf7dc7dc.pt
+[AWA2] 文本侧重建完成 (K=133, diffs (204, 50, 768)) (14.8s)
+[reliability cache] hit: cache/reliability\reliability_e3abc74fcd065d5f.pt
+[CUB] 文本侧重建完成 (K=312, diffs (204, 200, 768)) (26.8s)
+[reliability cache] hit: cache/reliability\reliability_9181efc039b744c4.pt
+[LADA] 文本侧重建完成 (K=240, diffs (204, 50, 768)) (38.3s)
+[reliability cache] hit: cache/reliability\reliability_cd0d1aca1045e34e.pt
+[LADV] 文本侧重建完成 (K=221, diffs (204, 50, 768)) (49.6s)
+[reliability cache] hit: cache/reliability\reliability_43461f1fe9256853.pt
+[OfficeHome] 文本侧重建完成 (K=113, diffs (204, 65, 768)) (61.0s)
+[reliability cache] hit: cache/reliability\reliability_9ef1090ba175463c.pt
+[PACS] 文本侧重建完成 (K=48, diffs (204, 7, 768)) (72.2s)
+  [AWA2_I0_r2_seed1] target=86.03 R_joint=96.60
+  [AWA2_I0_r2_seed2] target=85.86 R_joint=96.47
+  [AWA2_I0_r2_seed3] target=85.75 R_joint=96.54
+  [AWA2_I1_r2_seed1] target=85.64 R_joint=96.86
+  [AWA2_I1_r2_seed2] target=85.43 R_joint=96.78
+  [AWA2_I1_r2_seed3] target=85.41 R_joint=96.81
+  [AWA2_I2_r2_seed1] target=85.64 R_joint=97.89
+  [AWA2_I2_r2_seed2] target=85.19 R_joint=97.84
+  [AWA2_I2_r2_seed3] target=85.92 R_joint=97.90
+  [AWA2_I5_r2_seed1] target=84.77 R_joint=97.72
+  [AWA2_I5_r2_seed2] target=85.26 R_joint=97.56
+  [AWA2_I5_r2_seed3] target=85.03 R_joint=97.69
+  [AWA2_I7ddo_r2_seed1] target=86.13 R_joint=97.96
+  [AWA2_I7ddo_r2_seed2] target=85.28 R_joint=97.85
+  [AWA2_I7ddo_r2_seed3] target=84.11 R_joint=97.80
+  [CUB_G2Kcapacity_aug_seed1] target=62.55 R_joint=75.93
+  [CUB_G2Kcdg_aug_seed1] target=61.96 R_joint=76.28
+  [CUB_G2Kmpg4_aug_seed1] target=62.06 R_joint=76.39
+[wire] knowledge.t_c 跨设备对账: max_abs_diff=0.00e+00 (容差 atol=1e-3)
+  [CUB_G2Kvtj_aug_seed1] target=61.96 R_joint=76.01
+  [CUB_I0_aug_seed1] target=55.60 R_joint=69.12
+  [CUB_I0_aug_seed2] target=55.20 R_joint=68.74
+  [CUB_I0_aug_seed3] target=55.79 R_joint=69.05
+  [CUB_I0_r2_seed1] target=55.76 R_joint=68.79
+  [CUB_I0_r2_seed2] target=55.10 R_joint=68.82
+  [CUB_I0_r2_seed3] target=55.79 R_joint=69.16
+  [CUB_I1_aug_seed1] target=56.55 R_joint=71.40
+  [CUB_I1_aug_seed2] target=57.43 R_joint=71.16
+  [CUB_I1_aug_seed3] target=57.01 R_joint=71.30
+  [CUB_I1_r2_seed1] target=56.97 R_joint=71.46
+  [CUB_I1_r2_seed2] target=57.56 R_joint=71.59
+  [CUB_I1_r2_seed3] target=56.94 R_joint=71.31
+  [CUB_I2_aug_seed1] target=62.32 R_joint=76.17
+  [CUB_I2_aug_seed2] target=62.98 R_joint=76.73
+  [CUB_I2_aug_seed3] target=60.75 R_joint=76.46
+  [CUB_I2_r2_seed1] target=62.23 R_joint=76.17
+  [CUB_I2_r2_seed2] target=62.36 R_joint=76.92
+  [CUB_I2_r2_seed3] target=60.22 R_joint=76.66
+  [CUB_I3_aug_seed1] target=62.91 R_joint=75.81
+  [CUB_I3_aug_seed2] target=63.51 R_joint=76.39
+  [CUB_I3_aug_seed3] target=61.54 R_joint=76.64
+  [CUB_I3_r2_seed1] target=63.47 R_joint=75.98
+  [CUB_I3_r2_seed2] target=63.24 R_joint=76.88
+  [CUB_I3_r2_seed3] target=60.85 R_joint=76.47
+  [CUB_I4_aug_seed1] target=62.68 R_joint=75.55
+  [CUB_I4_aug_seed2] target=63.70 R_joint=76.11
+  [CUB_I4_aug_seed3] target=61.14 R_joint=76.38
+  [CUB_I4_r2_seed1] target=63.60 R_joint=75.86
+  [CUB_I4_r2_seed2] target=63.18 R_joint=76.34
+  [CUB_I4_r2_seed3] target=61.27 R_joint=76.46
+  [CUB_I5_aug_seed1] target=62.75 R_joint=76.04
+  [CUB_I5_aug_seed2] target=61.96 R_joint=76.45
+  [CUB_I5_aug_seed3] target=62.26 R_joint=75.92
+  [CUB_I5_r2_seed1] target=62.98 R_joint=76.27
+  [CUB_I5_r2_seed2] target=61.57 R_joint=76.33
+  [CUB_I5_r2_seed3] target=62.26 R_joint=75.86
+  [CUB_I6_aug_seed1] target=62.16 R_joint=76.65
+  [CUB_I6_aug_seed2] target=61.90 R_joint=77.61
+  [CUB_I6_aug_seed3] target=62.32 R_joint=78.08
+  [CUB_I6_r2_seed1] target=62.26 R_joint=76.59
+  [CUB_I6_r2_seed2] target=62.19 R_joint=77.59
+  [CUB_I6_r2_seed3] target=62.00 R_joint=77.74
+  [CUB_I7_r2_seed1] target=58.94 R_joint=75.54
+  [CUB_I7_r2_seed2] target=59.50 R_joint=75.19
+  [CUB_I7_r2_seed3] target=58.16 R_joint=75.88
+  [CUB_I7ddo_r2_seed1] target=62.26 R_joint=76.26
+  [CUB_I7ddo_r2_seed2] target=62.59 R_joint=76.11
+  [CUB_I7ddo_r2_seed3] target=61.44 R_joint=76.18
+  [CUB_Kcapacity_aug_seed1] target=62.06 R_joint=75.71
+  [CUB_Kcdg_aug_seed1] target=62.19 R_joint=75.68
+  [CUB_Kidentity_aug_seed1] target=61.90 R_joint=75.74
+  [CUB_Kmpg2_aug_seed1] target=62.26 R_joint=75.66
+  [CUB_Kmpg4_aug_seed1] target=62.26 R_joint=75.64
+  [CUB_Kmpg8_aug_seed1] target=62.23 R_joint=75.65
+[wire] knowledge.t_c 跨设备对账: max_abs_diff=0.00e+00 (容差 atol=1e-3)
+  [CUB_Kvtj_aug_seed1] target=62.32 R_joint=75.62
+  [LADA_I0_r2_seed1] target=81.27 R_joint=98.09
+  [LADA_I0_r2_seed2] target=81.13 R_joint=98.06
+  [LADA_I0_r2_seed3] target=81.13 R_joint=98.19
+  [LADA_I1_r2_seed1] target=81.13 R_joint=98.10
+  [LADA_I1_r2_seed2] target=81.13 R_joint=98.12
+  [LADA_I1_r2_seed3] target=81.27 R_joint=97.97
+  [LADA_I2_r2_seed1] target=82.33 R_joint=98.22
+  [LADA_I2_r2_seed2] target=81.31 R_joint=98.38
+  [LADA_I2_r2_seed3] target=80.94 R_joint=98.35
+  [LADA_I5_r2_seed1] target=81.54 R_joint=98.20
+  [LADA_I5_r2_seed2] target=81.22 R_joint=98.37
+  [LADA_I5_r2_seed3] target=80.25 R_joint=98.20
+  [LADA_I7ddo_r2_seed1] target=81.50 R_joint=98.23
+  [LADA_I7ddo_r2_seed2] target=80.99 R_joint=98.47
+  [LADA_I7ddo_r2_seed3] target=81.87 R_joint=98.36
+  [LADV_I0_r2_seed1] target=68.00 R_joint=93.96
+  [LADV_I0_r2_seed2] target=68.13 R_joint=93.89
+  [LADV_I0_r2_seed3] target=68.13 R_joint=93.92
+  [LADV_I1_r2_seed1] target=68.58 R_joint=94.31
+  [LADV_I1_r2_seed2] target=68.83 R_joint=94.31
+  [LADV_I1_r2_seed3] target=69.00 R_joint=94.28
+  [LADV_I2_r2_seed1] target=69.19 R_joint=95.13
+  [LADV_I2_r2_seed2] target=68.16 R_joint=95.10
+  [LADV_I2_r2_seed3] target=69.81 R_joint=94.87
+  [LADV_I5_r2_seed1] target=69.86 R_joint=95.08
+  [LADV_I5_r2_seed2] target=70.45 R_joint=95.04
+  [LADV_I5_r2_seed3] target=68.78 R_joint=94.83
+  [LADV_I7ddo_r2_seed1] target=68.55 R_joint=94.77
+  [LADV_I7ddo_r2_seed2] target=68.05 R_joint=94.87
+  [LADV_I7ddo_r2_seed3] target=69.00 R_joint=94.96
+  [OfficeHome_I0_r2_seed1] target=80.55 R_joint=92.52
+  [OfficeHome_I0_r2_seed2] target=80.22 R_joint=93.04
+  [OfficeHome_I0_r2_seed3] target=80.35 R_joint=92.43
+  [OfficeHome_I1_r2_seed1] target=79.81 R_joint=92.72
+  [OfficeHome_I1_r2_seed2] target=81.29 R_joint=93.59
+  [OfficeHome_I1_r2_seed3] target=79.85 R_joint=92.17
+  [OfficeHome_I2_r2_seed1] target=82.32 R_joint=94.01
+  [OfficeHome_I2_r2_seed2] target=82.74 R_joint=94.12
+  [OfficeHome_I2_r2_seed3] target=81.50 R_joint=94.39
+  [OfficeHome_I5_r2_seed1] target=82.16 R_joint=93.92
+  [OfficeHome_I5_r2_seed2] target=82.04 R_joint=93.57
+  [OfficeHome_I5_r2_seed3] target=81.66 R_joint=94.16
+  [OfficeHome_I7ddo_r2_seed1] target=83.19 R_joint=94.70
+  [OfficeHome_I7ddo_r2_seed2] target=82.61 R_joint=94.38
+  [OfficeHome_I7ddo_r2_seed3] target=82.61 R_joint=94.29
+  [PACS_G2Kcapacity_aug_seed1] target=90.19 R_joint=99.95
+  [PACS_G2Kcdg_aug_seed1] target=89.94 R_joint=99.95
+  [PACS_G2Kmpg4_aug_seed1] target=89.89 R_joint=99.97
+[wire] knowledge.t_c 跨设备对账: max_abs_diff=0.00e+00 (容差 atol=1e-3)
+  [PACS_G2Kvtj_aug_seed1] target=89.75 R_joint=99.97
+  [PACS_HNF_aug_seed1] target=81.64 R_joint=94.84
+  [PACS_I0_aug_seed1] target=86.43 R_joint=95.10
+  [PACS_I0_aug_seed2] target=89.40 R_joint=96.79
+  [PACS_I0_aug_seed3] target=87.74 R_joint=98.34
+  [PACS_I0_r2_seed1] target=86.47 R_joint=95.05
+  [PACS_I0_r2_seed2] target=89.36 R_joint=96.82
+  [PACS_I0_r2_seed3] target=87.79 R_joint=98.31
+  [PACS_I1_aug_seed1] target=85.30 R_joint=97.38
+  [PACS_I1_aug_seed2] target=79.59 R_joint=95.93
+  [PACS_I1_aug_seed3] target=81.10 R_joint=97.54
+  [PACS_I1_r2_seed1] target=85.45 R_joint=97.00
+  [PACS_I1_r2_seed2] target=80.03 R_joint=96.01
+  [PACS_I1_r2_seed3] target=81.59 R_joint=97.89
+  [PACS_I2_aug_seed1] target=89.26 R_joint=99.95
+  [PACS_I2_aug_seed2] target=87.11 R_joint=99.95
+  [PACS_I2_aug_seed3] target=87.45 R_joint=99.92
+  [PACS_I2_r2_seed1] target=89.21 R_joint=99.95
+  [PACS_I2_r2_seed2] target=86.08 R_joint=99.95
+  [PACS_I2_r2_seed3] target=87.70 R_joint=99.92
+  [PACS_I3_aug_seed1] target=89.06 R_joint=99.95
+  [PACS_I3_aug_seed2] target=86.96 R_joint=99.95
+  [PACS_I3_aug_seed3] target=87.40 R_joint=99.92
+  [PACS_I3_r2_seed1] target=89.21 R_joint=99.95
+  [PACS_I3_r2_seed2] target=86.04 R_joint=99.95
+  [PACS_I3_r2_seed3] target=87.60 R_joint=99.92
+  [PACS_I4_aug_seed1] target=88.96 R_joint=99.95
+  [PACS_I4_aug_seed2] target=87.01 R_joint=99.95
+  [PACS_I4_aug_seed3] target=87.26 R_joint=99.92
+  [PACS_I4_r2_seed1] target=89.21 R_joint=99.95
+  [PACS_I4_r2_seed2] target=86.04 R_joint=99.95
+  [PACS_I4_r2_seed3] target=87.70 R_joint=99.92
+  [PACS_I5_aug_seed1] target=86.52 R_joint=99.95
+  [PACS_I5_aug_seed2] target=83.30 R_joint=99.95
+  [PACS_I5_aug_seed3] target=86.91 R_joint=99.92
+  [PACS_I5_r2_seed1] target=86.57 R_joint=99.95
+  [PACS_I5_r2_seed2] target=83.40 R_joint=99.95
+  [PACS_I5_r2_seed3] target=86.87 R_joint=99.92
+  [PACS_I6_aug_seed1] target=86.77 R_joint=99.95
+  [PACS_I6_aug_seed2] target=86.13 R_joint=99.95
+  [PACS_I6_aug_seed3] target=86.91 R_joint=99.92
+  [PACS_I6_r2_seed1] target=87.21 R_joint=99.95
+  [PACS_I6_r2_seed2] target=85.06 R_joint=99.95
+  [PACS_I6_r2_seed3] target=86.91 R_joint=99.92
+  [PACS_I7_r2_seed1] target=88.33 R_joint=99.92
+  [PACS_I7_r2_seed2] target=89.50 R_joint=99.95
+  [PACS_I7_r2_seed3] target=86.67 R_joint=99.95
+  [PACS_I7ddo_r2_seed1] target=86.91 R_joint=99.92
+  [PACS_I7ddo_r2_seed2] target=88.72 R_joint=99.95
+  [PACS_I7ddo_r2_seed3] target=87.84 R_joint=99.95
+  [PACS_Kcapacity_aug_seed1] target=90.09 R_joint=99.95
+  [PACS_Kcapacity_aug_seed2] target=87.50 R_joint=99.95
+  [PACS_Kcapacity_aug_seed3] target=88.48 R_joint=99.92
+  [PACS_Kcdg_aug_seed1] target=89.75 R_joint=99.97
+  [PACS_Kidentity_aug_seed1] target=89.89 R_joint=99.95
+  [PACS_Kidentity_aug_seed2] target=87.50 R_joint=99.95
+  [PACS_Kidentity_aug_seed3] target=88.48 R_joint=99.92
+  [PACS_Kmpg2_aug_seed1] target=89.79 R_joint=99.97
+  [PACS_Kmpg4_aug_seed1] target=89.84 R_joint=99.97
+  [PACS_Kmpg8_aug_seed1] target=89.75 R_joint=99.97
+[wire] knowledge.t_c 跨设备对账: max_abs_diff=0.00e+00 (容差 atol=1e-3)
+  [PACS_Kvtj_aug_seed1] target=89.99 R_joint=99.95
+[saved] logs/results/G2HNF_target_eval.json (83.0s)
+
+==== 汇总 (target_mean [seeds] | R_joint_mean) ====
+  AWA2/I0_r2: 85.88 [86.03, 85.86, 85.75] | R_joint 96.54
+  AWA2/I1_r2: 85.49 [85.64, 85.43, 85.41] | R_joint 96.82
+  AWA2/I2_r2: 85.58 [85.64, 85.19, 85.92] | R_joint 97.88
+  AWA2/I5_r2: 85.02 [84.77, 85.26, 85.03] | R_joint 97.66
+  AWA2/I7ddo_r2: 85.17 [86.13, 85.28, 84.11] | R_joint 97.87
+  CUB/G2Kcapacity_aug: 62.55 [62.55] | R_joint 75.93
+  CUB/G2Kcdg_aug: 61.96 [61.96] | R_joint 76.28
+  CUB/G2Kmpg4_aug: 62.06 [62.06] | R_joint 76.39
+  CUB/G2Kvtj_aug: 61.96 [61.96] | R_joint 76.01
+  CUB/I0_aug: 55.53 [55.6, 55.2, 55.79] | R_joint 68.97
+  CUB/I0_r2: 55.55 [55.76, 55.1, 55.79] | R_joint 68.92
+  CUB/I1_aug: 57.0 [56.55, 57.43, 57.01] | R_joint 71.29
+  CUB/I1_r2: 57.16 [56.97, 57.56, 56.94] | R_joint 71.45
+  CUB/I2_aug: 62.02 [62.32, 62.98, 60.75] | R_joint 76.45
+  CUB/I2_r2: 61.6 [62.23, 62.36, 60.22] | R_joint 76.58
+  CUB/I3_aug: 62.65 [62.91, 63.51, 61.54] | R_joint 76.28
+  CUB/I3_r2: 62.52 [63.47, 63.24, 60.85] | R_joint 76.44
+  CUB/I4_aug: 62.51 [62.68, 63.7, 61.14] | R_joint 76.01
+  CUB/I4_r2: 62.68 [63.6, 63.18, 61.27] | R_joint 76.22
+  CUB/I5_aug: 62.32 [62.75, 61.96, 62.26] | R_joint 76.14
+  CUB/I5_r2: 62.27 [62.98, 61.57, 62.26] | R_joint 76.15
+  CUB/I6_aug: 62.13 [62.16, 61.9, 62.32] | R_joint 77.45
+  CUB/I6_r2: 62.15 [62.26, 62.19, 62.0] | R_joint 77.31
+  CUB/I7_r2: 58.87 [58.94, 59.5, 58.16] | R_joint 75.54
+  CUB/I7ddo_r2: 62.1 [62.26, 62.59, 61.44] | R_joint 76.18
+  CUB/Kcapacity_aug: 62.06 [62.06] | R_joint 75.71
+  CUB/Kcdg_aug: 62.19 [62.19] | R_joint 75.68
+  CUB/Kidentity_aug: 61.9 [61.9] | R_joint 75.74
+  CUB/Kmpg2_aug: 62.26 [62.26] | R_joint 75.66
+  CUB/Kmpg4_aug: 62.26 [62.26] | R_joint 75.64
+  CUB/Kmpg8_aug: 62.23 [62.23] | R_joint 75.65
+  CUB/Kvtj_aug: 62.32 [62.32] | R_joint 75.62
+  LADA/I0_r2: 81.18 [81.27, 81.13, 81.13] | R_joint 98.11
+  LADA/I1_r2: 81.18 [81.13, 81.13, 81.27] | R_joint 98.06
+  LADA/I2_r2: 81.53 [82.33, 81.31, 80.94] | R_joint 98.32
+  LADA/I5_r2: 81.0 [81.54, 81.22, 80.25] | R_joint 98.26
+  LADA/I7ddo_r2: 81.45 [81.5, 80.99, 81.87] | R_joint 98.35
+  LADV/I0_r2: 68.09 [68.0, 68.13, 68.13] | R_joint 93.92
+  LADV/I1_r2: 68.8 [68.58, 68.83, 69.0] | R_joint 94.3
+  LADV/I2_r2: 69.05 [69.19, 68.16, 69.81] | R_joint 95.03
+  LADV/I5_r2: 69.7 [69.86, 70.45, 68.78] | R_joint 94.98
+  LADV/I7ddo_r2: 68.53 [68.55, 68.05, 69.0] | R_joint 94.87
+  OfficeHome/I0_r2: 80.37 [80.55, 80.22, 80.35] | R_joint 92.66
+  OfficeHome/I1_r2: 80.32 [79.81, 81.29, 79.85] | R_joint 92.83
+  OfficeHome/I2_r2: 82.19 [82.32, 82.74, 81.5] | R_joint 94.17
+  OfficeHome/I5_r2: 81.95 [82.16, 82.04, 81.66] | R_joint 93.88
+  OfficeHome/I7ddo_r2: 82.8 [83.19, 82.61, 82.61] | R_joint 94.46
+  PACS/G2Kcapacity_aug: 90.19 [90.19] | R_joint 99.95
+  PACS/G2Kcdg_aug: 89.94 [89.94] | R_joint 99.95
+  PACS/G2Kmpg4_aug: 89.89 [89.89] | R_joint 99.97
+  PACS/G2Kvtj_aug: 89.75 [89.75] | R_joint 99.97
+  PACS/HNF_aug: 81.64 [81.64] | R_joint 94.84
+  PACS/I0_aug: 87.86 [86.43, 89.4, 87.74] | R_joint 96.74
+  PACS/I0_r2: 87.87 [86.47, 89.36, 87.79] | R_joint 96.73
+  PACS/I1_aug: 82.0 [85.3, 79.59, 81.1] | R_joint 96.95
+  PACS/I1_r2: 82.36 [85.45, 80.03, 81.59] | R_joint 96.97
+  PACS/I2_aug: 87.94 [89.26, 87.11, 87.45] | R_joint 99.94
+  PACS/I2_r2: 87.66 [89.21, 86.08, 87.7] | R_joint 99.94
+  PACS/I3_aug: 87.81 [89.06, 86.96, 87.4] | R_joint 99.94
+  PACS/I3_r2: 87.62 [89.21, 86.04, 87.6] | R_joint 99.94
+  PACS/I4_aug: 87.74 [88.96, 87.01, 87.26] | R_joint 99.94
+  PACS/I4_r2: 87.65 [89.21, 86.04, 87.7] | R_joint 99.94
+  PACS/I5_aug: 85.58 [86.52, 83.3, 86.91] | R_joint 99.94
+  PACS/I5_r2: 85.61 [86.57, 83.4, 86.87] | R_joint 99.94
+  PACS/I6_aug: 86.6 [86.77, 86.13, 86.91] | R_joint 99.94
+  PACS/I6_r2: 86.39 [87.21, 85.06, 86.91] | R_joint 99.94
+  PACS/I7_r2: 88.17 [88.33, 89.5, 86.67] | R_joint 99.94
+  PACS/I7ddo_r2: 87.82 [86.91, 88.72, 87.84] | R_joint 99.94
+  PACS/Kcapacity_aug: 88.69 [90.09, 87.5, 88.48] | R_joint 99.94
+  PACS/Kcdg_aug: 89.75 [89.75] | R_joint 99.97
+  PACS/Kidentity_aug: 88.62 [89.89, 87.5, 88.48] | R_joint 99.94
+  PACS/Kmpg2_aug: 89.79 [89.79] | R_joint 99.97
+  PACS/Kmpg4_aug: 89.84 [89.84] | R_joint 99.97
+  PACS/Kmpg8_aug: 89.75 [89.75] | R_joint 99.97
+  PACS/Kvtj_aug: 89.99 [89.99] | R_joint 99.95
