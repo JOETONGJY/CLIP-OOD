@@ -166,7 +166,9 @@ def build_knowledge_bank(kt, train_cache, subset_path, dataset,
         kwd = {}
     audit["bank_tensors_sha256"] = {k: _sha256_tensor(v) for k, v in kwd.items()}
     os.makedirs("cache", exist_ok=True)
-    audit_path = os.path.join("cache", f"knowledge_bank_{dataset}_{kt}.json")
+    # MPG 的 K 三档 (K2/K4/K8) 共用 kt="mpg", 审计文件必须按 K 独立命名, 防止互相覆盖
+    k_suffix = f"_K{int(knowledge_k)}" if kt == "mpg" else ""
+    audit_path = os.path.join("cache", f"knowledge_bank_{dataset}_{kt}{k_suffix}.json")
     with open(audit_path, "w", encoding="utf-8") as f:
         json.dump(audit, f, ensure_ascii=False, indent=2)
     return kwd, audit, audit_path
