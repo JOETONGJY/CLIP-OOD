@@ -75,7 +75,7 @@ def wire_model(meta, ds_assets, device):
         # 知识库同源重建 (与训练同一 builder/种子); 与 checkpoint buffer 逐键对账
         name = meta["dataset"]
         subset = rc.get("train_subset_cache", "")
-        kwd, _audit, _ = build_knowledge_bank(
+        kwd, _audit, _ = build_knowledge_bank(   # write_audit=False: 不重写训练期审计 json
             kt, train_cache=os.path.join("cache", f"{name}_train.pt"),
             subset_path=subset if subset and os.path.exists(subset) else "",
             dataset=name, knowledge_k=rc.get("knowledge_k", 4),
@@ -83,7 +83,8 @@ def wire_model(meta, ds_assets, device):
             bank_seed=rc.get("knowledge_bank_seed", 42),
             class_names=ds_assets.get("vtj_class_names") if kt == "vtj" else None,
             text_embeddings=ds_assets.get("t_class_text") if kt == "vtj" else None,
-            text_class_ids=ds_assets.get("vtj_class_ids") if kt == "vtj" else None)
+            text_class_ids=ds_assets.get("vtj_class_ids") if kt == "vtj" else None,
+            write_audit=False)
         m.knowledge = build_knowledge_module(kt, dim=int(E.size(1)), **kwd)
         for bname, bv in m.knowledge.named_buffers():          # 同源性审计: 重建 vs checkpoint
             key = f"knowledge.{bname}"

@@ -15,21 +15,21 @@ import subprocess
 import sys
 import time
 
-from run_knowledge_matrix import artifacts, existing_artifacts
+from run_knowledge_matrix import artifacts, existing_artifacts, val_eq
 
 PY = sys.executable
 CLIP = "ViT-L/14"
 DS = "PACS"
 
-KNOWLEDGE_RUNS = [  # (name, cmd_extra)
+KNOWLEDGE_RUNS = [  # (name, cmd_extra, knowledge_type)
     (f"{DS}_Kidentity_aug_seed2", ["--seed", "2", "--knowledge_type", "identity",
-                                   "--run_tag", "Kidentity_aug"]),
+                                   "--run_tag", "Kidentity_aug"], "identity"),
     (f"{DS}_Kidentity_aug_seed3", ["--seed", "3", "--knowledge_type", "identity",
-                                   "--run_tag", "Kidentity_aug"]),
+                                   "--run_tag", "Kidentity_aug"], "identity"),
     (f"{DS}_Kcapacity_aug_seed2", ["--seed", "2", "--knowledge_type", "capacity",
-                                   "--run_tag", "Kcapacity_aug"]),
+                                   "--run_tag", "Kcapacity_aug"], "capacity"),
     (f"{DS}_Kcapacity_aug_seed3", ["--seed", "3", "--knowledge_type", "capacity",
-                                   "--run_tag", "Kcapacity_aug"]),
+                                   "--run_tag", "Kcapacity_aug"], "capacity"),
 ]
 HNF_RUN = (f"{DS}_HNF_aug_seed1",
            [PY, "-u", "main_cached.py", "--dataset", DS, "--batch_size", "128",
@@ -70,7 +70,7 @@ def knowledge_cmd(name, extra):
              "--CBM_type", "clip_cbm_subspace", "--ch4_mode", "headonly", *extra], seed)
 
 
-def check_run(name, seed):
+def check_run(name, seed, kt=None):
     res = os.path.join("logs", "results", f"{name}.json")
     old = existing_artifacts(name)
     if not os.path.exists(res):
@@ -92,12 +92,14 @@ def check_run(name, seed):
     for key, want in EXPECTED.items():
         if key not in rc:
             mism.append(f"{key}: 字段缺失 (预期 {want})")
-        elif str(rc[key]) != str(want):
+        elif not val_eq(rc[key], want):
             mism.append(f"{key}: {rc[key]} != {want}")
     if int(meta.get("completed_epochs", -1)) != int(EXPECTED["epochs"]):
         mism.append(f"completed_epochs: {meta.get('completed_epochs')} != {EXPECTED['epochs']}")
-    if rc.get("seed") != seed:
+    if not val_eq(rc.get("seed"), seed):
         mism.append(f"seed: {rc.get('seed')} != {seed}")
+    if kt is not None and rc.get("knowledge_type") != kt:
+        mism.append(f"knowledge_type: {rc.get('knowledge_type')} != {kt}")
     if mism:
         return "stop", f"run_config 不一致: {'; '.join(mism)}"
     return "skip", "已完成 + 配置一致 (断点续跑)"
@@ -109,15 +111,15 @@ def main():
     args = ap.parse_args()
     git_clean_or_die()
     plan = []
-    for name, extra in KNOWLEDGE_RUNS:
+    for name, extra, kt in KNOWLEDGE_RUNS:
         cmd, seed = knowledge_cmd(name, extra)
-        plan.append((name, cmd, seed))
-    plan.append((HNF_RUN[0], HNF_RUN[1], 1))
+        plan.append((name, cmd, seed, kt))
+    plan.append((HNF_RUN[0], HNF_RUN[1], 1, None))
     print(f"[family] {len(plan)} runs (PACS; 4 知识臂跨 seed + 1 headonly-no-Free)", flush=True)
     ok = True
     checked = []
-    for name, cmd, seed in plan:
-        action, detail = check_run(name, seed)
+    for name, cmd, seed, kt in plan:
+        action, detail = check_run(name, seed, kt)
         checked.append((name, cmd, action))
         print(f"[precheck] [{'+' if action=='launch' else '=' if action=='skip' else '!'}] "
               f"{name}: {detail}", flush=True)

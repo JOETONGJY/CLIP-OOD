@@ -80,6 +80,14 @@ def existing_artifacts(name):
             (os.path.isfile(p) and os.path.getsize(p) > 0)]
 
 
+def val_eq(got, want):
+    """类型感知比较: 数值走 float (alpha 1 vs argparse 1.0), 其余走 str (audit workflow 实锤修复)。"""
+    if isinstance(got, (int, float)) and not isinstance(got, bool) \
+            and isinstance(want, (int, float)) and not isinstance(want, bool):
+        return float(got) == float(want)
+    return str(got) == str(want)
+
+
 def check_run(name, kt, k, seed=1):
     """返回 (action, detail)。action ∈ {launch, skip, stop}。"""
     res = os.path.join("logs", "results", f"{name}.json")
@@ -103,11 +111,11 @@ def check_run(name, kt, k, seed=1):
     for key, want in EXPECTED.items():
         if key not in rc:
             mism.append(f"{key}: 字段缺失 (预期 {want})")
-        elif str(rc[key]) != str(want):
+        elif not val_eq(rc[key], want):
             mism.append(f"{key}: {rc[key]} != {want}")
     if int(meta.get("completed_epochs", -1)) != int(EXPECTED["epochs"]):
         mism.append(f"completed_epochs: {meta.get('completed_epochs')} != {EXPECTED['epochs']}")
-    if rc.get("seed") != seed:
+    if not val_eq(rc.get("seed"), seed):
         mism.append(f"seed: {rc.get('seed')} != {seed}")
     if rc.get("knowledge_type") != kt:
         mism.append(f"knowledge_type: {rc.get('knowledge_type')} != {kt}")

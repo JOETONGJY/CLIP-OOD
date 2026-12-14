@@ -52,12 +52,14 @@ def _load_train_core(train_cache, subset_path):
 def build_knowledge_bank(kt, train_cache, subset_path, dataset,
                          knowledge_k=4, knowledge_rank=8, bank_seed=42,
                          encode_text_fn=None, class_names=None, aug_cache=None,
-                         text_embeddings=None, text_class_ids=None):
+                         text_embeddings=None, text_class_ids=None, write_audit=True):
     """构建知识库 kwargs + 审计记录。返回 (kwd, audit, audit_path)。
 
     vtj 文本来源二选一: encode_text_fn(class_names) 现场编码 (训练侧,
     传 model.encode_class_text), 或 text_embeddings 直接给归一化 (C,768) 张量
-    (评估侧 CLIP 同源预编码)。"""
+    (评估侧 CLIP 同源预编码)。
+    write_audit=False 供评估侧 wire 重建使用 (audit workflow 实锤: 评估重写训练期
+    审计 json 会掩盖训练期证据, 尤其 vtj 的 text_emb_sha256 是设备相关的)。"""
     train_sha = _sha256_file(train_cache)
     feats, labels, idx, split_sha = _load_train_core(train_cache, subset_path)
     classes = sorted(int(c) for c in labels.unique().tolist())
@@ -165,6 +167,8 @@ def build_knowledge_bank(kt, train_cache, subset_path, dataset,
     else:                                    # identity / capacity: 无知识库
         kwd = {}
     audit["bank_tensors_sha256"] = {k: _sha256_tensor(v) for k, v in kwd.items()}
+    if not write_audit:
+        return kwd, audit, None                  # 评估侧: 重建比对用, 不落盘
     os.makedirs("cache", exist_ok=True)
     # MPG 的 K 三档 (K2/K4/K8) 共用 kt="mpg", 审计文件必须按 K 独立命名, 防止互相覆盖
     k_suffix = f"_K{int(knowledge_k)}" if kt == "mpg" else ""

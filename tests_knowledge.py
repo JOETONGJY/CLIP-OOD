@@ -10,6 +10,7 @@ T7  真实文件 torch.save/torch.load + wire_model 式重建: concept/双 logit
 T8  train_core 严格性: 非连续索引 aug 配对手工协方差/β 迹匹配/heldout 不变性/SHA256
 T9  GPU smoke —— 独立执行 (需批准), 本文件不含
 T10 既有路径隔离 + smoke 入口参数检查 (5 配置 preflight 全过)
+T11 HNF wire 分支重建验收 (headonly-no-Free: 双头恢复 + 逐位一致)
 """
 import hashlib
 import inspect

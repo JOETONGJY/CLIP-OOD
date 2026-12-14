@@ -17,7 +17,7 @@ import subprocess
 import sys
 import time
 
-from run_knowledge_matrix import artifacts, existing_artifacts
+from run_knowledge_matrix import artifacts, existing_artifacts, val_eq
 
 PY = sys.executable
 CLIP = "ViT-L/14"
@@ -88,12 +88,14 @@ def check_run(name, kt, k, seed=1):
     for key, want in EXPECTED.items():
         if key not in rc:
             mism.append(f"{key}: 字段缺失 (预期 {want})")
-        elif str(rc[key]) != str(want):
+        elif not val_eq(rc[key], want):
             mism.append(f"{key}: {rc[key]} != {want}")
     if int(meta.get("completed_epochs", -1)) != int(EXPECTED["epochs"]):
         mism.append(f"completed_epochs: {meta.get('completed_epochs')} != {EXPECTED['epochs']}")
-    if rc.get("seed") != seed:
+    if not val_eq(rc.get("seed"), seed):
         mism.append(f"seed: {rc.get('seed')} != {seed}")
+    if kt == "mpg" and int(rc.get("knowledge_k", -1)) != int(k):
+        mism.append(f"knowledge_k: {rc.get('knowledge_k')} != {k}")
     if rc.get("knowledge_type") != kt:
         mism.append(f"knowledge_type: {rc.get('knowledge_type')} != {kt}")
     if mism:

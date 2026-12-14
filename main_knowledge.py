@@ -60,6 +60,10 @@ def main():
     print(f"[knowledge-entry] type={args.knowledge_type} K={getattr(args, 'knowledge_k', 4)} "
           f"r={getattr(args, 'knowledge_rank', 8)} bank_seed="
           f"{getattr(args, 'knowledge_bank_seed', 42)} target_eval={args.target_eval}", flush=True)
+    if getattr(args, "save_head", False):
+        print("[knowledge-entry] 警告: --save_head 产物仅含 ori 辅助头 (logs/heads/*.pt), "
+              "与被评估的 inv 头不符; 目标域评价必须走 eval_srda_plus_targets.py 完整重建 "
+              "(该头文件仅为与 r2 协议命令行对齐而保留)", flush=True)
     from main_cached import CachedTrainingSession
     session = CachedTrainingSession(args)
     session.run()
