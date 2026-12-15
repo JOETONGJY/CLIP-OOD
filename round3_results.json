@@ -1,0 +1,484 @@
+{
+ "metrics": [
+  {
+   "name": "R3_CUB_abs0_median",
+   "value": 0.9792049174677679,
+   "note": null
+  },
+  {
+   "name": "R3_CUB_abs0_top1dim",
+   "value": 658.0,
+   "note": null
+  },
+  {
+   "name": "R3_CUB_abs1e-8_median",
+   "value": 0.9791491435760691,
+   "note": null
+  },
+  {
+   "name": "R3_CUB_abs1e-8_top1dim",
+   "value": 658.0,
+   "note": null
+  },
+  {
+   "name": "R3_CUB_abs1e-6_median",
+   "value": 0.9737218386380148,
+   "note": null
+  },
+  {
+   "name": "R3_CUB_abs1e-6_top1dim",
+   "value": 658.0,
+   "note": null
+  },
+  {
+   "name": "R3_CUB_rel_a0.01_median",
+   "value": 0.9683767696604634,
+   "note": null
+  },
+  {
+   "name": "R3_CUB_rel_a0.01_top1dim",
+   "value": 658.0,
+   "note": null
+  },
+  {
+   "name": "R3_CUB_rel_a0.1_median",
+   "value": 0.8817998021774318,
+   "note": null
+  },
+  {
+   "name": "R3_CUB_rel_a0.1_top1dim",
+   "value": 658.0,
+   "note": null
+  },
+  {
+   "name": "R3_CUB_abs1e-4_median",
+   "value": 0.641548240130333,
+   "note": null
+  },
+  {
+   "name": "R3_CUB_abs1e-4_top1dim",
+   "value": 35.0,
+   "note": null
+  },
+  {
+   "name": "R3_CUB_spearman_base_vs_abs0",
+   "value": 0.9999999470180039,
+   "note": null
+  },
+  {
+   "name": "R3_CUB_top50_overlap_base_vs_abs0",
+   "value": 50.0,
+   "note": null
+  },
+  {
+   "name": "R3_CUB_top20_overlap_base_vs_abs0",
+   "value": 20.0,
+   "note": null
+  },
+  {
+   "name": "R3_CUB_spearman_base_vs_abs1e-6",
+   "value": 0.9999892181637545,
+   "note": null
+  },
+  {
+   "name": "R3_CUB_top50_overlap_base_vs_abs1e-6",
+   "value": 50.0,
+   "note": null
+  },
+  {
+   "name": "R3_CUB_top20_overlap_base_vs_abs1e-6",
+   "value": 20.0,
+   "note": null
+  },
+  {
+   "name": "R3_CUB_spearman_base_vs_rel_a0.01",
+   "value": 0.9999673895812814,
+   "note": null
+  },
+  {
+   "name": "R3_CUB_top50_overlap_base_vs_rel_a0.01",
+   "value": 50.0,
+   "note": null
+  },
+  {
+   "name": "R3_CUB_top20_overlap_base_vs_rel_a0.01",
+   "value": 20.0,
+   "note": null
+  },
+  {
+   "name": "R3_CUB_spearman_base_vs_rel_a0.1",
+   "value": 0.998265713824317,
+   "note": null
+  },
+  {
+   "name": "R3_CUB_top50_overlap_base_vs_rel_a0.1",
+   "value": 49.0,
+   "note": null
+  },
+  {
+   "name": "R3_CUB_top20_overlap_base_vs_rel_a0.1",
+   "value": 19.0,
+   "note": null
+  },
+  {
+   "name": "R3_CUB_spearman_base_vs_abs1e-4",
+   "value": 0.9771139763539232,
+   "note": null
+  },
+  {
+   "name": "R3_CUB_top50_overlap_base_vs_abs1e-4",
+   "value": 46.0,
+   "note": null
+  },
+  {
+   "name": "R3_CUB_top20_overlap_base_vs_abs1e-4",
+   "value": 17.0,
+   "note": null
+  },
+  {
+   "name": "R4_CUB_S1_median",
+   "value": 0.6750411296369216,
+   "note": null
+  },
+  {
+   "name": "R4_CUB_Ssym_median",
+   "value": 0.8340307024182333,
+   "note": null
+  },
+  {
+   "name": "R4_CUB_S1_min",
+   "value": -0.9899514763058712,
+   "note": null
+  },
+  {
+   "name": "R4_CUB_Ssym_min",
+   "value": 0.34334454520715874,
+   "note": null
+  },
+  {
+   "name": "R4_CUB_spearman_S1_vs_Ssym",
+   "value": 0.9798302308489159,
+   "note": null
+  },
+  {
+   "name": "R4_CUB_top50_overlap_S1_vs_Ssym",
+   "value": 47.0,
+   "note": null
+  },
+  {
+   "name": "R4_CUB_pearson_S1_vs_F",
+   "value": 0.24595933282696852,
+   "note": null
+  },
+  {
+   "name": "R4_CUB_pearson_Ssym_vs_F",
+   "value": 0.2239978294492019,
+   "note": null
+  },
+  {
+   "name": "R6_CUB_boot2000_corr_mean",
+   "value": 0.24508241897005775,
+   "note": null
+  },
+  {
+   "name": "R6_CUB_boot2000_corr_ci95_lo",
+   "value": 0.23847695932583443,
+   "note": null
+  },
+  {
+   "name": "R6_CUB_boot2000_corr_ci95_hi",
+   "value": 0.25156812267817447,
+   "note": null
+  },
+  {
+   "name": "R6_CUB_boot2000_overlap_mean",
+   "value": 6.019,
+   "note": null
+  },
+  {
+   "name": "R6_CUB_boot2000_overlap_ci95_lo",
+   "value": 4.0,
+   "note": null
+  },
+  {
+   "name": "R6_CUB_boot2000_overlap_ci95_hi",
+   "value": 8.0,
+   "note": null
+  },
+  {
+   "name": "R6_CUB_boot2000_sbu_mean",
+   "value": 14.607,
+   "note": null
+  },
+  {
+   "name": "R6_CUB_perm_corr_pvalue",
+   "value": 0.0,
+   "note": "零分布均值 0.0003 sd 0.0367"
+  },
+  {
+   "name": "R6_CUB_perm_overlap_pvalue",
+   "value": 0.0915,
+   "note": "零分布均值 3.21 sd 1.68"
+  },
+  {
+   "name": "R6_CUB_perm_corr_null_max",
+   "value": 0.12740873885814133,
+   "note": null
+  },
+  {
+   "name": "R6_CUB_perm_overlap_null_max",
+   "value": 10.0,
+   "note": null
+  },
+  {
+   "name": "R3_PACS_abs0_median",
+   "value": 0.4895181456976955,
+   "note": null
+  },
+  {
+   "name": "R3_PACS_abs0_top1dim",
+   "value": 635.0,
+   "note": null
+  },
+  {
+   "name": "R3_PACS_abs1e-8_median",
+   "value": 0.48949856235819056,
+   "note": null
+  },
+  {
+   "name": "R3_PACS_abs1e-8_top1dim",
+   "value": 635.0,
+   "note": null
+  },
+  {
+   "name": "R3_PACS_abs1e-6_median",
+   "value": 0.4877465227294644,
+   "note": null
+  },
+  {
+   "name": "R3_PACS_abs1e-6_top1dim",
+   "value": 635.0,
+   "note": null
+  },
+  {
+   "name": "R3_PACS_rel_a0.01_median",
+   "value": 0.4829622431358791,
+   "note": null
+  },
+  {
+   "name": "R3_PACS_rel_a0.01_top1dim",
+   "value": 635.0,
+   "note": null
+  },
+  {
+   "name": "R3_PACS_rel_a0.1_median",
+   "value": 0.43672163233412153,
+   "note": null
+  },
+  {
+   "name": "R3_PACS_rel_a0.1_top1dim",
+   "value": 635.0,
+   "note": null
+  },
+  {
+   "name": "R3_PACS_abs1e-4_median",
+   "value": 0.3673945395333829,
+   "note": null
+  },
+  {
+   "name": "R3_PACS_abs1e-4_top1dim",
+   "value": 635.0,
+   "note": null
+  },
+  {
+   "name": "R3_PACS_spearman_base_vs_abs0",
+   "value": 1.0000000000000002,
+   "note": null
+  },
+  {
+   "name": "R3_PACS_top50_overlap_base_vs_abs0",
+   "value": 50.0,
+   "note": null
+  },
+  {
+   "name": "R3_PACS_top20_overlap_base_vs_abs0",
+   "value": 20.0,
+   "note": null
+  },
+  {
+   "name": "R3_PACS_spearman_base_vs_abs1e-6",
+   "value": 0.9999961058232726,
+   "note": null
+  },
+  {
+   "name": "R3_PACS_top50_overlap_base_vs_abs1e-6",
+   "value": 49.0,
+   "note": null
+  },
+  {
+   "name": "R3_PACS_top20_overlap_base_vs_abs1e-6",
+   "value": 20.0,
+   "note": null
+  },
+  {
+   "name": "R3_PACS_spearman_base_vs_rel_a0.01",
+   "value": 0.9999815092832937,
+   "note": null
+  },
+  {
+   "name": "R3_PACS_top50_overlap_base_vs_rel_a0.01",
+   "value": 49.0,
+   "note": null
+  },
+  {
+   "name": "R3_PACS_top20_overlap_base_vs_rel_a0.01",
+   "value": 20.0,
+   "note": null
+  },
+  {
+   "name": "R3_PACS_spearman_base_vs_rel_a0.1",
+   "value": 0.9992500663334596,
+   "note": null
+  },
+  {
+   "name": "R3_PACS_top50_overlap_base_vs_rel_a0.1",
+   "value": 47.0,
+   "note": null
+  },
+  {
+   "name": "R3_PACS_top20_overlap_base_vs_rel_a0.1",
+   "value": 19.0,
+   "note": null
+  },
+  {
+   "name": "R3_PACS_spearman_base_vs_abs1e-4",
+   "value": 0.9959366782492376,
+   "note": null
+  },
+  {
+   "name": "R3_PACS_top50_overlap_base_vs_abs1e-4",
+   "value": 43.0,
+   "note": null
+  },
+  {
+   "name": "R3_PACS_top20_overlap_base_vs_abs1e-4",
+   "value": 17.0,
+   "note": null
+  },
+  {
+   "name": "R4_PACS_S1_median",
+   "value": 0.5847595121571885,
+   "note": null
+  },
+  {
+   "name": "R4_PACS_Ssym_median",
+   "value": 0.7870990336452366,
+   "note": null
+  },
+  {
+   "name": "R4_PACS_S1_min",
+   "value": -0.07133102744064668,
+   "note": null
+  },
+  {
+   "name": "R4_PACS_Ssym_min",
+   "value": 0.26424570687586335,
+   "note": null
+  },
+  {
+   "name": "R4_PACS_spearman_S1_vs_Ssym",
+   "value": 0.9672821073016822,
+   "note": null
+  },
+  {
+   "name": "R4_PACS_top50_overlap_S1_vs_Ssym",
+   "value": 44.0,
+   "note": null
+  },
+  {
+   "name": "R4_PACS_pearson_S1_vs_F",
+   "value": 0.4157311718707502,
+   "note": null
+  },
+  {
+   "name": "R4_PACS_pearson_Ssym_vs_F",
+   "value": 0.4082762758616074,
+   "note": null
+  },
+  {
+   "name": "R6_PACS_boot2000_corr_mean",
+   "value": 0.41249144342371424,
+   "note": null
+  },
+  {
+   "name": "R6_PACS_boot2000_corr_ci95_lo",
+   "value": 0.4030893116728205,
+   "note": null
+  },
+  {
+   "name": "R6_PACS_boot2000_corr_ci95_hi",
+   "value": 0.4221119100468755,
+   "note": null
+  },
+  {
+   "name": "R6_PACS_boot2000_overlap_mean",
+   "value": 12.0565,
+   "note": null
+  },
+  {
+   "name": "R6_PACS_boot2000_overlap_ci95_lo",
+   "value": 10.0,
+   "note": null
+  },
+  {
+   "name": "R6_PACS_boot2000_overlap_ci95_hi",
+   "value": 14.0,
+   "note": null
+  },
+  {
+   "name": "R6_PACS_boot2000_sbu_mean",
+   "value": 3.6435,
+   "note": null
+  },
+  {
+   "name": "R6_PACS_perm_corr_pvalue",
+   "value": 0.0,
+   "note": "零分布均值 0.0001 sd 0.0358"
+  },
+  {
+   "name": "R6_PACS_perm_overlap_pvalue",
+   "value": 0.0,
+   "note": "零分布均值 3.26 sd 1.69"
+  },
+  {
+   "name": "R6_PACS_perm_corr_null_max",
+   "value": 0.1079451761444403,
+   "note": null
+  },
+  {
+   "name": "R6_PACS_perm_overlap_null_max",
+   "value": 9.0,
+   "note": null
+  },
+  {
+   "name": "R7_CUB_perclass_var_relSE_sqrt2n",
+   "value": 0.28898557348056203,
+   "note": "正态分布假设下样本方差的理论相对 SE (1/n 口径); 理论参考值, 非实测估计误差"
+  },
+  {
+   "name": "R7_CUB_perclass_var_relSE_sqrt2n1",
+   "value": 0.29521528392319285,
+   "note": "无偏方差口径 sqrt(2/(n-1)); n>=23 时两口径差 <2.2%"
+  },
+  {
+   "name": "R7_PACS_perclass_var_relSE_sqrt2n",
+   "value": 0.11846519637546203,
+   "note": "正态分布假设下样本方差的理论相对 SE (1/n 口径); 理论参考值, 非实测估计误差"
+  },
+  {
+   "name": "R7_PACS_perclass_var_relSE_sqrt2n1",
+   "value": 0.11890406362283058,
+   "note": "无偏方差口径 sqrt(2/(n-1)); n>=23 时两口径差 <2.2%"
+  }
+ ]
+}
