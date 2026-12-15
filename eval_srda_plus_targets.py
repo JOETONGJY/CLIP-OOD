@@ -104,6 +104,39 @@ def wire_model(meta, ds_assets, device):
                                             variant="free", seed=0)
         head = "inv_classifier"
         dual = True
+    elif rc.get("ccfp_type", "none") in ("insure_soft", "global", "classcond"):
+        # §2x CCFP V1: headonly 双头 + 软 Mask 净化 + Free Adapter 完整重建
+        from model.ccfp import clip_cbm_ccfp, CCFPModule
+        from model.adapter import ProtectedLowRankAdapter
+        m = clip_cbm_ccfp.__new__(clip_cbm_ccfp)
+        nn.Module.__init__(m)
+        m.device = device
+        m.ch4_mode = "headonly"
+        m.weight_mode = "none"
+        m.c3_weight_mode = "none"
+        m.reliability_prior = None
+        m.domain_residual = None
+        m.fixed_weights = None
+        m.p4_grad_mode = "shared"
+        m.eta_ddo_inv = 1.0
+        m.ddo_proj_suppressed = False
+        m.cal_rank = 0
+        m.gate_type = "scalar"
+        m.fixed_gamma = torch.tensor(0.0)
+        m.gamma_logit = None
+        m.domain_basis = None
+        m.subspace_dim = 0
+        m.ccfp_type = ct = rc.get("ccfp_type")
+        m.classifier = nn.Sequential(nn.Flatten(), nn.LayerNorm(K), nn.Linear(K, n_cls))
+        m.inv_classifier = nn.Sequential(nn.Flatten(), nn.LayerNorm(K), nn.Linear(K, n_cls))
+        m.ccfp = CCFPModule(int(E.size(1)))
+        m.ccfp_lambda_suff = float(rc.get("ccfp_lambda_suff", 0.5))
+        m.ccfp_lambda_pur = float(rc.get("ccfp_lambda_pur", 1.0))
+        m.adapter = ProtectedLowRankAdapter(int(E.size(1)),
+                                            rank=rc.get("adapter_rank", 32),
+                                            variant="free", seed=0)
+        head = "inv_classifier"
+        dual = True
     elif rc.get("ch4_mode") == "headonly" and kt in (None, "", "none") \
             and rc.get("adapter", "none") == "none":
         # §2w HNF (headonly-no-Free): 纯 headonly 双头基座 —— 无知识无 Adapter,
@@ -233,7 +266,8 @@ def main():
         ["*_I?_aug_seed*.json", "*_I?_r2_seed*.json", "*_I7ddo_r2_seed*.json",
          "*_K*_aug_seed*.json",             # §2v 知识臂 (run_tag K*_aug)
          "*_G2K*_aug_seed*.json",           # §2w 解除静音消融 (g0=-2)
-         "*_HNF_aug_seed*.json"]            # §2w headonly-no-Free 对照
+         "*_HNF_aug_seed*.json",            # §2w headonly-no-Free 对照
+         "*_C[123]*_aug_seed*.json"]        # §2x CCFP V1 (C1/C2/C3)
     paths = sorted({p for pat in patterns
                     for p in glob.glob(os.path.join("logs", "results", pat))})
     paths = [p for p in paths if "smoke" not in p and "target_eval" not in p]

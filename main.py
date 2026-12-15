@@ -444,6 +444,9 @@ class TrainingSession:
             self.optimizer.zero_grad(set_to_none=True)
 
             concept_preds, cls_preds, reg_loss = self.model(images)
+            # §2x CCFP: 辅助损失 (0.5*L_suff + L_pur) 由 clean 前向写入模型属性;
+            # 此处立即读取 (后续 aug 前向会覆写该属性), None 时为零
+            ccfp_aux = getattr(self.model, "ccfp_aux_loss", None)
 
             # 双头支持 (第四章 clip_cbm_subspace): (logits_ori, logits_inv)
             # 训练: L = CE(logits_ori) + λ_inv·CE(logits_inv); 评估/acc 用 logits_inv
@@ -544,6 +547,7 @@ class TrainingSession:
                     + cal_loss
                     + getattr(self.args, 'lambda_rel', 0.0) * rel_loss
                     + getattr(self.args, 'lambda_aug_ce', 0.0) * aug_ce_loss
+                    + (ccfp_aux if ccfp_aux is not None else 0.0)
             )
 
             # 双头一致性: KL(p_inv || p_orig), full_mc 默认 0.1, 亦可 --cons_weight 指定

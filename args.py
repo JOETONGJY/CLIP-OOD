@@ -78,6 +78,21 @@ def get_args():
     parser.add_argument('--gate_init', type=float, default=-4.0,
                         help='精炼门控 g0 初始化 (§2v 解除静音消融: -2; 默认 -4 与 K14 一致; '
                              '仅改门控初始值, W2 零初始化与其余结构不动 —— 外审批准范围)')
+    # §2x CCFP V1 (仅 main_cached/main_ccfp; 需 CBM_type=clip_cbm_subspace + ch4_mode=headonly;
+    # 外审公式级设计冻结版: 有界软 Mask 768 参数 + L_suff 0.5 + L_pur 1.0)
+    parser.add_argument('--ccfp_type', type=str, default='none',
+                        choices=['none', 'insure_soft', 'global', 'classcond'],
+                        help='Module1 = CCFP 特征净化: insure_soft=b=0 (INSURE-Soft 对照) / '
+                             'global=全局 Fisher-Stability 先验 / classcond=类别条件先验+收缩')
+    parser.add_argument('--ccfp_lambda_suff', type=float, default=0.5,
+                        help='类别信息保持损失权重 (设计 5.3 固定 0.5)')
+    parser.add_argument('--ccfp_lambda_pur', type=float, default=1.0,
+                        help='配对净化损失权重 (设计 5.3 固定 1.0)')
+    parser.add_argument('--ccfp_alpha', type=float, default=0.01,
+                        help='Fisher 相对正则化 alpha (eps_F = max(0.01*mean(VW), 1e-8); '
+                             '001 实证冻结口径)')
+    parser.add_argument('--ccfp_shrink', type=float, default=64,
+                        help='类别先验向全局收缩常数 (omega_c = n_c/(n_c+shrink); 首轮固定 64)')
     parser.add_argument('--lambda_rel', type=float, default=0.0,
                         help='A1 语义关系约束权重: top-k 邻域 Gram 结构保持; 0=关闭')
     parser.add_argument('--anchor_topk', type=int, default=5,

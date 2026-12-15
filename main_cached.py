@@ -310,6 +310,43 @@ class CachedTrainingSession(TrainingSession):
                                        adapter_rank=getattr(self.args, 'adapter_rank', 32),
                                        adapter_seed=a_seed,
                                        gate_init=getattr(self.args, 'gate_init', -4.0))
+        # §2x CCFP V1 (Module1 = 特征净化, Free Adapter 原样; 外审公式冻结版):
+        # 先验只读 train_core (train 缓存 + aug 缓存 + train_core 下标), SHA256 审计
+        ct = getattr(self.args, 'ccfp_type', 'none')
+        if ct != 'none':
+            assert self.args.CBM_type == 'clip_cbm_subspace' \
+                and getattr(self.args, 'ch4_mode', '') == 'headonly' \
+                and kt == 'none', "CCFP 臂需 headonly 且不与知识模块混用"
+            from model.ccfp import clip_cbm_ccfp
+            from model.ccfp_prior import compute_ccfp_prior
+            self.model.__class__ = clip_cbm_ccfp
+            ds_name = self.args.dataset
+            aug_cache = os.path.join("cache", f"{ds_name}_train_aug.pt")
+            b_g = b_c = None
+            audit = None
+            if ct in ("global", "classcond"):
+                subset = getattr(self.args, "train_subset_cache", "")
+                idx = torch.as_tensor(torch.load(subset, map_location="cpu",
+                                                 weights_only=False)["split"]["train_core"],
+                                      dtype=torch.long) if subset else None
+                assert idx is not None, "CCFP 先验需 --train_subset_cache (train_core 划分)"
+                b_g, b_c, audit = compute_ccfp_prior(
+                    train_cache=os.path.join("cache", f"{ds_name}_train.pt"),
+                    aug_cache=aug_cache, train_core_idx=idx,
+                    alpha=getattr(self.args, 'ccfp_alpha', 0.01),
+                    shrink=getattr(self.args, 'ccfp_shrink', 64))
+                audit["train_cache_sha256"] = _sha256(os.path.join(
+                    "cache", f"{ds_name}_train.pt"))
+                audit["aug_cache_sha256"] = _sha256(aug_cache)
+                print(f"[ccfp-prior] {audit}")
+            a_seed = int(getattr(self.args, 'adapter_seed', -1))
+            if a_seed < 0:
+                a_seed = int(getattr(self.args, 'seed', 0))
+            self.model.ccfp_setup(ct, b_global=b_g, b_class=b_c,
+                                  lambda_suff=getattr(self.args, 'ccfp_lambda_suff', 0.5),
+                                  lambda_pur=getattr(self.args, 'ccfp_lambda_pur', 1.0),
+                                  adapter_rank=getattr(self.args, 'adapter_rank', 32),
+                                  adapter_seed=a_seed, audit=audit)
         self.model.clip_model = _IdentityEncoder()   # 替换后显存释放, 训练零 GPU 负载
 
     def _compute_knowledge_bank(self, kt):
