@@ -166,12 +166,19 @@ for name in ("CUB", "PACS"):
         perm = rng_p.permutation(d["z"].shape[1])
         perm_corr.append(pearson(F, S1[perm]))
         perm_ov.append(top_overlap(F, S1[perm]))
-    p_corr = float(np.mean([c >= pearson(F, S1) for c in perm_corr]))
-    p_ov = float(np.mean([o >= top_overlap(F, S1) for o in perm_ov]))
+    p_corr_raw = float(np.mean([c >= pearson(F, S1) for c in perm_corr]))
+    p_ov_raw = float(np.mean([o >= top_overlap(F, S1) for o in perm_ov]))
+    # 外审: 加一修正 p=(b+1)/(B+1) —— 有限置换分辨率下 0/2000 应报告 1/2001 而非真实 0
+    b_corr = round(p_corr_raw * PERM_B)
+    b_ov = round(p_ov_raw * PERM_B)
+    p_corr = (b_corr + 1) / (PERM_B + 1)
+    p_ov = (b_ov + 1) / (PERM_B + 1)
     emit(f"R6_{name}_perm_corr_pvalue", p_corr,
-         note=f"零分布均值 {float(np.mean(perm_corr)):.4f} sd {float(np.std(perm_corr)):.4f}")
+         note=f"加一修正 (b={b_corr}); 零分布均值 {float(np.mean(perm_corr)):.4f} "
+              f"sd {float(np.std(perm_corr)):.4f}")
     emit(f"R6_{name}_perm_overlap_pvalue", p_ov,
-         note=f"零分布均值 {float(np.mean(perm_ov)):.2f} sd {float(np.std(perm_ov)):.2f}")
+         note=f"加一修正 (b={b_ov}); 零分布均值 {float(np.mean(perm_ov)):.2f} "
+              f"sd {float(np.std(perm_ov)):.2f}")
     emit(f"R6_{name}_perm_corr_null_max", float(np.max(perm_corr)))
     emit(f"R6_{name}_perm_overlap_null_max", float(np.max(perm_ov)))
 
