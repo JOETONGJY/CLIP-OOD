@@ -1,0 +1,761 @@
+{
+ "R1": {
+  "top1_dim": 658,
+  "VB": 0.00044856989301917175,
+  "VW": 0.0001628443633201105,
+  "F": 2.754423546745578
+ },
+ "R3_rel_eps_meanVW": 0.00020685775994220383,
+ "R4": {
+  "S1_median": 0.6750411296369216,
+  "Ssym_median": 0.8340307024182333,
+  "spearman": 0.9798302308489159
+ },
+ "R5_pair_mean": 33.23809523809524,
+ "R6_cub": {
+  "corr": {
+   "mean": 0.2450481445103631,
+   "ci95": [
+    0.2391568031946303,
+    0.25186211005209747
+   ]
+  },
+  "sbu": {
+   "mean": 14.585,
+   "ci95": [
+    13.0,
+    17.0
+   ]
+  },
+  "dbu": {
+   "mean": 0.01,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "overlap": {
+   "mean": 5.985,
+   "ci95": [
+    4.0,
+    8.0
+   ]
+  },
+  "P_overlap_ge6": 0.695
+ },
+ "R6_pacs": {
+  "corr": {
+   "mean": 0.41285320606416265,
+   "ci95": [
+    0.4028430116628889,
+    0.42259707610517844
+   ]
+  },
+  "sbu": {
+   "mean": 3.59,
+   "ci95": [
+    2.0,
+    6.0
+   ]
+  },
+  "dbu": {
+   "mean": 0.625,
+   "ci95": [
+    0.0,
+    1.0
+   ]
+  },
+  "overlap": {
+   "mean": 12.16,
+   "ci95": [
+    9.975000000000001,
+    15.0
+   ]
+  },
+  "P_overlap_ge6": 1.0
+ },
+ "R7_PACS": {
+  "classes": 7,
+  "nc_min": 117,
+  "nc_max": 276,
+  "perclass_var_relSE_mean": 0.11846519637546203
+ },
+ "R7_CUB": {
+  "classes": 200,
+  "nc_min": 23,
+  "nc_max": 24,
+  "perclass_var_relSE_mean": 0.28898557348056203
+ },
+ "metrics": [
+  {
+   "name": "R1_top1_dim",
+   "value": 658.0,
+   "note": null
+  },
+  {
+   "name": "R1_top1_VB",
+   "value": 0.00044856989301917175,
+   "note": null
+  },
+  {
+   "name": "R1_top1_VW",
+   "value": 0.0001628443633201105,
+   "note": null
+  },
+  {
+   "name": "R1_top1_F",
+   "value": 2.754423546745578,
+   "note": null
+  },
+  {
+   "name": "R1_top1_ratio_check",
+   "value": 2.7545926912889067,
+   "note": "VB/VW 不含 eps; 若 F≈ratio 则 round1 文档 VB 指数笔误确认"
+  },
+  {
+   "name": "R3_abs0_median",
+   "value": 0.9792049174677679,
+   "note": null
+  },
+  {
+   "name": "R3_abs0_top1dim",
+   "value": 658.0,
+   "note": null
+  },
+  {
+   "name": "R3_abs1e-8_median",
+   "value": 0.9791491435760691,
+   "note": null
+  },
+  {
+   "name": "R3_abs1e-8_top1dim",
+   "value": 658.0,
+   "note": null
+  },
+  {
+   "name": "R3_abs1e-6_median",
+   "value": 0.9737218386380148,
+   "note": null
+  },
+  {
+   "name": "R3_abs1e-6_top1dim",
+   "value": 658.0,
+   "note": null
+  },
+  {
+   "name": "R3_abs1e-4_median",
+   "value": 0.641548240130333,
+   "note": null
+  },
+  {
+   "name": "R3_abs1e-4_top1dim",
+   "value": 35.0,
+   "note": null
+  },
+  {
+   "name": "R3_rel_a0.01_median",
+   "value": 0.9683767696604634,
+   "note": null
+  },
+  {
+   "name": "R3_rel_a0.01_top1dim",
+   "value": 658.0,
+   "note": null
+  },
+  {
+   "name": "R3_rel_a0.1_median",
+   "value": 0.8817998021774318,
+   "note": null
+  },
+  {
+   "name": "R3_rel_a0.1_top1dim",
+   "value": 658.0,
+   "note": null
+  },
+  {
+   "name": "R3_spearman_abs0_vs_abs1e-8",
+   "value": 0.9999999470180039,
+   "note": null
+  },
+  {
+   "name": "R3_top50_overlap_abs0_vs_abs1e-8",
+   "value": 50.0,
+   "note": null
+  },
+  {
+   "name": "R3_top20_overlap_abs0_vs_abs1e-8",
+   "value": 20.0,
+   "note": null
+  },
+  {
+   "name": "R3_spearman_abs0_vs_abs1e-6",
+   "value": 0.9999890592177655,
+   "note": null
+  },
+  {
+   "name": "R3_top50_overlap_abs0_vs_abs1e-6",
+   "value": 50.0,
+   "note": null
+  },
+  {
+   "name": "R3_top20_overlap_abs0_vs_abs1e-6",
+   "value": 20.0,
+   "note": null
+  },
+  {
+   "name": "R3_spearman_abs0_vs_abs1e-4",
+   "value": 0.9771107179611512,
+   "note": null
+  },
+  {
+   "name": "R3_top50_overlap_abs0_vs_abs1e-4",
+   "value": 46.0,
+   "note": null
+  },
+  {
+   "name": "R3_top20_overlap_abs0_vs_abs1e-4",
+   "value": 17.0,
+   "note": null
+  },
+  {
+   "name": "R3_spearman_abs0_vs_rel_a0.01",
+   "value": 0.999967151162298,
+   "note": null
+  },
+  {
+   "name": "R3_top50_overlap_abs0_vs_rel_a0.01",
+   "value": 50.0,
+   "note": null
+  },
+  {
+   "name": "R3_top20_overlap_abs0_vs_rel_a0.01",
+   "value": 20.0,
+   "note": null
+  },
+  {
+   "name": "R3_spearman_abs0_vs_rel_a0.1",
+   "value": 0.9982647071663875,
+   "note": null
+  },
+  {
+   "name": "R3_top50_overlap_abs0_vs_rel_a0.1",
+   "value": 49.0,
+   "note": null
+  },
+  {
+   "name": "R3_top20_overlap_abs0_vs_rel_a0.1",
+   "value": 19.0,
+   "note": null
+  },
+  {
+   "name": "R3_spearman_abs1e-8_vs_abs1e-6",
+   "value": 0.9999892181637545,
+   "note": null
+  },
+  {
+   "name": "R3_top50_overlap_abs1e-8_vs_abs1e-6",
+   "value": 50.0,
+   "note": null
+  },
+  {
+   "name": "R3_top20_overlap_abs1e-8_vs_abs1e-6",
+   "value": 20.0,
+   "note": null
+  },
+  {
+   "name": "R3_spearman_abs1e-8_vs_abs1e-4",
+   "value": 0.9771139763539232,
+   "note": null
+  },
+  {
+   "name": "R3_top50_overlap_abs1e-8_vs_abs1e-4",
+   "value": 46.0,
+   "note": null
+  },
+  {
+   "name": "R3_top20_overlap_abs1e-8_vs_abs1e-4",
+   "value": 17.0,
+   "note": null
+  },
+  {
+   "name": "R3_spearman_abs1e-8_vs_rel_a0.01",
+   "value": 0.9999673895812814,
+   "note": null
+  },
+  {
+   "name": "R3_top50_overlap_abs1e-8_vs_rel_a0.01",
+   "value": 50.0,
+   "note": null
+  },
+  {
+   "name": "R3_top20_overlap_abs1e-8_vs_rel_a0.01",
+   "value": 20.0,
+   "note": null
+  },
+  {
+   "name": "R3_spearman_abs1e-8_vs_rel_a0.1",
+   "value": 0.998265713824317,
+   "note": null
+  },
+  {
+   "name": "R3_top50_overlap_abs1e-8_vs_rel_a0.1",
+   "value": 49.0,
+   "note": null
+  },
+  {
+   "name": "R3_top20_overlap_abs1e-8_vs_rel_a0.1",
+   "value": 19.0,
+   "note": null
+  },
+  {
+   "name": "R3_spearman_abs1e-6_vs_abs1e-4",
+   "value": 0.9777044871936159,
+   "note": null
+  },
+  {
+   "name": "R3_top50_overlap_abs1e-6_vs_abs1e-4",
+   "value": 46.0,
+   "note": null
+  },
+  {
+   "name": "R3_top20_overlap_abs1e-6_vs_abs1e-4",
+   "value": 17.0,
+   "note": null
+  },
+  {
+   "name": "R3_spearman_abs1e-6_vs_rel_a0.01",
+   "value": 0.9999873902848823,
+   "note": null
+  },
+  {
+   "name": "R3_top50_overlap_abs1e-6_vs_rel_a0.01",
+   "value": 50.0,
+   "note": null
+  },
+  {
+   "name": "R3_top20_overlap_abs1e-6_vs_rel_a0.01",
+   "value": 20.0,
+   "note": null
+  },
+  {
+   "name": "R3_spearman_abs1e-6_vs_rel_a0.1",
+   "value": 0.9984325541306461,
+   "note": null
+  },
+  {
+   "name": "R3_top50_overlap_abs1e-6_vs_rel_a0.1",
+   "value": 49.0,
+   "note": null
+  },
+  {
+   "name": "R3_top20_overlap_abs1e-6_vs_rel_a0.1",
+   "value": 19.0,
+   "note": null
+  },
+  {
+   "name": "R3_spearman_abs1e-4_vs_rel_a0.01",
+   "value": 0.9783193432606055,
+   "note": null
+  },
+  {
+   "name": "R3_top50_overlap_abs1e-4_vs_rel_a0.01",
+   "value": 46.0,
+   "note": null
+  },
+  {
+   "name": "R3_top20_overlap_abs1e-4_vs_rel_a0.01",
+   "value": 17.0,
+   "note": null
+  },
+  {
+   "name": "R3_spearman_abs1e-4_vs_rel_a0.1",
+   "value": 0.9874083782338093,
+   "note": null
+  },
+  {
+   "name": "R3_top50_overlap_abs1e-4_vs_rel_a0.1",
+   "value": 47.0,
+   "note": null
+  },
+  {
+   "name": "R3_top20_overlap_abs1e-4_vs_rel_a0.1",
+   "value": 18.0,
+   "note": null
+  },
+  {
+   "name": "R3_spearman_rel_a0.01_vs_rel_a0.1",
+   "value": 0.9985984672520402,
+   "note": null
+  },
+  {
+   "name": "R3_top50_overlap_rel_a0.01_vs_rel_a0.1",
+   "value": 49.0,
+   "note": null
+  },
+  {
+   "name": "R3_top20_overlap_rel_a0.01_vs_rel_a0.1",
+   "value": 19.0,
+   "note": null
+  },
+  {
+   "name": "R4_S1_median",
+   "value": 0.6750411296369216,
+   "note": null
+  },
+  {
+   "name": "R4_Ssym_median",
+   "value": 0.8340307024182333,
+   "note": null
+  },
+  {
+   "name": "R4_S1_min",
+   "value": -0.9899514763058712,
+   "note": null
+  },
+  {
+   "name": "R4_Ssym_min",
+   "value": 0.34334454520715874,
+   "note": null
+  },
+  {
+   "name": "R4_spearman_S1_vs_Ssym",
+   "value": 0.9798302308489159,
+   "note": null
+  },
+  {
+   "name": "R4_top50_overlap_S1_vs_Ssym",
+   "value": 47.0,
+   "note": null
+  },
+  {
+   "name": "R4_pearson_Ssym_vs_F",
+   "value": 0.2239978294492019,
+   "note": null
+  },
+  {
+   "name": "R4_pearson_S1_vs_F",
+   "value": 0.24595933282696852,
+   "note": null
+  },
+  {
+   "name": "R4_Ssym_range_ok",
+   "value": 1.0,
+   "note": null
+  },
+  {
+   "name": "R5_top50_overlap_pair01",
+   "value": 35.0,
+   "note": null
+  },
+  {
+   "name": "R5_top50_overlap_pair02",
+   "value": 38.0,
+   "note": null
+  },
+  {
+   "name": "R5_top50_overlap_pair03",
+   "value": 36.0,
+   "note": null
+  },
+  {
+   "name": "R5_top50_overlap_pair04",
+   "value": 30.0,
+   "note": null
+  },
+  {
+   "name": "R5_top50_overlap_pair05",
+   "value": 36.0,
+   "note": null
+  },
+  {
+   "name": "R5_top50_overlap_pair06",
+   "value": 33.0,
+   "note": null
+  },
+  {
+   "name": "R5_top50_overlap_pair12",
+   "value": 36.0,
+   "note": null
+  },
+  {
+   "name": "R5_top50_overlap_pair13",
+   "value": 31.0,
+   "note": null
+  },
+  {
+   "name": "R5_top50_overlap_pair14",
+   "value": 27.0,
+   "note": null
+  },
+  {
+   "name": "R5_top50_overlap_pair15",
+   "value": 36.0,
+   "note": null
+  },
+  {
+   "name": "R5_top50_overlap_pair16",
+   "value": 31.0,
+   "note": null
+  },
+  {
+   "name": "R5_top50_overlap_pair23",
+   "value": 35.0,
+   "note": null
+  },
+  {
+   "name": "R5_top50_overlap_pair24",
+   "value": 32.0,
+   "note": null
+  },
+  {
+   "name": "R5_top50_overlap_pair25",
+   "value": 34.0,
+   "note": null
+  },
+  {
+   "name": "R5_top50_overlap_pair26",
+   "value": 34.0,
+   "note": null
+  },
+  {
+   "name": "R5_top50_overlap_pair34",
+   "value": 34.0,
+   "note": null
+  },
+  {
+   "name": "R5_top50_overlap_pair35",
+   "value": 35.0,
+   "note": null
+  },
+  {
+   "name": "R5_top50_overlap_pair36",
+   "value": 36.0,
+   "note": null
+  },
+  {
+   "name": "R5_top50_overlap_pair45",
+   "value": 29.0,
+   "note": null
+  },
+  {
+   "name": "R5_top50_overlap_pair46",
+   "value": 30.0,
+   "note": null
+  },
+  {
+   "name": "R5_top50_overlap_pair56",
+   "value": 30.0,
+   "note": null
+  },
+  {
+   "name": "R5_top50_pairwise_overlap_mean",
+   "value": 33.23809523809524,
+   "note": null
+  },
+  {
+   "name": "R5_top50_overlap_view0_vs_agg",
+   "value": 37.0,
+   "note": null
+  },
+  {
+   "name": "R5_top50_overlap_view1_vs_agg",
+   "value": 34.0,
+   "note": null
+  },
+  {
+   "name": "R5_top50_overlap_view2_vs_agg",
+   "value": 39.0,
+   "note": null
+  },
+  {
+   "name": "R5_top50_overlap_view3_vs_agg",
+   "value": 40.0,
+   "note": null
+  },
+  {
+   "name": "R5_top50_overlap_view4_vs_agg",
+   "value": 36.0,
+   "note": null
+  },
+  {
+   "name": "R5_top50_overlap_view5_vs_agg",
+   "value": 34.0,
+   "note": null
+  },
+  {
+   "name": "R5_top50_overlap_view6_vs_agg",
+   "value": 38.0,
+   "note": null
+  },
+  {
+   "name": "R6_CUB_boot_corr_mean",
+   "value": 0.2450481445103631,
+   "note": "B=200 seed=42"
+  },
+  {
+   "name": "R6_CUB_boot_corr_ci95_lo",
+   "value": 0.2391568031946303,
+   "note": null
+  },
+  {
+   "name": "R6_CUB_boot_corr_ci95_hi",
+   "value": 0.25186211005209747,
+   "note": null
+  },
+  {
+   "name": "R6_CUB_boot_sbu_mean",
+   "value": 14.585,
+   "note": "B=200 seed=42"
+  },
+  {
+   "name": "R6_CUB_boot_sbu_ci95_lo",
+   "value": 13.0,
+   "note": null
+  },
+  {
+   "name": "R6_CUB_boot_sbu_ci95_hi",
+   "value": 17.0,
+   "note": null
+  },
+  {
+   "name": "R6_CUB_boot_dbu_mean",
+   "value": 0.01,
+   "note": "B=200 seed=42"
+  },
+  {
+   "name": "R6_CUB_boot_dbu_ci95_lo",
+   "value": 0.0,
+   "note": null
+  },
+  {
+   "name": "R6_CUB_boot_dbu_ci95_hi",
+   "value": 0.0,
+   "note": null
+  },
+  {
+   "name": "R6_CUB_boot_overlap_mean",
+   "value": 5.985,
+   "note": "B=200 seed=42"
+  },
+  {
+   "name": "R6_CUB_boot_overlap_ci95_lo",
+   "value": 4.0,
+   "note": null
+  },
+  {
+   "name": "R6_CUB_boot_overlap_ci95_hi",
+   "value": 8.0,
+   "note": null
+  },
+  {
+   "name": "R6_CUB_boot_P_overlap_ge6",
+   "value": 0.695,
+   "note": "随机独立集合模型下重叠>=6 的概率参照 (round1 点估计 9.8%)"
+  },
+  {
+   "name": "R6_PACS_boot_corr_mean",
+   "value": 0.41285320606416265,
+   "note": "B=200 seed=42"
+  },
+  {
+   "name": "R6_PACS_boot_corr_ci95_lo",
+   "value": 0.4028430116628889,
+   "note": null
+  },
+  {
+   "name": "R6_PACS_boot_corr_ci95_hi",
+   "value": 0.42259707610517844,
+   "note": null
+  },
+  {
+   "name": "R6_PACS_boot_sbu_mean",
+   "value": 3.59,
+   "note": "B=200 seed=42"
+  },
+  {
+   "name": "R6_PACS_boot_sbu_ci95_lo",
+   "value": 2.0,
+   "note": null
+  },
+  {
+   "name": "R6_PACS_boot_sbu_ci95_hi",
+   "value": 6.0,
+   "note": null
+  },
+  {
+   "name": "R6_PACS_boot_dbu_mean",
+   "value": 0.625,
+   "note": "B=200 seed=42"
+  },
+  {
+   "name": "R6_PACS_boot_dbu_ci95_lo",
+   "value": 0.0,
+   "note": null
+  },
+  {
+   "name": "R6_PACS_boot_dbu_ci95_hi",
+   "value": 1.0,
+   "note": null
+  },
+  {
+   "name": "R6_PACS_boot_overlap_mean",
+   "value": 12.16,
+   "note": "B=200 seed=42"
+  },
+  {
+   "name": "R6_PACS_boot_overlap_ci95_lo",
+   "value": 9.975000000000001,
+   "note": null
+  },
+  {
+   "name": "R6_PACS_boot_overlap_ci95_hi",
+   "value": 15.0,
+   "note": null
+  },
+  {
+   "name": "R6_PACS_boot_P_overlap_ge6",
+   "value": 1.0,
+   "note": "随机独立集合模型下重叠>=6 的概率参照 (round1 点估计 9.8%)"
+  },
+  {
+   "name": "R7_PACS_nclass",
+   "value": 7.0,
+   "note": null
+  },
+  {
+   "name": "R7_PACS_nc_min",
+   "value": 117.0,
+   "note": null
+  },
+  {
+   "name": "R7_PACS_nc_max",
+   "value": 276.0,
+   "note": null
+  },
+  {
+   "name": "R7_PACS_perclass_var_relSE_mean",
+   "value": 0.11846519637546203,
+   "note": "sqrt(2/n_c): 逐维方差估计相对标准误 (per-dim 统计每类有 n_c 个观测, 非样本/维)"
+  },
+  {
+   "name": "R7_CUB_nclass",
+   "value": 200.0,
+   "note": null
+  },
+  {
+   "name": "R7_CUB_nc_min",
+   "value": 23.0,
+   "note": null
+  },
+  {
+   "name": "R7_CUB_nc_max",
+   "value": 24.0,
+   "note": null
+  },
+  {
+   "name": "R7_CUB_perclass_var_relSE_mean",
+   "value": 0.28898557348056203,
+   "note": "sqrt(2/n_c): 逐维方差估计相对标准误 (per-dim 统计每类有 n_c 个观测, 非样本/维)"
+  }
+ ]
+}
