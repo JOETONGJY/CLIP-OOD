@@ -130,6 +130,13 @@ def wire_model(meta, ds_assets, device):
         m.classifier = nn.Sequential(nn.Flatten(), nn.LayerNorm(K), nn.Linear(K, n_cls))
         m.inv_classifier = nn.Sequential(nn.Flatten(), nn.LayerNorm(K), nn.Linear(K, n_cls))
         m.ccfp = CCFPModule(int(E.size(1)))
+        # 先验 buffer 注册口径与训练侧一致 (insure_soft 也注册 b_global=eye)
+        bg_sd = sd.get("ccfp_b_global")
+        m.register_buffer("ccfp_b_global",
+                          bg_sd.clone() if bg_sd is not None
+                          else torch.zeros(int(E.size(1))))
+        if "ccfp_b_class" in sd:
+            m.register_buffer("ccfp_b_class", sd["ccfp_b_class"].clone())
         m.ccfp_lambda_suff = float(rc.get("ccfp_lambda_suff", 0.5))
         m.ccfp_lambda_pur = float(rc.get("ccfp_lambda_pur", 1.0))
         m.adapter = ProtectedLowRankAdapter(int(E.size(1)),

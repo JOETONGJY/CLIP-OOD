@@ -1,0 +1,156 @@
+{
+ "created": "2026-12-15 19:08:56",
+ "protocol": "§2o: 完整模型重建 + 同一前向, 不变头 logits; R_joint=½(sv_clean+sv_aug)",
+ "target_cache_sha256": {
+  "CUB": "3caa3a29f54cd67e555bbc1130c8bddb6ab2fe223ac0d0d3fd32b5fde900320d",
+  "PACS": "2407494704ba6cc4e97d3ece2db207352955b799a5ca48dd4205758f8e2b53c5"
+ },
+ "runs": [
+  {
+   "run": "CUB_C1insure_aug_seed1",
+   "dataset": "CUB",
+   "arm": "C1insure_aug",
+   "seed": 1,
+   "adapter": "none",
+   "adapter_actual": {
+    "variant": "free",
+    "rank": 32,
+    "res_norm_lastbatch": null
+   },
+   "target_acc": 61.83,
+   "R_joint": 75.69,
+   "sv_clean": 81.92,
+   "sv_aug": 69.46,
+   "ckpt_sha256": "8187a7d970abe2bfa68a62c4b148ee21d7910590b5062ee489d07a2d5f30b082"
+  },
+  {
+   "run": "CUB_C2global_aug_seed1",
+   "dataset": "CUB",
+   "arm": "C2global_aug",
+   "seed": 1,
+   "adapter": "none",
+   "adapter_actual": {
+    "variant": "free",
+    "rank": 32,
+    "res_norm_lastbatch": null
+   },
+   "target_acc": 62.36,
+   "R_joint": 75.63,
+   "sv_clean": 81.92,
+   "sv_aug": 69.35,
+   "ckpt_sha256": "9b763f941f07f09c2ea86725e478e4b8233676d34cf3125a6b305e190d651b75"
+  },
+  {
+   "run": "CUB_C3ccfp_aug_seed1",
+   "dataset": "CUB",
+   "arm": "C3ccfp_aug",
+   "seed": 1,
+   "adapter": "none",
+   "adapter_actual": {
+    "variant": "free",
+    "rank": 32,
+    "res_norm_lastbatch": null
+   },
+   "target_acc": 62.29,
+   "R_joint": 75.6,
+   "sv_clean": 81.92,
+   "sv_aug": 69.27,
+   "ckpt_sha256": "4a173270bc381840a0563c9f20ce32bffe21fb216dd93db4201a97118c69324f"
+  },
+  {
+   "run": "PACS_C1insure_aug_seed1",
+   "dataset": "PACS",
+   "arm": "C1insure_aug",
+   "seed": 1,
+   "adapter": "none",
+   "adapter_actual": {
+    "variant": "free",
+    "rank": 32,
+    "res_norm_lastbatch": null
+   },
+   "target_acc": 89.36,
+   "R_joint": 99.95,
+   "sv_clean": 100.0,
+   "sv_aug": 99.89,
+   "ckpt_sha256": "7eb28992bbbf8284215f90950379bbc03f3d1fd377e04d6078116dfd6a544aea"
+  },
+  {
+   "run": "PACS_C2global_aug_seed1",
+   "dataset": "PACS",
+   "arm": "C2global_aug",
+   "seed": 1,
+   "adapter": "none",
+   "adapter_actual": {
+    "variant": "free",
+    "rank": 32,
+    "res_norm_lastbatch": null
+   },
+   "target_acc": 89.36,
+   "R_joint": 99.95,
+   "sv_clean": 100.0,
+   "sv_aug": 99.89,
+   "ckpt_sha256": "4aad2a0b36c09d07eed1441c0a4c7fdb6c2559dd94451f50e80e2f8d463bd678"
+  },
+  {
+   "run": "PACS_C3ccfp_aug_seed1",
+   "dataset": "PACS",
+   "arm": "C3ccfp_aug",
+   "seed": 1,
+   "adapter": "none",
+   "adapter_actual": {
+    "variant": "free",
+    "rank": 32,
+    "res_norm_lastbatch": null
+   },
+   "target_acc": 89.5,
+   "R_joint": 99.95,
+   "sv_clean": 100.0,
+   "sv_aug": 99.89,
+   "ckpt_sha256": "9fd380fd9715b8b482d9a97963f90eaea147454e95dfeb1e4309b77435590b90"
+  }
+ ],
+ "table": {
+  "CUB/C1insure_aug": {
+   "target_mean": 61.83,
+   "target_seeds": [
+    61.83
+   ],
+   "R_joint_mean": 75.69
+  },
+  "CUB/C2global_aug": {
+   "target_mean": 62.36,
+   "target_seeds": [
+    62.36
+   ],
+   "R_joint_mean": 75.63
+  },
+  "CUB/C3ccfp_aug": {
+   "target_mean": 62.29,
+   "target_seeds": [
+    62.29
+   ],
+   "R_joint_mean": 75.6
+  },
+  "PACS/C1insure_aug": {
+   "target_mean": 89.36,
+   "target_seeds": [
+    89.36
+   ],
+   "R_joint_mean": 99.95
+  },
+  "PACS/C2global_aug": {
+   "target_mean": 89.36,
+   "target_seeds": [
+    89.36
+   ],
+   "R_joint_mean": 99.95
+  },
+  "PACS/C3ccfp_aug": {
+   "target_mean": 89.5,
+   "target_seeds": [
+    89.5
+   ],
+   "R_joint_mean": 99.95
+  }
+ }
+}
