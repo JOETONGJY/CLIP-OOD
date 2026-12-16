@@ -1,0 +1,134 @@
+{
+ "mapping": {
+  "concept_file_lines_dedup": 312,
+  "cub_official_attribute_count": 312,
+  "count_match": true,
+  "group_structure": "概念行呈官方 CUB 属性组块顺序 (bill→wing→belly→crown→...)",
+  "independent_attribute_name_table": "官方 attributes.txt 不在本仓库",
+  "verdict": "计数与组块结构一致; 逐项文本对齐不可验证 → 明确记录, 干预不使用属性监督"
+ },
+ "baseline_acc": {
+  "base": 82.75,
+  "metric": 84.41666666666667,
+  "within_mean": 83.66666666666667
+ },
+ "ks": {
+  "16": {
+   "targeted": {
+    "base": {
+     "acc": 82.33333333333333,
+     "delta": -0.4166666666666714,
+     "coverage": 0.04583333432674408,
+     "excess": 0.5499999999999957
+    },
+    "metric": {
+     "acc": 84.08333333333333,
+     "delta": -0.3333333333333428,
+     "coverage": 0.04833333194255829,
+     "excess": 0.2833333333333279
+    },
+    "within_mean": {
+     "acc": 82.66666666666667,
+     "delta": -1.0,
+     "coverage": 0.046666666865348816,
+     "excess": -0.47916666666666285
+    }
+   },
+   "random_mean": {
+    "base": {
+     "delta_mean": -0.9666666666666671,
+     "delta_std": 0.36213305686887115,
+     "coverage_mean": 0.04200000017881393
+    },
+    "metric": {
+     "delta_mean": -0.6166666666666707,
+     "delta_std": 0.35705094890919997,
+     "coverage_mean": 0.03270833352580667
+    },
+    "within_mean": {
+     "delta_mean": -0.5208333333333371,
+     "delta_std": 0.3151568346226301,
+     "coverage_mean": 0.024791666492819785
+    }
+   }
+  },
+  "32": {
+   "targeted": {
+    "base": {
+     "acc": 81.0,
+     "delta": -1.75,
+     "coverage": 0.061666667461395264,
+     "excess": -0.1833333333333329
+    },
+    "metric": {
+     "acc": 82.0,
+     "delta": -2.4166666666666714,
+     "coverage": 0.061666667461395264,
+     "excess": -1.4916666666666665
+    },
+    "within_mean": {
+     "acc": 81.91666666666667,
+     "delta": -1.75,
+     "coverage": 0.059166666120290756,
+     "excess": -0.837499999999995
+    }
+   },
+   "random_mean": {
+    "base": {
+     "delta_mean": -1.566666666666667,
+     "delta_std": 0.5908661498322134,
+     "coverage_mean": 0.06262500043958426
+    },
+    "metric": {
+     "delta_mean": -0.9250000000000049,
+     "delta_std": 0.3492891695667175,
+     "coverage_mean": 0.050749999843537806
+    },
+    "within_mean": {
+     "delta_mean": -0.912500000000005,
+     "delta_std": 0.34356554062035116,
+     "coverage_mean": 0.03991666678339243
+    }
+   }
+  },
+  "64": {
+   "targeted": {
+    "base": {
+     "acc": 79.66666666666667,
+     "delta": -3.0833333333333286,
+     "coverage": 0.10249999910593033,
+     "excess": -0.31249999999999556
+    },
+    "metric": {
+     "acc": 79.83333333333333,
+     "delta": -4.583333333333343,
+     "coverage": 0.12083332985639572,
+     "excess": -2.4250000000000043
+    },
+    "within_mean": {
+     "acc": 80.75,
+     "delta": -2.9166666666666714,
+     "coverage": 0.0925000011920929,
+     "excess": -1.4750000000000014
+    }
+   },
+   "random_mean": {
+    "base": {
+     "delta_mean": -2.770833333333333,
+     "delta_std": 0.7101370224423419,
+     "coverage_mean": 0.09554166719317436
+    },
+    "metric": {
+     "delta_mean": -2.1583333333333385,
+     "delta_std": 0.6747860826291099,
+     "coverage_mean": 0.0834166668355465
+    },
+    "within_mean": {
+     "delta_mean": -1.44166666666667,
+     "delta_std": 0.6444204976393733,
+     "coverage_mean": 0.05879166647791863
+    }
+   }
+  }
+ }
+}
