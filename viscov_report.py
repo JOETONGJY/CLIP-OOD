@@ -173,16 +173,24 @@ def stage_final(ds):
     for j in jobs:
         vis.setdefault(float(j["strength"]), {})[j["seed"]] = heads[j["run"]]["target_acc"]
     known = posthoc_target_acc()
-    ref = {}
+    ref, have_rand, ref_arms = {}, True, []
     for arm in ("lang", "rand"):
-        ref[arm] = {}
-        for m, tag in MULT:
-            d = {}
-            for s in SEEDS:
-                name = f"{ds}_{ref_prefix(ds, arm)}_{tag}_seed{s}"
-                assert name in known, f"找不到已有的事后评估结果: {name}"
-                d[s] = known[name]
-            ref[arm][float(m)] = d
+        probe = [f"{ds}_{ref_prefix(ds, arm)}_{tag}_seed{s}"
+                 for m, tag in MULT for s in SEEDS]
+        if all(name in known for name in probe):
+            ref[arm] = {}
+            for m, tag in MULT:
+                d = {}
+                for s in SEEDS:
+                    d[s] = known[name]
+                ref[arm][float(m)] = d
+            ref_arms.append(arm)
+        elif arm == "lang":
+            raise AssertionError(f"{ds}: lang 参照 (p4_isda_lang_*) 的事后评估缺失")
+        else:
+            have_rand = False
+            print(f"[warn] {ds}: rand 参照缺失 (LADA 精简矩阵已取消该臂) —— 跳过 rand 对照",
+                  flush=True)
 
     def mean(d):
         return round(float(np.mean([d[s] for s in SEEDS])), 2)
@@ -196,17 +204,18 @@ def stage_final(ds):
     cmp_ = {
         "same_strength_lang_minus_vis": {f"{m:g}": paired(ref["lang"][m], vis[m]) for m in KEYS},
         "peak_to_peak_lang_minus_vis": paired(ref["lang"][best(ref["lang"])], vis[best(vis)]),
-        "peak_to_peak_vis_minus_rand": paired(vis[best(vis)], ref["rand"][best(ref["rand"])]),
-        "peak_to_peak_lang_minus_rand": paired(ref["lang"][best(ref["lang"])], ref["rand"][best(ref["rand"])]),
         "source_selected_lang_minus_vis": {rule: paired(lang_sel[rule], vis_sel[rule]) for rule in ("R_aug", "R_joint")},
     }
+    if have_rand:
+        cmp_["peak_to_peak_vis_minus_rand"] = paired(vis[best(vis)], ref["rand"][best(ref["rand"])])
+        cmp_["peak_to_peak_lang_minus_rand"] = paired(ref["lang"][best(ref["lang"])], ref["rand"][best(ref["rand"])])
     rep = {"dataset": ds, "selection_lock_commit": why,
            "vis_curve_mean": {f"{m:g}": mean(vis[m]) for m in KEYS},
            "lang_curve_mean": {f"{m:g}": mean(ref["lang"][m]) for m in KEYS},
-           "rand_curve_mean": {f"{m:g}": mean(ref["rand"][m]) for m in KEYS},
            "vis_per_seed": {f"{m:g}": [round(vis[m][s], 2) for s in SEEDS] for m in KEYS},
            "lang_per_seed": {f"{m:g}": [round(ref["lang"][m][s], 2) for s in SEEDS] for m in KEYS},
-           "vis_peak_strength": best(vis), "lang_peak_strength": best(ref["lang"]), "rand_peak_strength": best(ref["rand"]),
+           "vis_peak_strength": best(vis), "lang_peak_strength": best(ref["lang"]),
+           **({"rand_peak_strength": best(ref["rand"])} if have_rand else {}),
            "vis_selected": {k: float(sel["selection"][k]) for k in ("R_aug", "R_joint")},
            "lang_selected": rs, "comparisons": cmp_,
            "verdict": {"peak_to_peak": verdict(cmp_["peak_to_peak_lang_minus_vis"]),
@@ -259,8 +268,9 @@ def stage_summary():
     assert reps, "没有任何数据集完成 --stage final"
     L = ["# VisCov-ISDA 汇总: 视觉协方差椭球与语言椭球", "",
          "配对差为语言椭球 − 视觉协方差 (百分点; 逐种子; 为正的种子数)。正式比较以两条源域选参规则为准。", "",
-         "| 数据集 | 源域选参 规则一 | 源域选参 规则二 | 各自最优强度 (事后) | 视觉协方差 − 随机 (各自最优, 事后) |",
-         "|---|---|---|---|---|"]
+         "| 数据集 | 源域选参 规则一 | 源域选参 规则二 | 各自最优强度 (事后) "
+         + ("| 视觉协方差 − 随机 (各自最优, 事后) |" if have_rand else "|") + "",
+         "|---" + ("|---" * (5 if have_rand else 4)) + "|"]
 
     def fmt(p):
         return f"{p['mean']:+.2f} (" + " / ".join(f"{x:+.2f}" for x in p["per_seed"]) + f"; 正 {p['n_pos']}/{len(SEEDS)})"
@@ -270,8 +280,9 @@ def stage_summary():
             L.append(f"| {ds} | 未完成 | 未完成 | 未完成 | 未完成 |")
             continue
         c = reps[ds]["comparisons"]
+        rand_cell = f"{fmt(c['peak_to_peak_vis_minus_rand'])} |" if 'peak_to_peak_vis_minus_rand' in c else "— |"
         L.append(f"| {ds} | {fmt(c['source_selected_lang_minus_vis']['R_aug'])} | {fmt(c['source_selected_lang_minus_vis']['R_joint'])} | "
-                 f"{fmt(c['peak_to_peak_lang_minus_vis'])} | {fmt(c['peak_to_peak_vis_minus_rand'])} |")
+                 f"{fmt(c['peak_to_peak_lang_minus_vis'])} | {rand_cell}")
     L += ["", "## 各数据集的读法", ""]
     for ds in DATASETS:
         if ds in reps:

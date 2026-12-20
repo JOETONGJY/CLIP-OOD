@@ -20,7 +20,7 @@ from run_status import result_is_complete, RunLock
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 PY = sys.executable
-DATASETS = ("CUB", "PACS", "LADV", "AWA2")
+DATASETS = ("CUB", "PACS", "LADV", "AWA2", "LADA")
 SEEDS = (1, 2, 3)
 MULT = (("0.5", "x0p5"), ("1", "x1"), ("2", "x2"), ("4", "x4"), ("8", "x8"))
 OUT_DIR = os.path.join(ROOT, "experiment_results", "Hybrid-ISDA")

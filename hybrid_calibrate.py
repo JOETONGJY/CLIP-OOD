@@ -6,7 +6,7 @@
 P* 取本数据集已有标定文件的 p_star。复现检查: 同一流程重算 lang_full 的 lam_pen, 必须与
 已有标定一致 (相对误差 < 1e-4), 否则 all_checks_passed = false、退出码 1。
 
-用法: python hybrid_calibrate.py --dataset {CUB,PACS,LADV,AWA2}
+用法: python hybrid_calibrate.py --dataset {CUB,PACS,LADV,AWA2,LADA}
 产物: experiment_results/Hybrid-ISDA/calibration_{dataset}.json
 """
 import hashlib
@@ -34,7 +34,7 @@ from viscov_ellipsoid import visual_second_moment  # noqa: E402
 OUT_DIR = os.path.join("experiment_results", "Hybrid-ISDA")
 BASE_RUN = os.path.join("logs", "results", "CUB_p1_dose_a1_seed1.json")
 SEEDS = (1, 2, 3)
-DATASETS = ("CUB", "PACS", "LADV", "AWA2")
+DATASETS = ("CUB", "PACS", "LADV", "AWA2", "LADA")
 TOL_REL = 1e-4
 
 
@@ -50,7 +50,7 @@ def ref_calib_path(ds):
 
 
 def main():
-    assert "--dataset" in sys.argv, "用法: python hybrid_calibrate.py --dataset {CUB,PACS,LADV,AWA2}"
+    assert "--dataset" in sys.argv, "用法: python hybrid_calibrate.py --dataset {CUB,PACS,LADV,AWA2,LADA}"
     ds = sys.argv[sys.argv.index("--dataset") + 1]
     assert ds in DATASETS, f"数据集只能是 {DATASETS}, 得到 {ds}"
     cache = os.path.join("cache", f"{ds}_train_aug.pt")

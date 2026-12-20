@@ -10,7 +10,7 @@
 不一致说明本脚本的会话或批次与原标定不同 —— 此时 all_checks_passed = false、退出码为 1。
 遇到这种情况应停下来排查, 不要放宽阈值。
 
-用法: python viscov_calibrate.py --dataset {CUB,PACS,LADV,AWA2}
+用法: python viscov_calibrate.py --dataset {CUB,PACS,LADV,AWA2,LADA}
 产物: experiment_results/VisCov-ISDA/calibration_{dataset}.json
 """
 import hashlib
@@ -39,7 +39,7 @@ OUT_DIR = os.path.join("experiment_results", "VisCov-ISDA")
 BASE_RUN = os.path.join("logs", "results", "CUB_p1_dose_a1_seed1.json")     # 与 stage1c_calibration_any.py 相同的基础配置
 SEEDS = (1, 2, 3)
 MULTS = (0.5, 1.0, 2.0, 4.0, 8.0)
-DATASETS = ("CUB", "PACS", "LADV", "AWA2")
+DATASETS = ("CUB", "PACS", "LADV", "AWA2", "LADA")
 TOL_REL = 1e-4
 
 
@@ -55,7 +55,7 @@ def sha256_file(path):
 
 
 def main():
-    assert "--dataset" in sys.argv, "用法: python viscov_calibrate.py --dataset {CUB,PACS,LADV,AWA2}"
+    assert "--dataset" in sys.argv, "用法: python viscov_calibrate.py --dataset {CUB,PACS,LADV,AWA2,LADA}"
     ds = sys.argv[sys.argv.index("--dataset") + 1]
     assert ds in DATASETS, f"数据集只能是 {DATASETS}, 得到 {ds}"
     cache = os.path.join("cache", f"{ds}_train_aug.pt")

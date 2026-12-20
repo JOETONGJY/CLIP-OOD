@@ -82,7 +82,7 @@ def main():
     if "--selftest" in sys.argv[1:]:
         return self_test()
     ds = sys.argv[sys.argv.index("--dataset") + 1] if "--dataset" in sys.argv else ""
-    assert ds, "--dataset 必填 (AWA2 / LADV / PACS)"
+    assert ds, "--dataset 必填 (AWA2 / LADV / PACS / LADA)"
     cache = f"cache/{ds}_train_aug.pt"
     assert os.path.exists(cache), f"缺少 {cache}（先运行 build_split_aug_cache.py --dataset {ds}）"
     device = "cuda" if torch.cuda.is_available() else "cpu"

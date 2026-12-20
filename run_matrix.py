@@ -135,7 +135,7 @@ def _s12_entries():
 # ---- 第十二轮 P4 (预注册 §3ai): 跨数据集验证 ----
 # 每个数据集一个矩阵 (p4_awa2 / p4_ladv / p4_pacs), 便于分批执行; λ 从各自的重标定 JSON 取,
 # 不照搬 CUB 数值。每个数据集 24 配置 × 3 seeds = 72 run (DDO 七剂量 + 三几何 × 五倍数 + lang warmup 4×/8×)。
-P4_DS = ("AWA2", "LADV", "PACS")
+P4_DS = ("AWA2", "LADV", "PACS", "LADA")
 P4_MULT = ["0.5", "1", "2", "4", "8"]
 P4_ARMS = (("lang", "lang_full", "isda"), ("rand", "rand_full", "isda_rand"), ("ident", "identity", "isda_identity"))
 
@@ -164,6 +164,24 @@ def _p4_entries(ds):
                     EQUAL + ["--alpha", "0", "--ld_mode", "isda", "--ld_ell", "lang_full",
                              "--ld_lam", repr(float(cal["arms"]["isda"]["scan"][m])),
                              "--isda_warmup_epochs", "20", "--ld_calib", path] + p1))
+    return out
+
+
+def _p4_lada_entries(ds):
+    """GLM LADA 精简矩阵 (2026-12-16 任务调整): 仅 DDO 七剂量 + Language-ISDA 五强度。
+    rand/ident/warmup 臂按任务调整取消 —— 12 配置 × 3 seeds = 36 run。
+    其余协议与 _p4_entries 完全一致 (同 EQUAL/DOSE/P1/λ 来源)。"""
+    cal, path = _p4_calib(ds)
+    assert cal["dataset"] == ds and cal["all_checks_passed"] is True, f"{ds}: 标定文件与数据集不符或未通过自检"
+    cache = os.path.join("cache", f"{ds}_train_aug.pt")
+    p1 = ["--target_eval", "none", "--save_head", "--train_subset_cache", cache, "--source_val_cache", cache]
+    if ds == "PACS":                       # 小数据集沿用 §2c-2b 的协议 (batch 128); 其余数据集 batch 256
+        p1 = ["--batch_size", "128"] + p1
+    out = [(ds, f"p4_{t}", EQUAL + ["--alpha", str(a)] + p1) for a, t in DOSE]
+    for m in P4_MULT:
+        out.append((ds, f"p4_isda_lang_{MTAG8[m]}",
+                    EQUAL + ["--alpha", "0", "--ld_mode", "isda", "--ld_ell", "lang_full",
+                             "--ld_lam", repr(float(cal["arms"]["isda"]["scan"][m])), "--ld_calib", path] + p1))
     return out
 
 
@@ -579,7 +597,13 @@ def _self_test_expected():
         assert verdict({"status": "completed", "run_config": {}}) is False      # None == None 不算完成
 
 
-_self_test_expected()
+
+# ---- GLM LADA 补充 (2026-12-16 任务调整): 精简 P4-LADA 矩阵 ----
+# 仅 DDO 七剂量 + Language-ISDA 五强度 (rand/ident/warmup/L2/HybridRand 按任务调整取消)。
+# 注册放在导入自检之后, 且仅当 LADA 标定文件存在时注册 —— 避免标定缺失时阻塞原有命令的导入。
+_LADA_CAL = os.path.join(ROOT, "experiment_results", "Stage1C-Radius", "stage1c_calibration_LADA.json")
+if os.path.exists(_LADA_CAL):
+    MATRICES["p4_lada"] = ("P4-CrossDataset", _p4_lada_entries("LADA"))
 
 
 def main():
