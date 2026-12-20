@@ -103,8 +103,15 @@ def main():
     rel_lang = abs(lam_lang - lam_lang_ref) / lam_lang_ref
 
     check("训练子集样本数与划分记录一致", int(tds.labels.numel()) == n_train, f"{int(tds.labels.numel())} / {n_train}")
-    check("混合生成元宽度 = 2×(K−1)", int(meta[1, "hybrid"]["r"]) == 2 * (int(E.size(0)) - 1),
-          f"{int(meta[1, 'hybrid']['r'])}")
+    # LADA 适配 (2026-12-16): 语言二阶矩在 LADA 上秩亏 2 维 (rank 238/240, 204 描述符
+    # 在 240 维概念空间的方向矩阵固有性质), hybrid 宽度 = 2×实际保留秩而非 2×(K−1)。
+    # 期望宽度从拟合产物的 components (lang_rank_kept + vis_rank_kept) 现算。
+    _comp = meta[1, "hybrid"].get("components")
+    _expect_r = (sum(_comp.values()) if _comp
+                 else 2 * (int(E.size(0)) - 1))
+    check("混合生成元宽度 = lang 秩 + vis 秩",
+          int(meta[1, "hybrid"]["r"]) == _expect_r,
+          f"r={int(meta[1, 'hybrid']['r'])}, 期望 {_expect_r}")
     check("混合生成元对三个种子一致", all(
         torch.equal(L[SEEDS[0], "hybrid"], L[s, "hybrid"]) for s in SEEDS))
     check("lam_pen(hybrid) 为正且有限", np.isfinite(lam_hyb) and lam_hyb > 0, f"{lam_hyb!r}")
