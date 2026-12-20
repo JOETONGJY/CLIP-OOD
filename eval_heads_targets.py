@@ -512,7 +512,7 @@ def main():
     ap.add_argument("--stage1b_c3", action="store_true")
     ap.add_argument("--p4_l2", action="store_true")
     ap.add_argument("--ds", default="")
-    ap.add_argument("--p4", choices=["AWA2", "LADV", "PACS"])
+    ap.add_argument("--p4", choices=["AWA2", "LADV", "PACS", "LADA"])
     ap.add_argument("--seeds", type=int, nargs="+", default=[1, 2, 3])
     a = ap.parse_args()
     if a.validate_stage0:

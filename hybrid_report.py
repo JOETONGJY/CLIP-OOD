@@ -169,7 +169,8 @@ def stage_final(ds):
     tj = os.path.join(OUT_DIR, f"target_eval_{ds}.json")
     with open(tj, "w", encoding="utf-8") as f:
         json.dump({"created": time.strftime("%Y-%m-%d %H:%M:%S"), "code": git_info(),
-                   "selection_lock_commit": why, "heads": heads}, f, ensure_ascii=False, indent=1)
+                   "selection_lock_commit": why, "selection_sha256": sha256_file(sj),
+                   "heads": heads}, f, ensure_ascii=False, indent=1)
 
     hyb = {}
     for j in jobs:

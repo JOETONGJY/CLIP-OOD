@@ -1,0 +1,203 @@
+{
+ "created": "2026-12-20 21:52:22",
+ "code": {
+  "commit": "1560407c03a448d989b72871220b9b7d2eb434b1",
+  "dirty": true,
+  "tracked_dirty": true,
+  "dirty_files": [
+   "M eval_heads_targets.py",
+   " M experiment_results/Hybrid-ISDA/summary.md",
+   " M experiment_results/VisCov-ISDA/summary.md",
+   " M p4_report.py",
+   " M viscov_report.py",
+   "?? audit_ch4_five.py",
+   "?? audit_concept_metric.py",
+   "?? audit_cub_headwise.py",
+   "?? audit_reference_head.py",
+   "?? audit_x3_delivery.py",
+   "?? build_ch3_lada_summary.py",
+   "?? confirm_reference_domainnet.py",
+   "?? \"doc/GPT/Codex_X3\\346\\234\\200\\347\\273\\210\\345\\244\\215\\346\\240\\270\\344\\270\\216\\347\\254\\254\\345\\233\\233\\347\\253\\240\\344\\270\\273\\347\\272\\277.md\"",
+   "?? \"doc/GPT/Codex_\\344\\272\\224\\347\\247\\215\\345\\255\\220\\345\\244\\215\\346\\240\\270\\344\\270\\216PACS\\350\\243\\201\\345\\206\\263.md\"",
+   "?? \"doc/GPT/X3_\\346\\225\\260\\345\\255\\246\\345\\205\\254\\345\\274\\217\\346\\216\\250\\345\\257\\274.md\"",
+   "?? \"doc/GPT/X3_\\347\\233\\270\\345\\205\\263\\345\\267\\245\\344\\275\\234\\351\\207\\215\\345\\220\\210\\345\\272\\246\\345\\256\\241\\346\\237\\245.md\"",
+   "?? \"doc/GPT/\\347\\254\\254\\345\\233\\233\\347\\253\\240_X3\\345\\217\\214\\350\\267\\257\\346\\246\\202\\345\\277\\265\\345\\210\\244\\345\\210\\253\\345\\244\\264\\344\\270\\216GLM\\344\\273\\273\\345\\212\\241.md\"",
+   "?? \"doc/\\347\\254\\254\\345\\233\\233\\347\\253\\240_\\346\\246\\202\\345\\277\\265\\345\\210\\244\\345\\210\\253\\345\\244\\264\\345\\210\\235\\347\\255\\233.md\"",
+   "?? eval_pacs_seed_cross.py",
+   "?? experiment_results/Hybrid-ISDA/report_LADA.json",
+   "?? experiment_results/Hybrid-ISDA/report_LADA.md",
+   "?? experiment_results/Hybrid-ISDA/target_eval_LADA.json",
+   "?? experiment_results/P4-CrossDataset/LADA_final_report.json",
+   "?? experiment_results/P4-CrossDataset/LADA_source_selection.md",
+   "?? experiment_results/P4-CrossDataset/LADA_target_eval.json",
+   "?? experiment_results/VisCov-ISDA/report_LADA.json",
+   "?? experiment_results/VisCov-ISDA/report_LADA.md",
+   "?? experiment_results/VisCov-ISDA/source_selection_LADA.md",
+   "?? experiment_results/VisCov-ISDA/target_eval_LADA.json",
+   "?? experiment_results/ch4_candidates_v1.json",
+   "?? experiment_results/ch4_compare_v1.json",
+   "?? experiment_results/ch4_proto_clean_v1.json",
+   "?? experiment_results/ch4_proto_v1.json",
+   "?? experiment_results/ch4_proto_v2.json",
+   "?? experiment_results/codex_ch4_five.json",
+   "?? experiment_results/codex_cub_headwise.json",
+   "?? experiment_results/codex_pacs_cross.json",
+   "?? experiment_results/codex_x3_domainnet_branches.json",
+   "?? experiment_results/codex_x3_review.json",
+   "?? experiment_results/concept_metric_officehome_extra.json",
+   "?? experiment_results/concept_metric_pacs_extra.json",
+   "?? experiment_results/concept_metric_v1.json",
+   "?? experiment_results/joint_eval_all.json",
+   "?? experiment_results/joint_src123.json",
+   "?? experiment_results/reference_controls.json",
+   "?? experiment_results/reference_eval_all.json",
+   "?? experiment_results/reference_summary.json",
+   "?? model/ch4_candidates.py",
+   "?? model/concept_metric.py",
+   "?? model/joint_readout.py"
+  ]
+ },
+ "dataset": "LADA",
+ "selection_lock_commit": "1560407c03a448d989b72871220b9b7d2eb434b1",
+ "selection_sha256": "ce97285cf7e6f9d8dc3d622fd7e437c0b74e0d19c236f135606815f0bed590ae",
+ "target_eval_sha256": "900e535b07c05320090e622c6e361fba4ee0d5ebd28ccbddf6e4970a71364de2",
+ "target_curves": {
+  "ddo": {
+   "0": 77.07369719395622,
+   "0.125": 78.06043786617329,
+   "0.25": 78.50755473327166,
+   "0.5": 79.43262411347519,
+   "1": 80.1418439716312,
+   "2": 79.86432315757015,
+   "4": 77.59790317607154
+  },
+  "lang": {
+   "0.5": 77.8754239901326,
+   "1": 78.30712303422757,
+   "2": 79.06259636139377,
+   "4": 79.91057662658032,
+   "8": 80.5427073697194
+  }
+ },
+ "paired": {
+  "Q1_R_aug_lang_vs_ddo": {
+   "diff_per_seed": [
+    -0.6012950971322795,
+    -0.3700277520814126,
+    0.2775208140610488
+   ],
+   "n_positive": 1,
+   "mean": -0.2312673450508811
+  },
+  "Q1_R_joint_lang_vs_ddo": {
+   "diff_per_seed": [
+    -0.6012950971322795,
+    -0.3700277520814126,
+    0.2775208140610488
+   ],
+   "n_positive": 1,
+   "mean": -0.2312673450508811
+  }
+ },
+ "gates": {
+  "Q1_R_aug_lang_vs_ddo": false,
+  "Q1_R_joint_lang_vs_ddo": false
+ },
+ "q1": {
+  "R_aug": {
+   "lang_strength": "4",
+   "ddo_strength": "1",
+   "lang_acc": 79.91057662658032,
+   "ddo_acc": 80.1418439716312,
+   "mean": -0.2312673450508811,
+   "n_positive": 1,
+   "diff_per_seed": [
+    -0.6012950971322795,
+    -0.3700277520814126,
+    0.2775208140610488
+   ],
+   "gate": false
+  },
+  "R_joint": {
+   "lang_strength": "4",
+   "ddo_strength": "1",
+   "lang_acc": 79.91057662658032,
+   "ddo_acc": 80.1418439716312,
+   "mean": -0.2312673450508811,
+   "n_positive": 1,
+   "diff_per_seed": [
+    -0.6012950971322795,
+    -0.3700277520814126,
+    0.2775208140610488
+   ],
+   "gate": false
+  }
+ },
+ "selection": {
+  "ddo": {
+   "R_aug": {
+    "strength": "1",
+    "target_acc": 80.1418439716312,
+    "regret": 0.0,
+    "rho_vs_target": 0.9285714285714288,
+    "per_seed_strength": [
+     "1",
+     "1",
+     "1"
+    ]
+   },
+   "R_joint": {
+    "strength": "1",
+    "target_acc": 80.1418439716312,
+    "regret": 0.0,
+    "rho_vs_target": 0.9642857142857145,
+    "per_seed_strength": [
+     "2",
+     "1",
+     "0.5"
+    ]
+   },
+   "post_hoc_best": {
+    "strength": "1",
+    "target_acc": 80.1418439716312
+   }
+  },
+  "lang": {
+   "R_aug": {
+    "strength": "4",
+    "target_acc": 79.91057662658032,
+    "regret": 0.6321307431390721,
+    "rho_vs_target": 0.8999999999999998,
+    "per_seed_strength": [
+     "4",
+     "4",
+     "4"
+    ]
+   },
+   "R_joint": {
+    "strength": "4",
+    "target_acc": 79.91057662658032,
+    "regret": 0.6321307431390721,
+    "rho_vs_target": 0.39999999999999997,
+    "per_seed_strength": [
+     "4",
+     "4",
+     "4"
+    ]
+   },
+   "post_hoc_best": {
+    "strength": "8",
+    "target_acc": 80.5427073697194
+   }
+  }
+ },
+ "arms_present": [
+  "ddo",
+  "lang"
+ ],
+ "verdict": {
+  "G1": "N/A (精简矩阵无 rand 臂)",
+  "Q1_R_joint": false,
+  "Q1_R_aug": false
+ }
+}

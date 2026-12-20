@@ -260,20 +260,23 @@ def stage_final(ds):
     L = [f"# P4 / {ds}：跨数据集结果（源域选择锁定之后）", "",
          f"选择锁定于 `{why[:7]}`。", "", "## 目标域曲线（3 seeds 均值）", "",
          "| 臂 | " + " | ".join(f"{m}×" for m in MULTS) + " |", "|---|---|---|---|---|---|"]
-    for arm in ("lang", "rand", "ident"):
+    for arm in [a for a in ("lang", "rand", "ident") if a in fin["target_curves"]]:
         c = fin["target_curves"][arm]
         L.append(f"| {arm} | " + " | ".join(_f(c[m]) for m in MULTS) + " |")
     d = fin["target_curves"]["ddo"]
     L += ["", "DDO（α = 0 / 0.125 / 0.25 / 0.5 / 1 / 2 / 4）：" + " / ".join(_f(d[k]) for k in DOSES), "", "## 判读", ""]
-    g1 = fin["paired"]["G1_lang_x4_vs_rand_x4"]
-    L.append(f"- **G1**（Language@4× − Random@4×）：Δ = {_f(g1['mean'])} pp，逐 seed "
-             f"{[round(x, 2) for x in g1['diff_per_seed']]}，{g1['n_positive']}/3 → **{fin['verdict']['G1']}**")
+    if "G1_lang_x4_vs_rand_x4" in fin["paired"]:
+        g1 = fin["paired"]["G1_lang_x4_vs_rand_x4"]
+        L.append(f"- **G1**（Language@4× − Random@4×）：Δ = {_f(g1['mean'])} pp，逐 seed "
+                 f"{[round(x, 2) for x in g1['diff_per_seed']]}，{g1['n_positive']}/3 → **{fin['verdict']['G1']}**")
     for rule in ("R_aug", "R_joint"):
         q = fin["q1"][rule]
         L.append(f"- **Q1（{rule}）**：Language@{q['lang_strength']}× = {_f(q['lang_acc'])} 对 DDO@{q['ddo_strength']}× "
                  f"= {_f(q['ddo_acc'])}，Δ = {_f(q['mean'])} pp，{q['n_positive']}/3 → "
                  f"**{'过门槛' if q['gate'] else '未过门槛'}**")
     for m in ("4", "8"):
+        if f"G2_lang_warm{m}_vs_fixed" not in fin["paired"]:
+            continue
         w = fin["paired"][f"G2_lang_warm{m}_vs_fixed"]
         L.append(f"- warmup@{m}× − 固定：{_f(w['mean'])} pp（{w['n_positive']}/3）")
     L += ["", "## 选参（目标域事后）", "", "| 臂 | 规则 | 选中 | 目标域 Acc | Regret | ρ |", "|---|---|---|---|---|---|"]
@@ -286,7 +289,9 @@ def stage_final(ds):
         L.append(f"| {arm} | — | 最优 {b['strength']} | {_f(b['target_acc'])} | 0.00 | — |")
     with open(fin_md, "w", encoding="utf-8") as f:
         f.write("\n".join(L))
-    print(f"[{ds}/final] G1 {fin['verdict']['G1']} ({g1['mean']:+.2f}); Q1 R_joint "
+    g1_txt = (f"G1 {fin['verdict']['G1']} ({fin['paired']['G1_lang_x4_vs_rand_x4']['mean']:+.2f}); "
+              if "G1_lang_x4_vs_rand_x4" in fin["paired"] else "")
+    print(f"[{ds}/final] {g1_txt}Q1 R_joint "
           f"{fin['q1']['R_joint']['mean']:+.2f} ({fin['q1']['R_joint']['n_positive']}/3)")
     print(f"[saved] {fin_json}")
     return 0

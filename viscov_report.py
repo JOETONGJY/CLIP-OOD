@@ -182,6 +182,7 @@ def stage_final(ds):
             for m, tag in MULT:
                 d = {}
                 for s in SEEDS:
+                    name = f"{ds}_{ref_prefix(ds, arm)}_{tag}_seed{s}"
                     d[s] = known[name]
                 ref[arm][float(m)] = d
             ref_arms.append(arm)
@@ -215,7 +216,8 @@ def stage_final(ds):
            "vis_per_seed": {f"{m:g}": [round(vis[m][s], 2) for s in SEEDS] for m in KEYS},
            "lang_per_seed": {f"{m:g}": [round(ref["lang"][m][s], 2) for s in SEEDS] for m in KEYS},
            "vis_peak_strength": best(vis), "lang_peak_strength": best(ref["lang"]),
-           **({"rand_peak_strength": best(ref["rand"])} if have_rand else {}),
+           **({"rand_peak_strength": best(ref["rand"]),
+               "rand_curve_mean": {f"{m:g}": mean(ref["rand"][m]) for m in KEYS}} if have_rand else {}),
            "vis_selected": {k: float(sel["selection"][k]) for k in ("R_aug", "R_joint")},
            "lang_selected": rs, "comparisons": cmp_,
            "verdict": {"peak_to_peak": verdict(cmp_["peak_to_peak_lang_minus_vis"]),
@@ -234,21 +236,23 @@ def stage_final(ds):
          "| 视觉协方差 | " + " | ".join(_f(rep["vis_curve_mean"][f"{k:g}"]) for k in KEYS)
          + f" | {rep['vis_peak_strength']:g}× | {rep['vis_selected']['R_aug']:g}× | {rep['vis_selected']['R_joint']:g}× |",
          "| 语言 | " + " | ".join(_f(rep["lang_curve_mean"][f"{k:g}"]) for k in KEYS)
-         + f" | {rep['lang_peak_strength']:g}× | {rs['R_aug']:g}× | {rs['R_joint']:g}× |",
-         "| 同谱随机 | " + " | ".join(_f(rep["rand_curve_mean"][f"{k:g}"]) for k in KEYS)
-         + f" | {rep['rand_peak_strength']:g}× | — | — |",
-         "", "## 配对差 (语言椭球 − 视觉协方差)", "",
-         "| 比较方式 | 均值 (逐种子; 为正的种子数) | 读法 |", "|---|---|---|"]
+         + f" | {rep['lang_peak_strength']:g}× | {rs['R_aug']:g}× | {rs['R_joint']:g}× |"]
+    if have_rand:
+        L.append("| 同谱随机 | " + " | ".join(_f(rep["rand_curve_mean"][f"{k:g}"]) for k in KEYS)
+                 + f" | {rep['rand_peak_strength']:g}× | — | — |")
+    L += ["", "## 配对差 (语言椭球 − 视觉协方差)", "",
+          "| 比较方式 | 均值 (逐种子; 为正的种子数) | 读法 |", "|---|---|---|"]
     for rule in ("R_aug", "R_joint"):
         L.append(f"| 源域选参, 规则{'一' if rule == 'R_aug' else '二'} | {fmt(cmp_['source_selected_lang_minus_vis'][rule])} | "
                  f"{verdict(cmp_['source_selected_lang_minus_vis'][rule])} |")
     L.append(f"| 各自最优强度 (事后) | {fmt(cmp_['peak_to_peak_lang_minus_vis'])} | {verdict(cmp_['peak_to_peak_lang_minus_vis'])} |")
     for m in KEYS:
         L.append(f"| 同为 {m:g}× | {fmt(cmp_['same_strength_lang_minus_vis'][f'{m:g}'])} | — |")
-    L += ["", "## 参考: 与同谱随机椭球的差 (各自最优强度, 事后)", "",
-          f"- 语言 − 随机: {fmt(cmp_['peak_to_peak_lang_minus_rand'])}",
-          f"- 视觉协方差 − 随机: {fmt(cmp_['peak_to_peak_vis_minus_rand'])}", "",
-          "“各自最优强度”用到了目标域结果, 只用于分析; 正式比较以两条源域选参规则为准。"]
+    if have_rand:
+        L += ["", "## 参考: 与同谱随机椭球的差 (各自最优强度, 事后)", "",
+              f"- 语言 − 随机: {fmt(cmp_['peak_to_peak_lang_minus_rand'])}",
+              f"- 视觉协方差 − 随机: {fmt(cmp_['peak_to_peak_vis_minus_rand'])}"]
+    L += ["", "“各自最优强度”用到了目标域结果, 只用于分析; 正式比较以两条源域选参规则为准。"]
     with open(os.path.join(OUT_DIR, f"report_{ds}.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(L) + "\n")
     print(f"[{ds}/final] 选择锁定于 {why[:7]}; 评估 {len(heads)} 个分类头")
@@ -269,15 +273,15 @@ def stage_summary():
     L = ["# VisCov-ISDA 汇总: 视觉协方差椭球与语言椭球", "",
          "配对差为语言椭球 − 视觉协方差 (百分点; 逐种子; 为正的种子数)。正式比较以两条源域选参规则为准。", "",
          "| 数据集 | 源域选参 规则一 | 源域选参 规则二 | 各自最优强度 (事后) "
-         + ("| 视觉协方差 − 随机 (各自最优, 事后) |" if have_rand else "|") + "",
-         "|---" + ("|---" * (5 if have_rand else 4)) + "|"]
+         + "| 视觉协方差 − 随机 (各自最优, 事后) |",
+         "|---|---|---|---|---|"]
 
     def fmt(p):
         return f"{p['mean']:+.2f} (" + " / ".join(f"{x:+.2f}" for x in p["per_seed"]) + f"; 正 {p['n_pos']}/{len(SEEDS)})"
 
     for ds in DATASETS:
         if ds not in reps:
-            L.append(f"| {ds} | 未完成 | 未完成 | 未完成 | 未完成 |")
+            L.append(f"| {ds} | 未完成 | 未完成 | 未完成 | — |")
             continue
         c = reps[ds]["comparisons"]
         rand_cell = f"{fmt(c['peak_to_peak_vis_minus_rand'])} |" if 'peak_to_peak_vis_minus_rand' in c else "— |"
