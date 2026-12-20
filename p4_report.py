@@ -72,11 +72,18 @@ def _key_of(tag):
     return [m for m, t in MTAG.items() if tag.endswith("_" + t)][0]
 
 
+
+def _arms_for(ds):
+    """数据集驱动的臂列表: LADA 精简矩阵只有 ddo + lang (rand/ident/warmup 取消)。"""
+    return ("ddo", "lang") if ds == "LADA" else ("ddo", "lang", "rand", "ident")
+
+
 def load_runs(ds):
     cal, cal_path = _calib(ds)
     cal_sha = sha256_file(cal_path)
     entries = MATRICES[f"p4_{ds.lower()}"][1]
-    assert len(entries) == 24, len(entries)
+    n_exp = 12 if ds == "LADA" else 24
+    assert len(entries) == n_exp, (ds, len(entries), f"预期 {n_exp}")
     runs = {}
     for _, tag, ex in entries:
         for s in SEEDS:
@@ -110,7 +117,7 @@ def load_runs(ds):
 
 def selection(runs, ds):
     out = {}
-    for arm in ("ddo", "lang", "rand", "ident"):
+    for arm in _arms_for(ds):
         keys = DOSES if arm == "ddo" else MULTS
 
         def rec(a, k, s):
@@ -142,16 +149,20 @@ def _vec(t, ds, arm, key):
 
 
 def final_analysis(ds, sel, tgt):
-    out = {"target_curves": {}, "paired": {}, "gates": {}, "q1": {}, "selection": {}}
+    arms = _arms_for(ds)
+    out = {"target_curves": {}, "paired": {}, "gates": {}, "q1": {}, "selection": {},
+           "arms_present": list(arms)}
     T = out["target_curves"]
-    for arm in ("ddo", "lang", "rand", "ident"):
+    for arm in arms:
         T[arm] = {k: float(np.mean(_vec(tgt, ds, arm, k))) for k in sel[arm]["keys"]}
-    p = _paired(_vec(tgt, ds, "lang", "4"), _vec(tgt, ds, "rand", "4"))
-    out["paired"]["G1_lang_x4_vs_rand_x4"] = p
-    out["gates"]["G1_lang_x4_vs_rand_x4"] = gate(p)
-    p = _paired(_vec(tgt, ds, "lang", "4"), _vec(tgt, ds, "ident", "4"))
-    out["paired"]["G1b_lang_x4_vs_ident_x4"] = p
-    out["gates"]["G1b_lang_x4_vs_ident_x4"] = gate(p)
+    if "rand" in arms:
+        p = _paired(_vec(tgt, ds, "lang", "4"), _vec(tgt, ds, "rand", "4"))
+        out["paired"]["G1_lang_x4_vs_rand_x4"] = p
+        out["gates"]["G1_lang_x4_vs_rand_x4"] = gate(p)
+    if "ident" in arms:
+        p = _paired(_vec(tgt, ds, "lang", "4"), _vec(tgt, ds, "ident", "4"))
+        out["paired"]["G1b_lang_x4_vs_ident_x4"] = p
+        out["gates"]["G1b_lang_x4_vs_ident_x4"] = gate(p)
     for rule in ("R_aug", "R_joint"):
         sl, sd = sel["lang"][rule], sel["ddo"][rule]
         pa = _paired(_vec(tgt, ds, "lang", sl), _vec(tgt, ds, "ddo", sd))
@@ -162,14 +173,14 @@ def final_analysis(ds, sel, tgt):
                            "ddo_acc": float(np.mean(_vec(tgt, ds, "ddo", sd))),
                            "mean": pa["mean"], "n_positive": pa["n_positive"],
                            "diff_per_seed": pa["diff_per_seed"], "gate": gate(pa)}
-    # warmup（两条曲线点，不参与选参）
-    for m in ("4", "8"):
+    # warmup（两条曲线点，不参与选参; LADA 精简矩阵无 warmup 臂）
+    for m in ("4", "8") if "rand" in arms else ():
         a = [tgt[_name(ds, f"p4_isda_lang_{MTAG[m]}_warm20", s)] for s in SEEDS]
         b = _vec(tgt, ds, "lang", m)
         out["paired"][f"G2_lang_warm{m}_vs_fixed"] = _paired(a, b)
         out["gates"][f"G2_lang_warm{m}_vs_fixed"] = gate(_paired(a, b))
     # 选参后悔值
-    for arm in ("ddo", "lang", "rand", "ident"):
+    for arm in arms:
         tc = T[arm]
         best_key = max(tc, key=lambda k: tc[k])
         sm = {}
@@ -181,9 +192,7 @@ def final_analysis(ds, sel, tgt):
         sm["post_hoc_best"] = {"strength": best_key, "target_acc": tc[best_key]}
         out["selection"][arm] = sm
     out["verdict"] = {
-        "G1": ("几何成立" if out["gates"]["G1_lang_x4_vs_rand_x4"] else
-               ("几何不成立" if (out["paired"]["G1_lang_x4_vs_rand_x4"]["mean"] <= 0
-                                 or out["paired"]["G1_lang_x4_vs_rand_x4"]["n_positive"] < GATE_POS) else "不确定")),
+        "G1": (out["gates"].get("G1_lang_x4_vs_rand_x4", "N/A (精简矩阵无 rand 臂)")),
         "Q1_R_joint": bool(out["gates"]["Q1_R_joint_lang_vs_ddo"]),
         "Q1_R_aug": bool(out["gates"]["Q1_R_aug_lang_vs_ddo"]),
     }
@@ -206,18 +215,22 @@ def stage_source(ds):
          "预注册见 `RESULTS.md` §3ai。72 个 run 全部 `--target_eval none`（逐个断言），λ 与重新标定的值逐位核对。", "",
          "## 源域剂量曲线（3 seeds 均值，7 扰动 Acc）", "",
          "| 臂 | " + " | ".join(f"{m}×" for m in MULTS) + " |", "|---|---|---|---|---|---|"]
-    for arm in ("lang", "rand", "ident"):
+    for arm in _arms_for(ds):
+        if arm not in sel or arm == "ddo":
+            continue
         c = sel[arm]["mean_aug_acc"]
         L.append(f"| {arm} | " + " | ".join(_f(c[m]) for m in MULTS) + " |")
     L += ["", "## 选参", "", "| 臂 | R_aug | R_joint | 干净 Acc @R_joint |", "|---|---|---|---|"]
-    for arm in ("ddo", "lang", "rand", "ident"):
+    for arm in _arms_for(ds):
+        if arm not in sel:
+            continue
         s = sel[arm]
         L.append(f"| {arm} | {s['R_aug']} | {s['R_joint']} | {_f(s['clean_acc'][s['R_joint']])} |")
     L += ["", f"规则：R_aug = {RULE_TEXT['R_aug']}；R_joint = {RULE_TEXT['R_joint']}。"]
     with open(sel_md, "w", encoding="utf-8") as f:
         f.write("\n".join(L))
     print(f"[{ds}/source] 核对通过; 选择: " + ", ".join(f"{a} {sel[a]['R_aug']}/{sel[a]['R_joint']}"
-                                                    for a in ("ddo", "lang", "rand", "ident")))
+                                                    for a in _arms_for(ds) if a in sel))
     print(f"[saved] {sel_json} —— 提交后才能 --stage final / eval_heads_targets.py --p4 {ds}")
     return 0
 
@@ -264,7 +277,7 @@ def stage_final(ds):
         w = fin["paired"][f"G2_lang_warm{m}_vs_fixed"]
         L.append(f"- warmup@{m}× − 固定：{_f(w['mean'])} pp（{w['n_positive']}/3）")
     L += ["", "## 选参（目标域事后）", "", "| 臂 | 规则 | 选中 | 目标域 Acc | Regret | ρ |", "|---|---|---|---|---|---|"]
-    for arm in ("ddo", "lang", "rand", "ident"):
+    for arm in _arms_for(ds):
         for rule in ("R_aug", "R_joint"):
             s = fin["selection"][arm][rule]
             L.append(f"| {arm} | {rule} | {s['strength']} | {_f(s['target_acc'])} | {_f(s['regret'])} | "

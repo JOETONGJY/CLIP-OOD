@@ -1,0 +1,452 @@
+{
+ "created": "2026-12-20 21:34:01",
+ "code": {
+  "commit": "c00bae6c836a8ccbd3a2aa2b7b63cc48dd43bd54",
+  "dirty": true,
+  "tracked_dirty": true,
+  "dirty_files": [
+   "M p4_report.py",
+   "?? audit_ch4_five.py",
+   "?? audit_concept_metric.py",
+   "?? audit_cub_headwise.py",
+   "?? audit_reference_head.py",
+   "?? audit_x3_delivery.py",
+   "?? confirm_reference_domainnet.py",
+   "?? \"doc/GPT/Codex_X3\\346\\234\\200\\347\\273\\210\\345\\244\\215\\346\\240\\270\\344\\270\\216\\347\\254\\254\\345\\233\\233\\347\\253\\240\\344\\270\\273\\347\\272\\277.md\"",
+   "?? \"doc/GPT/Codex_\\344\\272\\224\\347\\247\\215\\345\\255\\220\\345\\244\\215\\346\\240\\270\\344\\270\\216PACS\\350\\243\\201\\345\\206\\263.md\"",
+   "?? \"doc/GPT/X3_\\346\\225\\260\\345\\255\\246\\345\\205\\254\\345\\274\\217\\346\\216\\250\\345\\257\\274.md\"",
+   "?? \"doc/GPT/X3_\\347\\233\\270\\345\\205\\263\\345\\267\\245\\344\\275\\234\\351\\207\\215\\345\\220\\210\\345\\272\\246\\345\\256\\241\\346\\237\\245.md\"",
+   "?? \"doc/GPT/\\347\\254\\254\\345\\233\\233\\347\\253\\240_X3\\345\\217\\214\\350\\267\\257\\346\\246\\202\\345\\277\\265\\345\\210\\244\\345\\210\\253\\345\\244\\264\\344\\270\\216GLM\\344\\273\\273\\345\\212\\241.md\"",
+   "?? \"doc/\\347\\254\\254\\345\\233\\233\\347\\253\\240_\\346\\246\\202\\345\\277\\265\\345\\210\\244\\345\\210\\253\\345\\244\\264\\345\\210\\235\\347\\255\\233.md\"",
+   "?? eval_pacs_seed_cross.py",
+   "?? experiment_results/P4-CrossDataset/LADA_source_selection.json",
+   "?? experiment_results/P4-CrossDataset/LADA_source_selection.md",
+   "?? experiment_results/ch4_candidates_v1.json",
+   "?? experiment_results/ch4_compare_v1.json",
+   "?? experiment_results/ch4_proto_clean_v1.json",
+   "?? experiment_results/ch4_proto_v1.json",
+   "?? experiment_results/ch4_proto_v2.json",
+   "?? experiment_results/codex_ch4_five.json",
+   "?? experiment_results/codex_cub_headwise.json",
+   "?? experiment_results/codex_pacs_cross.json",
+   "?? experiment_results/codex_x3_domainnet_branches.json",
+   "?? experiment_results/codex_x3_review.json",
+   "?? experiment_results/concept_metric_officehome_extra.json",
+   "?? experiment_results/concept_metric_pacs_extra.json",
+   "?? experiment_results/concept_metric_v1.json",
+   "?? experiment_results/joint_eval_all.json",
+   "?? experiment_results/joint_src123.json",
+   "?? experiment_results/reference_controls.json",
+   "?? experiment_results/reference_eval_all.json",
+   "?? experiment_results/reference_summary.json",
+   "?? model/ch4_candidates.py",
+   "?? model/concept_metric.py",
+   "?? model/joint_readout.py",
+   "?? model/reference_head.py",
+   "?? pacs_seed_cross.py",
+   "?? pacs_swap_init.py",
+   "?? probe_concept_metric.py",
+   "?? probe_metric_domains.py",
+   "?? report_ch4_candidates.py",
+   "?? report_metric_domains.py",
+   "?? run_ch4_candidates.py",
+   "?? run_joint_readout.py",
+   "?? tests_ch4_candidates.py",
+   "?? tests_concept_metric.py",
+   "?? tests_reference_head.py",
+   "?? verify_x3_math.py"
+  ]
+ },
+ "prereg": "RESULTS.md §3ai",
+ "dataset": "LADA",
+ "target_info_present": false,
+ "calibration_sha256": "c931a517bb44cd80268c0a34cc95d085dd63f624ab32a42028f3ffce317d21d6",
+ "selection": {
+  "ddo": {
+   "keys": [
+    "0",
+    "0.125",
+    "0.25",
+    "0.5",
+    "1",
+    "2",
+    "4"
+   ],
+   "mean_aug_acc": {
+    "0": 97.22034509167906,
+    "0.125": 97.32621525431364,
+    "0.25": 97.38478172726043,
+    "0.5": 97.40730729377843,
+    "1": 97.49290444654683,
+    "2": 97.39379195386765,
+    "4": 96.58287155921973
+   },
+   "clean_acc": {
+    "0": 98.23399558498896,
+    "0.125": 98.29706717123935,
+    "0.25": 98.29706717123935,
+    "0.5": 98.29706717123935,
+    "1": 98.24976348155155,
+    "2": 98.31283506780194,
+    "4": 97.50867234310942
+   },
+   "score_joint": {
+    "0": 97.72717033833402,
+    "0.125": 97.8116412127765,
+    "0.25": 97.84092444924988,
+    "0.5": 97.8521872325089,
+    "1": 97.8713339640492,
+    "2": 97.8533135108348,
+    "4": 97.04577195116457
+   },
+   "R_aug": "1",
+   "R_joint": "1",
+   "per_seed": {
+    "R_aug": [
+     "1",
+     "1",
+     "1"
+    ],
+    "R_joint": [
+     "2",
+     "1",
+     "0.5"
+    ]
+   }
+  },
+  "lang": {
+   "keys": [
+    "0.5",
+    "1",
+    "2",
+    "4",
+    "8"
+   ],
+   "mean_aug_acc": {
+    "0.5": 97.34198315087623,
+    "1": 97.41857007703743,
+    "2": 97.47713654998422,
+    "4": 97.53570302293103,
+    "8": 97.49065188989503
+   },
+   "clean_acc": {
+    "0.5": 98.32860296436455,
+    "1": 98.32860296436455,
+    "2": 98.32860296436455,
+    "4": 98.32860296436455,
+    "8": 98.23399558498896
+   },
+   "score_joint": {
+    "0.5": 97.83529305762039,
+    "1": 97.873586520701,
+    "2": 97.90286975717439,
+    "4": 97.93215299364779,
+    "8": 97.862323737442
+   },
+   "R_aug": "4",
+   "R_joint": "4",
+   "per_seed": {
+    "R_aug": [
+     "4",
+     "4",
+     "4"
+    ],
+    "R_joint": [
+     "4",
+     "4",
+     "4"
+    ]
+   }
+  }
+ },
+ "runs": {
+  "LADA_p4_dose_a0_seed1": {
+   "arm": "ddo",
+   "key": "a0",
+   "clean_acc": 98.24976348155155,
+   "mean_aug_acc": 97.21583997837546,
+   "head_sha256": "0694060c2a67c3c85242038d0e3382d76d17bc08ac5cdf02a105b330cfaf2660",
+   "result_sha256": "f1ebddd485a6445fc721ff81a6ec7859ba9c1c3ff3e1f7a235a663352eed9447"
+  },
+  "LADA_p4_dose_a0_seed2": {
+   "arm": "ddo",
+   "key": "a0",
+   "clean_acc": 98.10785241248817,
+   "mean_aug_acc": 97.19556696850925,
+   "head_sha256": "d690285846c38c833588438f98bdf9bd5ea9846b6f1b710af9599ffea420e0c9",
+   "result_sha256": "62670de73b347f5c86c46422868bdf76771cb878cdf649cbb77f4b70c1e77876"
+  },
+  "LADA_p4_dose_a0_seed3": {
+   "arm": "ddo",
+   "key": "a0",
+   "clean_acc": 98.34437086092716,
+   "mean_aug_acc": 97.24962832815245,
+   "head_sha256": "55e31fd665629ec81bc3ca74ea84fdd035d8b704e1cb6687a18949f79304f12e",
+   "result_sha256": "55e433d6fed69f12683d1f1408ecd3303035148225248b13adeb783fc01b419a"
+  },
+  "LADA_p4_dose_a0p125_seed1": {
+   "arm": "ddo",
+   "key": "a0p125",
+   "clean_acc": 98.20245979186376,
+   "mean_aug_acc": 97.29017434788484,
+   "head_sha256": "6adc165f55ef789788774258ac795f9a9de40b7228fc746c0c2f9852d2b91b5e",
+   "result_sha256": "2ae00dec9ba0b3a5dc75e2c9d70f26e412738f0abb8ca1dd718f87aaffdf736a"
+  },
+  "LADA_p4_dose_a0p125_seed2": {
+   "arm": "ddo",
+   "key": "a0p125",
+   "clean_acc": 98.24976348155155,
+   "mean_aug_acc": 97.35099337748343,
+   "head_sha256": "1bcdfea0053800d65b0f1989787c3c202c258a6c4021fd9c9963159b02c3bfaa",
+   "result_sha256": "a8c498223ca65d0173ef5b1c6df1a0f5186649d58f996bd9a6bdbc8e5917c4a9"
+  },
+  "LADA_p4_dose_a0p125_seed3": {
+   "arm": "ddo",
+   "key": "a0p125",
+   "clean_acc": 98.43897824030275,
+   "mean_aug_acc": 97.33747803757264,
+   "head_sha256": "eb7cca468fc73096e71be5fbb61e544e6e3fe10b5bf0d901d7a28cc53e5ae350",
+   "result_sha256": "e0e932cbea8348f600b75046c28caf2274af9362e8f98acad02c2318bb4db588"
+  },
+  "LADA_p4_dose_a0p25_seed1": {
+   "arm": "ddo",
+   "key": "a0p25",
+   "clean_acc": 98.29706717123936,
+   "mean_aug_acc": 97.37802405730504,
+   "head_sha256": "9857acc863b1a3317067d089255fb8688da152fffca38d771cdde8f280a964e2",
+   "result_sha256": "68e1ccb23c6092dfd9e3d6cc2c1f73ca4b72486d822c2dec46d8e51ae0fd790e"
+  },
+  "LADA_p4_dose_a0p25_seed2": {
+   "arm": "ddo",
+   "key": "a0p25",
+   "clean_acc": 98.24976348155155,
+   "mean_aug_acc": 97.38478172726045,
+   "head_sha256": "3099ab0dc4fe9bafc04e5e6cc11e0acf65e93c695b97ddcd5cac385b492373b5",
+   "result_sha256": "de78093a7ee453c8e5775a89cf4131198c011e276ed79e0480c75427b4735537"
+  },
+  "LADA_p4_dose_a0p25_seed3": {
+   "arm": "ddo",
+   "key": "a0p25",
+   "clean_acc": 98.34437086092716,
+   "mean_aug_acc": 97.39153939721584,
+   "head_sha256": "b5372241f6afac93b85d2e4bfe4bfc0dcd617aed1d2d55d7a509e78ea58ad52d",
+   "result_sha256": "99c7139c0a60817d3bc03d243b9d6a7aee740afcff6c2b44f401e6c1e6fd2b5b"
+  },
+  "LADA_p4_dose_a0p5_seed1": {
+   "arm": "ddo",
+   "key": "a0p5",
+   "clean_acc": 98.15515610217597,
+   "mean_aug_acc": 97.35099337748343,
+   "head_sha256": "88a03077ffeea3a29cc809362f0711b6ac9283fcffcf83c039ba83793aa99df3",
+   "result_sha256": "4cb75253b61e34c00dfa4825c96ad56594a2b4dc3000138aee035084b22d110a"
+  },
+  "LADA_p4_dose_a0p5_seed2": {
+   "arm": "ddo",
+   "key": "a0p5",
+   "clean_acc": 98.29706717123936,
+   "mean_aug_acc": 97.41857007703743,
+   "head_sha256": "ce77490c658e1d689debf4adf719a22b2c106a3ce755fc27f739adedaadbe268",
+   "result_sha256": "6200eefdae568a0281f1bc1839e25ce71907fc91a06990796da1870841c19af6"
+  },
+  "LADA_p4_dose_a0p5_seed3": {
+   "arm": "ddo",
+   "key": "a0p5",
+   "clean_acc": 98.43897824030275,
+   "mean_aug_acc": 97.45235842681443,
+   "head_sha256": "86b76334d8ee899b2a68b1fe87ab670e6618bd97aa169c444b005aa02af9fd03",
+   "result_sha256": "73a4df751b844f5ba038af6970f4551f99b6cf99dac188532dd50a55c429f215"
+  },
+  "LADA_p4_dose_a1_seed1": {
+   "arm": "ddo",
+   "key": "a1",
+   "clean_acc": 98.10785241248817,
+   "mean_aug_acc": 97.44560075685904,
+   "head_sha256": "0d56cbec6cfb86a0b5842a7d30dd1cd4ae2a928600463fd9188b4880f57f02da",
+   "result_sha256": "cdefc41727cab7f2b6f1e1ded44d6ffd7b044270cc059087df194e59f531dcd8"
+  },
+  "LADA_p4_dose_a1_seed2": {
+   "arm": "ddo",
+   "key": "a1",
+   "clean_acc": 98.24976348155155,
+   "mean_aug_acc": 97.56048114610083,
+   "head_sha256": "1b8c6382429ea1b5fe28d1e1ce8bcd0df7c376d08ce4899b768a72def764dce8",
+   "result_sha256": "898145874a748c19c5352c6cde2f0052d0a834e787b441587b50573f594ebc57"
+  },
+  "LADA_p4_dose_a1_seed3": {
+   "arm": "ddo",
+   "key": "a1",
+   "clean_acc": 98.39167455061495,
+   "mean_aug_acc": 97.47263143668063,
+   "head_sha256": "f6e8e5cdd4dfaea8c580ddf2b791a80b19e56f7be5f0bb36a2913c3a2e80d129",
+   "result_sha256": "6dea0c10b28c238f2154d4de38ce283642048cc9156d76a1c1872a48736a9877"
+  },
+  "LADA_p4_dose_a2_seed1": {
+   "arm": "ddo",
+   "key": "a2",
+   "clean_acc": 98.39167455061495,
+   "mean_aug_acc": 97.38478172726045,
+   "head_sha256": "1955f0a26c4b6ead42a5076dc54e54aa52624f0420b21550424c5d157f56de11",
+   "result_sha256": "f7e012c1c85447636b8c6c7fe1aef1d858f1572a0c6dc53fdcda9d0790e37a70"
+  },
+  "LADA_p4_dose_a2_seed2": {
+   "arm": "ddo",
+   "key": "a2",
+   "clean_acc": 98.20245979186376,
+   "mean_aug_acc": 97.39153939721584,
+   "head_sha256": "d3dadaf97275f012d06bcef6db55d0d11a69b4f26d49abd1d2429202dbd67b2f",
+   "result_sha256": "56ecaaf1316f65992957c1493539eabf0540c5b3ba474ee2736fb0d5cb426520"
+  },
+  "LADA_p4_dose_a2_seed3": {
+   "arm": "ddo",
+   "key": "a2",
+   "clean_acc": 98.34437086092716,
+   "mean_aug_acc": 97.40505473712663,
+   "head_sha256": "55ea55c11f2f06f6eb162e9386cc8a10f209b9d3f651c58fa151909d9812e7bd",
+   "result_sha256": "1c58045d87f420932534166bf851266886598262b99b422fa5a98f7a6b204f7a"
+  },
+  "LADA_p4_dose_a4_seed1": {
+   "arm": "ddo",
+   "key": "a4",
+   "clean_acc": 97.58751182592242,
+   "mean_aug_acc": 96.62792269225572,
+   "head_sha256": "a196f70e05a8c67326a2a25df62fde629f99ae834be71779001ab20fc598fc2d",
+   "result_sha256": "94819fc5c3909cce59189cfb4312251a6739b9fda90c1014480419299a9445d3"
+  },
+  "LADA_p4_dose_a4_seed2": {
+   "arm": "ddo",
+   "key": "a4",
+   "clean_acc": 97.39829706717124,
+   "mean_aug_acc": 96.49952696310314,
+   "head_sha256": "44d56bca8ec933a82aa6a75e9131693dd3e2108680a694bda8f7bc6a82911292",
+   "result_sha256": "93a471f41783bab8fe0ea97a5a73262f5231a4813fd7fc6190944d307591a963"
+  },
+  "LADA_p4_dose_a4_seed3": {
+   "arm": "ddo",
+   "key": "a4",
+   "clean_acc": 97.54020813623463,
+   "mean_aug_acc": 96.62116502230033,
+   "head_sha256": "1752dcdf1d0bf9dbf7e8d5c731bec22fc872fb38d70efe3ff73f5e247afd2480",
+   "result_sha256": "3fdab2b1d163681f106f2e49e9d8209846750e2bca7ab100a8e23c23459f685e"
+  },
+  "LADA_p4_isda_lang_x0p5_seed1": {
+   "arm": "lang",
+   "key": "0.5",
+   "clean_acc": 98.29706717123936,
+   "mean_aug_acc": 97.31720502770644,
+   "head_sha256": "783b2e095a21acf79c739dae113a44d8317dbd4cf995e4bdd432e45e379b4003",
+   "result_sha256": "6be164519902d59bd5a88c9a99c1431ddc1a44ed1f3100452c328cc1d7b2aa1a"
+  },
+  "LADA_p4_isda_lang_x0p5_seed2": {
+   "arm": "lang",
+   "key": "0.5",
+   "clean_acc": 98.24976348155155,
+   "mean_aug_acc": 97.35775104743884,
+   "head_sha256": "614cdaa6b4a07c35e8c470524e8f024963e413e856f9019bf75179ba703cbeee",
+   "result_sha256": "0936bd74165b6844ca01824a5f4058f1177b8d5314ec38f89752ac6dff968d15"
+  },
+  "LADA_p4_isda_lang_x0p5_seed3": {
+   "arm": "lang",
+   "key": "0.5",
+   "clean_acc": 98.43897824030275,
+   "mean_aug_acc": 97.35099337748343,
+   "head_sha256": "1aa97970254333a9ae99b6b6707a1e85b27dd990e00ed1b428a136f320798401",
+   "result_sha256": "eb7265c4913cf040c7bc4ad75c2b6e7892192aff40e3fe22f638cfe6f6f03b11"
+  },
+  "LADA_p4_isda_lang_x1_seed1": {
+   "arm": "lang",
+   "key": "1",
+   "clean_acc": 98.39167455061495,
+   "mean_aug_acc": 97.38478172726045,
+   "head_sha256": "5d1d7ee61f64856c47b47a11c5c827460decc5eca35c8305967acd6bce631ea2",
+   "result_sha256": "03a51079f7d14ac479abff69f5639a4640b8b4347561c161e064d0897fbeaaec"
+  },
+  "LADA_p4_isda_lang_x1_seed2": {
+   "arm": "lang",
+   "key": "1",
+   "clean_acc": 98.20245979186376,
+   "mean_aug_acc": 97.45235842681443,
+   "head_sha256": "28690a59eac25d70961d12abcad3f140601c12cbb6a8ee290c57b78017af6a2e",
+   "result_sha256": "578e17a92f78ee86ae45b8da231bb92da4916365790df99fe12dfaa465284136"
+  },
+  "LADA_p4_isda_lang_x1_seed3": {
+   "arm": "lang",
+   "key": "1",
+   "clean_acc": 98.39167455061495,
+   "mean_aug_acc": 97.41857007703743,
+   "head_sha256": "fcb0edad9ee266c5e9f54655d83f3f7baa3d47770345757efd7fc368bf353ce1",
+   "result_sha256": "5dff4ddd8fc780f09d34f11d42af731bb099843aef352a6defeb459dbf7d7c8c"
+  },
+  "LADA_p4_isda_lang_x2_seed1": {
+   "arm": "lang",
+   "key": "2",
+   "clean_acc": 98.29706717123936,
+   "mean_aug_acc": 97.43884308690363,
+   "head_sha256": "23bbc10b5f36000404cc176389743066672bff780a57df0070def8ca485ca9b5",
+   "result_sha256": "b13964c53b6022d3da5f91c1b36f9be7c8ba197d40eb4472ce942e9364308946"
+  },
+  "LADA_p4_isda_lang_x2_seed2": {
+   "arm": "lang",
+   "key": "2",
+   "clean_acc": 98.24976348155155,
+   "mean_aug_acc": 97.49290444654683,
+   "head_sha256": "368d9f61bf49fd8e4b2ad4e5485ffab58f81909c01c23b9e40709f4553101234",
+   "result_sha256": "4222807c92fba5f98ba3396e1b8b4cea7b4bcae91e8785d1279a9e70107ea6ae"
+  },
+  "LADA_p4_isda_lang_x2_seed3": {
+   "arm": "lang",
+   "key": "2",
+   "clean_acc": 98.43897824030275,
+   "mean_aug_acc": 97.49966211650222,
+   "head_sha256": "a96ba45e6f1088e53fbb132d98c73368f4316bf7a8b96a6966a19a8227c0aa56",
+   "result_sha256": "5371091d4db878a7a9831e454f4fce50d743aed1f2c35fcadc36835fe924236c"
+  },
+  "LADA_p4_isda_lang_x4_seed1": {
+   "arm": "lang",
+   "key": "4",
+   "clean_acc": 98.29706717123936,
+   "mean_aug_acc": 97.51993512636842,
+   "head_sha256": "4961e2209bc6dd177ad5b57319c21c421c2df44b80a6329f1351465ca2aeb228",
+   "result_sha256": "2b63bdfd5103c569a03c4cf370dea676446521f38ea8571e42adb242dea82815"
+  },
+  "LADA_p4_isda_lang_x4_seed2": {
+   "arm": "lang",
+   "key": "4",
+   "clean_acc": 98.24976348155155,
+   "mean_aug_acc": 97.52669279632383,
+   "head_sha256": "0e94d9dd77b604cfc057bc769475fb01511de4fcb9006965094d4468d340c1e6",
+   "result_sha256": "9b6f9743d030a3afccf8500bd7e6b11a47441169fe89d68ca10f5315892173d3"
+  },
+  "LADA_p4_isda_lang_x4_seed3": {
+   "arm": "lang",
+   "key": "4",
+   "clean_acc": 98.43897824030275,
+   "mean_aug_acc": 97.56048114610084,
+   "head_sha256": "71cf4ea98fba1236118680b8c467e041ef53ae63d107f90d0ec6a2d5546f7c6d",
+   "result_sha256": "8490e629d322bfb6b9c1f1033ab1fae11949f88efc9cb35ed89d075ceb294b03"
+  },
+  "LADA_p4_isda_lang_x8_seed1": {
+   "arm": "lang",
+   "key": "8",
+   "clean_acc": 98.20245979186376,
+   "mean_aug_acc": 97.45235842681441,
+   "head_sha256": "59a62567be73de5abd6e6a6b3ef67073ed00d045b206fddb3c77111903ea513e",
+   "result_sha256": "1dd00d06ebd1fda71e8f84c2692c743eb75b3f04ba9f87bf213974d76ea92f5f"
+  },
+  "LADA_p4_isda_lang_x8_seed2": {
+   "arm": "lang",
+   "key": "8",
+   "clean_acc": 98.20245979186376,
+   "mean_aug_acc": 97.47263143668063,
+   "head_sha256": "a507b2930959d1d4553b5cb6076c740472e8ff5380efc285e28b8feeb789c623",
+   "result_sha256": "e7beed2023809136a4c043972ed07f3f0eb97e8a2174bbec2dbdcbc12fe2f6cc"
+  },
+  "LADA_p4_isda_lang_x8_seed3": {
+   "arm": "lang",
+   "key": "8",
+   "clean_acc": 98.29706717123936,
+   "mean_aug_acc": 97.54696580619002,
+   "head_sha256": "91386f800580f3e023051b4d249df1ab7c465229107f510bad43068e8ae35a9c",
+   "result_sha256": "be352b061f6b7e8f6836ad8a147ea6c30fe4734c6d95f82e2911b9ff8f0c7443"
+  }
+ }
+}
