@@ -1,11 +1,10 @@
 {
- "created": "2026-12-20 21:34:01",
+ "created": "2026-12-21 10:07:42",
  "code": {
-  "commit": "c00bae6c836a8ccbd3a2aa2b7b63cc48dd43bd54",
+  "commit": "ca68119e606c3dcbfe818a36a79e841e1ff96511",
   "dirty": true,
-  "tracked_dirty": true,
+  "tracked_dirty": false,
   "dirty_files": [
-   "M p4_report.py",
    "?? audit_ch4_five.py",
    "?? audit_concept_metric.py",
    "?? audit_cub_headwise.py",
@@ -19,8 +18,6 @@
    "?? \"doc/GPT/\\347\\254\\254\\345\\233\\233\\347\\253\\240_X3\\345\\217\\214\\350\\267\\257\\346\\246\\202\\345\\277\\265\\345\\210\\244\\345\\210\\253\\345\\244\\264\\344\\270\\216GLM\\344\\273\\273\\345\\212\\241.md\"",
    "?? \"doc/\\347\\254\\254\\345\\233\\233\\347\\253\\240_\\346\\246\\202\\345\\277\\265\\345\\210\\244\\345\\210\\253\\345\\244\\264\\345\\210\\235\\347\\255\\233.md\"",
    "?? eval_pacs_seed_cross.py",
-   "?? experiment_results/P4-CrossDataset/LADA_source_selection.json",
-   "?? experiment_results/P4-CrossDataset/LADA_source_selection.md",
    "?? experiment_results/ch4_candidates_v1.json",
    "?? experiment_results/ch4_compare_v1.json",
    "?? experiment_results/ch4_proto_clean_v1.json",
@@ -155,6 +152,50 @@
      "4",
      "4",
      "4"
+    ]
+   }
+  },
+  "rand": {
+   "keys": [
+    "0.5",
+    "1",
+    "2",
+    "4",
+    "8"
+   ],
+   "mean_aug_acc": {
+    "0.5": 97.22485020498266,
+    "1": 97.22034509167906,
+    "2": 97.21583997837547,
+    "4": 97.22034509167906,
+    "8": 97.19781952516105
+   },
+   "clean_acc": {
+    "0.5": 98.23399558498896,
+    "1": 98.21822768842635,
+    "2": 98.23399558498896,
+    "4": 98.24976348155155,
+    "8": 98.20245979186376
+   },
+   "score_joint": {
+    "0.5": 97.72942289498582,
+    "1": 97.7192863900527,
+    "2": 97.72491778168222,
+    "4": 97.73505428661531,
+    "8": 97.7001396585124
+   },
+   "R_aug": "0.5",
+   "R_joint": "4",
+   "per_seed": {
+    "R_aug": [
+     "4",
+     "1",
+     "0.5"
+    ],
+    "R_joint": [
+     "4",
+     "1",
+     "0.5"
     ]
    }
   }
@@ -447,6 +488,126 @@
    "mean_aug_acc": 97.54696580619002,
    "head_sha256": "91386f800580f3e023051b4d249df1ab7c465229107f510bad43068e8ae35a9c",
    "result_sha256": "be352b061f6b7e8f6836ad8a147ea6c30fe4734c6d95f82e2911b9ff8f0c7443"
+  },
+  "LADA_p4_isda_rand_x0p5_seed1": {
+   "arm": "rand",
+   "key": "0.5",
+   "clean_acc": 98.24976348155155,
+   "mean_aug_acc": 97.23611298824166,
+   "head_sha256": "77e3522deb8eb2ea9998c4dcdc9b1c461508d7850175dbfafc1abb864ca304d7",
+   "result_sha256": "3dfc811a531990606af7849c619729012e75d471eee4fbce5a0e70edcdc48b0b"
+  },
+  "LADA_p4_isda_rand_x0p5_seed2": {
+   "arm": "rand",
+   "key": "0.5",
+   "clean_acc": 98.10785241248817,
+   "mean_aug_acc": 97.16177861873226,
+   "head_sha256": "7fc6edac372efcd7d7882d72d1159e3143ce04731df4f132dbbd8c85fb9eea1e",
+   "result_sha256": "152f35a489820603556de21fb258dd4a3fdaaeb37f5fa70bd10d07f83ab6fcd6"
+  },
+  "LADA_p4_isda_rand_x0p5_seed3": {
+   "arm": "rand",
+   "key": "0.5",
+   "clean_acc": 98.34437086092716,
+   "mean_aug_acc": 97.27665900797406,
+   "head_sha256": "4c9d9dbbe6368d11b4f7313bfa302850fc25dcc9518f25a3b4698a0d21b09c07",
+   "result_sha256": "fd25496c3371b432d4c91f4091e456ec65f7acd35726eef21a856b8a5bb2aae8"
+  },
+  "LADA_p4_isda_rand_x1_seed1": {
+   "arm": "rand",
+   "key": "1",
+   "clean_acc": 98.20245979186376,
+   "mean_aug_acc": 97.22259764833086,
+   "head_sha256": "8c9f10ae388ee284bc61540a1c18611909120809f6d3355b3801a798dbd01654",
+   "result_sha256": "61ddf3884e9efc6424b90f1f8dfc50484ae29a03fdff04f22b575e6e47f30b33"
+  },
+  "LADA_p4_isda_rand_x1_seed2": {
+   "arm": "rand",
+   "key": "1",
+   "clean_acc": 98.10785241248817,
+   "mean_aug_acc": 97.20232463846466,
+   "head_sha256": "a2d25ed27e40303447552e3fcbc754707ed5293a5e8ebf942ec872792f93a9c7",
+   "result_sha256": "2cf9fb3a0d53574185d39e845e78ada593bc3f8ac49f286528aaf1c26a7c35b5"
+  },
+  "LADA_p4_isda_rand_x1_seed3": {
+   "arm": "rand",
+   "key": "1",
+   "clean_acc": 98.34437086092716,
+   "mean_aug_acc": 97.23611298824166,
+   "head_sha256": "53f12547b7fe1a263aa278cfa7f8e3b9bfa051ca927947fd4f1b765d172cd2cd",
+   "result_sha256": "d2152993e6cb38207a67f1fa64e535f3f19120ca1f1f6116824cac817bfc4747"
+  },
+  "LADA_p4_isda_rand_x2_seed1": {
+   "arm": "rand",
+   "key": "2",
+   "clean_acc": 98.24976348155155,
+   "mean_aug_acc": 97.27665900797406,
+   "head_sha256": "f48d4bf2ab6ac5bde5c24bd595a0ac096cc8db10e250c74e5e8175cb5cb440d1",
+   "result_sha256": "b0acf9b60c48bb43fc303d7adc4e2f9097b720cfad0f91f53485107aecd0918f"
+  },
+  "LADA_p4_isda_rand_x2_seed2": {
+   "arm": "rand",
+   "key": "2",
+   "clean_acc": 98.10785241248817,
+   "mean_aug_acc": 97.15502094877687,
+   "head_sha256": "52df4f2d9691890766f8c9922279f748a04fe6db57db4e05f4b36abf45a842aa",
+   "result_sha256": "4feb81130b7a9c86daca830827d9ef97239e5048efe3bf8360dfde38e726cc27"
+  },
+  "LADA_p4_isda_rand_x2_seed3": {
+   "arm": "rand",
+   "key": "2",
+   "clean_acc": 98.34437086092716,
+   "mean_aug_acc": 97.21583997837546,
+   "head_sha256": "06898ad49b0eac09182f732fdee7cd25788320c87c7f312b2a7f62374d66aa1a",
+   "result_sha256": "a0464d712f29eb7bf557f3e8177d5cbd786fee233ff7b580f58cea9a783f8724"
+  },
+  "LADA_p4_isda_rand_x4_seed1": {
+   "arm": "rand",
+   "key": "4",
+   "clean_acc": 98.29706717123936,
+   "mean_aug_acc": 97.29693201784025,
+   "head_sha256": "90ad99b71092d3b5da1451d3a8a313af1cbfe6837839d0291f4e6289568accb3",
+   "result_sha256": "7a1cb4f71bbdb2ac131097e11baf2e3d3afd7d21fd59806e659c54477fe34337"
+  },
+  "LADA_p4_isda_rand_x4_seed2": {
+   "arm": "rand",
+   "key": "4",
+   "clean_acc": 98.10785241248817,
+   "mean_aug_acc": 97.16177861873226,
+   "head_sha256": "9530c430c36c3c4a50432a151e6a55297aa4737a5abfcc8559a287a0d41385d1",
+   "result_sha256": "3752b3d14bd101a73506bbdfdbbcd04ddb8e99163c9e9666733e63d520326f48"
+  },
+  "LADA_p4_isda_rand_x4_seed3": {
+   "arm": "rand",
+   "key": "4",
+   "clean_acc": 98.34437086092716,
+   "mean_aug_acc": 97.20232463846467,
+   "head_sha256": "1c85ac5abc9348953236f77e8feffbf4d8464c3107888e82ea5aec497a7c04e4",
+   "result_sha256": "5cc189f668e4c29951c1e02b57e58df722e4d9edf5b0f7d5c224f1afcfeefee2"
+  },
+  "LADA_p4_isda_rand_x8_seed1": {
+   "arm": "rand",
+   "key": "8",
+   "clean_acc": 98.20245979186376,
+   "mean_aug_acc": 97.20232463846466,
+   "head_sha256": "cc6c07857774e0c29322b8f707c67027e4b2ed95ea0c28eca86f93c3de83b811",
+   "result_sha256": "911f28651718176dd5e2c1cb02ccdbee64265514fb8fcaf6e5a6a8d77eabed0b"
+  },
+  "LADA_p4_isda_rand_x8_seed2": {
+   "arm": "rand",
+   "key": "8",
+   "clean_acc": 98.01324503311258,
+   "mean_aug_acc": 97.16853628868766,
+   "head_sha256": "258ad0879403b278f86372301036815c4672d576cde91a2f4709272d67c7b4ed",
+   "result_sha256": "5a5a5e302d53476383a9cd44a575280721fd479f2b1f774df93521e8c54a52d1"
+  },
+  "LADA_p4_isda_rand_x8_seed3": {
+   "arm": "rand",
+   "key": "8",
+   "clean_acc": 98.39167455061495,
+   "mean_aug_acc": 97.22259764833085,
+   "head_sha256": "5ae209479baa90cbaecb89ac5c622215ccb057177f0bbeff19671847592654ae",
+   "result_sha256": "70c5e997037ca11902ecd1abe226b981fac9850b95e28bfe2d12e421b7ffabf8"
   }
  }
 }
