@@ -1,0 +1,279 @@
+{
+ "curve": {
+  "0.5": [
+   79.41720629047178,
+   79.46345975948196,
+   79.69472710453284
+  ],
+  "1": [
+   80.3422756706753,
+   80.24976873265494,
+   79.83348751156336
+  ],
+  "2": [
+   80.29602220166512,
+   80.20351526364477,
+   79.69472710453284
+  ],
+  "4": [
+   80.38852913968547,
+   79.87974098057354,
+   79.50971322849213
+  ]
+ },
+ "ddo_curve": {
+  "0.5": [
+   79.37095282146161,
+   79.37095282146161,
+   79.55596669750231
+  ],
+  "1": [
+   80.48103607770582,
+   80.29602220166512,
+   79.64847363552266
+  ],
+  "2": [
+   80.24976873265494,
+   79.74098057354301,
+   79.6022201665125
+  ],
+  "4": [
+   77.75208140610546,
+   77.56706753006476,
+   77.4745605920444
+  ]
+ },
+ "isda_curve": {
+  "0.5": [
+   77.70582793709528,
+   77.84458834412581,
+   78.07585568917669
+  ],
+  "1": [
+   78.26086956521739,
+   78.49213691026827,
+   78.16836262719704
+  ],
+  "2": [
+   78.8159111933395,
+   79.09343200740055,
+   79.27844588344126
+  ],
+  "4": [
+   79.87974098057354,
+   79.92599444958371,
+   79.92599444958371
+  ]
+ },
+ "peaks": {
+  "l2": "1",
+  "ddo": "1",
+  "isda_common": "4",
+  "isda_full5": "8"
+ },
+ "paired": {
+  "l2_vs_ddo@0.5": {
+   "diff_per_seed": [
+    0.04625346901016769,
+    0.0925069380203496,
+    0.1387604070305315
+   ],
+   "n_positive": 3,
+   "mean": 0.0925069380203496
+  },
+  "l2_vs_isda@0.5": {
+   "diff_per_seed": [
+    1.711378353376503,
+    1.6188714153561534,
+    1.6188714153561534
+   ],
+   "n_positive": 3,
+   "mean": 1.6497070613629365
+  },
+  "l2_vs_ddo@1": {
+   "diff_per_seed": [
+    -0.13876040703051729,
+    -0.0462534690101819,
+    0.1850138760406992
+   ],
+   "n_positive": 1,
+   "mean": 0.0
+  },
+  "l2_vs_isda@1": {
+   "diff_per_seed": [
+    2.0814061054579156,
+    1.7576318223866707,
+    1.6651248843663211
+   ],
+   "n_positive": 3,
+   "mean": 1.8347209374036357
+  },
+  "l2_vs_ddo@2": {
+   "diff_per_seed": [
+    0.0462534690101819,
+    0.4625346901017622,
+    0.0925069380203496
+   ],
+   "n_positive": 3,
+   "mean": 0.20043169904409788
+  },
+  "l2_vs_isda@2": {
+   "diff_per_seed": [
+    1.480111008325622,
+    1.1100832562442235,
+    0.4162812210915803
+   ],
+   "n_positive": 3,
+   "mean": 1.0021584952204752
+  },
+  "l2_vs_ddo@4": {
+   "diff_per_seed": [
+    2.636447733580013,
+    2.3126734505087825,
+    2.0351526364477337
+   ],
+   "n_positive": 3,
+   "mean": 2.3280912735121766
+  },
+  "l2_vs_isda@4": {
+   "diff_per_seed": [
+    0.5087881591119299,
+    -0.04625346901016769,
+    -0.4162812210915803
+   ],
+   "n_positive": 1,
+   "mean": 0.015417823003393968
+  }
+ },
+ "gates": {
+  "l2_vs_ddo@0.5": false,
+  "l2_vs_isda@0.5": true,
+  "l2_vs_ddo@1": false,
+  "l2_vs_isda@1": true,
+  "l2_vs_ddo@2": false,
+  "l2_vs_isda@2": true,
+  "l2_vs_ddo@4": true,
+  "l2_vs_isda@4": false
+ },
+ "selection_pairs": {
+  "l2_R_aug_vs_ddo@2": {
+   "diff_per_seed": [
+    0.0462534690101819,
+    0.4625346901017622,
+    0.0925069380203496
+   ],
+   "n_positive": 3,
+   "mean": 0.20043169904409788
+  },
+  "l2_R_aug_vs_isda@2v4": {
+   "diff_per_seed": [
+    0.4162812210915803,
+    0.277520814061063,
+    -0.23126734505086688
+   ],
+   "n_positive": 2,
+   "mean": 0.15417823003392547
+  },
+  "l2_R_joint_vs_ddo@2": {
+   "diff_per_seed": [
+    0.0462534690101819,
+    0.4625346901017622,
+    0.0925069380203496
+   ],
+   "n_positive": 3,
+   "mean": 0.20043169904409788
+  },
+  "l2_R_joint_vs_isda@2v4": {
+   "diff_per_seed": [
+    0.4162812210915803,
+    0.277520814061063,
+    -0.23126734505086688
+   ],
+   "n_positive": 2,
+   "mean": 0.15417823003392547
+  }
+ },
+ "selection_gates": {
+  "l2_R_aug_vs_ddo@2": false,
+  "l2_R_aug_vs_isda@2v4": false,
+  "l2_R_joint_vs_ddo@2": false,
+  "l2_R_joint_vs_isda@2v4": false
+ },
+ "isda_selection_common": {
+  "R_aug_common": "4",
+  "R_joint_common": "4",
+  "R_aug_full5": "4",
+  "R_joint_full5": "4"
+ },
+ "l2_selection": {
+  "R_aug": "2",
+  "R_joint": "2"
+ },
+ "created": "2026-12-21 10:10:34",
+ "code": {
+  "commit": "4bb589b9973a80f209ef190cf42620f60973fcce",
+  "dirty": true,
+  "tracked_dirty": true,
+  "dirty_files": [
+   "M experiment_results/P4-CrossDataset/LADA_final_report.json",
+   " M experiment_results/P4-CrossDataset/LADA_final_report.md",
+   " M experiment_results/P4-CrossDataset/LADA_target_eval.json",
+   "?? audit_ch4_five.py",
+   "?? audit_concept_metric.py",
+   "?? audit_cub_headwise.py",
+   "?? audit_reference_head.py",
+   "?? audit_x3_delivery.py",
+   "?? confirm_reference_domainnet.py",
+   "?? \"doc/GPT/Codex_X3\\346\\234\\200\\347\\273\\210\\345\\244\\215\\346\\240\\270\\344\\270\\216\\347\\254\\254\\345\\233\\233\\347\\253\\240\\344\\270\\273\\347\\272\\277.md\"",
+   "?? \"doc/GPT/Codex_\\344\\272\\224\\347\\247\\215\\345\\255\\220\\345\\244\\215\\346\\240\\270\\344\\270\\216PACS\\350\\243\\201\\345\\206\\263.md\"",
+   "?? \"doc/GPT/X3_\\346\\225\\260\\345\\255\\246\\345\\205\\254\\345\\274\\217\\346\\216\\250\\345\\257\\274.md\"",
+   "?? \"doc/GPT/X3_\\347\\233\\270\\345\\205\\263\\345\\267\\245\\344\\275\\234\\351\\207\\215\\345\\220\\210\\345\\272\\246\\345\\256\\241\\346\\237\\245.md\"",
+   "?? \"doc/GPT/\\347\\254\\254\\345\\233\\233\\347\\253\\240_X3\\345\\217\\214\\350\\267\\257\\346\\246\\202\\345\\277\\265\\345\\210\\244\\345\\210\\253\\345\\244\\264\\344\\270\\216GLM\\344\\273\\273\\345\\212\\241.md\"",
+   "?? \"doc/\\347\\254\\254\\345\\233\\233\\347\\253\\240_\\346\\246\\202\\345\\277\\265\\345\\210\\244\\345\\210\\253\\345\\244\\264\\345\\210\\235\\347\\255\\233.md\"",
+   "?? eval_pacs_seed_cross.py",
+   "?? experiment_results/P4-L2/p4_l2_LADA_target_eval.json",
+   "?? experiment_results/ch4_candidates_v1.json",
+   "?? experiment_results/ch4_compare_v1.json",
+   "?? experiment_results/ch4_proto_clean_v1.json",
+   "?? experiment_results/ch4_proto_v1.json",
+   "?? experiment_results/ch4_proto_v2.json",
+   "?? experiment_results/codex_ch4_five.json",
+   "?? experiment_results/codex_cub_headwise.json",
+   "?? experiment_results/codex_pacs_cross.json",
+   "?? experiment_results/codex_x3_domainnet_branches.json",
+   "?? experiment_results/codex_x3_review.json",
+   "?? experiment_results/concept_metric_officehome_extra.json",
+   "?? experiment_results/concept_metric_pacs_extra.json",
+   "?? experiment_results/concept_metric_v1.json",
+   "?? experiment_results/joint_eval_all.json",
+   "?? experiment_results/joint_src123.json",
+   "?? experiment_results/reference_controls.json",
+   "?? experiment_results/reference_eval_all.json",
+   "?? experiment_results/reference_summary.json",
+   "?? model/ch4_candidates.py",
+   "?? model/concept_metric.py",
+   "?? model/joint_readout.py",
+   "?? model/reference_head.py",
+   "?? pacs_seed_cross.py",
+   "?? pacs_swap_init.py",
+   "?? probe_concept_metric.py",
+   "?? probe_metric_domains.py",
+   "?? report_ch4_candidates.py",
+   "?? report_metric_domains.py",
+   "?? run_ch4_candidates.py",
+   "?? run_joint_readout.py",
+   "?? tests_ch4_candidates.py",
+   "?? tests_concept_metric.py",
+   "?? tests_reference_head.py"
+  ]
+ },
+ "dataset": "LADA",
+ "selection_lock_commit": "4bb589b9973a80f209ef190cf42620f60973fcce",
+ "selection_sha256": "05d5e50d29833664b871d969178389b689e22527f9313e0b9c7347d1ac0e4588",
+ "target_eval_sha256": "b0d3f23d370daf63c2631d2947e39480a2b2ff4393af97fd71c25228c54a3b40",
+ "target_cache": {
+  "path": "cache\\LADA_target_test.pt",
+  "sha256": "1c6fa462b8cda9aefb66fc3d6511906b4c2ede472821f2d5d43f0610678425f2",
+  "n": 2162
+ }
+}

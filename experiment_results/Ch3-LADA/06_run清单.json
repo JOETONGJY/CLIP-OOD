@@ -3,8 +3,8 @@
  "matrices": {
   "p4_lada": {
    "label": "P4 精简矩阵 (DDO 7 剂量 + Language 5 强度)",
-   "n_expected": 36,
-   "n_complete": 36,
+   "n_expected": 51,
+   "n_complete": 51,
    "runs": [
     {
      "run": "LADA_p4_dose_a0_seed1",
@@ -221,6 +221,96 @@
      "result_exists": true,
      "result_sha256": "be352b061f6b7e8f6836ad8a147ea6c30fe4734c6d95f82e2911b9ff8f0c7443",
      "head_sha256": "91386f800580f3e023051b4d249df1ab7c465229107f510bad43068e8ae35a9c"
+    },
+    {
+     "run": "LADA_p4_isda_rand_x0p5_seed1",
+     "result_exists": true,
+     "result_sha256": "3dfc811a531990606af7849c619729012e75d471eee4fbce5a0e70edcdc48b0b",
+     "head_sha256": "77e3522deb8eb2ea9998c4dcdc9b1c461508d7850175dbfafc1abb864ca304d7"
+    },
+    {
+     "run": "LADA_p4_isda_rand_x0p5_seed2",
+     "result_exists": true,
+     "result_sha256": "152f35a489820603556de21fb258dd4a3fdaaeb37f5fa70bd10d07f83ab6fcd6",
+     "head_sha256": "7fc6edac372efcd7d7882d72d1159e3143ce04731df4f132dbbd8c85fb9eea1e"
+    },
+    {
+     "run": "LADA_p4_isda_rand_x0p5_seed3",
+     "result_exists": true,
+     "result_sha256": "fd25496c3371b432d4c91f4091e456ec65f7acd35726eef21a856b8a5bb2aae8",
+     "head_sha256": "4c9d9dbbe6368d11b4f7313bfa302850fc25dcc9518f25a3b4698a0d21b09c07"
+    },
+    {
+     "run": "LADA_p4_isda_rand_x1_seed1",
+     "result_exists": true,
+     "result_sha256": "61ddf3884e9efc6424b90f1f8dfc50484ae29a03fdff04f22b575e6e47f30b33",
+     "head_sha256": "8c9f10ae388ee284bc61540a1c18611909120809f6d3355b3801a798dbd01654"
+    },
+    {
+     "run": "LADA_p4_isda_rand_x1_seed2",
+     "result_exists": true,
+     "result_sha256": "2cf9fb3a0d53574185d39e845e78ada593bc3f8ac49f286528aaf1c26a7c35b5",
+     "head_sha256": "a2d25ed27e40303447552e3fcbc754707ed5293a5e8ebf942ec872792f93a9c7"
+    },
+    {
+     "run": "LADA_p4_isda_rand_x1_seed3",
+     "result_exists": true,
+     "result_sha256": "d2152993e6cb38207a67f1fa64e535f3f19120ca1f1f6116824cac817bfc4747",
+     "head_sha256": "53f12547b7fe1a263aa278cfa7f8e3b9bfa051ca927947fd4f1b765d172cd2cd"
+    },
+    {
+     "run": "LADA_p4_isda_rand_x2_seed1",
+     "result_exists": true,
+     "result_sha256": "b0acf9b60c48bb43fc303d7adc4e2f9097b720cfad0f91f53485107aecd0918f",
+     "head_sha256": "f48d4bf2ab6ac5bde5c24bd595a0ac096cc8db10e250c74e5e8175cb5cb440d1"
+    },
+    {
+     "run": "LADA_p4_isda_rand_x2_seed2",
+     "result_exists": true,
+     "result_sha256": "4feb81130b7a9c86daca830827d9ef97239e5048efe3bf8360dfde38e726cc27",
+     "head_sha256": "52df4f2d9691890766f8c9922279f748a04fe6db57db4e05f4b36abf45a842aa"
+    },
+    {
+     "run": "LADA_p4_isda_rand_x2_seed3",
+     "result_exists": true,
+     "result_sha256": "a0464d712f29eb7bf557f3e8177d5cbd786fee233ff7b580f58cea9a783f8724",
+     "head_sha256": "06898ad49b0eac09182f732fdee7cd25788320c87c7f312b2a7f62374d66aa1a"
+    },
+    {
+     "run": "LADA_p4_isda_rand_x4_seed1",
+     "result_exists": true,
+     "result_sha256": "7a1cb4f71bbdb2ac131097e11baf2e3d3afd7d21fd59806e659c54477fe34337",
+     "head_sha256": "90ad99b71092d3b5da1451d3a8a313af1cbfe6837839d0291f4e6289568accb3"
+    },
+    {
+     "run": "LADA_p4_isda_rand_x4_seed2",
+     "result_exists": true,
+     "result_sha256": "3752b3d14bd101a73506bbdfdbbcd04ddb8e99163c9e9666733e63d520326f48",
+     "head_sha256": "9530c430c36c3c4a50432a151e6a55297aa4737a5abfcc8559a287a0d41385d1"
+    },
+    {
+     "run": "LADA_p4_isda_rand_x4_seed3",
+     "result_exists": true,
+     "result_sha256": "5cc189f668e4c29951c1e02b57e58df722e4d9edf5b0f7d5c224f1afcfeefee2",
+     "head_sha256": "1c85ac5abc9348953236f77e8feffbf4d8464c3107888e82ea5aec497a7c04e4"
+    },
+    {
+     "run": "LADA_p4_isda_rand_x8_seed1",
+     "result_exists": true,
+     "result_sha256": "911f28651718176dd5e2c1cb02ccdbee64265514fb8fcaf6e5a6a8d77eabed0b",
+     "head_sha256": "cc6c07857774e0c29322b8f707c67027e4b2ed95ea0c28eca86f93c3de83b811"
+    },
+    {
+     "run": "LADA_p4_isda_rand_x8_seed2",
+     "result_exists": true,
+     "result_sha256": "5a5a5e302d53476383a9cd44a575280721fd479f2b1f774df93521e8c54a52d1",
+     "head_sha256": "258ad0879403b278f86372301036815c4672d576cde91a2f4709272d67c7b4ed"
+    },
+    {
+     "run": "LADA_p4_isda_rand_x8_seed3",
+     "result_exists": true,
+     "result_sha256": "70c5e997037ca11902ecd1abe226b981fac9850b95e28bfe2d12e421b7ffabf8",
+     "head_sha256": "5ae209479baa90cbaecb89ac5c622215ccb057177f0bbeff19671847592654ae"
     }
    ]
   },
@@ -415,6 +505,85 @@
      "result_exists": true,
      "result_sha256": "635bdc6d445384dca4596d71fddedf57f9a347d13d06623fc634ec3a923c2c5d",
      "head_sha256": "657b03d1bca46adbe021bf982bbb3d3d726c70e2a1902a30aff62ed4e910b6de"
+    }
+   ]
+  },
+  "p4_l2_lada": {
+   "label": "DDO-L2 四强度 (2026-12-21 补跑)",
+   "n_expected": 12,
+   "n_complete": 12,
+   "runs": [
+    {
+     "run": "LADA_p4_l2_a0p5_seed1",
+     "result_exists": true,
+     "result_sha256": "4fd7f6e6b5181804d3f55fd7d921b6e7ba542e08c9b9c7f75440ecd647b11ee6",
+     "head_sha256": "07e225e4d914ff7e5fe3c576636244e43c2fe09a35710b8bb2cc19a2c4c9756c"
+    },
+    {
+     "run": "LADA_p4_l2_a0p5_seed2",
+     "result_exists": true,
+     "result_sha256": "2ba2b692299876ff605c7ffcca833f3bf16d815ca394a72bef9740f031da1d5d",
+     "head_sha256": "e8d812ec251e0ee69c43106f269342d842296ef5dbd8c09b5cd63e6f26da3a8f"
+    },
+    {
+     "run": "LADA_p4_l2_a0p5_seed3",
+     "result_exists": true,
+     "result_sha256": "3f6e89d58885f13f2f406f67a9f2140d0c3e7f8da11228f9e88a02ab217d4f38",
+     "head_sha256": "e82c65498789918943e53c359b103c74242f6f901a5d0dcc339f712a2cc818a9"
+    },
+    {
+     "run": "LADA_p4_l2_a1_seed1",
+     "result_exists": true,
+     "result_sha256": "9215368b81c8aba4fd83fb345f9b0b6facca498a352fc21b97c93de22168829c",
+     "head_sha256": "6a597eed7dfa9db7a6550480b433f32eb90a2ecfc17d74de8693a984690cac4f"
+    },
+    {
+     "run": "LADA_p4_l2_a1_seed2",
+     "result_exists": true,
+     "result_sha256": "ce29b083b5334bdd13ce821731405e1d5c25d3bfa876a2fe9d91ef7763aac978",
+     "head_sha256": "9b03acfbc1aad4413ee820ff7c3383254c8313cb25c2506bf040654e2e671c2b"
+    },
+    {
+     "run": "LADA_p4_l2_a1_seed3",
+     "result_exists": true,
+     "result_sha256": "a146bf90acaa581aa653f1e833d469788f25a4b64e4783c75ee01fdb21fb61c1",
+     "head_sha256": "5fc1ec10e6fa6fe97357f17999249ddb421e5c3b4d9663e342d59f1cd4a3b8b9"
+    },
+    {
+     "run": "LADA_p4_l2_a2_seed1",
+     "result_exists": true,
+     "result_sha256": "111db3e2b336279f7298f7c3eca8e8b632e32ed11a165fea63591249ed3d1b8e",
+     "head_sha256": "55c58b055c8b05bf196adbf042b3a01282c8700512b917355461d2624b03ddfe"
+    },
+    {
+     "run": "LADA_p4_l2_a2_seed2",
+     "result_exists": true,
+     "result_sha256": "5e28b89dccdd482e0af4fe15e68cfefafc410f52dae4b95912e4842d06c40dfe",
+     "head_sha256": "97a192779924674bc734b6366add9abb5502310c23d2d14260d4292d229647fa"
+    },
+    {
+     "run": "LADA_p4_l2_a2_seed3",
+     "result_exists": true,
+     "result_sha256": "2c4a8d3ca02991730b2c53564967f3294b28d3e468619cac895303b931c81745",
+     "head_sha256": "4fc049b85e9c0ba8dd43cadd90b38cc2e0303a356da92eea9013c36269de196a"
+    },
+    {
+     "run": "LADA_p4_l2_a4_seed1",
+     "result_exists": true,
+     "result_sha256": "4e499240f57454b2fda3e0c9d2a8b31e3a6def77d34f8b03a6287eab0485e53c",
+     "head_sha256": "90355ed3620dc0d030ed17fba17a03cdafc0e41d38a3f87cb70fefde1f12b2e0"
+    },
+    {
+     "run": "LADA_p4_l2_a4_seed2",
+     "result_exists": true,
+     "result_sha256": "4ebe1da2abc7acfe0ac950caba8af172ff83cf5fe9d10c35bf7b2f97ed05233f",
+     "head_sha256": "98da626fec07994d057f1c6f2d5abd7c639b2a9de8c7c8a94c59c26fb7d547a8"
+    },
+    {
+     "run": "LADA_p4_l2_a4_seed3",
+     "result_exists": true,
+     "result_sha256": "54578fc537b40cf6768a9747c1a89a0479b3edd53b91e80cad6ce42de08a3fc8",
+     "head_sha256": "4a227e3781971ce2459535e61548d8503087c91ac9e57344e9b0ae7ea108c1ea"
     }
    ]
   }

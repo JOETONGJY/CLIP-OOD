@@ -39,6 +39,10 @@ def main():
     for key, mod, label in (("viscov", run_viscov_isda, "VisCov-ISDA 5 强度"),
                             ("hybrid", run_hybrid_isda, "Hybrid-ISDA 5 强度")):
         groups.append((key, label, [j["run"] for j in mod.jobs_for("LADA")]))
+    # 2026-12-21 补跑: DDO-L2 四强度 (DuPo-Rand 臂已含在 p4_lada 矩阵内)
+    groups.append(("p4_l2_lada", "DDO-L2 四强度 (2026-12-21 补跑)",
+                   [f"LADA_p4_l2_a{tag}_seed{s}" for _, tag, _e in
+                    [(0, t, 0) for t in ("0p5", "1", "2", "4")] for s in (1, 2, 3)]))
 
     out = {"created": CREATED, "matrices": {}}
     for key, label, names in groups:
