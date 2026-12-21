@@ -168,8 +168,9 @@ def _p4_entries(ds):
 
 
 def _p4_lada_entries(ds):
-    """GLM LADA 精简矩阵 (2026-12-16 任务调整): 仅 DDO 七剂量 + Language-ISDA 五强度。
-    rand/ident/warmup 臂按任务调整取消 —— 12 配置 × 3 seeds = 36 run。
+    """GLM LADA 精简矩阵 (2026-12-16 任务调整): DDO 七剂量 + Language-ISDA 五强度。
+    2026-12-21 补跑 DuPo-Rand 对照: rand 臂五强度 (λ 从 cal.arms.isda_rand.scan, 与 _p4_entries 的 rand 臂同源)
+    —— 17 配置 × 3 seeds = 51 run。ident/warmup 臂仍取消。
     其余协议与 _p4_entries 完全一致 (同 EQUAL/DOSE/P1/λ 来源)。"""
     cal, path = _p4_calib(ds)
     assert cal["dataset"] == ds and cal["all_checks_passed"] is True, f"{ds}: 标定文件与数据集不符或未通过自检"
@@ -178,10 +179,11 @@ def _p4_lada_entries(ds):
     if ds == "PACS":                       # 小数据集沿用 §2c-2b 的协议 (batch 128); 其余数据集 batch 256
         p1 = ["--batch_size", "128"] + p1
     out = [(ds, f"p4_{t}", EQUAL + ["--alpha", str(a)] + p1) for a, t in DOSE]
-    for m in P4_MULT:
-        out.append((ds, f"p4_isda_lang_{MTAG8[m]}",
-                    EQUAL + ["--alpha", "0", "--ld_mode", "isda", "--ld_ell", "lang_full",
-                             "--ld_lam", repr(float(cal["arms"]["isda"]["scan"][m])), "--ld_calib", path] + p1))
+    for arm, ell, key in (("lang", "lang_full", "isda"), ("rand", "rand_full", "isda_rand")):
+        for m in P4_MULT:
+            out.append((ds, f"p4_isda_{arm}_{MTAG8[m]}",
+                        EQUAL + ["--alpha", "0", "--ld_mode", "isda", "--ld_ell", ell,
+                                 "--ld_lam", repr(float(cal["arms"][key]["scan"][m])), "--ld_calib", path] + p1))
     return out
 
 
@@ -599,11 +601,15 @@ def _self_test_expected():
 
 
 # ---- GLM LADA 补充 (2026-12-16 任务调整): 精简 P4-LADA 矩阵 ----
-# 仅 DDO 七剂量 + Language-ISDA 五强度 (rand/ident/warmup/L2/HybridRand 按任务调整取消)。
+# DDO 七剂量 + Language-ISDA 五强度; 2026-12-21 补跑 rand 五强度 (ident/warmup/HybridRand 仍取消)。
 # 注册放在导入自检之后, 且仅当 LADA 标定文件存在时注册 —— 避免标定缺失时阻塞原有命令的导入。
 _LADA_CAL = os.path.join(ROOT, "experiment_results", "Stage1C-Radius", "stage1c_calibration_LADA.json")
 if os.path.exists(_LADA_CAL):
     MATRICES["p4_lada"] = ("P4-CrossDataset", _p4_lada_entries("LADA"))
+# DDO-L2 (DuPo 表3 补跑, 2026-12-21): 门 = 逐数据集等压标定文件存在
+_LADA_L2_CAL = os.path.join(ROOT, "experiment_results", "Stage1B-L2", "stage1b_l2_calibration_LADA.json")
+if os.path.exists(_LADA_L2_CAL):
+    MATRICES["p4_l2_lada"] = ("P4-L2", _p4_l2_entries("LADA"))
 
 
 def main():

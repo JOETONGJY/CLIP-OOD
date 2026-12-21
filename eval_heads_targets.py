@@ -530,7 +530,7 @@ def main():
     if a.stage1b_c3:
         return eval_stage1b_c3(a.seeds)
     if a.p4_l2:
-        assert a.ds.upper() in ("AWA2", "LADV", "PACS"), "--ds 取 AWA2 / LADV / PACS"
+        assert a.ds.upper() in ("AWA2", "LADV", "PACS", "LADA"), "--ds 取 AWA2 / LADV / PACS / LADA"
         return eval_p4_l2(a.seeds, a.ds.upper())
     if a.p4:
         return eval_p4(a.p4, a.seeds)

@@ -1,7 +1,7 @@
 """第十二轮 P4：跨数据集验证的分析与判定（预注册 RESULTS §3ai）。
 
 每个数据集单独跑一遍（AwA2 / LADV / PACS 的缓存、划分与 λ 都是各自独立的）：
-  --stage source : 读该数据集的 72 个 run（DDO 七剂量 + Language/Random/Identity 各五倍数 + lang warmup 4×/8×），
+  --stage source : 读该数据集的 run（DDO 七剂量 + Language/Random/Identity 各五倍数 + lang warmup 4×/8×；LADA 为 ddo/lang/rand 共 51 run），
                    逐 run 核对：配置与 run_matrix.expected 一致、结果完整、无目标域数字、划分与 7 种扰动齐全、
                    λ 与重新标定的值逐位相同、生成元 sha256 与标定文件记录一致。
                    按两条规则（R_aug / R_joint）对四个可扫臂选强度；写 {ds}_source_selection.{json,md} → 提交锁定。
@@ -74,15 +74,15 @@ def _key_of(tag):
 
 
 def _arms_for(ds):
-    """数据集驱动的臂列表: LADA 精简矩阵只有 ddo + lang (rand/ident/warmup 取消)。"""
-    return ("ddo", "lang") if ds == "LADA" else ("ddo", "lang", "rand", "ident")
+    """数据集驱动的臂列表: LADA = ddo + lang + rand (2026-12-21 补跑 rand; ident/warmup 仍取消)。"""
+    return ("ddo", "lang", "rand") if ds == "LADA" else ("ddo", "lang", "rand", "ident")
 
 
 def load_runs(ds):
     cal, cal_path = _calib(ds)
     cal_sha = sha256_file(cal_path)
     entries = MATRICES[f"p4_{ds.lower()}"][1]
-    n_exp = 12 if ds == "LADA" else 24
+    n_exp = 17 if ds == "LADA" else 24
     assert len(entries) == n_exp, (ds, len(entries), f"预期 {n_exp}")
     runs = {}
     for _, tag, ex in entries:
@@ -173,8 +173,9 @@ def final_analysis(ds, sel, tgt):
                            "ddo_acc": float(np.mean(_vec(tgt, ds, "ddo", sd))),
                            "mean": pa["mean"], "n_positive": pa["n_positive"],
                            "diff_per_seed": pa["diff_per_seed"], "gate": gate(pa)}
-    # warmup（两条曲线点，不参与选参; LADA 精简矩阵无 warmup 臂）
-    for m in ("4", "8") if "rand" in arms else ():
+    # warmup（两条曲线点，不参与选参; 按实际 run 存在性判定, LADA 精简矩阵无 warmup 臂）
+    for m in [m for m in ("4", "8")
+              if f"{ds}_p4_isda_lang_{MTAG[m]}_warm20_seed{SEEDS[0]}" in tgt]:
         a = [tgt[_name(ds, f"p4_isda_lang_{MTAG[m]}_warm20", s)] for s in SEEDS]
         b = _vec(tgt, ds, "lang", m)
         out["paired"][f"G2_lang_warm{m}_vs_fixed"] = _paired(a, b)
@@ -192,7 +193,7 @@ def final_analysis(ds, sel, tgt):
         sm["post_hoc_best"] = {"strength": best_key, "target_acc": tc[best_key]}
         out["selection"][arm] = sm
     out["verdict"] = {
-        "G1": (out["gates"].get("G1_lang_x4_vs_rand_x4", "N/A (精简矩阵无 rand 臂)")),
+        "G1": (out["gates"].get("G1_lang_x4_vs_rand_x4", "N/A (无 rand 臂)")),
         "Q1_R_joint": bool(out["gates"]["Q1_R_joint_lang_vs_ddo"]),
         "Q1_R_aug": bool(out["gates"]["Q1_R_aug_lang_vs_ddo"]),
     }
@@ -212,7 +213,7 @@ def stage_source(ds):
     os.makedirs(OUT_DIR, exist_ok=True)
     _write_json(sel_json, out)
     L = [f"# P4 / {ds}：源域验证与选参（目标域评估之前）", "",
-         "预注册见 `RESULTS.md` §3ai。72 个 run 全部 `--target_eval none`（逐个断言），λ 与重新标定的值逐位核对。", "",
+         f"预注册见 `RESULTS.md` §3ai。{len(runs)} 个 run 全部 `--target_eval none`（逐个断言），λ 与重新标定的值逐位核对。", "",
          "## 源域剂量曲线（3 seeds 均值，7 扰动 Acc）", "",
          "| 臂 | " + " | ".join(f"{m}×" for m in MULTS) + " |", "|---|---|---|---|---|---|"]
     for arm in _arms_for(ds):

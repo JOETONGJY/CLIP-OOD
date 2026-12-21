@@ -1,4 +1,4 @@
-"""第十七轮 P1/P2：DDO-L2 跨数据集（AWA2 / LADV / PACS 各 12 run）的选择与判定。
+"""第十七轮 P1/P2：DDO-L2 跨数据集（AWA2 / LADV / PACS 各 12 run；LADA 2026-12-21 补跑 12 run）的选择与判定。
 预注册见 RESULTS §3ay；门槛沿用 §3z（平均 ≥ 0.5 pp 且 ≥ 2/3 配对 seed 正向；研发门槛）。
 
   --stage source --dataset DS : 读取 12 个 p4_l2 run 的源域验证字段（无任何目标域数字），核对配置
@@ -283,7 +283,7 @@ def main():
     if a.selftest:
         return self_test()
     ds = a.dataset.upper()
-    assert ds in ("AWA2", "LADV", "PACS"), "--dataset 取 AWA2 / LADV / PACS"
+    assert ds in ("AWA2", "LADV", "PACS", "LADA"), "--dataset 取 AWA2 / LADV / PACS / LADA"
     if a.stage == "source":
         return stage_source(ds)
     if a.stage == "final":
