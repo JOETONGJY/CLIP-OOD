@@ -38,7 +38,8 @@ LOG_DIR = os.path.join(ROOT, "experiment_results", "Ch3-Supplement", "driver_log
 
 def p1(ds):
     cache = os.path.join("cache", f"{ds}_train_aug.pt")
-    p = ["--target_eval", "none", "--save_head", "--train_subset_cache", cache, "--source_val_cache", cache]
+    p = ["--target_eval", "none", "--save_head", "--no_save_model",
+         "--train_subset_cache", cache, "--source_val_cache", cache]
     if ds == "PACS":
         p = ["--batch_size", "128"] + p
     return p

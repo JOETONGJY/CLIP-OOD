@@ -111,10 +111,13 @@ def main():
     args.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     ds = get_dataset_classes(args)[0]
     assert len(ds) == N, f"数据集 {len(ds)} 与缓存 {N} 长度不一致"
-    # annos 顺序 = 缓存顺序 逐位抽查 (与 build_split_aug_cache.py 同款探针; 防视图静默配错标签)
+    # annos 顺序 = 缓存顺序 逐位抽查 (与 build_split_aug_cache.py 同款探针; 防视图静默配错标签)。
+    # 类号约定双兼容: CUB 的 annos 是 1-based (001.Black_footed... → 1), 其余数据集 0-based。
     rng = np.random.default_rng(0)
     probe = rng.choice(N, size=min(64, N), replace=False)
-    bad = [int(i) for i in probe if int(ds.annos[int(i)].split(",")[1]) != int(labels[int(i)])]
+    bad = [int(i) for i in probe
+           if int(ds.annos[int(i)].split(",")[1]) - 1 != int(labels[int(i)])
+           and int(ds.annos[int(i)].split(",")[1]) != int(labels[int(i)])]
     assert not bad, f"annos 与缓存的标签顺序不一致（前几个: {bad[:5]}）"
 
     clip_model, _ = clip.load(os.path.abspath(os.path.join("clip_weights", "ViT-L-14.pt")), device=args.device)
