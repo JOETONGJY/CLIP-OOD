@@ -23,3 +23,7 @@
 - DuPo − DuPo-Rand (五集, R_joint 选中处, 逐种子): +0.74 —— 详细逐数据集值见 unified_main.md 配对差表。
 - RandConv / Feature-Mixup 五集平均 72.31 / 72.85, 均低于 DuPo 76.74 且低于 DuPo-V 76.26 (RandConv 在 CUB 低于 CE-Only 3.83 pp)——常规增强/风格随机化不能替代语言先验 (计划 §4 核心问题)。
 
+## 谱与子空间分析
+
+五个数据集的语言二阶矩与视觉类内协方差 (与训练逐位相同) 的谱与子空间关系，完整表格见 `spectrum_analysis.md`。
+

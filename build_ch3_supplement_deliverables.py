@@ -32,29 +32,40 @@ def main():
     git_code = load("experiment_results/Ch3-Supplement/target_eval.json")["code"]
     hrd = load("experiment_results/HybridRand-ISDA/target_eval_LADA.json")["heads"]
     hr_sel = load("experiment_results/HybridRand-ISDA/source_selection_LADA.json")["selection"]
+    # 第二批 I 臂 (LADA 各向同性对照, 固定 4×) 的评估写在独立文件, 不覆盖首批 target_eval.json
+    ident_path = os.path.join(OUT, "target_eval_ident.json")
+    tev_ident = load("experiment_results/Ch3-Supplement/target_eval_ident.json")["heads"] \
+        if os.path.exists(ident_path) else {}
+    tev_all = {**tev, **tev_ident}
+    if tev_ident:                           # 写任何文件之前先校验, 避免留下半套重生成的交付物
+        assert all(f"LADA_sup_ident_x4_seed{s}" in tev_ident for s in SEEDS),             "target_eval_ident.json 不含完整的 3 个 I 臂种子; 先重新评估"
 
     rows = []  # per_seed
     for run, info in sorted(presets.items()):
-        if run == "_meta" or run not in tev:
+        if run == "_meta" or run not in tev_all:
             continue
-        cfg = load(f"logs/results/{run}.json")["run_config"]
+        arm = info["arm"]
+        rj = load(f"logs/results/{run}.json")
+        cfg = rj["run_config"]
         rows.append({
-            "arm": info["arm"], "dataset": info["dataset"], "seed": info["seed"],
-            "beta": (cfg.get("ld_eta") if info["arm"].startswith("C") else
-                     ("1.0" if info["arm"] == "B" else "0")),
-            "cal_mult": (cfg.get("ld_lam") and "1" if info["arm"].startswith("C") else ""),
+            "arm": arm, "dataset": info["dataset"], "seed": info["seed"],
+            "beta": (cfg.get("ld_eta") if arm.startswith("C") else
+                     ("1.0" if arm == "B" else ("—" if arm == "I" else "0"))),
+            "cal_mult": ("1" if arm.startswith("C") else ("4" if arm == "I" else "")),
             "lam": cfg.get("ld_lam", 0.0),
             "alpha": cfg.get("alpha"), "lambda_aug_ce": cfg.get("lambda_aug_ce", 0.0),
             "mixup_alpha": cfg.get("mixup_alpha", ""),
-            "target_acc": tev[run]["target_acc"],
+            "target_acc": tev_all[run]["target_acc"],
             "log": info["log"], "status": "completed", "run": run,
+            "git_commit": str((rj.get("git") or {}).get("commit", ""))[:7],   # 逐行取该 run 自己的训练提交
         })
     # D 臂 HybridRand-LADA (源域两规则选参, 非预设): 记录选中强度处的 3 seeds (全 5 强度扫描见 HybridRand-ISDA/report_LADA.md)
     for s in SEEDS:
         k = float(hr_sel["R_joint"])
         tag_k = str(int(k)) if k == int(k) else str(k).replace(".", "p")
         name = f"LADA_hybridrand_isda_x{tag_k}_seed{s}"
-        cfg = load(f"logs/results/{name}.json")["run_config"]
+        rj = load(f"logs/results/{name}.json")
+        cfg = rj["run_config"]
         rows.append({
             "arm": "D_hybridrand", "dataset": "LADA", "seed": s,
             "beta": "0.5", "cal_mult": tag_k,
@@ -62,11 +73,12 @@ def main():
             "alpha": cfg.get("alpha"), "lambda_aug_ce": 0.0, "mixup_alpha": "",
             "target_acc": hrd[name]["target_acc"],
             "log": f"experiment_results/HybridRand-ISDA/driver_logs/{name}.log", "status": "completed", "run": name,
+            "git_commit": str((rj.get("git") or {}).get("commit", ""))[:7],
         })
 
     # ---- per_seed.csv ----
     cols = ["arm", "dataset", "seed", "beta", "cal_mult", "lam", "alpha", "lambda_aug_ce",
-            "mixup_alpha", "target_acc", "log", "status"]
+            "mixup_alpha", "target_acc", "log", "status", "git_commit"]
     with open(os.path.join(OUT, "per_seed.csv"), "w", encoding="utf-8") as f:
         f.write(",".join(cols) + "\n")
         for r in rows:
@@ -80,7 +92,7 @@ def main():
             split_cache = "cache/" + r["dataset"] + "_train_aug.pt"
             train_cache = (split_cache if r["arm"] != "B" else
                            f"cache/{r['dataset']}_train.pt + cache/{r['dataset']}_train_aug_randconv.pt")
-            f.write(f"{r['arm']},{r['dataset']},{r['seed']},{git_code['commit'][:7]},{split_cache},"
+            f.write(f"{r['arm']},{r['dataset']},{r['seed']},{r['git_commit']},{split_cache},"
                     f"{train_cache},preset_no_search,logs/results/{run}.json,logs/heads/{run}.pt,\n")
 
     # ---- selection.json ----
@@ -95,6 +107,12 @@ def main():
         sel["C_beta"][f"beta{b}"] = {"eta": cal["eta"], "lam_1x": cal["lam_pen_hybrid"],
                                      "calib_json": f"Hybrid-ISDA/calibration_LADA_beta{str(b).replace('.', '')}.json",
                                      "all_checks_passed": cal["all_checks_passed"]}
+    if tev_ident:                           # 第二批 I 臂: 固定强度对照, 未做强度搜索
+        cal_lada = load("experiment_results/Stage1C-Radius/stage1c_calibration_LADA.json")
+        sel["I_sup_ident_x4"] = {"preset": {"ell": "identity", "strength": "4",
+                                            "caliber": "LADA 各向同性椭球, 固定 4× 与语言椭球@4× 同强度配对; 未做强度搜索",
+                                            "lam_4x": float(cal_lada["arms"]["isda_identity"]["scan"]["4"]),
+                                            "calib_json": "Stage1C-Radius/stage1c_calibration_LADA.json"}}
     with open(os.path.join(OUT, "selection.json"), "w", encoding="utf-8") as f:
         json.dump(sel, f, ensure_ascii=False, indent=1)
 
@@ -240,23 +258,79 @@ def main():
          f"- DuPo − DuPo-Rand (五集, R_joint 选中处, 逐种子): {dpr_mean:+.2f} —— 详细逐数据集值见 unified_main.md 配对差表。",
          "- RandConv / Feature-Mixup 五集平均 72.31 / 72.85, 均低于 DuPo 76.74 且低于 DuPo-V 76.26 "
          "(RandConv 在 CUB 低于 CE-Only 3.83 pp)——常规增强/风格随机化不能替代语言先验 (计划 §4 核心问题)。", ""]
+    # ---- 第二批: 各向同性对照 (语言 − 各向同性, 同为 4×; 与论文表5 前两列同一口径的逐种子配对差) ----
+    if tev_ident:
+        A += ["## 各向同性对照 (语言椭球 − 各向同性椭球, 同为 4× 标定强度, 逐种子配对差)", "",
+              "| 数据集 | 均值 (pp) | 中位数 (pp) | 正差种子 |", "|---|---|---|---|"]
+        g1b = {}
+        for ds in DSS:
+            if ds == "LADA":
+                d = [p4t["LADA"][f"LADA_p4_isda_lang_x4_seed{s}"]["target_acc"]
+                     - tev_ident[f"LADA_sup_ident_x4_seed{s}"]["target_acc"] for s in SEEDS]
+            else:
+                rep = load("experiment_results/Stage1C-Training/s12_final_report.json" if ds == "CUB"
+                           else f"experiment_results/P4-CrossDataset/{ds}_final_report.json")
+                d = [float(x) for x in rep["paired"]["G1b_lang_x4_vs_ident_x4"]["diff_per_seed"]]
+            g1b[ds] = d
+            A.append(f"| {ds} | {statistics.mean(d):+.2f} | {statistics.median(d):+.2f} | {sum(x > 0 for x in d)}/3 |")
+        A.append(f"| 五集平均 (各集指标再等权平均) | {statistics.mean([statistics.mean(g1b[ds]) for ds in DSS]):+.2f} | "
+                 f"{statistics.mean([statistics.median(g1b[ds]) for ds in DSS]):+.2f} | — |")
+        lada3 = {"同谱随机": statistics.mean([p4t["LADA"][f"LADA_p4_isda_rand_x4_seed{s}"]["target_acc"] for s in SEEDS]),
+                 "各向同性": statistics.mean([tev_ident[f"LADA_sup_ident_x4_seed{s}"]["target_acc"] for s in SEEDS]),
+                 "语言椭球": statistics.mean([p4t["LADA"][f"LADA_p4_isda_lang_x4_seed{s}"]["target_acc"] for s in SEEDS])}
+        A += ["", "LADA 同为 4× 的三方对照 (3 种子均值): "
+              + " < ".join(f"{k} {v:.2f}" for k, v in sorted(lada3.items(), key=lambda kv: kv[1])) + "。", ""]
+    if os.path.exists(os.path.join(OUT, "spectrum_analysis.md")):
+        A += ["## 谱与子空间分析", "",
+              "五个数据集的语言二阶矩与视觉类内协方差 (与训练逐位相同) 的谱与子空间关系，"
+              "完整表格见 `spectrum_analysis.md`。", ""]
+    if os.path.exists(os.path.join(OUT, "overhead_benchmark.md")):
+        A += ["## 计算开销", "",
+              "CE-Only / DDO / DDO-L2 / DuPo-V / DuPo 在 CUB、PACS 上的预计算、单轮训练、显存、参数量与推理延迟，"
+              "完整表格见 `overhead_benchmark.md`。", ""]
     with open(os.path.join(OUT, "ablation.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(A) + "\n")
 
     # ---- report.md ----
     n_total = len(rows)
+    n_abc = sum(r["arm"] in ("A", "B") or r["arm"].startswith("C") for r in rows)
+    n_i = sum(r["arm"] == "I" for r in rows)
+    n_i_reg = sum(1 for k, v in presets.items()
+                  if k != "_meta" and isinstance(v, dict) and v.get("arm") == "I")
+    if n_i == len(SEEDS):
+        i_note = f"I 臂 LADA 各向同性对照 {n_i} run (固定 4×, 未做强度搜索) 已评估, 见 target_eval_ident.json"
+    elif n_i_reg:
+        i_note = f"I 臂已登记 {n_i_reg} 个 run, 尚未评估"
+    else:
+        i_note = "I 臂尚未登记"
+    has_spec = os.path.exists(os.path.join(OUT, "spectrum_analysis.json"))
+    has_bench = os.path.exists(os.path.join(OUT, "overhead_benchmark.json"))
+    second = [i_note,
+              "谱与子空间分析见 spectrum_analysis.md (与训练矩阵逐位一致)" if has_spec else "谱与子空间分析尚未运行",
+              "计算开销见 overhead_benchmark.md" if has_bench else "计算开销尚未测量"]
     R = ["# Ch3-Supplement · 执行报告", "",
-         "- 完成: 75/75 run 零失败 (A 15 + B 15 + C 30 + D 15); 目标域评估 75 头。",
-         f"- per_seed.csv 记录选中配置 {n_total} 行 (A/B/C 全部 60 + D 选中强度 3); "
-         "D 臂全 15-run 扫描见 HybridRand-ISDA/report_LADA.md 与 target_eval_LADA.json。",
+         "- 第一批完成: 75/75 run 零失败 (A 15 + B 15 + C 30 + D 15); 目标域评估 75 头。",
+         f"- per_seed.csv 记录 {n_total} 行: A/B/C 预设 {n_abc} + I 各向同性对照 {n_i} + D 选中强度 "
+         f"{n_total - n_abc - n_i}; D 臂全 15-run 扫描见 HybridRand-ISDA/report_LADA.md 与 target_eval_LADA.json。"
+         "每行的 git_commit 取该 run 自己的训练提交。",
          "- 统计口径: 毕业论文均值口径 (源域选中/预设配置, 3 种子均值±样本标准差, P0 见 unified_main.md)。",
-         "- 协议: A/B/C 预设单配置 (未搜索, selection.json 登记); D HybridRand 两规则源域选参锁定 (ded3b17)。",
-         "- 异常与修复记录: CUB annos 1-based (探针拦截, 双约定兼容); 冒烟发现 --no_save_model 冲突守卫。",
-         "- 已知边界: Mixup/RandConv 为单预设配置 (无超参搜索); β 交互扫描 (0.5×–8×) 按计划暂缓; "
-         "MixStyle/输入 Mixup/LADA 各向同性属第二批。",
-         "- 复现: `randconv_views.py --dataset {ds}` → `run_ch3_supplement.py --arm A --arm B --arm C` → "
-         "`run_hybridrand_isda.py --dataset LADA` → `eval_ch3_supplement.py` → `hybridrand_report.py --stage final --dataset LADA` → 本脚本。",
-         f"- GPU 耗时: RandConv 编码 ~25 min (11 万次编码) + 训练 75 run ~65 min (驱动日志逐 run elapsed)。", ""]
+         "- 协议: A/B/C 预设单配置 (未搜索, selection.json 登记); D HybridRand 两规则源域选参锁定 (ded3b17); "
+         "I 各向同性对照为固定强度对照 (4×, 与语言椭球@4× 配对), 配置先登记入库再训练。",
+         "- 异常与修复记录: CUB annos 1-based (探针拦截, 双约定兼容); 冒烟发现 --no_save_model 冲突守卫; "
+         "驱动的 --smoke 标志首批未接入任务生成 (冒烟实为完整训练), 第二批已修。",
+         "- 第二批 (2026-12-23): " + "; ".join(second) + "。",
+         "- 已知边界: Mixup/RandConv/各向同性对照为预设单配置 (无超参搜索); β 交互扫描 (0.5×–8×)、"
+         "MixStyle、输入 Mixup 按计划暂缓。",
+         "- 复现注意: AWA2 概念表含一条损坏概念 (第 72 行, 两个 U+FFFD), 训练进程按系统默认编码读取 "
+         "(本机 cp936); 重建会话或重算 AWA2 概念嵌入的脚本不得以 -X utf8 / PYTHONUTF8=1 运行, "
+         "否则与训练记录不逐位一致。",
+         "- 复现 (第一批): `randconv_views.py --dataset {ds}` → `run_ch3_supplement.py --arm A --arm B --arm C` → "
+         "`run_hybridrand_isda.py --dataset LADA` → `eval_ch3_supplement.py` → `hybridrand_report.py --stage final --dataset LADA`。",
+         "- 复现 (第二批): `run_ch3_supplement.py --arm I --register_only` → 提交 → `run_ch3_supplement.py --arm I` → "
+         "`eval_ch3_supplement.py --arms sup_ident_x4 --out_name target_eval_ident` → `ch3_spectrum_analysis.py` → "
+         "`bench_ch3_overhead.py` → 本脚本。",
+         "- GPU 耗时: RandConv 编码 ~25 min (11 万次编码) + 第一批训练 75 run ~65 min; 第二批: 各向同性 3 run ~2 min、"
+         "谱分析 ~1 min、开销基准 ~数分钟 (各脚本日志)。", ""]
     with open(os.path.join(OUT, "report.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(R) + "\n")
     print("[saved] Ch3-Supplement: per_seed.csv manifest.csv selection.json main.md paired.md ablation.md report.md")
