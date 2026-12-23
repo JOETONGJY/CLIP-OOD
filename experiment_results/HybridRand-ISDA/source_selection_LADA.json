@@ -1,0 +1,226 @@
+{
+ "created": "2026-12-23 16:03:10",
+ "code": {
+  "commit": "3a7e66907f46c9109b85e1ec55c6d5eef29ea927",
+  "dirty": true,
+  "tracked_dirty": true,
+  "dirty_files": [
+   "M eval_ch3_supplement.py",
+   "?? audit_ch4_five.py",
+   "?? audit_concept_metric.py",
+   "?? audit_cub_headwise.py",
+   "?? audit_reference_head.py",
+   "?? audit_x3_delivery.py",
+   "?? confirm_reference_domainnet.py",
+   "?? \"doc/GPT/Codex_X3\\346\\234\\200\\347\\273\\210\\345\\244\\215\\346\\240\\270\\344\\270\\216\\347\\254\\254\\345\\233\\233\\347\\253\\240\\344\\270\\273\\347\\272\\277.md\"",
+   "?? \"doc/GPT/Codex_\\344\\272\\224\\347\\247\\215\\345\\255\\220\\345\\244\\215\\346\\240\\270\\344\\270\\216PACS\\350\\243\\201\\345\\206\\263.md\"",
+   "?? \"doc/GPT/X3_\\346\\225\\260\\345\\255\\246\\345\\205\\254\\345\\274\\217\\346\\216\\250\\345\\257\\274.md\"",
+   "?? \"doc/GPT/X3_\\347\\233\\270\\345\\205\\263\\345\\267\\245\\344\\275\\234\\351\\207\\215\\345\\220\\210\\345\\272\\246\\345\\256\\241\\346\\237\\245.md\"",
+   "?? \"doc/GPT/\\347\\254\\254\\345\\233\\233\\347\\253\\240_X3\\345\\217\\214\\350\\267\\257\\346\\246\\202\\345\\277\\265\\345\\210\\244\\345\\210\\253\\345\\244\\264\\344\\270\\216GLM\\344\\273\\273\\345\\212\\241.md\"",
+   "?? \"doc/\\347\\254\\254\\345\\233\\233\\347\\253\\240_\\346\\246\\202\\345\\277\\265\\345\\210\\244\\345\\210\\253\\345\\244\\264\\345\\210\\235\\347\\255\\233.md\"",
+   "?? eval_pacs_seed_cross.py",
+   "?? experiment_results/Ch3-Supplement/presets.json",
+   "?? experiment_results/Ch3-Supplement/summary.md",
+   "?? experiment_results/Ch3-Supplement/target_eval.json",
+   "?? experiment_results/ch4_candidates_v1.json",
+   "?? experiment_results/ch4_compare_v1.json",
+   "?? experiment_results/ch4_proto_clean_v1.json",
+   "?? experiment_results/ch4_proto_v1.json",
+   "?? experiment_results/ch4_proto_v2.json",
+   "?? experiment_results/codex_ch4_five.json",
+   "?? experiment_results/codex_cub_headwise.json",
+   "?? experiment_results/codex_pacs_cross.json",
+   "?? experiment_results/codex_x3_domainnet_branches.json",
+   "?? experiment_results/codex_x3_review.json",
+   "?? experiment_results/concept_metric_officehome_extra.json",
+   "?? experiment_results/concept_metric_pacs_extra.json",
+   "?? experiment_results/concept_metric_v1.json",
+   "?? experiment_results/joint_eval_all.json",
+   "?? experiment_results/joint_src123.json",
+   "?? experiment_results/reference_controls.json",
+   "?? experiment_results/reference_eval_all.json",
+   "?? experiment_results/reference_summary.json",
+   "?? model/ch4_candidates.py",
+   "?? model/concept_metric.py",
+   "?? model/joint_readout.py",
+   "?? model/reference_head.py",
+   "?? pacs_seed_cross.py",
+   "?? pacs_swap_init.py",
+   "?? probe_concept_metric.py",
+   "?? probe_metric_domains.py",
+   "?? report_ch4_candidates.py",
+   "?? report_metric_domains.py",
+   "?? run_ch4_candidates.py",
+   "?? run_joint_readout.py",
+   "?? tests_ch4_candidates.py",
+   "?? tests_concept_metric.py",
+   "?? tests_reference_head.py"
+  ]
+ },
+ "dataset": "LADA",
+ "target_info_present": false,
+ "calibration_sha256": "5dd767e04e5c19adf34290dd1ce4e0a859d8e61e4288a9a86daa11385604efab",
+ "selection": {
+  "R_aug": 2.0,
+  "R_joint": 2.0,
+  "mean_aug_acc": {
+   "0.5": 97.41181240708204,
+   "1.0": 97.47488399333243,
+   "2.0": 97.56723881605622,
+   "4.0": 97.52444023967205,
+   "8.0": 97.20232463846465
+  },
+  "clean_acc": {
+   "0.5": 98.34437086092714,
+   "1.0": 98.28129927467675,
+   "2.0": 98.29706717123935,
+   "4.0": 98.21822768842635,
+   "8.0": 97.96594134342479
+  },
+  "score_joint": {
+   "0.5": 97.87809163400459,
+   "1.0": 97.87809163400459,
+   "2.0": 97.93215299364778,
+   "4.0": 97.8713339640492,
+   "8.0": 97.58413299094471
+  }
+ },
+ "runs": {
+  "LADA_hybridrand_isda_x0p5_seed1": {
+   "strength": 0.5,
+   "clean_acc": 98.39167455061495,
+   "mean_aug_acc": 97.46587376672524,
+   "head_sha256": "776e921fc4d50f0155fcb5a00d8dec34ac37543b4662c2b6a208d4be6a51a5e3",
+   "result_sha256": "9c7df1cda2474457be91f1dd8effa8ad017a3521b5cb11449f9cfb5b7356e001",
+   "git_commit": "3a7e66907f46c9109b85e1ec55c6d5eef29ea927",
+   "git_dirty": true
+  },
+  "LADA_hybridrand_isda_x0p5_seed2": {
+   "strength": 0.5,
+   "clean_acc": 98.24976348155155,
+   "mean_aug_acc": 97.39829706717123,
+   "head_sha256": "16baf2a15064aefefde7a0c3514b1d6757a8574066e3e2974615db495da1da94",
+   "result_sha256": "e978e55367d5526331afefc132f22e58461e0990cb179b5377e0d7a3dc2b6f22",
+   "git_commit": "3a7e66907f46c9109b85e1ec55c6d5eef29ea927",
+   "git_dirty": true
+  },
+  "LADA_hybridrand_isda_x0p5_seed3": {
+   "strength": 0.5,
+   "clean_acc": 98.39167455061495,
+   "mean_aug_acc": 97.37126638734965,
+   "head_sha256": "5e0c8193007ab253c62b6cea4fb491e42d3667a17e5787088e7254f4caa5ad59",
+   "result_sha256": "300240333343ea1159465137c36b5a674b81c31e8a2feb9928341099b4aa004d",
+   "git_commit": "3a7e66907f46c9109b85e1ec55c6d5eef29ea927",
+   "git_dirty": true
+  },
+  "LADA_hybridrand_isda_x1_seed1": {
+   "strength": 1.0,
+   "clean_acc": 98.34437086092716,
+   "mean_aug_acc": 97.54696580619002,
+   "head_sha256": "7937d126b30a7c9a4c1ecba70ac943dd1b69be20da621ba8332eba7ce5f77de3",
+   "result_sha256": "e5bba4ea403fb051cbef07a0330b1b15f201ad75b36d04d9f90ac93bff2779b8",
+   "git_commit": "3a7e66907f46c9109b85e1ec55c6d5eef29ea927",
+   "git_dirty": true
+  },
+  "LADA_hybridrand_isda_x1_seed2": {
+   "strength": 1.0,
+   "clean_acc": 98.10785241248817,
+   "mean_aug_acc": 97.46587376672524,
+   "head_sha256": "7be2e72adf3395e1e1fde5b41b710529e86a6ee6604728fa168bcdde2dddacae",
+   "result_sha256": "3388cbfa929942d1a908d53b2d852014f4da454f3692e6ebff6133c6676c0360",
+   "git_commit": "3a7e66907f46c9109b85e1ec55c6d5eef29ea927",
+   "git_dirty": true
+  },
+  "LADA_hybridrand_isda_x1_seed3": {
+   "strength": 1.0,
+   "clean_acc": 98.39167455061495,
+   "mean_aug_acc": 97.41181240708205,
+   "head_sha256": "cfa8854ed1d3811cce7f51b982b2dfb32e6a5a0c0910da596849ab4edc400eeb",
+   "result_sha256": "41885063cd96f006acabc43196eb7330530042456a23fa30405fab741c2fbaf3",
+   "git_commit": "3a7e66907f46c9109b85e1ec55c6d5eef29ea927",
+   "git_dirty": true
+  },
+  "LADA_hybridrand_isda_x2_seed1": {
+   "strength": 2.0,
+   "clean_acc": 98.29706717123936,
+   "mean_aug_acc": 97.60102716583322,
+   "head_sha256": "40ea46cbc85a09ca6fa0b45c07fc8e3e66716948f927d99b81ca0270e11abc2a",
+   "result_sha256": "63204bb59002a5d538c056dfb7d3e06b1baf12aa78056077e48321f2d05e461c",
+   "git_commit": "3a7e66907f46c9109b85e1ec55c6d5eef29ea927",
+   "git_dirty": true
+  },
+  "LADA_hybridrand_isda_x2_seed2": {
+   "strength": 2.0,
+   "clean_acc": 98.24976348155155,
+   "mean_aug_acc": 97.56723881605623,
+   "head_sha256": "795aa09a9ac2d9fda142e44626984815e0bcda9cd0d8ed98d795de88a4b56dd3",
+   "result_sha256": "6c13cb44c0d84e7c3dbb6f734630a572daf8287569064a55de337ec3c6bbd68e",
+   "git_commit": "3a7e66907f46c9109b85e1ec55c6d5eef29ea927",
+   "git_dirty": true
+  },
+  "LADA_hybridrand_isda_x2_seed3": {
+   "strength": 2.0,
+   "clean_acc": 98.34437086092716,
+   "mean_aug_acc": 97.53345046627922,
+   "head_sha256": "f937c56839e4345cc3f1efc286ca4342a47a6a96d81fcd321d07cce37c83c053",
+   "result_sha256": "36e3c60b0f199b67db7e479ed68537e1661e0d42bd411b87c2081e527f36c1f5",
+   "git_commit": "3a7e66907f46c9109b85e1ec55c6d5eef29ea927",
+   "git_dirty": true
+  },
+  "LADA_hybridrand_isda_x4_seed1": {
+   "strength": 4.0,
+   "clean_acc": 98.24976348155155,
+   "mean_aug_acc": 97.56048114610083,
+   "head_sha256": "fe3bb6ca6f295957d66641f78828e4741ad5790e0402a3a35001995472688b32",
+   "result_sha256": "907ae7bd75be7eaed2357ffd6733234bb30ef15f03627e2ed80c49e00e4d985c",
+   "git_commit": "3a7e66907f46c9109b85e1ec55c6d5eef29ea927",
+   "git_dirty": true
+  },
+  "LADA_hybridrand_isda_x4_seed2": {
+   "strength": 4.0,
+   "clean_acc": 98.20245979186376,
+   "mean_aug_acc": 97.52669279632383,
+   "head_sha256": "6f016bd7a57061029b650555fb0c3088fa561a23aab1d86e4dadf7a18ede8d29",
+   "result_sha256": "e750fffd56b4c4def9dbd222bfc7ff3b9f2546480b80813ca71ad2e3d4b92b64",
+   "git_commit": "3a7e66907f46c9109b85e1ec55c6d5eef29ea927",
+   "git_dirty": true
+  },
+  "LADA_hybridrand_isda_x4_seed3": {
+   "strength": 4.0,
+   "clean_acc": 98.20245979186376,
+   "mean_aug_acc": 97.48614677659144,
+   "head_sha256": "a099defa7a2f834f5f7e9456aaea906bea503821e99389b78fb19a2ecb72729b",
+   "result_sha256": "e4bac6edd891497c57f51ab4dc8b154f5cd09d67eba36d4b16ee7bcf9718927f",
+   "git_commit": "3a7e66907f46c9109b85e1ec55c6d5eef29ea927",
+   "git_dirty": true
+  },
+  "LADA_hybridrand_isda_x8_seed1": {
+   "strength": 8.0,
+   "clean_acc": 97.918637653737,
+   "mean_aug_acc": 97.10771725908907,
+   "head_sha256": "98febce9d4b676f403de57ef19cdd6ba3d464460e4118dc7a29f2524b4f57711",
+   "result_sha256": "84d71bd5ac1cbe9703d56ca4ede64d1e3339eb0dad0407c01923cb6c5fa0f606",
+   "git_commit": "3a7e66907f46c9109b85e1ec55c6d5eef29ea927",
+   "git_dirty": true
+  },
+  "LADA_hybridrand_isda_x8_seed2": {
+   "strength": 8.0,
+   "clean_acc": 97.918637653737,
+   "mean_aug_acc": 97.22935531828625,
+   "head_sha256": "51070435b7eb6f14416d5aa93f0a97c0ac291e5fd9c679311537cfded00bee2d",
+   "result_sha256": "77d5ce6b8f14ac3e95b247a18cbdcc9fb77e1ea6463c81352f0a9713cf6021cb",
+   "git_commit": "3a7e66907f46c9109b85e1ec55c6d5eef29ea927",
+   "git_dirty": true
+  },
+  "LADA_hybridrand_isda_x8_seed3": {
+   "strength": 8.0,
+   "clean_acc": 98.06054872280038,
+   "mean_aug_acc": 97.26990133801864,
+   "head_sha256": "9620369f0298be61e3e9ef27595f11340e8a576235551b25659b2eae550f0dd6",
+   "result_sha256": "639e8e51353fe32349a94c17ac36ede8cf25d5faea111c3ef526c3b2d857e040",
+   "git_commit": "3a7e66907f46c9109b85e1ec55c6d5eef29ea927",
+   "git_dirty": true
+  }
+ },
+ "n_dirty_runs": 15
+}
