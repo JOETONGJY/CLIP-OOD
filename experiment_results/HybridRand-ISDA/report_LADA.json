@@ -1,0 +1,151 @@
+{
+ "dataset": "LADA",
+ "selection_lock_commit": "ded3b17ca4a331c24b53a88cef76dccd3e8df0e4",
+ "ctrl_curve_mean": {
+  "0.5": 79.06,
+  "1": 79.93,
+  "2": 80.87,
+  "4": 81.42,
+  "8": 81.3
+ },
+ "hyb_curve_mean": {
+  "0.5": 79.06,
+  "1": 80.39,
+  "2": 81.45,
+  "4": 81.71,
+  "8": 79.93
+ },
+ "vis_curve_mean": {
+  "0.5": 80.17,
+  "1": 80.94,
+  "2": 81.78,
+  "4": 80.28,
+  "8": 71.82
+ },
+ "vis_selected": {
+  "R_aug": 1.0,
+  "R_joint": 0.5
+ },
+ "lang_selected": {
+  "R_aug": 4.0,
+  "R_joint": 4.0
+ },
+ "ddo_selected": {
+  "R_aug": 1.0,
+  "R_joint": 1.0
+ },
+ "hyb_selected": {
+  "R_aug": 2.0,
+  "R_joint": 2.0
+ },
+ "ctrl_selected": {
+  "R_aug": 2.0,
+  "R_joint": 2.0
+ },
+ "comparisons": {
+  "hybrid_minus_ctrl_R_aug": {
+   "per_seed": [
+    0.28,
+    0.74,
+    0.74
+   ],
+   "mean": 0.59,
+   "n_pos": 3
+  },
+  "hybrid_minus_ctrl_R_joint": {
+   "per_seed": [
+    0.28,
+    0.74,
+    0.74
+   ],
+   "mean": 0.59,
+   "n_pos": 3
+  },
+  "hybridrand_minus_vis_R_aug": {
+   "per_seed": [
+    0.37,
+    -0.32,
+    -0.28
+   ],
+   "mean": -0.08,
+   "n_pos": 1
+  },
+  "hybridrand_minus_vis_R_joint": {
+   "per_seed": [
+    1.2,
+    0.65,
+    0.23
+   ],
+   "mean": 0.69,
+   "n_pos": 3
+  },
+  "hybridrand_minus_lang_R_joint": {
+   "per_seed": [
+    1.48,
+    1.02,
+    0.37
+   ],
+   "mean": 0.96,
+   "n_pos": 3
+  },
+  "hybridrand_minus_ddo_R_joint": {
+   "per_seed": [
+    0.88,
+    0.65,
+    0.65
+   ],
+   "mean": 0.72,
+   "n_pos": 3
+  },
+  "same_strength_ctrl_minus_hybrid": {
+   "0.5": {
+    "per_seed": [
+     0.09,
+     -0.28,
+     0.19
+    ],
+    "mean": 0.0,
+    "n_pos": 2
+   },
+   "1": {
+    "per_seed": [
+     -0.42,
+     -0.6,
+     -0.37
+    ],
+    "mean": -0.46,
+    "n_pos": 0
+   },
+   "2": {
+    "per_seed": [
+     -0.28,
+     -0.74,
+     -0.74
+    ],
+    "mean": -0.59,
+    "n_pos": 0
+   },
+   "4": {
+    "per_seed": [
+     -0.23,
+     -0.56,
+     -0.09
+    ],
+    "mean": -0.29,
+    "n_pos": 0
+   },
+   "8": {
+    "per_seed": [
+     1.53,
+     1.2,
+     1.39
+    ],
+    "mean": 1.37,
+    "n_pos": 3
+   }
+  }
+ },
+ "verdict": {
+  "language_component": "真实语言方向有额外贡献 (混合 − 对照 ≥ +0.5)"
+ }
+}

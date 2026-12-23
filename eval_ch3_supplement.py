@@ -15,8 +15,8 @@ for _s in (sys.stdout, sys.stderr):
     if hasattr(_s, "reconfigure"):
         _s.reconfigure(encoding="utf-8", errors="replace")
 
-from eval_heads_targets import HeadEvaluator  # noqa: E402
-from run_status import git_info, sha256_file  # noqa: E402
+from eval_heads_targets import HeadEvaluator, sha256_file  # noqa: E402
+from run_status import git_info  # noqa: E402
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "experiment_results", "Ch3-Supplement")

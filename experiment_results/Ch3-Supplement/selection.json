@@ -1,0 +1,55 @@
+{
+ "note": "Ch3-Supplement 预设配置: A/B/C 无源域选参 (单配置预设); D 臂 HybridRand 沿用两规则源域选参",
+ "A_sup_mixup": {
+  "preset": {
+   "mixup_alpha": 0.2,
+   "caliber": "概念向量混合, Beta(0.2,0.2), 纯CE"
+  }
+ },
+ "B_sup_randconv": {
+  "preset": {
+   "aug_views": 2,
+   "aug_ce_weight": 1.0,
+   "config": "官方 RC_mix: kernel(1,3,5,7)/mixing/kaiming_normal/clamp"
+  }
+ },
+ "C_beta": {
+  "beta0.25": {
+   "eta": 0.25,
+   "lam_1x": 205.82062770184376,
+   "calib_json": "Hybrid-ISDA/calibration_LADA_beta025.json",
+   "all_checks_passed": true
+  },
+  "beta0.75": {
+   "eta": 0.75,
+   "lam_1x": 146.16691551568385,
+   "calib_json": "Hybrid-ISDA/calibration_LADA_beta075.json",
+   "all_checks_passed": true
+  }
+ },
+ "D_hybridrand_LADA": {
+  "R_aug": 2.0,
+  "R_joint": 2.0,
+  "mean_aug_acc": {
+   "0.5": 97.41181240708204,
+   "1.0": 97.47488399333243,
+   "2.0": 97.56723881605622,
+   "4.0": 97.52444023967205,
+   "8.0": 97.20232463846465
+  },
+  "clean_acc": {
+   "0.5": 98.34437086092714,
+   "1.0": 98.28129927467675,
+   "2.0": 98.29706717123935,
+   "4.0": 98.21822768842635,
+   "8.0": 97.96594134342479
+  },
+  "score_joint": {
+   "0.5": 97.87809163400459,
+   "1.0": 97.87809163400459,
+   "2.0": 97.93215299364778,
+   "4.0": 97.8713339640492,
+   "8.0": 97.58413299094471
+  }
+ }
+}
