@@ -29,6 +29,9 @@ C_beta0.25,LADA,3,0.25,1,205.82062770184376,0.0,0.0,0.2,80.38852913968547,experi
 C_beta0.75,LADA,1,0.75,1,146.16691551568385,0.0,0.0,0.2,79.74098057354301,experiment_results\Ch3-Supplement\driver_logs\LADA_sup_hybrid_beta075_seed1.log,completed,3a7e669
 C_beta0.75,LADA,2,0.75,1,146.16691551568385,0.0,0.0,0.2,79.13968547641073,experiment_results\Ch3-Supplement\driver_logs\LADA_sup_hybrid_beta075_seed2.log,completed,3a7e669
 C_beta0.75,LADA,3,0.75,1,146.16691551568385,0.0,0.0,0.2,79.23219241443108,experiment_results\Ch3-Supplement\driver_logs\LADA_sup_hybrid_beta075_seed3.log,completed,3a7e669
+I,LADA,1,—,4,1120.1804875033677,0.0,0.0,0.2,76.45698427382054,experiment_results\Ch3-Supplement\driver_logs\LADA_sup_ident_x4_seed1.log,completed,a20d243
+I,LADA,2,—,4,1120.1804875033677,0.0,0.0,0.2,76.13320999074931,experiment_results\Ch3-Supplement\driver_logs\LADA_sup_ident_x4_seed2.log,completed,a20d243
+I,LADA,3,—,4,1120.1804875033677,0.0,0.0,0.2,75.80943570767808,experiment_results\Ch3-Supplement\driver_logs\LADA_sup_ident_x4_seed3.log,completed,a20d243
 A,LADA,1,0,,0.0,0.0,0.0,0.2,77.65957446808511,experiment_results\Ch3-Supplement\driver_logs\LADA_sup_mixup_seed1.log,completed,3a7e669
 A,LADA,2,0,,0.0,0.0,0.0,0.2,77.15078630897317,experiment_results\Ch3-Supplement\driver_logs\LADA_sup_mixup_seed2.log,completed,3a7e669
 A,LADA,3,0,,0.0,0.0,0.0,0.2,77.52081406105458,experiment_results\Ch3-Supplement\driver_logs\LADA_sup_mixup_seed3.log,completed,3a7e669

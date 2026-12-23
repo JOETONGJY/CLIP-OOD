@@ -51,5 +51,14 @@
    "4.0": 97.8713339640492,
    "8.0": 97.58413299094471
   }
+ },
+ "I_sup_ident_x4": {
+  "preset": {
+   "ell": "identity",
+   "strength": "4",
+   "caliber": "LADA 各向同性椭球, 固定 4× 与语言椭球@4× 同强度配对; 未做强度搜索",
+   "lam_4x": 1120.1804875033677,
+   "calib_json": "Stage1C-Radius/stage1c_calibration_LADA.json"
+  }
  }
 }

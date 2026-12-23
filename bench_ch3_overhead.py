@@ -244,7 +244,8 @@ def measure(ds, method, base, closed, R):
             resv.append(torch.cuda.max_memory_reserved() / MiB)
     m, s = mean_std(epoch_s)
     row.update({"warmup_epoch_seconds": warm_s, "epoch_seconds": epoch_s, "epoch_seconds_mean": m,
-                "epoch_seconds_std": s, "ms_per_step": m / steps * 1000.0, "epoch100_seconds": m * 100.0,
+                "epoch_seconds_std": s, "epoch_seconds_median": statistics.median(epoch_s),
+                "ms_per_step": m / steps * 1000.0, "epoch100_seconds": m * 100.0,
                 "peak_alloc_MiB": alloc, "peak_alloc_MiB_mean": statistics.mean(alloc) if alloc else None,
                 "peak_reserved_MiB_mean": statistics.mean(resv) if resv else None})
     row["inference_protocol_batch"] = inference_latency(sess, sess.source_test_loader, EVAL_REPEATS)
@@ -302,7 +303,7 @@ def self_test():
     check("两条 DDO-L2 行的有效闭式开关不同 (主行 = 论文值所用实现, 补充行 = 另一种实现)",
           all(len(v) == 2 and v[0][1] != v[1][1] and v[0][0] == "DDO-L2" for v in l2.values()), str(l2))
     common = {"precompute_seconds_mean": 0.006, "epoch_seconds_mean": 0.05, "epoch_seconds_std": 0.001,
-              "epoch100_seconds": 5.0, "peak_alloc_MiB_mean": 28.0, "n_trainable_params": 439,
+              "epoch_seconds_median": 0.05, "epoch100_seconds": 5.0, "peak_alloc_MiB_mean": 28.0, "n_trainable_params": 439,
               "inference_protocol_batch": {"ms_per_image": 0.01}, "inference_batch1": {"ms_per_image": 0.8},
               "n_train": 1069, "batch_size": 128, "steps_per_epoch": 9, "clean_inference_equals_model_logits": True}
     row = dict(common, method="DuPo",
@@ -316,7 +317,7 @@ def self_test():
            "datasets": {"PACS": {"rows": [ce, row], "init_logits_identical": True, "init_logits_max_abs_diff": 0.0,
                                   "n_trainable_params_identical": True, "drift_epoch_pct": 1.5, "drift_infer_pct": -2.0}}}
     md = "\n".join(build_md(res))
-    data_rows = [l for l in md.splitlines() if l.startswith("| ") and "±" in l]
+    data_rows = [l for l in md.splitlines() if l.startswith("| ") and "±" in l and not l.startswith("| 方法")]
     check("摘要可生成: 两条数据行, 每行 13 个竖线分隔符 (12 列), 含增量列",
           len(data_rows) == 2 and all(l.count("|") == 13 for l in data_rows) and "+20.0" in data_rows[1])
     print("SELFTEST:", "PASS" if ok else "FAIL")
@@ -325,7 +326,7 @@ def self_test():
 
 def build_md(res):
     L = ["# 计算开销对比 (零训练计时; 同一设备、同一会话构造顺序)", "",
-         f"每个数据集内各方法依次测完; 单轮训练先预热 1 个 epoch 再重复 {res['repeats']} 次; "
+         f"每个数据集内各方法依次测完; 单轮训练先预热 1 个 epoch 再重复 {res['repeats']} 次 (偶发的调度尖峰会抬高均值, 故并列中位数); "
          f"推理预热 1 次后重复 {res['eval_repeats']} 次。",
          "- 预计算: 开训前的一次性矩阵/生成元构造 (特征缓存已在内存时计时); 非 LD 臂没有这一步。",
          "- 单轮训练: 仓库现有训练实现的每轮墙钟时间。非 L2 闭式臂的前向每步都会计算 DDO 方向响应矩阵"
@@ -338,12 +339,12 @@ def build_md(res):
         rows = [r for r in node["rows"] if not r["method"].endswith("复测)")]
         ce = next(r for r in rows if r["method"] == "CE-Only")
         L += [f"## {ds} (训练子集 {ce['n_train']} 样本, 批大小 {ce['batch_size']}, 每轮 {ce['steps_per_epoch']} 步)", "",
-              "| 方法 | 配置 (论文口径选中强度) | 预计算 (s) | 单轮训练 (s) | 相对 CE-Only | 增量 (ms/轮) | "
+              "| 方法 | 配置 (论文口径选中强度) | 预计算 (s) | 单轮训练 (s, 均值 ± 标准差, 中位数) | 相对 CE-Only | 增量 (ms/轮) | "
               "100 轮折算 (s) | 显存峰值 (MiB) | 可训练参数 | 常量存储 (元素) | 推理 ms/图 (协议批) | 推理 ms/图 (批=1) |",
               "|---|---|---|---|---|---|---|---|---|---|---|---|"]
         for r in rows:
             L.append(f"| {r['method']} | {fmt_cfg(r)} | {r['precompute_seconds_mean']:.3f} | "
-                     f"{r['epoch_seconds_mean']:.3f} ± {r['epoch_seconds_std']:.3f} | "
+                     f"{r['epoch_seconds_mean']:.3f} ± {r['epoch_seconds_std']:.3f} (中位数 {r['epoch_seconds_median']:.3f}) | "
                      f"×{r['epoch_seconds_mean'] / ce['epoch_seconds_mean']:.2f} | "
                      f"{1000.0 * (r['epoch_seconds_mean'] - ce['epoch_seconds_mean']):+.1f} | {r['epoch100_seconds']:.1f} | "
                      f"{r['peak_alloc_MiB_mean']:.0f} | {r['n_trainable_params']:,} | {r['constant_numel']:,} | "
@@ -362,7 +363,7 @@ def build_md(res):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--repeats", type=int, default=20, help="单轮训练与预计算的重复次数 (下限 3)")
+    ap.add_argument("--repeats", type=int, default=50, help="单轮训练与预计算的重复次数 (下限 3)")
     ap.add_argument("--smoke", action="store_true", help="只测 PACS 的 CE-Only 与 DuPo, 重复 1 次 (产物带 _smoke)")
     ap.add_argument("--selftest", action="store_true", help="不碰 GPU 的静态自检")
     ap.add_argument("--allow_shared_gpu", action="store_true")
