@@ -86,7 +86,7 @@ def pen_stats(logits, M, y, strength, kind="ld"):
                 "clean_ce": float(F.cross_entropy(logits, y))}
 
 
-def build_ld_generator(G, name, seed, G_vis=None):
+def build_ld_generator(G, name, seed, G_vis=None, eta=None):
     """由二阶矩 G (K, K) 构造椭球生成元。返回 (L float32 (K, r), meta)。
     name: lang_full / lang32 / rand_full / rand32 / identity / vis_full；r: 满秩椭球取 K−1，32 后缀取 32。
     language / identity 的 L 不依赖种子；random 的种子按候选顺序 s / s+10 / s+20 / s+30 取第一个能通过
@@ -100,6 +100,7 @@ def build_ld_generator(G, name, seed, G_vis=None):
     if name == "hybrid":                      # 语言+视觉混合椭球 (2026-12-03): η·Σ_lang + (1−η)·Σ_vis
         if G_vis is None:
             raise ValueError("椭球 hybrid 需要提供 G_vis (viscov_ellipsoid.visual_second_moment 的返回值)")
+        eta_used = float(HYBRID_ETA if eta is None else eta)
 
         def _top_generator(M):
             ev, V = torch.linalg.eigh(M.double())
@@ -109,10 +110,10 @@ def build_ld_generator(G, name, seed, G_vis=None):
             lam, Vs = ev[:keep], V[:, :keep]
             return Vs * lam.sqrt() * float(lam.sum()) ** -0.5
 
-        Ll = _top_generator(G) * float(HYBRID_ETA) ** 0.5
-        Lv = _top_generator(G_vis) * float(1.0 - HYBRID_ETA) ** 0.5
+        Ll = _top_generator(G) * float(eta_used) ** 0.5
+        Lv = _top_generator(G_vis) * float(1.0 - eta_used) ** 0.5
         L = torch.cat([Ll, Lv], dim=1).float()
-        meta = {"ell": "hybrid", "r": int(L.size(1)), "ell_seed_used": int(seed), "eta": HYBRID_ETA,
+        meta = {"ell": "hybrid", "r": int(L.size(1)), "ell_seed_used": int(seed), "eta": eta_used,
                 "sha256": hashlib.sha256(L.detach().numpy().tobytes()).hexdigest(),
                 "components": {"lang_rank_kept": int(Ll.size(1)), "vis_rank_kept": int(Lv.size(1))}}
         return L, meta

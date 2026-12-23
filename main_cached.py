@@ -117,6 +117,36 @@ class FeatureDataset(Dataset):
         return self.feats[idx], int(self.labels[idx]), self.attrs[idx]
 
 
+class RandPairFeatureDataset(FeatureDataset):
+    """训练缓存 + 自定义增强视图缓存 (Ch3-Supplement RandConv 臂): 与 AugPairFeatureDataset 同协议,
+    但视图数不限 (K 个随机卷积视图), 视图逐访问均匀随机; index 子集时视图同步取子集。"""
+
+    def __init__(self, cache_path, aug_path, index=None, view_seed=0):
+        super().__init__(cache_path)
+        a = torch.load(aug_path, map_location="cpu", weights_only=False)
+        assert torch.equal(a["labels"].long(), self.labels.long()), \
+            "增强缓存与训练缓存标签不一致: 样本顺序不同, 不能配对"
+        assert len(a["aug_feats"]) >= 1, "增强缓存没有任何视图"
+        self.view_names = list(a["aug_feats"].keys())
+        self.views = list(a["aug_feats"].values())
+        for name, v in zip(self.view_names, self.views):
+            assert bool(torch.isfinite(v).all()), f"增强缓存 {name} 含非有限值"
+            assert (v.float().norm(dim=-1) == 0).sum() == 0, f"增强缓存 {name} 有零行"
+        if index is not None:
+            index = torch.as_tensor(index, dtype=torch.long)
+            self.feats = self.feats[index]
+            self.labels = self.labels[index]
+            self.attrs = self.attrs[index]
+            self.views = [v[index] for v in self.views]
+        self.n_views = len(self.views)
+        self.view_gen = torch.Generator().manual_seed(int(view_seed))
+
+    def __getitem__(self, idx):
+        feats, label, attrs = super().__getitem__(idx)
+        v = self.views[int(torch.randint(self.n_views, (1,), generator=self.view_gen))]
+        return feats, label, attrs, v[idx]
+
+
 class _LazyTargetLoader:
     """--target_eval final_only 下, 目标域特征缓存延迟到第一次 (也是唯一一次) 评估时才读入内存
     (2026-11-25, 外审: 此前缓存在初始化阶段就已加载, "训练期间不访问目标域"的表述不准确)。
@@ -202,16 +232,24 @@ class CachedTrainingSession(TrainingSession):
         # 所有启用臂共享同一协议 (main_cached 与 main_spda 管线均经此处);
         # 视图缓存与训练缓存标签逐位断言, train_core 子集同步取子集。
         if getattr(self.args, 'lambda_aug_ce', 0.0) > 0:
-            from main_spda import AugPairFeatureDataset
+            from main import logger
             aug_index = None
             if subset_path:
                 aug_index = torch.as_tensor(
                     torch.load(subset_path, map_location="cpu", weights_only=False)
                     ["split"]["train_core"], dtype=torch.long)
             view_seed = int(getattr(self.args, "seed", 0)) * 1000003 + 11
-            aug_ds = AugPairFeatureDataset(train_cache,
-                                           os.path.join("cache", f"{name}_train_aug.pt"),
-                                           index=aug_index, view_seed=view_seed)
+            custom_aug = getattr(self.args, 'aug_cache_path', '')
+            if custom_aug:                       # Ch3-Supplement: 自定义增强缓存 (RandConv 等视图数不限)
+                aug_ds = RandPairFeatureDataset(train_cache, custom_aug,
+                                                index=aug_index, view_seed=view_seed)
+                logger.info(f"[supp] 配对视图训练 loader (自定义缓存 {custom_aug}): {aug_ds.n_views} 视图 × "
+                            f"{len(aug_ds):,} 样本")
+            else:
+                from main_spda import AugPairFeatureDataset
+                aug_ds = AugPairFeatureDataset(train_cache,
+                                               os.path.join("cache", f"{name}_train_aug.pt"),
+                                               index=aug_index, view_seed=view_seed)
             self.train_loader = DataLoader(aug_ds, batch_size=self.args.batch_size,
                                            shuffle=True, num_workers=0,
                                            generator=self._shuffle_gen)

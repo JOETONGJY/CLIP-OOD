@@ -1,0 +1,121 @@
+{
+ "created": "2026-12-23 12:45:56",
+ "code": {
+  "commit": "b075b1a1d5a7f9779d29ae1ebe3c2eb437dd5de2",
+  "dirty": true,
+  "tracked_dirty": true,
+  "dirty_files": [
+   "M args.py",
+   " M hybrid_calibrate.py",
+   " M hybridrand_calibrate.py",
+   " M ld_training.py",
+   " M main.py",
+   " M main_cached.py",
+   " M run_hybridrand_isda.py",
+   " M run_matrix.py",
+   "?? audit_ch4_five.py",
+   "?? audit_concept_metric.py",
+   "?? audit_cub_headwise.py",
+   "?? audit_reference_head.py",
+   "?? audit_x3_delivery.py",
+   "?? build_ch3_supplement.py",
+   "?? confirm_reference_domainnet.py",
+   "?? \"doc/GPT/Codex_X3\\346\\234\\200\\347\\273\\210\\345\\244\\215\\346\\240\\270\\344\\270\\216\\347\\254\\254\\345\\233\\233\\347\\253\\240\\344\\270\\273\\347\\272\\277.md\"",
+   "?? \"doc/GPT/Codex_\\344\\272\\224\\347\\247\\215\\345\\255\\220\\345\\244\\215\\346\\240\\270\\344\\270\\216PACS\\350\\243\\201\\345\\206\\263.md\"",
+   "?? \"doc/GPT/X3_\\346\\225\\260\\345\\255\\246\\345\\205\\254\\345\\274\\217\\346\\216\\250\\345\\257\\274.md\"",
+   "?? \"doc/GPT/X3_\\347\\233\\270\\345\\205\\263\\345\\267\\245\\344\\275\\234\\351\\207\\215\\345\\220\\210\\345\\272\\246\\345\\256\\241\\346\\237\\245.md\"",
+   "?? \"doc/GPT/\\347\\254\\254\\345\\233\\233\\347\\253\\240_X3\\345\\217\\214\\350\\267\\257\\346\\246\\202\\345\\277\\265\\345\\210\\244\\345\\210\\253\\345\\244\\264\\344\\270\\216GLM\\344\\273\\273\\345\\212\\241.md\"",
+   "?? \"doc/\\347\\254\\254\\345\\233\\233\\347\\253\\240_\\346\\246\\202\\345\\277\\265\\345\\210\\244\\345\\210\\253\\345\\244\\264\\345\\210\\235\\347\\255\\233.md\"",
+   "?? eval_ch3_supplement.py",
+   "?? eval_pacs_seed_cross.py",
+   "?? experiment_results/Ch3-Supplement/",
+   "?? experiment_results/Hybrid-ISDA/calibration_AWA2_beta025.json",
+   "?? experiment_results/Hybrid-ISDA/calibration_AWA2_beta075.json",
+   "?? experiment_results/Hybrid-ISDA/calibration_CUB_beta025.json",
+   "?? experiment_results/Hybrid-ISDA/calibration_CUB_beta075.json",
+   "?? experiment_results/Hybrid-ISDA/calibration_LADA_beta025.json",
+   "?? experiment_results/Hybrid-ISDA/calibration_LADA_beta075.json",
+   "?? experiment_results/Hybrid-ISDA/calibration_LADV_beta025.json",
+   "?? experiment_results/Hybrid-ISDA/calibration_LADV_beta075.json",
+   "?? experiment_results/Hybrid-ISDA/calibration_PACS_beta025.json",
+   "?? experiment_results/Hybrid-ISDA/calibration_PACS_beta075.json",
+   "?? experiment_results/HybridRand-ISDA/calibration_LADA.json",
+   "?? experiment_results/ch4_candidates_v1.json",
+   "?? experiment_results/ch4_compare_v1.json",
+   "?? experiment_results/ch4_proto_clean_v1.json",
+   "?? experiment_results/ch4_proto_v1.json",
+   "?? experiment_results/ch4_proto_v2.json",
+   "?? experiment_results/codex_ch4_five.json",
+   "?? experiment_results/codex_cub_headwise.json",
+   "?? experiment_results/codex_pacs_cross.json",
+   "?? experiment_results/codex_x3_domainnet_branches.json",
+   "?? experiment_results/codex_x3_review.json",
+   "?? experiment_results/concept_metric_officehome_extra.json",
+   "?? experiment_results/concept_metric_pacs_extra.json",
+   "?? experiment_results/concept_metric_v1.json",
+   "?? experiment_results/joint_eval_all.json",
+   "?? experiment_results/joint_src123.json"
+  ]
+ },
+ "device": "cuda",
+ "dataset": "LADA",
+ "note": "混合椭球的随机语言对照 (hybrid_rand, η=0.5) 的强度标定; Σ_rand 与 Σ_lang 同谱, 种子候选规则与 rand_full 相同; 方程同 stage1c_calibration_any.py; P* 取自已有标定",
+ "ref_calibration": {
+  "path": "experiment_results\\Stage1C-Radius\\stage1c_calibration_LADA.json",
+  "sha256": "c931a517bb44cd80268c0a34cc95d085dd63f624ab32a42028f3ffce317d21d6",
+  "p_star": 0.4506715047046234,
+  "lam_pen_lang_full": 126.61266927388014
+ },
+ "base_run_config": "logs\\results\\CUB_p1_dose_a1_seed1.json",
+ "split_cache": "cache\\LADA_train_aug.pt",
+ "split_cache_sha256": "45f4f054cabbbb4082ab472ed94a8ad48fdd3ebb30d8ebc246b4ce041f8b1245",
+ "K": 240,
+ "n_train": 8460,
+ "visual_cov": {
+  "estimator": "pooled within-class covariance (weights n_c/N, unbiased per class), projected to the zero-mean hyperplane",
+  "n_samples": 8460,
+  "n_classes": 50,
+  "classes_skipped_n_lt_2": [],
+  "tr": 45.03907064774481,
+  "effective_rank": 59.3007026021564,
+  "top8_energy": 0.42647545649477653,
+  "sha256": "11565aadac37c31f7eb0c8f2cb75914bd207dae1f8f9d8a2ee75d2164edf5e82"
+ },
+ "r_max_sq_mean_tc": {
+  "hr": 0.006393509140859048,
+  "lang_full": 0.007118900616963704
+ },
+ "lam_pen_hybrid_rand": 140.97782447029397,
+ "lam_pen_lang_full_recomputed": 126.61266927388014,
+ "generator_spectra_equal_rel_err": 1.9576551433766658e-16,
+ "generators_distinct_across_seeds": true,
+ "arms": {
+  "isda_hybrid_rand": {
+   "anchor": 140.97782447029397,
+   "scan": {
+    "0.5": 70.48891223514698,
+    "1": 140.97782447029397,
+    "2": 281.95564894058793,
+    "4": 563.9112978811759,
+    "8": 1127.8225957623517
+   },
+   "equation": "lam_pen (hybrid_rand, train_core 固定批次)"
+  }
+ },
+ "generator_sha256": {
+  "1|hr": "9535676d81a578d1dc10e321970678165e2b2253bf2c715bfcfe5604af09b54f",
+  "1|lang_full": "74a3bb61b721baa3873292f30a86e566aa302f5a4adfd496102261d49013dd2c",
+  "2|hr": "306489172e6f8b21ad8cc3267e4ba92e48b219cd1bb819bfaaffaf65c0d1fd18",
+  "2|lang_full": "74a3bb61b721baa3873292f30a86e566aa302f5a4adfd496102261d49013dd2c",
+  "3|hr": "3ab51c67040d13b9228617fc7359daa352a71cf42544e2090c97551a739fbf6e",
+  "3|lang_full": "74a3bb61b721baa3873292f30a86e566aa302f5a4adfd496102261d49013dd2c"
+ },
+ "ell_seed_used": {
+  "1": 1,
+  "2": 2,
+  "3": 3
+ },
+ "reproduce_rel_err_lang_full": 0.0,
+ "all_checks_passed": true,
+ "elapsed_seconds": 37.7
+}

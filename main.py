@@ -108,7 +108,10 @@ class TrainingSession:
             if getattr(tds, "feats", None) is None:
                 raise ValueError("--ld_ell vis_full/hybrid/hybrid_rand 只在缓存特征入口 (main_cached.py) 下可用")
             G_vis, vis_info = visual_second_moment(tds.feats, tds.labels, E)
-        L, gmeta = build_ld_generator(G, a.ld_ell, int(a.seed), G_vis=G_vis)
+        L, gmeta = build_ld_generator(G, a.ld_ell, int(a.seed), G_vis=G_vis,
+                                      eta=getattr(a, "ld_eta", 0.5))
+        if a.ld_ell == "hybrid_rand" and abs(float(getattr(a, "ld_eta", 0.5)) - 0.5) > 1e-12:
+            raise ValueError("--ld_eta 只对 hybrid 椭球生效; hybrid_rand 的语言分量权重固定为 0.5")
         self.ld_L = L.to(self.device)
         calib = None
         if getattr(a, "ld_calib", ""):
@@ -480,7 +483,25 @@ class TrainingSession:
                     sums['wcpen'] += ps['pen_worstcomp_mean'] * bs
                     sums['mrob'] += ps['robust_margin_mean'] * bs
                 else:
-                    cls_loss = self.loss_fns['cls'](cls_preds, labels)
+                    if getattr(self.args, 'train_mixup', False):
+                        # Ch3-Supplement A 臂 (概念特征 Mixup): 批次内配对混合【分类头输入的概念向量】
+                        # (concept_preds = classifier 的输入, mixed 过 classifier 即混合后的 logits),
+                        # 加权 CE。独立 rng (seed*1000003+13/14), 不消耗 DataLoader 的排列序列;
+                        # lam=1 时 mixed=cls_preds 的混合项退化为 CE(concept_preds) 即原路径。
+                        assert self.ld_mode == "none", "train_mixup 与 LD 臂互斥"
+                        assert getattr(self.args, 'lambda_aug_ce', 0.0) == 0, "train_mixup 与配对视图训练互斥"
+                        if getattr(self, "_mixup_gen", None) is None:
+                            self._mixup_gen = torch.Generator().manual_seed(int(self.args.seed) * 1000003 + 13)
+                            self._mixup_rng = np.random.default_rng(int(self.args.seed) * 1000003 + 14)
+                        lam = float(self._mixup_rng.beta(float(self.args.mixup_alpha),
+                                                         float(self.args.mixup_alpha)))
+                        idx2 = torch.randperm(concept_preds.size(0), generator=self._mixup_gen).to(concept_preds.device)
+                        mixed = lam * concept_preds + (1.0 - lam) * concept_preds[idx2]
+                        cls_loss = (lam * self.loss_fns['cls'](self.model.classifier(mixed), labels)
+                                    + (1.0 - lam) * self.loss_fns['cls'](self.model.classifier(mixed),
+                                                                         labels[idx2]))
+                    else:
+                        cls_loss = self.loss_fns['cls'](cls_preds, labels)
             # concept_loss = self.loss_fns['concept'](concept_preds, attr_labels)
             if self.args.beta > 0:
                 concept_loss = self.loss_fns['concept'](concept_preds, attr_labels.float())

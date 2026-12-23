@@ -50,9 +50,12 @@ def ref_calib_path(ds):
 
 
 def main():
-    assert "--dataset" in sys.argv, "用法: python hybrid_calibrate.py --dataset {CUB,PACS,LADV,AWA2,LADA}"
+    assert "--dataset" in sys.argv, "用法: python hybrid_calibrate.py --dataset {CUB,PACS,LADV,AWA2,LADA} [--eta 0.25]"
     ds = sys.argv[sys.argv.index("--dataset") + 1]
     assert ds in DATASETS, f"数据集只能是 {DATASETS}, 得到 {ds}"
+    # Ch3-Supplement β 消融: --eta 覆盖混合比例 (默认 0.5 = 历史 hybrid, 输出文件名带 β 后缀, 不覆盖旧标定)
+    eta = float(sys.argv[sys.argv.index("--eta") + 1]) if "--eta" in sys.argv else 0.5
+    suffix = "" if abs(eta - 0.5) < 1e-12 else f"_beta{str(eta).replace('.', '')}"
     cache = os.path.join("cache", f"{ds}_train_aug.pt")
     assert os.path.exists(cache), f"缺少 {cache}"
     t0 = time.time()
@@ -86,7 +89,7 @@ def main():
 
     L, meta = {}, {}
     for s in SEEDS:
-        L[s, "hybrid"], meta[s, "hybrid"] = build_ld_generator(G_lang, "hybrid", s, G_vis=G_vis)
+        L[s, "hybrid"], meta[s, "hybrid"] = build_ld_generator(G_lang, "hybrid", s, G_vis=G_vis, eta=eta)
         L[s, "lang_full"], meta[s, "lang_full"] = build_ld_generator(G_lang, "lang_full", s)
 
     r_sq = {"hybrid": [], "lang_full": []}
@@ -120,7 +123,8 @@ def main():
     print(f"  λ_pen(hybrid) = {lam_hyb!r}; P* = {p_star!r}", flush=True)
 
     out = {"created": time.strftime("%Y-%m-%d %H:%M:%S"), "code": git_info(), "device": device, "dataset": ds,
-           "note": "混合椭球 (hybrid, η=0.5) 的强度标定; 方程同 stage1c_calibration_any.py; P* 取自已有标定",
+           "eta": eta,
+           "note": f"混合椭球 (hybrid, β语言={eta:g}) 的强度标定; 方程同 stage1c_calibration_any.py; P* 取自已有标定",
            "ref_calibration": {"path": ref_calib_path(ds), "sha256": sha256_file(ref_calib_path(ds)),
                                "p_star": p_star, "lam_pen_lang_full": lam_lang_ref},
            "base_run_config": BASE_RUN, "split_cache": cache, "split_cache_sha256": sha256_file(cache),
@@ -132,7 +136,7 @@ def main():
            "reproduce_rel_err_lang_full": rel_lang, "all_checks_passed": ok,
            "elapsed_seconds": round(time.time() - t0, 1)}
     os.makedirs(OUT_DIR, exist_ok=True)
-    path = os.path.join(OUT_DIR, f"calibration_{ds}.json")
+    path = os.path.join(OUT_DIR, f"calibration_{ds}{suffix}.json")
     with open(path, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1, allow_nan=False)
     print(f"[saved] {path}  ({out['elapsed_seconds']}s)")

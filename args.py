@@ -244,6 +244,17 @@ def get_args():
                              '取值来自 stage1c_calibration_traincore.py 的统一批次标定, 冻结于 RESULTS §3z)')
     parser.add_argument('--ld_lam', type=float, default=0.0,
                         help='ISDA 臂的高斯扰动强度 lam (Jensen 上界的平方惩罚系数; 与 eps 不同量纲, 不取同值)')
+    parser.add_argument('--ld_eta', type=float, default=0.5,
+                        help='hybrid 椭球的语言分量权重 β (Σ = β·Σ_lang + (1−β)·Σ_vis, 两矩阵各自迹归一化后混合); '
+                             '默认 0.5 与历史 hybrid 实验一致')
+    parser.add_argument('--train_mixup', action='store_true',
+                        help='概念特征 Mixup 基线 (Ch3-Supplement A 臂): 训练时在分类头输入的概念向量上'
+                             '做批次内配对混合, 损失为对两个原标签的加权 CE; 仅训练时开启')
+    parser.add_argument('--mixup_alpha', type=float, default=0.2,
+                        help='Mixup 的 Beta 分布参数 α (t ~ Beta(α, α), 逐 batch 采样一个 t)')
+    parser.add_argument('--aug_cache_path', type=str, default='',
+                        help='配对视图训练的自定义增强缓存 (默认空 = cache/{ds}_train_aug.pt 的 7 光度视图); '
+                             'Ch3-Supplement RandConv 臂指向 *_train_aug_randconv.pt')
     parser.add_argument('--ld_ell', type=str, default='lang_full',
                         choices=['lang_full', 'lang32', 'rand_full', 'rand32', 'identity', 'vis_full', 'hybrid',
                                  'hybrid_rand', 'lang_rank'],

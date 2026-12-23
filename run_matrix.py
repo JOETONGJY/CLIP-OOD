@@ -444,7 +444,7 @@ MATRICES = {
 # 不带取值的开关: store_true -> True, store_false -> 其 dest 为 False
 # 新增任何 store_true/store_false 参数都必须在这里登记, 否则 expected() 会把它当成"缺值的参数"而报错 (导入时自检)
 STORE_TRUE = {"--grad_diag": "grad_diag", "--overwrite_run": "overwrite_run", "--grouped_weights": "grouped_weights",
-              "--save_head": "save_head", "--ddo_l2_closed": "ddo_l2_closed"}
+              "--save_head": "save_head", "--ddo_l2_closed": "ddo_l2_closed", "--train_mixup": "train_mixup"}
 STORE_FALSE = {"--no_save_model": "save_model"}
 
 

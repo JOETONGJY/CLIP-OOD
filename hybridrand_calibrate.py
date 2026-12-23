@@ -10,7 +10,7 @@
 P* 取本数据集已有标定文件的 p_star。复现检查: 同一流程重算 lang_full 的 lam_pen, 必须与已有标定一致
 (相对误差 < 1e-4)。同谱检查: Σ_rand 与 Σ_lang 的特征值逐个一致 (容差 1e-9 相对)。
 
-用法: python hybridrand_calibrate.py --dataset {CUB,PACS,LADV,AWA2}
+用法: python hybridrand_calibrate.py --dataset {CUB,PACS,LADV,AWA2,LADA}
 产物: experiment_results/HybridRand-ISDA/calibration_{dataset}.json
 """
 import hashlib
@@ -38,7 +38,7 @@ from viscov_ellipsoid import visual_second_moment  # noqa: E402
 OUT_DIR = os.path.join("experiment_results", "HybridRand-ISDA")
 BASE_RUN = os.path.join("logs", "results", "CUB_p1_dose_a1_seed1.json")
 SEEDS = (1, 2, 3)
-DATASETS = ("CUB", "PACS", "LADV", "AWA2")
+DATASETS = ("CUB", "PACS", "LADV", "AWA2", "LADA")
 TOL_REL = 1e-4
 
 
@@ -54,7 +54,7 @@ def ref_calib_path(ds):
 
 
 def main():
-    assert "--dataset" in sys.argv, "用法: python hybridrand_calibrate.py --dataset {CUB,PACS,LADV,AWA2}"
+    assert "--dataset" in sys.argv, "用法: python hybridrand_calibrate.py --dataset {CUB,PACS,LADV,AWA2,LADA}"
     ds = sys.argv[sys.argv.index("--dataset") + 1]
     assert ds in DATASETS, f"数据集只能是 {DATASETS}, 得到 {ds}"
     cache = os.path.join("cache", f"{ds}_train_aug.pt")
@@ -119,8 +119,13 @@ def main():
     rel_lang = abs(lam_lang - lam_lang_ref) / lam_lang_ref
 
     check("训练子集样本数与划分记录一致", int(tds.labels.numel()) == n_train, f"{int(tds.labels.numel())} / {n_train}")
-    check("对照生成元宽度 = 2×(K−1)", all(int(meta[s, "hr"]["r"]) == 2 * (K - 1) for s in SEEDS),
-          f"{[int(meta[s, 'hr']['r']) for s in SEEDS]}")
+    # LADA 适配 (2026-12-23): 语言/视觉二阶矩在 LADA 上秩亏 (204 描述符 in 240 维), 期望宽度
+    # 从生成元 meta 的 components (rand_rank_kept + vis_rank_kept) 现算, 不再硬编码 2×(K−1)。
+    _comp = meta[SEEDS[0], "hr"].get("components")
+    _expect_r = (sum(_comp.values()) if _comp else 2 * (K - 1))
+    check("对照生成元宽度 = rand 秩 + vis 秩 (秩亏数据集从 components 现算)",
+          all(int(meta[s, "hr"]["r"]) == _expect_r for s in SEEDS),
+          f"{[int(meta[s, 'hr']['r']) for s in SEEDS]} / 期望 {_expect_r}")
     check("对照生成元逐种子互不相同 (随机基的预期行为)", distinct)
     check("对照生成元迹为 1 且在超平面内 (逐种子)", all(
         abs(float((L[s, 'hr'].double() @ L[s, 'hr'].double().T).trace()) - 1.0) < 1e-6

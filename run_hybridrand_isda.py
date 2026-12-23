@@ -20,7 +20,7 @@ from run_status import result_is_complete, RunLock
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 PY = sys.executable
-DATASETS = ("CUB", "PACS", "LADV", "AWA2")
+DATASETS = ("CUB", "PACS", "LADV", "AWA2", "LADA")
 SEEDS = (1, 2, 3)
 MULT = (("0.5", "x0p5"), ("1", "x1"), ("2", "x2"), ("4", "x4"), ("8", "x8"))
 OUT_DIR = os.path.join(ROOT, "experiment_results", "HybridRand-ISDA")
@@ -109,12 +109,15 @@ def smoke(ds):
 
     ldc = res.get("ld_config") or {}
     gen = ldc.get("generator") or {}
+    # LADA 适配 (2026-12-23): 期望宽度从 components (rand_rank_kept + vis_rank_kept) 现算 (秩亏数据集 < 2×(K−1))
+    _comp = gen.get("components") or {}
+    _expect_r = sum(_comp.values()) if _comp else 2 * (ldc.get("K", 0) - 1)
     check("status == completed 且完成 1 个 epoch", res.get("status") == "completed" and res.get("completed_epochs") == 1,
           f"status={res.get('status')}, epochs={res.get('completed_epochs')}")
-    check("椭球为 hybrid_rand, 宽度 2×(K−1), eta 与实际种子候选记录正确", gen.get("ell") == "hybrid_rand"
-          and gen.get("eta") == 0.5 and gen.get("r") == 2 * (ldc.get("K", 0) - 1)
+    check("椭球为 hybrid_rand, 宽度 = rand 秩 + vis 秩, eta 与实际种子候选记录正确", gen.get("ell") == "hybrid_rand"
+          and gen.get("eta") == 0.5 and gen.get("r") == _expect_r
           and isinstance(gen.get("ell_seed_used"), int),
-          f"ell={gen.get('ell')}, r={gen.get('r')}, eta={gen.get('eta')}, seed_used={gen.get('ell_seed_used')}")
+          f"ell={gen.get('ell')}, r={gen.get('r')}, 期望 {_expect_r}, eta={gen.get('eta')}, seed_used={gen.get('ell_seed_used')}")
     vc = ldc.get("visual_cov") or {}
     check("记录了视觉协方差, 样本数等于训练子集样本数",
           vc.get("n_samples") == res["train_subset"]["n_train"] and bool(ldc.get("G_vis_sha256")),
