@@ -7,8 +7,13 @@
      前 8 主轴覆盖率 / 谱间隙, 与 spectrum_analysis.json 逐项对比
   3) 计算开销: overhead_benchmark.md 与论文汇总 §7.3 的数字逐格对比 JSON; 逐次记录复算均值/中位数/标准差
 
-只读; 不用 GPU。运行: D:/anaconda3/envs/trl4060/python.exe -X utf8 verify_supp2_numbers.py
+只读; 不用 GPU。
+运行: D:/anaconda3/envs/trl4060/python.exe -X utf8 verify_supp2_numbers.py              核对
+      D:/anaconda3/envs/trl4060/python.exe -X utf8 verify_supp2_numbers.py --selftest   变异测试 (红-绿):
+          把若干数字故意改错, 核对脚本必须报 BAD; 未改动时必须 PASS
 """
+import contextlib
+import io
 import json
 import os
 import re
@@ -21,6 +26,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 SUPP = os.path.join("experiment_results", "Ch3-Supplement")
 DOC = os.path.join("experiment_results", "论文实验汇总", "第三章_主实验与消融.md")
 MAIN = ("CE-Only", "DDO", "DDO-L2", "DuPo-V", "DuPo")
+DSS = ["CUB", "PACS", "LADV", "AWA2", "LADA"]
 ok_all = True
 
 
@@ -118,7 +124,12 @@ def part_isotropic():
 
 
 def part_spectrum():
-    mats = torch.load(os.path.join(ROOT, "cache", "ch3_spectrum_matrices.pt"), map_location="cpu", weights_only=False)
+    mp = os.path.join(ROOT, "cache", "ch3_spectrum_matrices.pt")
+    if os.path.exists(mp):                         # 矩阵原件在 cache/ (不入库); 新克隆需先跑 ch3_spectrum_analysis.py
+        mats = torch.load(mp, map_location="cpu", weights_only=False)
+    else:
+        print("  (矩阵原件 cache/ch3_spectrum_matrices.pt 不存在, 跳过 numpy 复算; 先运行 ch3_spectrum_analysis.py)")
+        mats = {}
     res = jload(os.path.join(SUPP, "spectrum_analysis.json"))
     worst = 0.0
     for ds, m in mats.items():
@@ -140,8 +151,9 @@ def part_spectrum():
         e = max(abs(x - y) for x, y in chk.values())
         worst = max(worst, e)
         print(f"  {ds}: 与 JSON 的最大绝对偏差 {e:.2e}")
-    check("谱分析七项指标 (numpy 独立重算) 与 JSON 一致 (偏差 < 1e-9)", worst < 1e-9, f"最大 {worst:.2e}")
-    check("五个数据集的逐位闸门全部通过", set(res["datasets"]) == set(mats)
+    if mats:
+        check("谱分析七项指标 (numpy 独立重算) 与 JSON 一致 (偏差 < 1e-9)", worst < 1e-9, f"最大 {worst:.2e}")
+    check("五个数据集的逐位闸门全部通过", set(res["datasets"]) == set(DSS)
           and all(all(r["integrity_sha256_vs_training"].values()) for r in res["datasets"].values()))
     text = read(DOC)
     for ds, r in res["datasets"].items():
@@ -211,7 +223,119 @@ def part_overhead():
               f"漂移 {node['drift_epoch_pct']:+.1f}% ({noise_ms:.1f} ms); DuPo 增量 {effect_ms:.1f} ms")
 
 
+def self_test():
+    """变异测试 (红-绿): 基线必须 PASS; 逐个注入错误, 每个变异必须让核对脚本报 FAIL。
+    全程在内存里打补丁 (替换模块的 read / jload), 不改动任何真实文件。"""
+    print("== 变异测试 (红-绿) ==")
+    results = []
+
+    def run(parts, overlay):
+        global ok_all
+        real_read, real_jload = globals()["read"], globals()["jload"]
+        norm = lambda p: os.path.normpath(os.path.join(ROOT, p))  # noqa: E731
+
+        def patched_read(p):
+            for k, v in overlay.items():
+                if norm(k) == norm(p):
+                    return v
+            return real_read(p)
+
+        def patched_jload(p):
+            for k, v in overlay.items():
+                if norm(k) == norm(p):
+                    return json.loads(v)
+            return real_jload(p)
+
+        globals()["read"], globals()["jload"] = patched_read, patched_jload
+        ok_all = True
+        buf = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(buf):
+                for fn in parts:
+                    fn()
+        except Exception as e:            # 崩溃也算"抓到" (对畸形数据的响亮失败)
+            ok_all = False
+            buf.write(f"EXCEPTION: {type(e).__name__}: {e}")
+        finally:
+            globals()["read"], globals()["jload"] = real_read, real_jload
+        bads = [l.strip() for l in buf.getvalue().splitlines() if "  BAD  " in l]
+        return ok_all, bads
+
+    def mut_json(key, mut):
+        r = jload(key)
+        mut(r)
+        return json.dumps(r, ensure_ascii=False, indent=1, allow_nan=False)
+
+    parts_all = [part_isotropic, part_spectrum, part_overhead]
+    ident_key = os.path.join(SUPP, "target_eval_ident.json")
+    spec_key = os.path.join(SUPP, "spectrum_analysis.json")
+    ob_key = os.path.join(SUPP, "overhead_benchmark.json")
+    pre_key = os.path.join(SUPP, "presets.json")
+
+    green, _ = run(parts_all, {})
+    results.append(("基线 (未改动) 必须 PASS", green))
+
+    def ident_mut(mut):
+        return mut_json(ident_key, mut)
+
+    def mut_case(name, overlay, parts=None):
+        ok, bads = run(parts or parts_all, overlay)
+        results.append((name, not ok))      # ok=False = 报 FAIL 或崩溃, 都算"抓到"
+
+    # --- 各向同性对照 (part_isotropic) ---
+    def m1(t):
+        t["heads"]["LADA_sup_ident_x4_seed2"]["target_acc"] += 1.0
+    mut_case("M1 各向同性 seed2 的 target_acc +1.0", {ident_key: ident_mut(m1)}, [part_isotropic])
+    mut_case("M2 文档 §3 LADA 行 +3.79（补跑）→ +3.80", {DOC: read(DOC).replace("+3.79（补跑）", "+3.80（补跑）")},
+             [part_isotropic])
+
+    def m9(p):
+        p["_meta"]["batches"].append({"arms": "I", "n_jobs": 3})
+    mut_case("M9 presets 追加第二条 I 批次指纹", {pre_key: mut_json(pre_key, m9)}, [part_isotropic])
+
+    def m10(p):
+        argv = p["LADA_sup_ident_x4_seed1"]["argv"]
+        argv[argv.index("--ld_lam") + 1] = "0.0"
+    mut_case("M10 presets 登记的 λ 改 0.0", {pre_key: mut_json(pre_key, m10)}, [part_isotropic])
+
+    def m11(t):
+        del t["heads"]["LADA_sup_ident_x4_seed3"]
+    mut_case("M11 删除各向同性 seed3 的评估记录 (应崩溃或报 BAD)", {ident_key: ident_mut(m11)}, [part_isotropic])
+
+    # --- 谱分析 (part_spectrum) ---
+    def m3(r):
+        r["datasets"]["LADA"]["lang"]["participation_ratio"] += 0.01
+    mut_case("M3 谱 JSON LADA 语言参与比 +0.01", {spec_key: mut_json(spec_key, m3)}, [part_spectrum])
+    mut_case("M4 文档 §7.2 LADA 参与比 3.65 → 3.75", {DOC: read(DOC).replace("| LADA | 240 | 3.65 |", "| LADA | 240 | 3.75 |")},
+             [part_spectrum])
+
+    def m5(r):
+        r["datasets"]["LADA"]["integrity_sha256_vs_training"]["E"] = False
+    mut_case("M5 LADA 完整性闸门 E → False", {spec_key: mut_json(spec_key, m5)}, [part_spectrum])
+
+    # --- 计算开销 (part_overhead) ---
+    def m6(r):
+        du = next(x for x in r["datasets"]["CUB"]["rows"] if x["method"] == "DuPo")
+        du["epoch_seconds_mean"] += 0.001
+    mut_case("M6 开销 JSON DuPo(CUB) 均值 +1ms", {ob_key: mut_json(ob_key, m6)}, [part_overhead])
+
+    def m7(r):
+        du = next(x for x in r["datasets"]["CUB"]["rows"] if x["method"] == "DuPo")
+        du["epoch_seconds"][0] += 0.01
+    mut_case("M7 开销 JSON DuPo(CUB) 某次逐轮记录 +10ms", {ob_key: mut_json(ob_key, m7)}, [part_overhead])
+    mut_case("M8 文档 §7.3 PACS/DuPo 增量 +14.4 → +15.4",
+             {DOC: read(DOC).replace("（中位数 0.040） | +14.4 |", "（中位数 0.040） | +15.4 |")}, [part_overhead])
+
+    ok = results[0][1] and all(r[1] for r in results[1:])
+    for name, passed in results:
+        print(("  OK  " if passed else "  BAD  ") + name)
+    print("MUTATION-TEST:", "PASS" if ok else "FAIL")
+    return 0 if ok else 1
+
+
 def main():
+    if "--selftest" in sys.argv[1:]:
+        return self_test()
     print("[1] LADA 各向同性对照")
     part_isotropic()
     print("[2] 谱与子空间分析")
