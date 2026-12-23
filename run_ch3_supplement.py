@@ -144,7 +144,19 @@ def main():
         log = os.path.join(LOG_DIR, f"{j['run']}.log")
         if not a.smoke:
             # 登记: 开跑前先落 presets (中断不丢登记); 已完成但尚未登记的 run 在这里补登记
-            n_reg += int(j["run"] not in presets)
+            if j["run"] not in presets:
+                n_reg += 1
+                if n_reg == 1:          # 本批次首次登记时盖批次指纹 (先于任何训练; 只登记未跑的续跑不会重复盖)
+                    arms_key = "+".join(sorted({ak.split("_beta")[0] for ak, _ in all_jobs}))
+                    meta = presets.setdefault("_meta", {})
+                    if "sha256_of_this_run" in meta and "batches" not in meta:
+                        # 旧版扁平 _meta (首批 A/B/C) 原样保留, 迁入 batches 一份
+                        meta["batches"] = [{"arms": "A+B+C", "created": meta.get("created"),
+                                            "sha256_of_jobs": meta["sha256_of_this_run"], "legacy_flat_meta": True}]
+                    meta.setdefault("batches", []).append({
+                        "created": time.strftime("%Y-%m-%d %H:%M:%S"), "arms": arms_key, "n_jobs": len(all_jobs),
+                        "sha256_of_jobs": hashlib.sha256(
+                            json.dumps(all_jobs, sort_keys=True, default=str).encode()).hexdigest()[:16]})
             presets[j["run"]] = {"arm": armkey, "tag": j["tag"], "seed": j["seed"], "dataset": j["ds"],
                                  "selection": "preset (单配置, 未做强度搜索)",
                                  "argv": j["argv"], "log": os.path.relpath(log, ROOT)}
@@ -162,19 +174,6 @@ def main():
             return 1
         n_new += 1
         print(f"[ok] {j['run']}  ({time.time() - t0:.0f}s)", flush=True)
-    if not a.dry_run and not a.smoke and (n_new or n_reg):
-        # 按批次追加登记指纹: 既有 _meta 字段 (首批 A/B/C 的扁平记录) 原样保留, 不被后续批次覆盖
-        arms_key = "+".join(sorted({ak.split("_beta")[0] for ak, _ in all_jobs}))
-        meta = presets.setdefault("_meta", {})
-        if "sha256_of_this_run" in meta and "batches" not in meta:
-            meta["batches"] = [{"arms": "A+B+C", "created": meta.get("created"),
-                                "sha256_of_jobs": meta["sha256_of_this_run"], "legacy_flat_meta": True}]
-        meta.setdefault("batches", []).append({
-            "created": time.strftime("%Y-%m-%d %H:%M:%S"), "arms": arms_key, "n_jobs": len(all_jobs),
-            "sha256_of_jobs": hashlib.sha256(
-                json.dumps(all_jobs, sort_keys=True, default=str).encode()).hexdigest()[:16]})
-        with open(pj, "w", encoding="utf-8") as f:
-            json.dump(presets, f, ensure_ascii=False, indent=1)
     print(f"完成: 新跑 {n_new} / 已完成跳过 {n_done} / 总计 {len(all_jobs)}"
           + (f" / 新登记 {n_reg}" if n_reg else ""))
     return 0
