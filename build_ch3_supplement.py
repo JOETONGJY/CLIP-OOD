@@ -61,7 +61,7 @@ def main():
             l2h[ds] = load(f"experiment_results/P4-L2/p4_l2_{ds}_target_eval.json")["heads"]
             l2s[ds] = load(f"experiment_results/P4-L2/p4_l2_{ds}_source_selection.json")["selection"]
     hrd, hrs = {}, {}
-    for ds in ("CUB", "PACS", "LADV", "AWA2"):
+    for ds in ("CUB", "PACS", "LADV", "AWA2", "LADA"):   # LADA HybridRand 2026-12-23 补齐 (ded3b17)
         hrd[ds] = load(f"experiment_results/HybridRand-ISDA/target_eval_{ds}.json")["heads"]
         hrs[ds] = load(f"experiment_results/HybridRand-ISDA/source_selection_{ds}.json")["selection"]
     s12 = load("experiment_results/Stage1C-Training/s12_final_report.json")
@@ -120,8 +120,6 @@ def main():
             return f"{tag_of(k)}×", statistics.mean(v), statistics.stdev(v), v
         if method == "DuPo-Rand":
             # DuPo-Rand = HybridRand-ISDA (保留视觉分量, 语言分量换同谱随机; 论文表3 该行即此臂中位数)
-            if ds == "LADA":
-                return "未跑", float("nan"), float("nan"), [float("nan")] * 3
             k = hrs[ds]["R_joint"]
             v = seeds_acc(hrd[ds], f"{ds}_hybridrand_isda_x{tag_of(k)}")
             return f"{tag_of(k)}×", statistics.mean(v), statistics.stdev(v), v

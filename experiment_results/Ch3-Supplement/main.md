@@ -10,5 +10,5 @@ DuPo(β=0.5) 行为统一口径重算值 (build_ch3_supplement.py); 其余四臂
 | DuPo β=0.75 | 55.89 ± 0.43 | 87.97 ± 1.17 | 67.63 ± 0.34 | 87.17 ± 0.20 | 79.37 ± 0.32 | **75.61** |
 | DuPo (β=0.5, 参照) | 57.93 | 88.10 | 68.79 | 87.42 | 81.45 | **76.74** |
 
-基线参照 (统一口径五集平均): CE-Only 72.43 / DDO 75.49 / DDO-L2 75.47 / DuPo-L 75.38 / DuPo-V 76.26 / Random-ISDA 72.57 / DuPo-Rand(HybridRand) 74.77。
+基线参照 (统一口径五集平均, build_ch3_supplement.py): CE-Only 72.43 / DDO 75.49 / DDO-L2 75.47 / DuPo-L 75.38 / DuPo-V 76.26 / Random-ISDA 72.57 / DuPo-Rand(HybridRand) 75.99。
 
