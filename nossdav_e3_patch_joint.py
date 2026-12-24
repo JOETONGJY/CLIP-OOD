@@ -36,12 +36,15 @@ def main():
                 t0 = time.perf_counter()
                 blobs = []
                 for img in pils:
-                    d, _ = downscale_short(img.copy(), r)
-                    blobs.append(jpeg_roundtrip(d, q)[0])
+                    dd, _ = downscale_short(img, r)   # resize/save 只读, copy 不必要 (审查 minor)
+                    blobs.append(jpeg_roundtrip(dd, q)[0])
                 timing[f"q{q}_r{r}"] = (time.perf_counter() - t0) * 1000.0 / len(sample)
             print(f"[patch {ds}] q{q} 完成 ({timing[f'q{q}_r{JOINT_RES[0]}']:.2f}ms @r{JOINT_RES[0]})",
                   flush=True)
         d = json.load(open(E3, encoding="utf-8"))
+        d.setdefault("patch_log", []).append(
+            {"time": time.strftime("%Y-%m-%d %H:%M:%S"), "dataset": ds,
+             "action": "jpegres encode 补测", "n_imgs": len(sample)})
         d["datasets"][ds]["jpegres_encode_ms_per_image"] = timing
         with open(E3, "w", encoding="utf-8") as f:
             json.dump(d, f, ensure_ascii=False, indent=1, allow_nan=False)

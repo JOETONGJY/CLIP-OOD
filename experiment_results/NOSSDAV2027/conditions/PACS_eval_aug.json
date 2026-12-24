@@ -1089,6 +1089,1686 @@
      "acc": 76.806640625,
      "ce": 1.2162707298994064
     }
+   },
+   "q5": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 58.7890625,
+     "ce": 1.3529879003763199
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 71.923828125,
+     "ce": 1.156532034277916
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 69.82421875,
+     "ce": 1.1916868686676025
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 60.595703125,
+     "ce": 1.3625187575817108
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 71.38671875,
+     "ce": 1.192106619477272
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 72.314453125,
+     "ce": 1.2192068099975586
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 62.3046875,
+     "ce": 1.3697312772274017
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 72.021484375,
+     "ce": 1.2202579081058502
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 73.92578125,
+     "ce": 1.2517851293087006
+    }
+   },
+   "q15": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 82.2265625,
+     "ce": 0.9666959345340729
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 85.3515625,
+     "ce": 0.8405037224292755
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 82.91015625,
+     "ce": 0.9111302942037582
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 84.228515625,
+     "ce": 1.0068494975566864
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 85.693359375,
+     "ce": 0.8739131540060043
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 84.619140625,
+     "ce": 0.9499325305223465
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 84.86328125,
+     "ce": 1.044604241847992
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 87.01171875,
+     "ce": 0.9136136919260025
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 85.44921875,
+     "ce": 0.9997275173664093
+    }
+   },
+   "q25": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 83.447265625,
+     "ce": 0.9303769767284393
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 86.62109375,
+     "ce": 0.8118365108966827
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 85.25390625,
+     "ce": 0.8865578770637512
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 85.44921875,
+     "ce": 0.9727778136730194
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 87.060546875,
+     "ce": 0.8463595062494278
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 86.42578125,
+     "ce": 0.9290189445018768
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 86.572265625,
+     "ce": 1.0126956105232239
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 88.720703125,
+     "ce": 0.8853095024824142
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 87.646484375,
+     "ce": 0.9764299392700195
+    }
+   },
+   "q35": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 83.88671875,
+     "ce": 0.9327342957258224
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 86.865234375,
+     "ce": 0.82027867436409
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 84.326171875,
+     "ce": 0.8925197869539261
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 86.181640625,
+     "ce": 0.9759693890810013
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 87.158203125,
+     "ce": 0.8540573865175247
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 85.693359375,
+     "ce": 0.9328399747610092
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 87.20703125,
+     "ce": 1.0168147832155228
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 88.96484375,
+     "ce": 0.8928486555814743
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 86.767578125,
+     "ce": 0.9796661585569382
+    }
+   },
+   "q45": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 84.619140625,
+     "ce": 0.9214634895324707
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 86.669921875,
+     "ce": 0.80921770632267
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 84.86328125,
+     "ce": 0.8844953626394272
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 86.376953125,
+     "ce": 0.9669401049613953
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 88.57421875,
+     "ce": 0.8368957936763763
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 87.5,
+     "ce": 0.9231307506561279
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 87.79296875,
+     "ce": 1.0075445622205734
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 90.087890625,
+     "ce": 0.8774664551019669
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 88.671875,
+     "ce": 0.96530981361866
+    }
+   },
+   "q55": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 83.935546875,
+     "ce": 0.9352647215127945
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 85.595703125,
+     "ce": 0.8224102556705475
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 83.837890625,
+     "ce": 0.8937918096780777
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 85.791015625,
+     "ce": 0.9798906147480011
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 87.109375,
+     "ce": 0.8477721810340881
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 86.572265625,
+     "ce": 0.9336070269346237
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 87.109375,
+     "ce": 1.0182354897260666
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 88.76953125,
+     "ce": 0.8874125331640244
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 87.5,
+     "ce": 0.9740742594003677
+    }
+   },
+   "q65": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 84.375,
+     "ce": 0.9228394776582718
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 86.376953125,
+     "ce": 0.8092356398701668
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 83.203125,
+     "ce": 0.9034779369831085
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 86.474609375,
+     "ce": 0.9667403399944305
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 88.037109375,
+     "ce": 0.8345326334238052
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 85.05859375,
+     "ce": 0.9405291080474854
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 88.28125,
+     "ce": 1.0073332786560059
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 89.501953125,
+     "ce": 0.8758643418550491
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 87.5,
+     "ce": 0.9789571315050125
+    }
+   },
+   "q70": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 84.228515625,
+     "ce": 0.9246739894151688
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 87.59765625,
+     "ce": 0.8049565851688385
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 82.958984375,
+     "ce": 0.8962903618812561
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 85.44921875,
+     "ce": 0.9684751331806183
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 88.720703125,
+     "ce": 0.8341507464647293
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 84.912109375,
+     "ce": 0.9352518320083618
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 87.40234375,
+     "ce": 1.008390337228775
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 90.234375,
+     "ce": 0.875912681221962
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 85.888671875,
+     "ce": 0.976637601852417
+    }
+   },
+   "q80": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 86.5234375,
+     "ce": 0.9152588546276093
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 87.451171875,
+     "ce": 0.796770878136158
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 85.693359375,
+     "ce": 0.8758378475904465
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 87.6953125,
+     "ce": 0.9613671153783798
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 88.818359375,
+     "ce": 0.8275198191404343
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 86.669921875,
+     "ce": 0.9189860373735428
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 89.0625,
+     "ce": 1.0012558996677399
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 90.33203125,
+     "ce": 0.8691466003656387
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 88.134765625,
+     "ce": 0.9609549194574356
+    }
+   },
+   "q90": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 83.7890625,
+     "ce": 0.9230021238327026
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 87.01171875,
+     "ce": 0.7992590516805649
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 85.64453125,
+     "ce": 0.8836149424314499
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 86.1328125,
+     "ce": 0.9695141762495041
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 88.916015625,
+     "ce": 0.8285919278860092
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 87.451171875,
+     "ce": 0.9263639152050018
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 86.81640625,
+     "ce": 1.010956585407257
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 90.087890625,
+     "ce": 0.8688330799341202
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 88.96484375,
+     "ce": 0.9678871929645538
+    }
+   },
+   "q95_r384": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 85.25390625,
+     "ce": 0.9215821474790573
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 86.767578125,
+     "ce": 0.8041365221142769
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 85.791015625,
+     "ce": 0.87809918820858
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 86.71875,
+     "ce": 0.9682494103908539
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 88.525390625,
+     "ce": 0.8319455087184906
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 87.40234375,
+     "ce": 0.9220579266548157
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 88.232421875,
+     "ce": 1.0089309215545654
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 90.283203125,
+     "ce": 0.8713539689779282
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 88.76953125,
+     "ce": 0.9641953557729721
+    }
+   },
+   "q95_r256": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 85.25390625,
+     "ce": 0.9215821474790573
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 86.767578125,
+     "ce": 0.8041365221142769
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 85.791015625,
+     "ce": 0.87809918820858
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 86.71875,
+     "ce": 0.9682494103908539
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 88.525390625,
+     "ce": 0.8319455087184906
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 87.40234375,
+     "ce": 0.9220579266548157
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 88.232421875,
+     "ce": 1.0089309215545654
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 90.283203125,
+     "ce": 0.8713539689779282
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 88.76953125,
+     "ce": 0.9641953557729721
+    }
+   },
+   "q95_r160": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 84.521484375,
+     "ce": 0.9439924210309982
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 86.42578125,
+     "ce": 0.8280883580446243
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 85.25390625,
+     "ce": 0.8982236981391907
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 86.5234375,
+     "ce": 0.9876689612865448
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 88.37890625,
+     "ce": 0.8585118651390076
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 86.767578125,
+     "ce": 0.942791074514389
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 87.79296875,
+     "ce": 1.0284548252820969
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 89.697265625,
+     "ce": 0.8958887755870819
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 88.330078125,
+     "ce": 0.9824867099523544
+    }
+   },
+   "q95_r96": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 83.251953125,
+     "ce": 0.9866262227296829
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 86.181640625,
+     "ce": 0.8612440526485443
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 83.984375,
+     "ce": 0.9294636994600296
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 84.619140625,
+     "ce": 1.0301310271024704
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 87.40234375,
+     "ce": 0.8942034393548965
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 85.693359375,
+     "ce": 0.9727574586868286
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 85.546875,
+     "ce": 1.0701532363891602
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 89.208984375,
+     "ce": 0.9280059486627579
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 87.01171875,
+     "ce": 1.0119853764772415
+    }
+   },
+   "q75_r384": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 85.44921875,
+     "ce": 0.909403994679451
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 87.841796875,
+     "ce": 0.7951782941818237
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 85.25390625,
+     "ce": 0.881768673658371
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 86.669921875,
+     "ce": 0.9551795423030853
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 89.2578125,
+     "ce": 0.8248609900474548
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 86.62109375,
+     "ce": 0.9239794760942459
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 88.623046875,
+     "ce": 0.9960061013698578
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 90.625,
+     "ce": 0.8658387362957001
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 87.548828125,
+     "ce": 0.9648526757955551
+    }
+   },
+   "q75_r256": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 85.44921875,
+     "ce": 0.909403994679451
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 87.841796875,
+     "ce": 0.7951782941818237
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 85.25390625,
+     "ce": 0.881768673658371
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 86.669921875,
+     "ce": 0.9551795423030853
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 89.2578125,
+     "ce": 0.8248609900474548
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 86.62109375,
+     "ce": 0.9239794760942459
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 88.623046875,
+     "ce": 0.9960061013698578
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 90.625,
+     "ce": 0.8658387362957001
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 87.548828125,
+     "ce": 0.9648526757955551
+    }
+   },
+   "q75_r160": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 83.88671875,
+     "ce": 0.9562812000513077
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 86.9140625,
+     "ce": 0.8437088429927826
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 83.984375,
+     "ce": 0.9175783097743988
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 86.279296875,
+     "ce": 0.9964626133441925
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 87.6953125,
+     "ce": 0.8795334249734879
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 86.1328125,
+     "ce": 0.9593431651592255
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 87.109375,
+     "ce": 1.0367024689912796
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 89.697265625,
+     "ce": 0.9171919822692871
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 87.98828125,
+     "ce": 0.9998791068792343
+    }
+   },
+   "q75_r96": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 75.732421875,
+     "ce": 1.0724567472934723
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 83.10546875,
+     "ce": 0.9511969834566116
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 77.197265625,
+     "ce": 1.0204234421253204
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 79.78515625,
+     "ce": 1.1043873876333237
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 84.521484375,
+     "ce": 0.9813567101955414
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 82.568359375,
+     "ce": 1.045852929353714
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 81.005859375,
+     "ce": 1.1379907131195068
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 86.71875,
+     "ce": 1.0102904438972473
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 83.935546875,
+     "ce": 1.0811492055654526
+    }
+   },
+   "q50_r384": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 84.423828125,
+     "ce": 0.9240604192018509
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 86.5234375,
+     "ce": 0.8122040778398514
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 85.791015625,
+     "ce": 0.8786906599998474
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 85.888671875,
+     "ce": 0.9700511693954468
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 88.134765625,
+     "ce": 0.838653951883316
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 87.353515625,
+     "ce": 0.9193216115236282
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 87.5,
+     "ce": 1.0094458311796188
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 89.35546875,
+     "ce": 0.8785679340362549
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 88.427734375,
+     "ce": 0.9611933529376984
+    }
+   },
+   "q50_r256": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 84.423828125,
+     "ce": 0.9240604192018509
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 86.5234375,
+     "ce": 0.8122040778398514
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 85.791015625,
+     "ce": 0.8786906599998474
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 85.888671875,
+     "ce": 0.9700511693954468
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 88.134765625,
+     "ce": 0.838653951883316
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 87.353515625,
+     "ce": 0.9193216115236282
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 87.5,
+     "ce": 1.0094458311796188
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 89.35546875,
+     "ce": 0.8785679340362549
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 88.427734375,
+     "ce": 0.9611933529376984
+    }
+   },
+   "q50_r160": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 84.912109375,
+     "ce": 0.9491189420223236
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 87.451171875,
+     "ce": 0.8437701612710953
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 84.375,
+     "ce": 0.9076401740312576
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 86.572265625,
+     "ce": 0.9924401491880417
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 87.59765625,
+     "ce": 0.8782150745391846
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 87.59765625,
+     "ce": 0.9489404559135437
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 87.40234375,
+     "ce": 1.0325819551944733
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 89.404296875,
+     "ce": 0.9160941541194916
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 88.720703125,
+     "ce": 0.9923602938652039
+    }
+   },
+   "q50_r96": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 79.4921875,
+     "ce": 1.0460285991430283
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 81.201171875,
+     "ce": 0.9457074701786041
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 75.9765625,
+     "ce": 0.9912205636501312
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 81.15234375,
+     "ce": 1.0838570892810822
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 82.373046875,
+     "ce": 0.97422856092453
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 81.34765625,
+     "ce": 1.0202001482248306
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 82.568359375,
+     "ce": 1.1179430186748505
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 84.228515625,
+     "ce": 1.0055284798145294
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 82.080078125,
+     "ce": 1.0618753731250763
+    }
+   },
+   "q30_r384": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 84.130859375,
+     "ce": 0.92673060297966
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 86.865234375,
+     "ce": 0.8084653317928314
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 84.86328125,
+     "ce": 0.884047195315361
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 85.595703125,
+     "ce": 0.9710177779197693
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 87.744140625,
+     "ce": 0.8430489152669907
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 86.62109375,
+     "ce": 0.9265832304954529
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 87.158203125,
+     "ce": 1.0111629962921143
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 89.208984375,
+     "ce": 0.8816904425621033
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 86.42578125,
+     "ce": 0.9736043810844421
+    }
+   },
+   "q30_r256": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 84.130859375,
+     "ce": 0.92673060297966
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 86.865234375,
+     "ce": 0.8084653317928314
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 84.86328125,
+     "ce": 0.884047195315361
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 85.595703125,
+     "ce": 0.9710177779197693
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 87.744140625,
+     "ce": 0.8430489152669907
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 86.62109375,
+     "ce": 0.9265832304954529
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 87.158203125,
+     "ce": 1.0111629962921143
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 89.208984375,
+     "ce": 0.8816904425621033
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 86.42578125,
+     "ce": 0.9736043810844421
+    }
+   },
+   "q30_r160": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 82.177734375,
+     "ce": 0.9760502874851227
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 86.23046875,
+     "ce": 0.8603450059890747
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 81.884765625,
+     "ce": 0.9329322129487991
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 84.033203125,
+     "ce": 1.0139501094818115
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 86.669921875,
+     "ce": 0.8986400961875916
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 85.25390625,
+     "ce": 0.9708758294582367
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 85.25390625,
+     "ce": 1.053369402885437
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 88.28125,
+     "ce": 0.935938149690628
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 86.572265625,
+     "ce": 1.0189248919487
+    }
+   },
+   "q30_r96": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 77.685546875,
+     "ce": 1.0764804929494858
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 81.494140625,
+     "ce": 0.9468680173158646
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 77.880859375,
+     "ce": 1.0020384788513184
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 79.443359375,
+     "ce": 1.1089925467967987
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 81.640625,
+     "ce": 0.983088493347168
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 81.103515625,
+     "ce": 1.0330702364444733
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 80.712890625,
+     "ce": 1.1408004462718964
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 82.51953125,
+     "ce": 1.0160592049360275
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 81.15234375,
+     "ce": 1.0771711319684982
+    }
+   },
+   "q10_r384": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 78.80859375,
+     "ce": 1.0245698541402817
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 82.03125,
+     "ce": 0.8913780003786087
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 80.95703125,
+     "ce": 0.9521859139204025
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 79.736328125,
+     "ce": 1.0637551248073578
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 82.8125,
+     "ce": 0.924023300409317
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 83.056640625,
+     "ce": 0.9910942912101746
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 81.0546875,
+     "ce": 1.0962450951337814
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 84.521484375,
+     "ce": 0.9625967890024185
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 83.447265625,
+     "ce": 1.0379227101802826
+    }
+   },
+   "q10_r256": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 78.80859375,
+     "ce": 1.0245698541402817
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 82.03125,
+     "ce": 0.8913780003786087
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 80.95703125,
+     "ce": 0.9521859139204025
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 79.736328125,
+     "ce": 1.0637551248073578
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 82.8125,
+     "ce": 0.924023300409317
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 83.056640625,
+     "ce": 0.9910942912101746
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 81.0546875,
+     "ce": 1.0962450951337814
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 84.521484375,
+     "ce": 0.9625967890024185
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 83.447265625,
+     "ce": 1.0379227101802826
+    }
+   },
+   "q10_r160": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 72.216796875,
+     "ce": 1.1210772693157196
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 77.44140625,
+     "ce": 0.9884418547153473
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 74.90234375,
+     "ce": 1.0689635574817657
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 74.4140625,
+     "ce": 1.1480459719896317
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 77.587890625,
+     "ce": 1.0241779386997223
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 77.880859375,
+     "ce": 1.0963471233844757
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 75.830078125,
+     "ce": 1.1788497865200043
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 78.22265625,
+     "ce": 1.059179499745369
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 78.515625,
+     "ce": 1.1379815936088562
+    }
+   },
+   "q10_r96": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 56.787109375,
+     "ce": 1.3902778923511505
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 65.625,
+     "ce": 1.2097240090370178
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 60.595703125,
+     "ce": 1.276679903268814
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 57.958984375,
+     "ce": 1.3926272988319397
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 66.162109375,
+     "ce": 1.2373429983854294
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 63.76953125,
+     "ce": 1.2802894711494446
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 58.10546875,
+     "ce": 1.4029454588890076
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 66.357421875,
+     "ce": 1.267043650150299
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 64.35546875,
+     "ce": 1.3099877834320068
+    }
    }
   },
   "source_test": {
@@ -2154,6 +3834,1686 @@
      "seed": 3,
      "acc": 93.7125748502994,
      "ce": 0.895495751660741
+    }
+   },
+   "q5": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 81.73652694610779,
+     "ce": 0.9701711688926834
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 91.61676646706587,
+     "ce": 0.8432065312733907
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 88.02395209580838,
+     "ce": 0.9187833134999532
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 82.33532934131736,
+     "ce": 1.0143692107971556
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 88.62275449101796,
+     "ce": 0.8990909781998503
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 88.32335329341318,
+     "ce": 0.9653947110661489
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 84.73053892215569,
+     "ce": 1.0396643541530222
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 90.41916167664671,
+     "ce": 0.9325644670132391
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 89.52095808383234,
+     "ce": 1.0010390595761602
+    }
+   },
+   "q15": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 97.30538922155688,
+     "ce": 0.6847970014560723
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 97.90419161676647,
+     "ce": 0.536733935693067
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 96.40718562874251,
+     "ce": 0.6172642507952845
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 97.60479041916167,
+     "ce": 0.746644025791191
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 98.50299401197604,
+     "ce": 0.5793039470375655
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 96.40718562874251,
+     "ce": 0.6661145787039203
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 97.60479041916167,
+     "ce": 0.7798042525788267
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 98.20359281437126,
+     "ce": 0.6275181570452845
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 97.90419161676647,
+     "ce": 0.7181447194721884
+    }
+   },
+   "q25": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 95.80838323353294,
+     "ce": 0.6830544842931325
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 97.90419161676647,
+     "ce": 0.5317062103819704
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 96.10778443113773,
+     "ce": 0.599216209914156
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 97.30538922155688,
+     "ce": 0.7488738191341926
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 98.20359281437126,
+     "ce": 0.5815561260291916
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 97.0059880239521,
+     "ce": 0.6487347722767356
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 98.20359281437126,
+     "ce": 0.7793471284969125
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 97.90419161676647,
+     "ce": 0.6294795053447791
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 98.80239520958084,
+     "ce": 0.701652572540466
+    }
+   },
+   "q35": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 97.0059880239521,
+     "ce": 0.6934052884221791
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 97.90419161676647,
+     "ce": 0.5322348771694891
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 97.0059880239521,
+     "ce": 0.6064476881198541
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 97.60479041916167,
+     "ce": 0.7595662556722492
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 97.30538922155688,
+     "ce": 0.5802021597673793
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 97.0059880239521,
+     "ce": 0.6558552816242516
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 97.90419161676647,
+     "ce": 0.7900054383420658
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 97.60479041916167,
+     "ce": 0.6264326815119761
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 97.60479041916167,
+     "ce": 0.7072231269882111
+    }
+   },
+   "q45": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 96.10778443113773,
+     "ce": 0.6619289192610872
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 98.50299401197604,
+     "ce": 0.5209676319967487
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 98.50299401197604,
+     "ce": 0.580843896922951
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 97.90419161676647,
+     "ce": 0.7321079276992889
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 98.80239520958084,
+     "ce": 0.5702417339393479
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 97.90419161676647,
+     "ce": 0.6346907929745976
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 98.80239520958084,
+     "ce": 0.7634752010870837
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 98.80239520958084,
+     "ce": 0.613348681055857
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 98.20359281437126,
+     "ce": 0.6858891469989709
+    }
+   },
+   "q55": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 97.30538922155688,
+     "ce": 0.6840480872970855
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 98.80239520958084,
+     "ce": 0.5304484110392497
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 98.80239520958084,
+     "ce": 0.5881373239848429
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 97.90419161676647,
+     "ce": 0.755180404571716
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 98.80239520958084,
+     "ce": 0.583576773455043
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 98.80239520958084,
+     "ce": 0.6496189140274139
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 97.60479041916167,
+     "ce": 0.7861355535998316
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 98.80239520958084,
+     "ce": 0.6267880194201441
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 99.10179640718563,
+     "ce": 0.7051288810318815
+    }
+   },
+   "q65": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 98.20359281437126,
+     "ce": 0.6819757701394087
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 98.50299401197604,
+     "ce": 0.531535531232457
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 98.50299401197604,
+     "ce": 0.6103137353223241
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 97.30538922155688,
+     "ce": 0.7499203253648952
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 98.80239520958084,
+     "ce": 0.5825137292553565
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 98.50299401197604,
+     "ce": 0.665973503432588
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 98.80239520958084,
+     "ce": 0.7794123666729041
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 98.80239520958084,
+     "ce": 0.6239752855129584
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 98.50299401197604,
+     "ce": 0.7143535499801179
+    }
+   },
+   "q70": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 97.90419161676647,
+     "ce": 0.6677958779706212
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 98.50299401197604,
+     "ce": 0.526516942920799
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 99.10179640718563,
+     "ce": 0.6072007139285881
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 98.50299401197604,
+     "ce": 0.7364588754619666
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 99.10179640718563,
+     "ce": 0.5769345403431418
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 98.20359281437126,
+     "ce": 0.6611187415208645
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 99.10179640718563,
+     "ce": 0.7687828383759824
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 99.40119760479043,
+     "ce": 0.6176722635052161
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 98.50299401197604,
+     "ce": 0.7110496109831119
+    }
+   },
+   "q80": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 97.0059880239521,
+     "ce": 0.6798186159419443
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 98.20359281437126,
+     "ce": 0.5194910472024701
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 97.90419161676647,
+     "ce": 0.6181913364433242
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 98.20359281437126,
+     "ce": 0.7445571808044068
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 97.90419161676647,
+     "ce": 0.5680605037483627
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 97.90419161676647,
+     "ce": 0.6715300325861948
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 98.20359281437126,
+     "ce": 0.7756015069470434
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 98.50299401197604,
+     "ce": 0.6102686899150916
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 98.20359281437126,
+     "ce": 0.7163524513473054
+    }
+   },
+   "q90": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 96.40718562874251,
+     "ce": 0.6729481405840663
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 97.90419161676647,
+     "ce": 0.528068131315494
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 98.20359281437126,
+     "ce": 0.618628678921454
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 97.0059880239521,
+     "ce": 0.738443066260058
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 97.90419161676647,
+     "ce": 0.5772212593855258
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 98.20359281437126,
+     "ce": 0.6734490308932916
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 98.50299401197604,
+     "ce": 0.7682485980188062
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 98.20359281437126,
+     "ce": 0.6188812255859375
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 98.80239520958084,
+     "ce": 0.7190484144016654
+    }
+   },
+   "q95_r384": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 97.30538922155688,
+     "ce": 0.6708214125947324
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 97.60479041916167,
+     "ce": 0.5194478291951253
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 98.20359281437126,
+     "ce": 0.6201527761128134
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 97.90419161676647,
+     "ce": 0.7349345955306185
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 98.50299401197604,
+     "ce": 0.5696550015203967
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 98.20359281437126,
+     "ce": 0.678028677751918
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 98.80239520958084,
+     "ce": 0.7645259560225253
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 99.10179640718563,
+     "ce": 0.6115936005186892
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 98.80239520958084,
+     "ce": 0.723747299102966
+    }
+   },
+   "q95_r256": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 97.30538922155688,
+     "ce": 0.6708214125947324
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 97.60479041916167,
+     "ce": 0.5194478291951253
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 98.20359281437126,
+     "ce": 0.6201527761128134
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 97.90419161676647,
+     "ce": 0.7349345955306185
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 98.50299401197604,
+     "ce": 0.5696550015203967
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 98.20359281437126,
+     "ce": 0.678028677751918
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 98.80239520958084,
+     "ce": 0.7645259560225253
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 99.10179640718563,
+     "ce": 0.6115936005186892
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 98.80239520958084,
+     "ce": 0.723747299102966
+    }
+   },
+   "q95_r160": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 97.0059880239521,
+     "ce": 0.7219959647355679
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 97.90419161676647,
+     "ce": 0.5517096605129584
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 98.20359281437126,
+     "ce": 0.6157101385607691
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 96.7065868263473,
+     "ce": 0.7881045769788548
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 98.20359281437126,
+     "ce": 0.6077320761309413
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 98.20359281437126,
+     "ce": 0.6730411552383514
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 98.20359281437126,
+     "ce": 0.8161691448645677
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 98.80239520958084,
+     "ce": 0.649397981380988
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 98.80239520958084,
+     "ce": 0.7240535713241486
+    }
+   },
+   "q95_r96": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 97.30538922155688,
+     "ce": 0.7314098609421782
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 98.20359281437126,
+     "ce": 0.5585134357749345
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 98.50299401197604,
+     "ce": 0.6228492873871397
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 97.90419161676647,
+     "ce": 0.7955210794231848
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 98.80239520958084,
+     "ce": 0.6116256257017215
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 98.50299401197604,
+     "ce": 0.6808015743415513
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 98.50299401197604,
+     "ce": 0.8268854746561565
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 99.7005988023952,
+     "ce": 0.649847704493357
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 99.10179640718563,
+     "ce": 0.7282703879350674
+    }
+   },
+   "q75_r384": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 97.30538922155688,
+     "ce": 0.6591756215352498
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 98.20359281437126,
+     "ce": 0.5167936222281998
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 97.90419161676647,
+     "ce": 0.6033244332867468
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 98.50299401197604,
+     "ce": 0.7269893349287753
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 98.80239520958084,
+     "ce": 0.5681643000619854
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 98.20359281437126,
+     "ce": 0.6592315856568114
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 98.80239520958084,
+     "ce": 0.7580143820025964
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 98.80239520958084,
+     "ce": 0.6099228088013426
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 98.20359281437126,
+     "ce": 0.7079014578265345
+    }
+   },
+   "q75_r256": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 97.30538922155688,
+     "ce": 0.6591756215352498
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 98.20359281437126,
+     "ce": 0.5167936222281998
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 97.90419161676647,
+     "ce": 0.6033244332867468
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 98.50299401197604,
+     "ce": 0.7269893349287753
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 98.80239520958084,
+     "ce": 0.5681643000619854
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 98.20359281437126,
+     "ce": 0.6592315856568114
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 98.80239520958084,
+     "ce": 0.7580143820025964
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 98.80239520958084,
+     "ce": 0.6099228088013426
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 98.20359281437126,
+     "ce": 0.7079014578265345
+    }
+   },
+   "q75_r160": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 96.7065868263473,
+     "ce": 0.7105501825937968
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 98.50299401197604,
+     "ce": 0.560253531633023
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 98.20359281437126,
+     "ce": 0.6035924214802816
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 97.90419161676647,
+     "ce": 0.780328076756643
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 98.50299401197604,
+     "ce": 0.6173871434377339
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 98.20359281437126,
+     "ce": 0.6598989064108112
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 99.10179640718563,
+     "ce": 0.8113905855281625
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 98.80239520958084,
+     "ce": 0.6591987838288267
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 98.50299401197604,
+     "ce": 0.7135123978117983
+    }
+   },
+   "q75_r96": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 94.61077844311377,
+     "ce": 0.8184466333446389
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 97.90419161676647,
+     "ce": 0.653008740819143
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 97.30538922155688,
+     "ce": 0.6810597859456867
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 95.80838323353294,
+     "ce": 0.8739398339551366
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 99.10179640718563,
+     "ce": 0.7033759020045846
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 97.90419161676647,
+     "ce": 0.733186002263052
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 96.10778443113773,
+     "ce": 0.9041289369503182
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 99.40119760479043,
+     "ce": 0.7422532407109609
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 98.80239520958084,
+     "ce": 0.7844534320031812
+    }
+   },
+   "q50_r384": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 95.50898203592814,
+     "ce": 0.6677565888730351
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 98.50299401197604,
+     "ce": 0.5246066704481661
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 98.50299401197604,
+     "ce": 0.5731620560149233
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 97.0059880239521,
+     "ce": 0.7389239465405127
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 98.80239520958084,
+     "ce": 0.5763456150443255
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 98.80239520958084,
+     "ce": 0.6301446332189138
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 98.50299401197604,
+     "ce": 0.7689934462130427
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 98.50299401197604,
+     "ce": 0.6192472537834487
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 99.40119760479043,
+     "ce": 0.6838413626847867
+    }
+   },
+   "q50_r256": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 95.50898203592814,
+     "ce": 0.6677565888730351
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 98.50299401197604,
+     "ce": 0.5246066704481661
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 98.50299401197604,
+     "ce": 0.5731620560149233
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 97.0059880239521,
+     "ce": 0.7389239465405127
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 98.80239520958084,
+     "ce": 0.5763456150443255
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 98.80239520958084,
+     "ce": 0.6301446332189138
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 98.50299401197604,
+     "ce": 0.7689934462130427
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 98.50299401197604,
+     "ce": 0.6192472537834487
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 99.40119760479043,
+     "ce": 0.6838413626847867
+    }
+   },
+   "q50_r160": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 96.10778443113773,
+     "ce": 0.7330089272139315
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 98.50299401197604,
+     "ce": 0.5708329891730212
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 97.60479041916167,
+     "ce": 0.6005501204622006
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 97.0059880239521,
+     "ce": 0.8024186916693956
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 98.20359281437126,
+     "ce": 0.6248766505075786
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 97.60479041916167,
+     "ce": 0.6576393264496397
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 96.7065868263473,
+     "ce": 0.8311878135818207
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 98.50299401197604,
+     "ce": 0.6692094631537706
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 97.90419161676647,
+     "ce": 0.7139532580347119
+    }
+   },
+   "q50_r96": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 93.41317365269461,
+     "ce": 0.7639826243509076
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 98.20359281437126,
+     "ce": 0.6101556195470388
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 97.0059880239521,
+     "ce": 0.6454154831206728
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 95.50898203592814,
+     "ce": 0.8324309023554454
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 98.50299401197604,
+     "ce": 0.6648271297980212
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 97.0059880239521,
+     "ce": 0.701820784700131
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 95.80838323353294,
+     "ce": 0.865286181786817
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 98.80239520958084,
+     "ce": 0.7072485278466505
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 97.90419161676647,
+     "ce": 0.7547417372286677
+    }
+   },
+   "q30_r384": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 96.10778443113773,
+     "ce": 0.6800691524665513
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 98.20359281437126,
+     "ce": 0.5246247617070546
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 97.60479041916167,
+     "ce": 0.5882020139408682
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 97.30538922155688,
+     "ce": 0.746249398785437
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 98.50299401197604,
+     "ce": 0.5740792280185723
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 97.90419161676647,
+     "ce": 0.6400654958393759
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 99.10179640718563,
+     "ce": 0.7769212551459581
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 98.80239520958084,
+     "ce": 0.6209658320078593
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 97.60479041916167,
+     "ce": 0.6944828604509731
+    }
+   },
+   "q30_r256": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 96.10778443113773,
+     "ce": 0.6800691524665513
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 98.20359281437126,
+     "ce": 0.5246247617070546
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 97.60479041916167,
+     "ce": 0.5882020139408682
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 97.30538922155688,
+     "ce": 0.746249398785437
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 98.50299401197604,
+     "ce": 0.5740792280185723
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 97.90419161676647,
+     "ce": 0.6400654958393759
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 99.10179640718563,
+     "ce": 0.7769212551459581
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 98.80239520958084,
+     "ce": 0.6209658320078593
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 97.60479041916167,
+     "ce": 0.6944828604509731
+    }
+   },
+   "q30_r160": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 94.91017964071857,
+     "ce": 0.7573962639905736
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 97.60479041916167,
+     "ce": 0.5989422826709861
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 95.50898203592814,
+     "ce": 0.6302113789998128
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 95.80838323353294,
+     "ce": 0.8141090256011415
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 98.50299401197604,
+     "ce": 0.6478398488667196
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 96.7065868263473,
+     "ce": 0.6773397479942459
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 96.40718562874251,
+     "ce": 0.8479593242713791
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 98.50299401197604,
+     "ce": 0.6979312554091036
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 97.60479041916167,
+     "ce": 0.7347590280864054
+    }
+   },
+   "q30_r96": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 94.91017964071857,
+     "ce": 0.7736850213147923
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 98.20359281437126,
+     "ce": 0.6158216099539203
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 95.50898203592814,
+     "ce": 0.641856576154332
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 96.40718562874251,
+     "ce": 0.8265956490339633
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 98.50299401197604,
+     "ce": 0.6638299176792899
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 96.10778443113773,
+     "ce": 0.6923646298711171
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 97.90419161676647,
+     "ce": 0.859397477018619
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 98.80239520958084,
+     "ce": 0.704462336922834
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 97.30538922155688,
+     "ce": 0.7457749144045892
+    }
+   },
+   "q10_r384": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 94.91017964071857,
+     "ce": 0.7017688865433196
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 97.60479041916167,
+     "ce": 0.5575990505561144
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 95.20958083832335,
+     "ce": 0.6289360823031671
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 96.7065868263473,
+     "ce": 0.7582243045646987
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 98.80239520958084,
+     "ce": 0.5977695487930389
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 97.30538922155688,
+     "ce": 0.6805436825323962
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 97.60479041916167,
+     "ce": 0.790552653238445
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 98.80239520958084,
+     "ce": 0.6449409530548278
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 97.90419161676647,
+     "ce": 0.7313210493076348
+    }
+   },
+   "q10_r256": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 94.91017964071857,
+     "ce": 0.7017688865433196
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 97.60479041916167,
+     "ce": 0.5575990505561144
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 95.20958083832335,
+     "ce": 0.6289360823031671
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 96.7065868263473,
+     "ce": 0.7582243045646987
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 98.80239520958084,
+     "ce": 0.5977695487930389
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 97.30538922155688,
+     "ce": 0.6805436825323962
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 97.60479041916167,
+     "ce": 0.790552653238445
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 98.80239520958084,
+     "ce": 0.6449409530548278
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 97.90419161676647,
+     "ce": 0.7313210493076348
+    }
+   },
+   "q10_r160": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 91.61676646706587,
+     "ce": 0.7716820996678518
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 95.50898203592814,
+     "ce": 0.6417327698119386
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 94.31137724550898,
+     "ce": 0.6936706725708739
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 93.41317365269461,
+     "ce": 0.8200391209767964
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 96.40718562874251,
+     "ce": 0.6843164866555951
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 94.91017964071857,
+     "ce": 0.7413944084487275
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 94.91017964071857,
+     "ce": 0.8544923702399888
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 97.0059880239521,
+     "ce": 0.7316395651080652
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 96.40718562874251,
+     "ce": 0.7894811573142777
+    }
+   },
+   "q10_r96": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 80.83832335329342,
+     "ce": 0.9210717663793506
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 88.92215568862275,
+     "ce": 0.7837362689172437
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 83.23353293413173,
+     "ce": 0.8432655562897642
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 83.53293413173652,
+     "ce": 0.9551439113959581
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 89.82035928143712,
+     "ce": 0.8177833785553892
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 85.62874251497006,
+     "ce": 0.8752363741754772
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 84.4311377245509,
+     "ce": 0.9818123457674495
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 89.82035928143712,
+     "ce": 0.8578885929313248
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 87.12574850299401,
+     "ce": 0.9207215451908682
     }
    }
   },
@@ -3221,8 +6581,1688 @@
      "acc": 91.38576779026218,
      "ce": 0.8960810171977411
     }
+   },
+   "q5": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 84.26966292134831,
+     "ce": 0.9498428173279494
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 88.76404494382022,
+     "ce": 0.8387495176622484
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 88.76404494382022,
+     "ce": 0.8971903940265098
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 84.64419475655431,
+     "ce": 0.9982596979605571
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 85.76779026217228,
+     "ce": 0.9016109280818411
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 91.38576779026218,
+     "ce": 0.9497140034307702
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 86.89138576779027,
+     "ce": 1.0250223566976826
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 87.64044943820225,
+     "ce": 0.9306644625431589
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 92.50936329588015,
+     "ce": 0.9885981984799275
+    }
+   },
+   "q15": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 94.38202247191012,
+     "ce": 0.6999195684654436
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 97.37827715355806,
+     "ce": 0.5543095163638225
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 97.37827715355806,
+     "ce": 0.6154322249166081
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 94.00749063670412,
+     "ce": 0.7626202186841643
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 97.37827715355806,
+     "ce": 0.5958796011821161
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 97.37827715355806,
+     "ce": 0.6657590258880501
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 96.25468164794007,
+     "ce": 0.7935528701610779
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 98.12734082397004,
+     "ce": 0.6400791125351124
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 97.00374531835206,
+     "ce": 0.7220888745025749
+    }
+   },
+   "q25": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 95.88014981273409,
+     "ce": 0.6965962384970447
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 96.62921348314607,
+     "ce": 0.5584173881159293
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 96.62921348314607,
+     "ce": 0.6133454855015216
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 95.88014981273409,
+     "ce": 0.7614964403016737
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 96.25468164794007,
+     "ce": 0.6044028635775105
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 97.75280898876404,
+     "ce": 0.6654498496752107
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 96.62921348314607,
+     "ce": 0.7914304697558228
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 96.62921348314607,
+     "ce": 0.6480646026268434
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 97.75280898876404,
+     "ce": 0.7218745656674275
+    }
+   },
+   "q35": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 94.38202247191012,
+     "ce": 0.7017782832799333
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 96.25468164794007,
+     "ce": 0.5607182077700725
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 96.25468164794007,
+     "ce": 0.6101724003138167
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 94.00749063670412,
+     "ce": 0.7667038592506438
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 95.88014981273409,
+     "ce": 0.6039186399081227
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 98.12734082397004,
+     "ce": 0.6598686761177435
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 95.1310861423221,
+     "ce": 0.796412378661195
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 96.62921348314607,
+     "ce": 0.6443458585703418
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 97.37827715355806,
+     "ce": 0.7127291790108555
+    }
+   },
+   "q45": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 93.63295880149813,
+     "ce": 0.6816561123851533
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 96.25468164794007,
+     "ce": 0.5489877993694405
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 97.75280898876404,
+     "ce": 0.5855499153280079
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 94.7565543071161,
+     "ce": 0.7497506588139338
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 96.25468164794007,
+     "ce": 0.5942963446570693
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 97.75280898876404,
+     "ce": 0.6387906306691831
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 95.50561797752809,
+     "ce": 0.7792255530196629
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 96.62921348314607,
+     "ce": 0.6329758319068938
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 98.87640449438203,
+     "ce": 0.6920339177163799
+    }
+   },
+   "q55": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 94.38202247191012,
+     "ce": 0.6913034960571747
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 95.88014981273409,
+     "ce": 0.5542594538199321
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 98.12734082397004,
+     "ce": 0.5949194404516327
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 94.00749063670412,
+     "ce": 0.7611293721288331
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 96.25468164794007,
+     "ce": 0.6019807736971852
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 98.50187265917603,
+     "ce": 0.6536918954456343
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 96.25468164794007,
+     "ce": 0.7921322597546524
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 96.62921348314607,
+     "ce": 0.6394421295280314
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 98.87640449438203,
+     "ce": 0.7092578902226708
+    }
+   },
+   "q65": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 93.63295880149813,
+     "ce": 0.7012321100699321
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 95.50561797752809,
+     "ce": 0.5572368036048689
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 97.37827715355806,
+     "ce": 0.6250233739502867
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 93.63295880149813,
+     "ce": 0.7661738592140683
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 96.25468164794007,
+     "ce": 0.6033349769392263
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 98.12734082397004,
+     "ce": 0.6770807044782888
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 96.25468164794007,
+     "ce": 0.7932015179694815
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 96.62921348314607,
+     "ce": 0.6394534450345272
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 97.75280898876404,
+     "ce": 0.7259256312909644
+    }
+   },
+   "q70": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 94.7565543071161,
+     "ce": 0.6867281452993329
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 96.25468164794007,
+     "ce": 0.5574265383602528
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 97.37827715355806,
+     "ce": 0.6164718227886529
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 94.38202247191012,
+     "ce": 0.7549492196643843
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 96.62921348314607,
+     "ce": 0.604453897654787
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 97.75280898876404,
+     "ce": 0.6702551681004213
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 97.00374531835206,
+     "ce": 0.7850494956255852
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 96.62921348314607,
+     "ce": 0.6400275641166315
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 98.12734082397004,
+     "ce": 0.7218942249312383
+    }
+   },
+   "q80": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 95.50561797752809,
+     "ce": 0.6855963660536634
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 95.88014981273409,
+     "ce": 0.5460890866397472
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 97.00374531835206,
+     "ce": 0.6286472506290964
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 94.7565543071161,
+     "ce": 0.7485820755976417
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 96.25468164794007,
+     "ce": 0.5908037392834152
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 97.75280898876404,
+     "ce": 0.6804138640785932
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 96.62921348314607,
+     "ce": 0.7795432444368855
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 96.25468164794007,
+     "ce": 0.629646444142088
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 98.12734082397004,
+     "ce": 0.7275669512230806
+    }
+   },
+   "q90": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 95.1310861423221,
+     "ce": 0.6777427187573151
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 95.88014981273409,
+     "ce": 0.5434433154845506
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 97.37827715355806,
+     "ce": 0.6282103463505091
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 95.1310861423221,
+     "ce": 0.7429259225223841
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 96.25468164794007,
+     "ce": 0.5893480965260709
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 98.12734082397004,
+     "ce": 0.6809981556867393
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 95.88014981273409,
+     "ce": 0.77276611328125
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 96.25468164794007,
+     "ce": 0.6270655942766854
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 98.87640449438203,
+     "ce": 0.7269521420368095
+    }
+   },
+   "q95_r384": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 94.7565543071161,
+     "ce": 0.6757885079258836
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 96.25468164794007,
+     "ce": 0.544221913769897
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 97.37827715355806,
+     "ce": 0.6321153962210323
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 94.7565543071161,
+     "ce": 0.7381048881159293
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 96.62921348314607,
+     "ce": 0.5883832495757256
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 98.12734082397004,
+     "ce": 0.687664246291257
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 96.62921348314607,
+     "ce": 0.7685646885789735
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 96.62921348314607,
+     "ce": 0.6262688226021185
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 98.87640449438203,
+     "ce": 0.7341515473212196
+    }
+   },
+   "q95_r256": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 94.7565543071161,
+     "ce": 0.6757885079258836
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 96.25468164794007,
+     "ce": 0.544221913769897
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 97.37827715355806,
+     "ce": 0.6321153962210323
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 94.7565543071161,
+     "ce": 0.7381048881159293
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 96.62921348314607,
+     "ce": 0.5883832495757256
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 98.12734082397004,
+     "ce": 0.687664246291257
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 96.62921348314607,
+     "ce": 0.7685646885789735
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 96.62921348314607,
+     "ce": 0.6262688226021185
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 98.87640449438203,
+     "ce": 0.7341515473212196
+    }
+   },
+   "q95_r160": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 95.1310861423221,
+     "ce": 0.7319255928868211
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 95.88014981273409,
+     "ce": 0.5754378529523643
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 97.37827715355806,
+     "ce": 0.6217894250534001
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 95.50561797752809,
+     "ce": 0.796971810444464
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 96.25468164794007,
+     "ce": 0.6258066013064724
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 98.12734082397004,
+     "ce": 0.6784313644809223
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 97.00374531835206,
+     "ce": 0.8250670700930478
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 96.25468164794007,
+     "ce": 0.6631670319632198
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 98.50187265917603,
+     "ce": 0.7312667789530665
+    }
+   },
+   "q95_r96": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 95.88014981273409,
+     "ce": 0.7434432926249415
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 98.12734082397004,
+     "ce": 0.5769301853822858
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 98.50187265917603,
+     "ce": 0.6245842980088366
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 95.50561797752809,
+     "ce": 0.8049729593684164
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 98.12734082397004,
+     "ce": 0.6229810393258427
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 98.87640449438203,
+     "ce": 0.6781930530562383
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 97.37827715355806,
+     "ce": 0.8331014225991924
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 98.12734082397004,
+     "ce": 0.6578677745347612
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 99.25093632958801,
+     "ce": 0.7274417948633544
+    }
+   },
+   "q75_r384": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 94.7565543071161,
+     "ce": 0.6733416725187266
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 95.88014981273409,
+     "ce": 0.5430611028206929
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 97.75280898876404,
+     "ce": 0.6169104415379213
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 95.1310861423221,
+     "ce": 0.739282500877809
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 96.25468164794007,
+     "ce": 0.5886319049735195
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 98.12734082397004,
+     "ce": 0.6713385992728815
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 97.00374531835206,
+     "ce": 0.7688889521338074
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 96.25468164794007,
+     "ce": 0.6253811839814489
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 98.50187265917603,
+     "ce": 0.7213127907742275
+    }
+   },
+   "q75_r256": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 94.7565543071161,
+     "ce": 0.6733416725187266
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 95.88014981273409,
+     "ce": 0.5430611028206929
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 97.75280898876404,
+     "ce": 0.6169104415379213
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 95.1310861423221,
+     "ce": 0.739282500877809
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 96.25468164794007,
+     "ce": 0.5886319049735195
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 98.12734082397004,
+     "ce": 0.6713385992728815
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 97.00374531835206,
+     "ce": 0.7688889521338074
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 96.25468164794007,
+     "ce": 0.6253811839814489
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 98.50187265917603,
+     "ce": 0.7213127907742275
+    }
+   },
+   "q75_r160": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 95.1310861423221,
+     "ce": 0.7316632788726006
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 95.50561797752809,
+     "ce": 0.5891018985362535
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 98.12734082397004,
+     "ce": 0.6192626953125
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 95.88014981273409,
+     "ce": 0.799187135160639
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 95.88014981273409,
+     "ce": 0.6410704194829705
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 98.12734082397004,
+     "ce": 0.6721127970834796
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 97.00374531835206,
+     "ce": 0.8286955758426966
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 96.62921348314607,
+     "ce": 0.6791430984097027
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 98.87640449438203,
+     "ce": 0.7277849175956812
+    }
+   },
+   "q75_r96": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 93.63295880149813,
+     "ce": 0.8257902338263694
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 97.75280898876404,
+     "ce": 0.6513150675912921
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 96.25468164794007,
+     "ce": 0.6791967613420237
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 93.63295880149813,
+     "ce": 0.8754778801278675
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 97.75280898876404,
+     "ce": 0.6962214552061388
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 98.12734082397004,
+     "ce": 0.7284335018543715
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 94.7565543071161,
+     "ce": 0.9009654298703769
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 98.12734082397004,
+     "ce": 0.7332779673601357
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 98.50187265917603,
+     "ce": 0.7823588053385416
+    }
+   },
+   "q50_r384": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 93.63295880149813,
+     "ce": 0.6818117291739817
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 96.25468164794007,
+     "ce": 0.5451583576559574
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 98.12734082397004,
+     "ce": 0.5817785370215941
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 94.38202247191012,
+     "ce": 0.7512592215663039
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 96.25468164794007,
+     "ce": 0.5916431441289208
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 98.87640449438203,
+     "ce": 0.6365112990475772
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 96.62921348314607,
+     "ce": 0.780710798970769
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 96.62921348314607,
+     "ce": 0.6302778265449438
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 98.87640449438203,
+     "ce": 0.6903917976979459
+    }
+   },
+   "q50_r256": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 93.63295880149813,
+     "ce": 0.6818117291739817
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 96.25468164794007,
+     "ce": 0.5451583576559574
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 98.12734082397004,
+     "ce": 0.5817785370215941
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 94.38202247191012,
+     "ce": 0.7512592215663039
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 96.25468164794007,
+     "ce": 0.5916431441289208
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 98.87640449438203,
+     "ce": 0.6365112990475772
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 96.62921348314607,
+     "ce": 0.780710798970769
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 96.62921348314607,
+     "ce": 0.6302778265449438
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 98.87640449438203,
+     "ce": 0.6903917976979459
+    }
+   },
+   "q50_r160": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 94.38202247191012,
+     "ce": 0.7529247155350246
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 97.00374531835206,
+     "ce": 0.5952010136865051
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 97.37827715355806,
+     "ce": 0.6075607471251756
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 94.7565543071161,
+     "ce": 0.8198564507988062
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 97.00374531835206,
+     "ce": 0.6457448094971617
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 98.12734082397004,
+     "ce": 0.6635268422101768
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 95.88014981273409,
+     "ce": 0.8474646293268668
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 97.75280898876404,
+     "ce": 0.6879440479064256
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 98.87640449438203,
+     "ce": 0.7226943112491222
+    }
+   },
+   "q50_r96": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 95.50561797752809,
+     "ce": 0.7544225342711259
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 96.62921348314607,
+     "ce": 0.6128592044673162
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 95.88014981273409,
+     "ce": 0.6421273906579178
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 96.25468164794007,
+     "ce": 0.8201616265800562
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 97.37827715355806,
+     "ce": 0.6640084370245202
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 97.37827715355806,
+     "ce": 0.6954087389542369
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 96.62921348314607,
+     "ce": 0.8505963386221325
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 98.50187265917603,
+     "ce": 0.703727579295412
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 97.75280898876404,
+     "ce": 0.7498703860165028
+    }
+   },
+   "q30_r384": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 94.7565543071161,
+     "ce": 0.6855759067035346
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 96.62921348314607,
+     "ce": 0.5480290102155021
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 97.75280898876404,
+     "ce": 0.6001610916652037
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 94.7565543071161,
+     "ce": 0.7511762411853348
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 95.88014981273409,
+     "ce": 0.5934245934647121
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 97.75280898876404,
+     "ce": 0.6518201506539677
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 95.88014981273409,
+     "ce": 0.7817102782288741
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 96.62921348314607,
+     "ce": 0.6361259431874707
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 97.75280898876404,
+     "ce": 0.7081818884231624
+    }
+   },
+   "q30_r256": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 94.7565543071161,
+     "ce": 0.6855759067035346
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 96.62921348314607,
+     "ce": 0.5480290102155021
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 97.75280898876404,
+     "ce": 0.6001610916652037
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 94.7565543071161,
+     "ce": 0.7511762411853348
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 95.88014981273409,
+     "ce": 0.5934245934647121
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 97.75280898876404,
+     "ce": 0.6518201506539677
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 95.88014981273409,
+     "ce": 0.7817102782288741
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 96.62921348314607,
+     "ce": 0.6361259431874707
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 97.75280898876404,
+     "ce": 0.7081818884231624
+    }
+   },
+   "q30_r160": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 93.25842696629213,
+     "ce": 0.7788209379389045
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 96.62921348314607,
+     "ce": 0.6222898790452365
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 96.62921348314607,
+     "ce": 0.651790547460206
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 94.38202247191012,
+     "ce": 0.8339656301205525
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 97.00374531835206,
+     "ce": 0.6681980318790964
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 97.00374531835206,
+     "ce": 0.6962944345081343
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 95.88014981273409,
+     "ce": 0.8647152332777388
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 97.00374531835206,
+     "ce": 0.7133930792076311
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 98.12734082397004,
+     "ce": 0.7547757152314489
+    }
+   },
+   "q30_r96": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 95.1310861423221,
+     "ce": 0.7654392085271828
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 97.00374531835206,
+     "ce": 0.6125689445809925
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 97.00374531835206,
+     "ce": 0.6335630381151978
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 95.88014981273409,
+     "ce": 0.8201860863617744
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 97.75280898876404,
+     "ce": 0.6603602720110604
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 98.12734082397004,
+     "ce": 0.6878970714097612
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 97.00374531835206,
+     "ce": 0.8523165242055829
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 98.50187265917603,
+     "ce": 0.7020340251565426
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 98.50187265917603,
+     "ce": 0.7443201872293422
+    }
+   },
+   "q10_r384": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 94.38202247191012,
+     "ce": 0.7044343984082397
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 98.12734082397004,
+     "ce": 0.5571306207206812
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 97.00374531835206,
+     "ce": 0.6289703140544535
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 95.88014981273409,
+     "ce": 0.761993408203125
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 97.75280898876404,
+     "ce": 0.597587442576662
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 97.37827715355806,
+     "ce": 0.6806378882476006
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 95.88014981273409,
+     "ce": 0.7926947775851475
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 98.12734082397004,
+     "ce": 0.6403551423147823
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 97.75280898876404,
+     "ce": 0.731664764747191
+    }
+   },
+   "q10_r256": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 94.38202247191012,
+     "ce": 0.7044343984082397
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 98.12734082397004,
+     "ce": 0.5571306207206812
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 97.00374531835206,
+     "ce": 0.6289703140544535
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 95.88014981273409,
+     "ce": 0.761993408203125
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 97.75280898876404,
+     "ce": 0.597587442576662
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 97.37827715355806,
+     "ce": 0.6806378882476006
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 95.88014981273409,
+     "ce": 0.7926947775851475
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 98.12734082397004,
+     "ce": 0.6403551423147823
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 97.75280898876404,
+     "ce": 0.731664764747191
+    }
+   },
+   "q10_r160": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 94.38202247191012,
+     "ce": 0.7581151612242509
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 97.00374531835206,
+     "ce": 0.633971596478523
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 95.50561797752809,
+     "ce": 0.6976886992150925
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 94.38202247191012,
+     "ce": 0.8092882820729459
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 97.37827715355806,
+     "ce": 0.6762885047255384
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 95.1310861423221,
+     "ce": 0.7420009655898876
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 94.38202247191012,
+     "ce": 0.8413031074438202
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 97.00374531835206,
+     "ce": 0.7209631530533123
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 96.25468164794007,
+     "ce": 0.7896298754974251
+    }
+   },
+   "q10_r96": {
+    "PACS_jpeg_aug_ce_seed1": {
+     "method": "CE+JPEGAug",
+     "seed": 1,
+     "acc": 82.39700374531836,
+     "ce": 0.9359578907713015
+    },
+    "PACS_jpeg_aug_ce_seed2": {
+     "method": "CE+JPEGAug",
+     "seed": 2,
+     "acc": 89.51310861423221,
+     "ce": 0.7927559270394429
+    },
+    "PACS_jpeg_aug_ce_seed3": {
+     "method": "CE+JPEGAug",
+     "seed": 3,
+     "acc": 83.14606741573034,
+     "ce": 0.8775431886594394
+    },
+    "PACS_jpeg_aug_ddo_seed1": {
+     "method": "DDO+JPEGAug",
+     "seed": 1,
+     "acc": 83.89513108614233,
+     "ce": 0.9682482315806414
+    },
+    "PACS_jpeg_aug_ddo_seed2": {
+     "method": "DDO+JPEGAug",
+     "seed": 2,
+     "acc": 90.6367041198502,
+     "ce": 0.8323837451720506
+    },
+    "PACS_jpeg_aug_ddo_seed3": {
+     "method": "DDO+JPEGAug",
+     "seed": 3,
+     "acc": 86.14232209737828,
+     "ce": 0.9091049937273232
+    },
+    "PACS_jpeg_aug_hybrid_seed1": {
+     "method": "DuPo+JPEGAug",
+     "seed": 1,
+     "acc": 83.89513108614233,
+     "ce": 0.9966304936212547
+    },
+    "PACS_jpeg_aug_hybrid_seed2": {
+     "method": "DuPo+JPEGAug",
+     "seed": 2,
+     "acc": 91.01123595505618,
+     "ce": 0.8718182853098666
+    },
+    "PACS_jpeg_aug_hybrid_seed3": {
+     "method": "DuPo+JPEGAug",
+     "seed": 3,
+     "acc": 87.26591760299625,
+     "ce": 0.9486794918217463
+    }
    }
   }
  },
- "updated": "2026-12-24 19:53:06"
+ "updated": "2026-12-24 22:59:43"
 }

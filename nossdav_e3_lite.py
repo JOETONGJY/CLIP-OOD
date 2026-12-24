@@ -39,20 +39,25 @@ def stats(ms):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--datasets", nargs="*", default=["LADV", "LADA"])
-    ap.add_argument("--warmup", type=int, default=10)
-    ap.add_argument("--iters", type=int, default=30)
+    ap.add_argument("--datasets", nargs="*", default=["LADV", "LADA"],
+                    choices=["LADV", "LADA"], help="仅允许 lite 数据集 (防覆盖完整基准条目)")
+    ap.add_argument("--warmup", type=int, default=30)
+    ap.add_argument("--allow_any_env", action="store_true")
     a = ap.parse_args()
     os.chdir(os.path.dirname(os.path.abspath(__file__)))
+    if "trl4060" not in sys.executable and not a.allow_any_env:
+        print(f"[拒绝] 非 trl4060 环境: {sys.executable}")
+        return 2
+    if not torch.cuda.is_available():
+        print("[拒绝] 无 GPU — lite 计时必须在 CUDA 上 (防 CPU 延迟混入)")
+        return 2
+    from nossdav_build_conditions import gpu_exclusive_or_die  # noqa: PLC0415
+    gpu_exclusive_or_die(False)
 
     import clip  # noqa: PLC0415
     from eval_heads_targets import HeadEvaluator  # noqa: PLC0415
-    from main_cached import FeatureDataset  # noqa: PLC0415
-    from torch.utils.data import DataLoader  # noqa: PLC0415
-    from nossdav_build_conditions import ConditionDataset  # noqa: PLC0415
-    from nossdav_common import CACHE_DIR  # noqa: PLC0415
 
-    clip_model, preprocess = clip.load(CLIP_PATH, device="cuda" if torch.cuda.is_available() else "cpu")
+    clip_model, preprocess = clip.load(CLIP_PATH, device="cuda")
     clip_model.eval()
     d = json.load(open(E3, encoding="utf-8"))
 
@@ -88,36 +93,44 @@ def main():
             preprocess(Image.open(p).convert("RGB"))
             cpu_ms.append((time.perf_counter() - t0) * 1000.0)
 
-        # JPEG 编码逐质量 (CPU)
+        # JPEG 编码逐质量 (CPU); 源图预解码在计时窗口外 (与完整基准同口径, 审查 major 修正)
         sample = paths[:120]
+        pil_cache = [Image.open(p).convert("RGB") for p in sample]
         enc_ms = {}
         for q in JPEG_QUALITIES:
             t0 = time.perf_counter()
-            for p in sample:
-                img = Image.open(p).convert("RGB")
+            for img in pil_cache:
                 jpeg_roundtrip(img, q)
             enc_ms[f"q{q}"] = (time.perf_counter() - t0) * 1000.0 / len(sample)
 
-        entry = {"inference_ms_per_image_b1": float(np.mean(gpu_ms)),
+        entry = {"inference_ms_per_image_b1": float(np.median(gpu_ms)),
+                 "inference_ms_per_image_b1_mean": float(np.mean(gpu_ms)),
                  "decode_preprocess_ms_per_image": float(np.mean(cpu_ms)),
                  "jpeg_encode_ms_per_image": enc_ms,
+                 "encode_note": "t_enc 含 jpeg_roundtrip 内部的一次解码 (完整基准同口径, 幅度 ~0.1-0.3ms)",
                  "D_single_image": {
                      "decode_preprocess_cpu_ms": stats(cpu_ms),
                      "gpu_infer_ms_b1": stats(gpu_ms),
-                     "e2e_total_ms_mean": float(np.mean(cpu_ms) + np.mean(gpu_ms)),
-                     "note": "E3-lite (E5 依赖项)"},
-                 "lite": True}
-        if "LADV" == ds or ds not in d["datasets"]:
-            pass
+                     "e2e_total_ms_mean": float(np.mean(cpu_ms) + np.median(gpu_ms)),
+                     "note": "E3-lite (E5 依赖项); infer 用 median (右偏分布审查修正)"},
+                 "lite": True, "warmup": a.warmup, "n_infer": len(gpu_ms),
+                 "git": git_info()}
+        if ds in d["datasets"] and not d["datasets"][ds].get("lite"):
+            print(f"[拒绝] {ds} 已有完整基准条目 — lite 不允许覆盖 (审查 major 修正)")
+            return 1
         d["datasets"][ds] = entry
-        print(f"[e3-lite {ds}] gpu b1 {np.mean(gpu_ms):.2f} ms | cpu {np.mean(cpu_ms):.2f} ms "
-              f"| e2e {np.mean(cpu_ms) + np.mean(gpu_ms):.2f} ms", flush=True)
+        lite = d.setdefault("lite_datasets", [])
+        if ds not in lite:
+            lite.append(ds)
+        print(f"[e3-lite {ds}] gpu b1 median {np.median(gpu_ms):.2f} ms | cpu {np.mean(cpu_ms):.2f} ms "
+              f"| e2e {np.mean(cpu_ms) + np.median(gpu_ms):.2f} ms", flush=True)
         del ev, s
         torch.cuda.empty_cache()
 
-    d.setdefault("lite_datasets", []).extend(a.datasets)
-    with open(E3, "w", encoding="utf-8") as f:
+    tmp = E3 + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
         json.dump(d, f, ensure_ascii=False, indent=1, allow_nan=False)
+    os.replace(tmp, E3)
     print("[saved]", E3)
     return 0
 
