@@ -143,8 +143,82 @@ WebP、模糊/噪声、JPEG 增强训练基线(CE+JPEGAug / DDO+JPEGAug)、真�
     95% CI (10000 次重采样, 同图不同条件视为配对样本); 跨方法共享同一编码与
     特征, 差异只来自分类头。
 
-## 7. 修订记录
+## 7. Phase 2 附录 (v1.2, 2026-12-24, GPT 外审批准版, 跑前冻结)
+
+### P2-A JPEG-Aug 训练对照 (P0)
+
+- 视图: 对源域全训练集每图做 5 个真实 JPEG 重编码视图 (PIL, 4:2:0, 非 progressive),
+  质量 ∈ {30,45,60,75,90}, 训练时每次访问均匀随机取一视图 (RandPair view_gen,
+  seed×1000003+11 既有公平性约定)。真实图像重编码→冻结 CLIP 重提特征,
+  禁止特征层模拟。缓存 cache/{ds}_train_aug_jpeg.pt (L2 归一化 fp16, 与 train_aug 同式)。
+- 三臂 (λ_aug_ce=1, 其余训练条件与第三章 COMMON 逐项一致: 100 epochs / lr=wd=1e-4 /
+  batch 128(PACS)·256 / model_selection=final / --target_eval none / --save_head
+  --no_save_model / train_subset_cache + source_val_cache):
+  1. CE+JPEGAug: α=0;
+  2. DDO+JPEGAug: α = DDO 论文口径 (PACS 1, CUB 2, 从 selection json 解析);
+  3. DuPo+JPEGAug: hybrid, λ = DuPo 论文口径强度 (PACS 2×, CUB 4×, 从
+     Hybrid-ISDA calibration_{ds}.json 取 repr(float(scan[mult])))。
+- 预注册性质: 增强质量集合与强度均为预先固定的单一配置, 无搜索, 不根据目标域结果
+  调整。3 seeds。presets 先登记 + 批次指纹 + git 提交后才开训。
+- 报告: clean / 各 JPEG 档 / 退化 / Rate-Accuracy / 等精度节省 / 训练成本增量;
+  与无增强对应方法逐 seed 配对比较。
+
+### P2-B 加密传输配置 (P0)
+
+- 密集质量轴 (原始分辨率): 新增 q ∈ {5,15,25,35,45,55,65,70,80,90}, 与 Phase 1 的
+  {10,20,30,40,50,60,75,85,95} + clean 合成 20 个原始分辨率配置。逐图记录实际字节,
+  若与原图盘上字节完全相同则记 bytes_equal_original (识别重复变换, 不做特征级去重)。
+- 联合配置: q∈{95,75,50,30,10} × 短边∈{384,256,160,96} (先降采样 LANCZOS 再 JPEG),
+  加上已有的原始分辨率列与 clean 共 25 个逻辑配置。原图较小 → 高分辨率档可能大量
+  退化为恒等变换, 按实测 (final 短边, bytes) 如实报告, 不预设重编码更小。
+- 范围: PACS/CUB 的 target_test + source_test + heldout_val 全部新条件。
+
+### P2-C E4b 更高等精度目标 (P0)
+
+- 保留 CE-clean 锚 (−1/−2/−3/−5/−10pp); 新增 DDO-clean 锚:
+  {DDO clean, −0.5, −1, −2, −3, −5, −10}pp, 全方法共享同一绝对目标。
+- 输出: 最低实测字节配置 (含对应 cond 名)、实际达到精度、vs DDO / vs 最强 JPEG-Aug
+  的节省、逐 seed 独立结果。
+- 统计: 逐图配对 bootstrap (B=2000, 图像级重采样), 每次重采样后重做最低成本配置
+  选择, 记录无法达标比例; Saving 的 95% CI 取重采样分布 2.5/97.5 分位。
+- Oracle frontier 与源域可部署策略分列, 不得混用。
+
+### P2-D E5 策略扩展 (P0)
+
+- S3 保守尺寸策略: 配置 c 可行 iff 源域 P95 编码字节延迟 ≤ deadline; 在可行集内取
+  源域验证 acc 最高者; 可行集空 → 回退最低平均字节配置 (记录回退)。
+- S4 有效成功率最大化策略: 在源域 heldout_val 上逐图估计
+  P(correct ∧ est-latency≤deadline) (correct 取 3 seeds 均值, est-latency 用逐图
+  val 字节), 取最大者; 全零可行 → 回退最低字节配置 (记录)。
+- 所有方法共享候选集与网络条件; 每策略报告 mean KB / mean & P95 latency /
+  miss rate / acc / eff-acc / gap-to-Oracle; 分开报告"同模型换策略"与"同策略换
+  模型"两个视角。
+
+### P2-E S2 失效分析 (P0)
+
+全 (数据集×带宽×deadline) 网格汇总: S2 选择算法逐步复述; 误差分解
+A 体积估计偏差 (val mean bytes vs target mean bytes, 逐配置)、B 跨域精度偏差
+(val acc vs target acc)、C 平均延迟 vs P95 尾部超时、D 候选集稀疏、E 优化目标
+(val acc) 与指标 (eff acc) 不一致 (以 S4 对照量化); S2 vs S1 逐格胜平负;
+S2 判不可行但实际存在有效配置的清单。
+
+### P2-F 扩展与调查 (P1/P2)
+
+- LADV + LADA: Phase 1 同款 19 条件 × 3 子集 (头已齐, 只编码评估); 时间允许再加
+  密集/联合轴。
+- 高分辨率原图调查: 检查 LADV/LADA/AwA2 及 CUB/PACS 是否存在更高分辨率原图;
+  禁止人工放大充当高分辨率。
+- 真实系统验证: 仅产出环境可行性 + 方案文档 (HTTP 上传/真实编解码/可控带宽/
+  墙钟计时), 与模拟分开报告; 本期不实施。
+- DRAT 轻量自适应传输: 仅在 S2/S3/S4 失效分析后产出方案书 (算法/复杂度/部署
+  成本/预计收益), 提交外审后才允许大规模实验。客户端不得运行完整 CLIP,
+  不得用目标域标签拟合。
+
+## 8. 修订记录
 
 - 2026-12-24 v1: 初版(基于 GPT 外审协议 + 论文 Table 2/3 基准)。
 - 2026-12-24 v1.1: 环境审计完成后锁定实现决定 (口径/种子/方法/范围/E2 语义/
   E4 计费/缓存隔离/三重闸门/环境/统计), 此后才允许运行任何扰动条件。
+- 2026-12-24 v1.2: GPT 外审批准 Phase 2, 冻结 P2-A~P2-F 附录 (JPEG-Aug 三臂/
+  密集质量轴/联合配置/E4b 高目标/S3/S4/失效分析/扩展调查), 此后才允许 Phase 2
+  训练与编码。
