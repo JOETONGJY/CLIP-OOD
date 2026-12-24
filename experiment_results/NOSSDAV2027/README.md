@@ -20,15 +20,16 @@ dimension, fall outside the scope of the workshop."
 
 | 实验 | 内容 | 状态 |
 |---|---|---|
-| 闸门 | 三重等价性闸门 (既有缓存逐 seed 零差 / 重编码 clean 零差 / unified 对照) | **PASS** |
-| E1 | JPEG 压缩鲁棒性 (Q∈{95,85,75,60,50,40,30,20,10}+Clean) | **done** |
-| E2 | 分辨率鲁棒性 (短边∈{512,384,256,224,160,128,96,64,48}+Original) | **done** |
-| E3 | 端到端推理效率 (CLIP+头 分层计时, batch 1/8/32/64; b32/64 标注污染) | **done** |
-| E4 | 传输成本-准确率权衡 (Rate-Accuracy, 带宽节省, Pareto) | **done** |
-| E5 | 带宽受限系统模拟 (S0/S1/S2 策略, 有效识别成功率) | **done** |
-| E6 | 扩展项(P1, 仅报告成本估算) | **done** (见 phase1_summary §8) |
+| 闸门 | 三重等价性闸门 (Phase 1: 42/42; Phase 2 LADV/LADA: 23/23 + 重编码零差) | **PASS** |
+| E1 | JPEG 压缩鲁棒性 — **4 数据集** (PACS/CUB/LADV/LADA) | **done** |
+| E2 | 分辨率鲁棒性 (PACS/CUB) | **done** |
+| E3 | 端到端推理效率 (4 数据集; LADV/LADA 为 lite 版, b32/64 污染已标注) | **done** |
+| E4 | 传输权衡 (Phase 1 quality 轴 + Phase 2 密集 19 档/联合 20 配置 + E4b 高目标 bootstrap) | **done** |
+| E5 | 带宽系统模拟 (S0–S4+Oracle, 4 数据集) + S2 失效分析 | **done** |
+| P2-A | JPEG-Aug 三臂对照 (18 run, 锁链完整) | **done** |
+| P2-F | 高分辨率调查 / 真实系统方案 / DRAT 方案书 | **done** (调查文档) |
 
-**结论与完整报告: `phase1_summary.md` (判断: B, 按 Phase 2 清单补齐后可冲 A)。**
+**结论与完整报告: `phase2_summary.md` (外审七问逐条回答)。Phase 1 报告: `phase1_summary.md`。**
 
 脚本 (仓库根, trl4060 环境): `nossdav_common.py` / `nossdav_build_conditions.py`
 (条件特征缓存) / `nossdav_eval_conditions.py` (闸门+全条件评估) /

@@ -13,7 +13,9 @@
 
 - PACS: 胜 59 / 平 0 / 负 277
 - CUB: 胜 183 / 平 63 / 负 90
-- 合计: 胜 242 / 平 63 / 负 367
+- LADV: 胜 8 / 平 10 / 负 241
+- LADA: 胜 16 / 平 0 / 负 229
+- 合计: 胜 266 / 平 73 / 负 837
 
 ## A 体积估计偏差 (val mean bytes ÷ target mean bytes)
 
@@ -72,6 +74,177 @@ S2 选中配置上 mean latency ≤ deadline 但 P95 > deadline 的格数: 63 (�
 ## E 优化目标错位 (S4 − S2 的逐格 eff 差, S4 对齐目标仍只用品源域信息)
 
 见 e5c_cells.csv 的 s4_eff − s2_eff; 正值 = 对齐目标后可挽回的损失。
+
+## S2 判不可行但实际存在有效配置
+
+- LADV/CE-Only/0.5Mbps/net20ms/100ms: S2不可行, 但 Oracle(q10) 有效成功率 51.45%
+- LADV/DDO/0.5Mbps/net20ms/100ms: S2不可行, 但 Oracle(q10) 有效成功率 53.05%
+- LADV/DuPo-L/0.5Mbps/net20ms/100ms: S2不可行, 但 Oracle(q10) 有效成功率 52.48%
+- LADV/DuPo-V/0.5Mbps/net20ms/100ms: S2不可行, 但 Oracle(q10) 有效成功率 55.12%
+- LADV/DuPo/0.5Mbps/net20ms/100ms: S2不可行, 但 Oracle(q10) 有效成功率 54.95%
+- LADV/DDO-L2/0.5Mbps/net20ms/100ms: S2不可行, 但 Oracle(q10) 有效成功率 53.20%
+- LADV/DuPo-Rand/0.5Mbps/net20ms/100ms: S2不可行, 但 Oracle(q10) 有效成功率 54.19%
+- LADV/CE-Only/0.5Mbps/net20ms/200ms: S2不可行, 但 Oracle(q30) 有效成功率 61.70%
+- LADV/DDO/0.5Mbps/net20ms/200ms: S2不可行, 但 Oracle(q40) 有效成功率 64.02%
+- LADV/DuPo-L/0.5Mbps/net20ms/200ms: S2不可行, 但 Oracle(q40) 有效成功率 62.97%
+- LADV/DuPo-V/0.5Mbps/net20ms/200ms: S2不可行, 但 Oracle(q30) 有效成功率 66.27%
+- LADV/DuPo/0.5Mbps/net20ms/200ms: S2不可行, 但 Oracle(q30) 有效成功率 65.77%
+- LADV/DDO-L2/0.5Mbps/net20ms/200ms: S2不可行, 但 Oracle(q40) 有效成功率 63.89%
+- LADV/DuPo-Rand/0.5Mbps/net20ms/200ms: S2不可行, 但 Oracle(q30) 有效成功率 65.27%
+- LADV/CE-Only/1Mbps/net20ms/100ms: S2不可行, 但 Oracle(q20) 有效成功率 59.95%
+- LADV/DDO/1Mbps/net20ms/100ms: S2不可行, 但 Oracle(q20) 有效成功率 61.94%
+- LADV/DuPo-L/1Mbps/net20ms/100ms: S2不可行, 但 Oracle(q20) 有效成功率 61.23%
+- LADV/DuPo-V/1Mbps/net20ms/100ms: S2不可行, 但 Oracle(q20) 有效成功率 64.64%
+- LADV/DuPo/1Mbps/net20ms/100ms: S2不可行, 但 Oracle(q20) 有效成功率 64.26%
+- LADV/DDO-L2/1Mbps/net20ms/100ms: S2不可行, 但 Oracle(q20) 有效成功率 61.83%
+- LADV/DuPo-Rand/1Mbps/net20ms/100ms: S2不可行, 但 Oracle(q20) 有效成功率 63.36%
+- LADV/CE-Only/1Mbps/net20ms/200ms: S2不可行, 但 Oracle(clean) 有效成功率 64.31%
+- LADV/DDO/1Mbps/net20ms/200ms: S2不可行, 但 Oracle(q75) 有效成功率 66.19%
+- LADV/DuPo-L/1Mbps/net20ms/200ms: S2不可行, 但 Oracle(q75) 有效成功率 65.84%
+- LADV/DuPo-V/1Mbps/net20ms/200ms: S2不可行, 但 Oracle(q75) 有效成功率 67.95%
+- LADV/DuPo/1Mbps/net20ms/200ms: S2不可行, 但 Oracle(q75) 有效成功率 67.81%
+- LADV/DDO-L2/1Mbps/net20ms/200ms: S2不可行, 但 Oracle(q75) 有效成功率 66.21%
+- LADV/DuPo-Rand/1Mbps/net20ms/200ms: S2不可行, 但 Oracle(q75) 有效成功率 67.33%
+- LADV/CE-Only/2Mbps/net20ms/100ms: S2不可行, 但 Oracle(q60) 有效成功率 63.71%
+- LADV/DDO/2Mbps/net20ms/100ms: S2不可行, 但 Oracle(q60) 有效成功率 65.41%
+- LADV/DuPo-L/2Mbps/net20ms/100ms: S2不可行, 但 Oracle(q60) 有效成功率 65.10%
+- LADV/DuPo-V/2Mbps/net20ms/100ms: S2不可行, 但 Oracle(q60) 有效成功率 67.42%
+- LADV/DuPo/2Mbps/net20ms/100ms: S2不可行, 但 Oracle(q60) 有效成功率 67.12%
+- LADV/DDO-L2/2Mbps/net20ms/100ms: S2不可行, 但 Oracle(q60) 有效成功率 65.21%
+- LADV/DuPo-Rand/2Mbps/net20ms/100ms: S2不可行, 但 Oracle(q60) 有效成功率 66.70%
+- LADV/CE-Only/0.5Mbps/net50ms/100ms: S2不可行, 但 Oracle(q10) 有效成功率 15.83%
+- LADV/DDO/0.5Mbps/net50ms/100ms: S2不可行, 但 Oracle(q10) 有效成功率 16.23%
+- LADV/DuPo-L/0.5Mbps/net50ms/100ms: S2不可行, 但 Oracle(q10) 有效成功率 16.02%
+- LADV/DuPo-V/0.5Mbps/net50ms/100ms: S2不可行, 但 Oracle(q10) 有效成功率 17.02%
+- LADV/DuPo/0.5Mbps/net50ms/100ms: S2不可行, 但 Oracle(q10) 有效成功率 16.89%
+- LADV/DDO-L2/0.5Mbps/net50ms/100ms: S2不可行, 但 Oracle(q10) 有效成功率 16.30%
+- LADV/DuPo-Rand/0.5Mbps/net50ms/100ms: S2不可行, 但 Oracle(q10) 有效成功率 16.62%
+- LADV/CE-Only/0.5Mbps/net50ms/200ms: S2不可行, 但 Oracle(q20) 有效成功率 60.06%
+- LADV/DDO/0.5Mbps/net50ms/200ms: S2不可行, 但 Oracle(q20) 有效成功率 62.05%
+- LADV/DuPo-L/0.5Mbps/net50ms/200ms: S2不可行, 但 Oracle(q20) 有效成功率 61.33%
+- LADV/DuPo-V/0.5Mbps/net50ms/200ms: S2不可行, 但 Oracle(q20) 有效成功率 64.75%
+- LADV/DuPo/0.5Mbps/net50ms/200ms: S2不可行, 但 Oracle(q20) 有效成功率 64.37%
+- LADV/DDO-L2/0.5Mbps/net50ms/200ms: S2不可行, 但 Oracle(q30) 有效成功率 61.97%
+- LADV/DuPo-Rand/0.5Mbps/net50ms/200ms: S2不可行, 但 Oracle(q20) 有效成功率 63.47%
+- LADV/CE-Only/1Mbps/net50ms/100ms: S2不可行, 但 Oracle(q10) 有效成功率 52.99%
+- LADV/DDO/1Mbps/net50ms/100ms: S2不可行, 但 Oracle(q10) 有效成功率 54.66%
+- LADV/DuPo-L/1Mbps/net50ms/100ms: S2不可行, 但 Oracle(q10) 有效成功率 54.05%
+- LADV/DuPo-V/1Mbps/net50ms/100ms: S2不可行, 但 Oracle(q10) 有效成功率 56.77%
+- LADV/DuPo/1Mbps/net50ms/100ms: S2不可行, 但 Oracle(q10) 有效成功率 56.57%
+- LADV/DDO-L2/1Mbps/net50ms/100ms: S2不可行, 但 Oracle(q10) 有效成功率 54.83%
+- LADV/DuPo-Rand/1Mbps/net50ms/100ms: S2不可行, 但 Oracle(q10) 有效成功率 55.82%
+- LADV/CE-Only/1Mbps/net50ms/200ms: S2不可行, 但 Oracle(q60) 有效成功率 64.00%
+- LADV/DDO/1Mbps/net50ms/200ms: S2不可行, 但 Oracle(q60) 有效成功率 65.72%
+- LADV/DuPo-L/1Mbps/net50ms/200ms: S2不可行, 但 Oracle(q60) 有效成功率 65.40%
+- LADV/DuPo-V/1Mbps/net50ms/200ms: S2不可行, 但 Oracle(q60) 有效成功率 67.70%
+- LADV/DuPo/1Mbps/net50ms/200ms: S2不可行, 但 Oracle(q60) 有效成功率 67.40%
+- LADV/DDO-L2/1Mbps/net50ms/200ms: S2不可行, 但 Oracle(q60) 有效成功率 65.51%
+- LADV/DuPo-Rand/1Mbps/net50ms/200ms: S2不可行, 但 Oracle(q60) 有效成功率 66.98%
+- LADV/CE-Only/2Mbps/net50ms/100ms: S2不可行, 但 Oracle(q20) 有效成功率 60.06%
+- LADV/DDO/2Mbps/net50ms/100ms: S2不可行, 但 Oracle(q20) 有效成功率 62.05%
+- LADV/DuPo-L/2Mbps/net50ms/100ms: S2不可行, 但 Oracle(q20) 有效成功率 61.33%
+- LADV/DuPo-V/2Mbps/net50ms/100ms: S2不可行, 但 Oracle(q20) 有效成功率 64.75%
+- LADV/DuPo/2Mbps/net50ms/100ms: S2不可行, 但 Oracle(q20) 有效成功率 64.37%
+- LADV/DDO-L2/2Mbps/net50ms/100ms: S2不可行, 但 Oracle(q20) 有效成功率 61.95%
+- LADV/DuPo-Rand/2Mbps/net50ms/100ms: S2不可行, 但 Oracle(q20) 有效成功率 63.47%
+- LADV/CE-Only/5Mbps/net50ms/100ms: S2不可行, 但 Oracle(clean) 有效成功率 64.33%
+- LADV/DDO/5Mbps/net50ms/100ms: S2不可行, 但 Oracle(q75) 有效成功率 66.19%
+- LADV/DuPo-L/5Mbps/net50ms/100ms: S2不可行, 但 Oracle(q75) 有效成功率 65.84%
+- LADV/DuPo-V/5Mbps/net50ms/100ms: S2不可行, 但 Oracle(q75) 有效成功率 67.95%
+- LADV/DuPo/5Mbps/net50ms/100ms: S2不可行, 但 Oracle(q75) 有效成功率 67.81%
+- LADV/DDO-L2/5Mbps/net50ms/100ms: S2不可行, 但 Oracle(q75) 有效成功率 66.21%
+- LADV/DuPo-Rand/5Mbps/net50ms/100ms: S2不可行, 但 Oracle(q75) 有效成功率 67.33%
+- LADA/CE-Only/0.5Mbps/net20ms/100ms: S2不可行, 但 Oracle(q10) 有效成功率 49.98%
+- LADA/DDO/0.5Mbps/net20ms/100ms: S2不可行, 但 Oracle(q10) 有效成功率 53.25%
+- LADA/DuPo-L/0.5Mbps/net20ms/100ms: S2不可行, 但 Oracle(q10) 有效成功率 53.07%
+- LADA/DuPo-V/0.5Mbps/net20ms/100ms: S2不可行, 但 Oracle(q10) 有效成功率 53.47%
+- LADA/DuPo/0.5Mbps/net20ms/100ms: S2不可行, 但 Oracle(q10) 有效成功率 54.95%
+- LADA/DDO-L2/0.5Mbps/net20ms/100ms: S2不可行, 但 Oracle(q10) 有效成功率 53.68%
+- LADA/DuPo-Rand/0.5Mbps/net20ms/100ms: S2不可行, 但 Oracle(q10) 有效成功率 53.99%
+- LADA/CE-Only/0.5Mbps/net20ms/200ms: S2不可行, 但 Oracle(q20) 有效成功率 69.30%
+- LADA/DDO/0.5Mbps/net20ms/200ms: S2不可行, 但 Oracle(q20) 有效成功率 72.51%
+- LADA/DuPo-L/0.5Mbps/net20ms/200ms: S2不可行, 但 Oracle(q20) 有效成功率 72.94%
+- LADA/DuPo-V/0.5Mbps/net20ms/200ms: S2不可行, 但 Oracle(q20) 有效成功率 73.76%
+- LADA/DuPo/0.5Mbps/net20ms/200ms: S2不可行, 但 Oracle(q20) 有效成功率 74.93%
+- LADA/DDO-L2/0.5Mbps/net20ms/200ms: S2不可行, 但 Oracle(q20) 有效成功率 72.63%
+- LADA/DuPo-Rand/0.5Mbps/net20ms/200ms: S2不可行, 但 Oracle(q20) 有效成功率 74.21%
+- LADA/CE-Only/0.5Mbps/net20ms/500ms: S2不可行, 但 Oracle(clean) 有效成功率 76.47%
+- LADA/DDO/0.5Mbps/net20ms/500ms: S2不可行, 但 Oracle(clean) 有效成功率 79.51%
+- LADA/DuPo-L/0.5Mbps/net20ms/500ms: S2不可行, 但 Oracle(clean) 有效成功率 79.29%
+- LADA/DuPo-V/0.5Mbps/net20ms/500ms: S2不可行, 但 Oracle(q75) 有效成功率 79.62%
+- LADA/DuPo/0.5Mbps/net20ms/500ms: S2不可行, 但 Oracle(clean) 有效成功率 80.85%
+- LADA/DDO-L2/0.5Mbps/net20ms/500ms: S2不可行, 但 Oracle(q75) 有效成功率 79.53%
+- LADA/DuPo-Rand/0.5Mbps/net20ms/500ms: S2不可行, 但 Oracle(clean) 有效成功率 80.23%
+- LADA/CE-Only/1Mbps/net20ms/100ms: S2不可行, 但 Oracle(q20) 有效成功率 66.48%
+- LADA/DDO/1Mbps/net20ms/100ms: S2不可行, 但 Oracle(q20) 有效成功率 69.67%
+- LADA/DuPo-L/1Mbps/net20ms/100ms: S2不可行, 但 Oracle(q20) 有效成功率 70.06%
+- LADA/DuPo-V/1Mbps/net20ms/100ms: S2不可行, 但 Oracle(q20) 有效成功率 70.84%
+- LADA/DuPo/1Mbps/net20ms/100ms: S2不可行, 但 Oracle(q20) 有效成功率 72.02%
+- LADA/DDO-L2/1Mbps/net20ms/100ms: S2不可行, 但 Oracle(q20) 有效成功率 69.77%
+- LADA/DuPo-Rand/1Mbps/net20ms/100ms: S2不可行, 但 Oracle(q20) 有效成功率 71.29%
+- LADA/CE-Only/1Mbps/net20ms/200ms: S2不可行, 但 Oracle(q40) 有效成功率 73.76%
+- LADA/DDO/1Mbps/net20ms/200ms: S2不可行, 但 Oracle(q40) 有效成功率 77.10%
+- LADA/DuPo-L/1Mbps/net20ms/200ms: S2不可行, 但 Oracle(q40) 有效成功率 77.20%
+- LADA/DuPo-V/1Mbps/net20ms/200ms: S2不可行, 但 Oracle(q40) 有效成功率 78.14%
+- LADA/DuPo/1Mbps/net20ms/200ms: S2不可行, 但 Oracle(q40) 有效成功率 78.85%
+- LADA/DDO-L2/1Mbps/net20ms/200ms: S2不可行, 但 Oracle(q50) 有效成功率 77.35%
+- LADA/DuPo-Rand/1Mbps/net20ms/200ms: S2不可行, 但 Oracle(q40) 有效成功率 78.88%
+- LADA/CE-Only/2Mbps/net20ms/100ms: S2不可行, 但 Oracle(q40) 有效成功率 73.39%
+- LADA/DDO/2Mbps/net20ms/100ms: S2不可行, 但 Oracle(q40) 有效成功率 76.69%
+- LADA/DuPo-L/2Mbps/net20ms/100ms: S2不可行, 但 Oracle(q40) 有效成功率 76.78%
+- LADA/DuPo-V/2Mbps/net20ms/100ms: S2不可行, 但 Oracle(q40) 有效成功率 77.72%
+- LADA/DuPo/2Mbps/net20ms/100ms: S2不可行, 但 Oracle(q40) 有效成功率 78.43%
+- LADA/DDO-L2/2Mbps/net20ms/100ms: S2不可行, 但 Oracle(q30) 有效成功率 76.43%
+- LADA/DuPo-Rand/2Mbps/net20ms/100ms: S2不可行, 但 Oracle(q40) 有效成功率 78.46%
+- LADA/CE-Only/0.5Mbps/net50ms/100ms: S2不可行, 但 Oracle(q20) 有效成功率 11.46%
+- LADA/DDO/0.5Mbps/net50ms/100ms: S2不可行, 但 Oracle(q30) 有效成功率 12.70%
+- LADA/DuPo-L/0.5Mbps/net50ms/100ms: S2不可行, 但 Oracle(q20) 有效成功率 12.58%
+- LADA/DuPo-V/0.5Mbps/net50ms/100ms: S2不可行, 但 Oracle(q20) 有效成功率 12.74%
+- LADA/DuPo/0.5Mbps/net50ms/100ms: S2不可行, 但 Oracle(q20) 有效成功率 13.18%
+- LADA/DDO-L2/0.5Mbps/net50ms/100ms: S2不可行, 但 Oracle(q20) 有效成功率 12.66%
+- LADA/DuPo-Rand/0.5Mbps/net50ms/100ms: S2不可行, 但 Oracle(q40) 有效成功率 12.83%
+- LADA/CE-Only/0.5Mbps/net50ms/200ms: S2不可行, 但 Oracle(q20) 有效成功率 67.36%
+- LADA/DDO/0.5Mbps/net50ms/200ms: S2不可行, 但 Oracle(q20) 有效成功率 70.58%
+- LADA/DuPo-L/0.5Mbps/net50ms/200ms: S2不可行, 但 Oracle(q20) 有效成功率 70.98%
+- LADA/DuPo-V/0.5Mbps/net50ms/200ms: S2不可行, 但 Oracle(q20) 有效成功率 71.77%
+- LADA/DuPo/0.5Mbps/net50ms/200ms: S2不可行, 但 Oracle(q20) 有效成功率 72.94%
+- LADA/DDO-L2/0.5Mbps/net50ms/200ms: S2不可行, 但 Oracle(q20) 有效成功率 70.69%
+- LADA/DuPo-Rand/0.5Mbps/net50ms/200ms: S2不可行, 但 Oracle(q20) 有效成功率 72.22%
+- LADA/CE-Only/0.5Mbps/net50ms/500ms: S2不可行, 但 Oracle(clean) 有效成功率 76.15%
+- LADA/DDO/0.5Mbps/net50ms/500ms: S2不可行, 但 Oracle(clean) 有效成功率 79.19%
+- LADA/DuPo-L/0.5Mbps/net50ms/500ms: S2不可行, 但 Oracle(q60) 有效成功率 79.11%
+- LADA/DuPo-V/0.5Mbps/net50ms/500ms: S2不可行, 但 Oracle(q75) 有效成功率 79.29%
+- LADA/DuPo/0.5Mbps/net50ms/500ms: S2不可行, 但 Oracle(clean) 有效成功率 80.53%
+- LADA/DDO-L2/0.5Mbps/net50ms/500ms: S2不可行, 但 Oracle(q75) 有效成功率 79.20%
+- LADA/DuPo-Rand/0.5Mbps/net50ms/500ms: S2不可行, 但 Oracle(clean) 有效成功率 79.91%
+- LADA/CE-Only/1Mbps/net50ms/100ms: S2不可行, 但 Oracle(q10) 有效成功率 52.44%
+- LADA/DDO/1Mbps/net50ms/100ms: S2不可行, 但 Oracle(q10) 有效成功率 55.84%
+- LADA/DuPo-L/1Mbps/net50ms/100ms: S2不可行, 但 Oracle(q10) 有效成功率 55.67%
+- LADA/DuPo-V/1Mbps/net50ms/100ms: S2不可行, 但 Oracle(q10) 有效成功率 56.12%
+- LADA/DuPo/1Mbps/net50ms/100ms: S2不可行, 但 Oracle(q10) 有效成功率 57.63%
+- LADA/DDO-L2/1Mbps/net50ms/100ms: S2不可行, 但 Oracle(q10) 有效成功率 56.37%
+- LADA/DuPo-Rand/1Mbps/net50ms/100ms: S2不可行, 但 Oracle(q10) 有效成功率 56.61%
+- LADA/CE-Only/1Mbps/net50ms/200ms: S2不可行, 但 Oracle(q40) 有效成功率 73.59%
+- LADA/DDO/1Mbps/net50ms/200ms: S2不可行, 但 Oracle(q40) 有效成功率 76.92%
+- LADA/DuPo-L/1Mbps/net50ms/200ms: S2不可行, 但 Oracle(q40) 有效成功率 77.01%
+- LADA/DuPo-V/1Mbps/net50ms/200ms: S2不可行, 但 Oracle(q40) 有效成功率 77.95%
+- LADA/DuPo/1Mbps/net50ms/200ms: S2不可行, 但 Oracle(q40) 有效成功率 78.66%
+- LADA/DDO-L2/1Mbps/net50ms/200ms: S2不可行, 但 Oracle(q40) 有效成功率 76.66%
+- LADA/DuPo-Rand/1Mbps/net50ms/200ms: S2不可行, 但 Oracle(q40) 有效成功率 78.69%
+- LADA/CE-Only/2Mbps/net50ms/100ms: S2不可行, 但 Oracle(q20) 有效成功率 67.59%
+- LADA/DDO/2Mbps/net50ms/100ms: S2不可行, 但 Oracle(q20) 有效成功率 70.80%
+- LADA/DuPo-L/2Mbps/net50ms/100ms: S2不可行, 但 Oracle(q20) 有效成功率 71.20%
+- LADA/DuPo-V/2Mbps/net50ms/100ms: S2不可行, 但 Oracle(q20) 有效成功率 72.00%
+- LADA/DuPo/2Mbps/net50ms/100ms: S2不可行, 但 Oracle(q20) 有效成功率 73.17%
+- LADA/DDO-L2/2Mbps/net50ms/100ms: S2不可行, 但 Oracle(q20) 有效成功率 70.91%
+- LADA/DuPo-Rand/2Mbps/net50ms/100ms: S2不可行, 但 Oracle(q20) 有效成功率 72.45%
+- LADA/CE-Only/5Mbps/net50ms/100ms: S2不可行, 但 Oracle(q40) 有效成功率 73.81%
+- LADA/DDO/5Mbps/net50ms/100ms: S2不可行, 但 Oracle(q50) 有效成功率 77.20%
+- LADA/DuPo-L/5Mbps/net50ms/100ms: S2不可行, 但 Oracle(q50) 有效成功率 77.27%
+- LADA/DuPo-V/5Mbps/net50ms/100ms: S2不可行, 但 Oracle(q40) 有效成功率 78.18%
+- LADA/DuPo/5Mbps/net50ms/100ms: S2不可行, 但 Oracle(q40) 有效成功率 78.89%
+- LADA/DDO-L2/5Mbps/net50ms/100ms: S2不可行, 但 Oracle(q50) 有效成功率 77.67%
+- LADA/DuPo-Rand/5Mbps/net50ms/100ms: S2不可行, 但 Oracle(q40) 有效成功率 78.92%
 
 ## D 候选集稀疏
 
