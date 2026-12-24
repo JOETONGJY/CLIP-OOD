@@ -1,0 +1,38 @@
+"""Synthetic integration test. No access to benchmark data."""
+import tempfile
+import csv
+from pathlib import Path
+import json
+import numpy as np
+import nossdav_drat_replay as dr
+
+def test_replay():
+    old = dr.ROOT
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            dr.ROOT = root = Path(tmp)
+            e = root / "E3_efficiency"
+            e.mkdir()
+            d = dict(jpeg_encode_ms_per_image=dict(q50=1,q75=2,q10=1),
+                     decode_preprocess_ms_per_image=2,inference_ms_per_image_b1=10)
+            (e/"e3_efficiency.json").write_text(json.dumps(dict(datasets=dict(X=d))))
+            p = root/"conditions"/"predictions"
+            p.mkdir(parents=True)
+            heads = {m+str(i):dict(method=m) for m in ["DuPo","DDO"] for i in range(3)}
+            (p.parent/"X_eval.json").write_text(json.dumps(dict(results=dict(heldout_val=dict(clean=heads)))))
+            for split in ("heldout_val","target_test"):
+                b = np.arange(1000,1020)
+                for c, scale in zip(["clean","q50","q75","q10"],[4,1,2,.5]):
+                    np.savez(p/f"X_{split}_{c}.npz", labels=b, orig_bytes=b*4, wh=np.ones((20,4))*20,
+                             runs=list(heads),correct=np.ones((6,20)),bytes=b*scale)
+            dr.replay("X",root,False)
+            with (root/"X.csv").open() as f:
+                rows = list(csv.DictReader(f))
+            assert len(rows)==48*6*4
+            assert all(float(r["eff_pct"])==100-float(r["miss_pct"]) for r in rows)
+            assert any(float(r["miss_pct"])>0 for r in rows)
+    finally:
+        dr.ROOT=old
+
+if __name__=="__main__":
+    test_replay()
