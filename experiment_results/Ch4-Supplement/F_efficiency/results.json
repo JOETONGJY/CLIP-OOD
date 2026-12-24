@@ -1,0 +1,253 @@
+{
+  "created": "2026-12-24 11:57:31",
+  "code": {
+    "commit": "3b6e1a30824b77e9fca22ca7906ef4f715efc9da",
+    "dirty": true,
+    "tracked_dirty": false,
+    "dirty_files": [
+      "?? audit_ch4_five.py",
+      "?? audit_concept_metric.py",
+      "?? audit_cub_headwise.py",
+      "?? audit_reference_head.py",
+      "?? audit_x3_delivery.py",
+      "?? build_ch4_supplement.py",
+      "?? ch4_supp_a_fusion.py",
+      "?? ch4_supp_b_statistics.py",
+      "?? ch4_supp_c_classifiers.py",
+      "?? ch4_supp_d_interpretability.py",
+      "?? ch4_supp_e_regularization.py",
+      "?? ch4_supp_f_efficiency.py",
+      "?? ch4_supp_repro.py",
+      "?? confirm_reference_domainnet.py",
+      "?? \"doc/GPT/Codex_X3\\346\\234\\200\\347\\273\\210\\345\\244\\215\\346\\240\\270\\344\\270\\216\\347\\254\\254\\345\\233\\233\\347\\253\\240\\344\\270\\273\\347\\272\\277.md\"",
+      "?? \"doc/GPT/Codex_\\344\\272\\224\\347\\247\\215\\345\\255\\220\\345\\244\\215\\346\\240\\270\\344\\270\\216PACS\\350\\243\\201\\345\\206\\263.md\"",
+      "?? \"doc/GPT/X3_\\346\\225\\260\\345\\255\\246\\345\\205\\254\\345\\274\\217\\346\\216\\250\\345\\257\\274.md\"",
+      "?? \"doc/GPT/X3_\\347\\233\\270\\345\\205\\263\\345\\267\\245\\344\\275\\234\\351\\207\\215\\345\\220\\210\\345\\272\\246\\345\\256\\241\\346\\237\\245.md\"",
+      "?? \"doc/GPT/\\347\\254\\254\\345\\233\\233\\347\\253\\240_X3\\345\\217\\214\\350\\267\\257\\346\\246\\202\\345\\277\\265\\345\\210\\244\\345\\210\\253\\345\\244\\264\\344\\270\\216GLM\\344\\273\\273\\345\\212\\241.md\"",
+      "?? \"doc/\\347\\254\\254\\345\\233\\233\\347\\253\\240_\\346\\246\\202\\345\\277\\265\\345\\210\\244\\345\\210\\253\\345\\244\\264\\345\\210\\235\\347\\255\\233.md\"",
+      "?? eval_pacs_seed_cross.py",
+      "?? experiment_results/Ch4-Supplement/",
+      "?? experiment_results/ch4_candidates_v1.json",
+      "?? experiment_results/ch4_compare_v1.json",
+      "?? experiment_results/ch4_proto_clean_v1.json",
+      "?? experiment_results/ch4_proto_v1.json",
+      "?? experiment_results/ch4_proto_v2.json",
+      "?? experiment_results/codex_ch4_five.json",
+      "?? experiment_results/codex_cub_headwise.json",
+      "?? experiment_results/codex_pacs_cross.json",
+      "?? experiment_results/codex_x3_domainnet_branches.json",
+      "?? experiment_results/codex_x3_review.json",
+      "?? experiment_results/concept_metric_officehome_extra.json",
+      "?? experiment_results/concept_metric_pacs_extra.json",
+      "?? experiment_results/concept_metric_v1.json",
+      "?? experiment_results/joint_eval_all.json",
+      "?? experiment_results/joint_src123.json",
+      "?? experiment_results/reference_controls.json",
+      "?? experiment_results/reference_eval_all.json",
+      "?? experiment_results/reference_summary.json",
+      "?? model/ch4_candidates.py",
+      "?? model/concept_metric.py",
+      "?? model/joint_readout.py",
+      "?? model/reference_head.py",
+      "?? pacs_seed_cross.py",
+      "?? pacs_swap_init.py",
+      "?? probe_concept_metric.py",
+      "?? probe_metric_domains.py",
+      "?? report_ch4_candidates.py",
+      "?? report_metric_domains.py"
+    ]
+  },
+  "repeats": 10,
+  "eval_repeats": 3,
+  "note": "\u96f6\u8bad\u7ec3\u8ba1\u65f6 (\u4f1a\u8bdd\u53ea\u6784\u5efa\u4e0d run); \u63a8\u7406\u53ea\u542b\u5206\u7c7b\u5934\u8def\u5f84 (\u51bb\u7ed3 CLIP \u7f16\u7801 \u5bf9\u6240\u6709\u65b9\u6cd5\u76f8\u540c, \u4e0d\u8ba1\u5165); Accuracy \u590d\u7528\u6743\u5a01\u7ed3\u679c\u4e0d\u91cd\u7b97; DuPO OfficeHome \u65e0\u6807\u5b9a => N/A",
+  "accuracy_reuse": {
+    "Base": {
+      "source": "codex_ch4_five.json I0_base",
+      "macro": 76.07,
+      "scope": "\u516d\u6570\u636e\u96c6\u5b8f\u5e73\u5747"
+    },
+    "DuPO": {
+      "source": "Ch3-Supplement/unified_main.md DuPo \u884c",
+      "macro": 76.74,
+      "scope": "\u4e94\u6570\u636e\u96c6\u5e73\u5747 (OfficeHome \u65e0)"
+    },
+    "Free": {
+      "source": "reference_summary.json free",
+      "macro": 78.64,
+      "scope": "\u516d\u6570\u636e\u96c6\u5b8f\u5e73\u5747"
+    },
+    "X3 Alone": {
+      "source": "reference_summary.json paired_alone",
+      "macro": 81.47,
+      "scope": "\u786e\u5b9a\u6027\u89e3"
+    },
+    "X3 + Free": {
+      "source": "reference_summary.json paired_free",
+      "macro": 82.33,
+      "scope": "\u516d\u6570\u636e\u96c6\u5b8f\u5e73\u5747"
+    }
+  },
+  "training_rows": [
+    {
+      "method": "Base",
+      "dataset": "CUB",
+      "template_run": "CUB_I0_r2_seed1",
+      "n_train": 4790,
+      "steps_per_epoch": 38,
+      "batch_size": 128,
+      "build_seconds": 14.271900699997786,
+      "precompute_seconds_mean": 7.733334011087814e-06,
+      "n_trainable_params": 63224,
+      "n_session_params": 63224,
+      "constant_numel": 204,
+      "clean_inference_equals_model_logits": true,
+      "epoch_seconds_mean": 0.6597833600128069,
+      "epoch_seconds_std": 0.03156673860675975,
+      "epoch_seconds_median": 0.6538278500083834,
+      "epoch100_seconds": 65.9783360012807,
+      "peak_alloc_MiB_mean": 594.068359375,
+      "steps_note": "\u914d\u5bf9\u89c6\u56fe\u8bad\u7ec3 (\u542b aug CE)"
+    },
+    {
+      "method": "Free",
+      "dataset": "CUB",
+      "template_run": "CUB_I7ddo_r2_seed1",
+      "n_train": 4790,
+      "steps_per_epoch": 38,
+      "batch_size": 128,
+      "build_seconds": 13.776900600001682,
+      "precompute_seconds_mean": 7.499998901039362e-06,
+      "n_trainable_params": 112376,
+      "n_session_params": 112376,
+      "constant_numel": 204,
+      "clean_inference_equals_model_logits": true,
+      "epoch_seconds_mean": 0.6349532900087069,
+      "epoch_seconds_std": 0.005544859675469908,
+      "epoch_seconds_median": 0.6331699999864213,
+      "epoch100_seconds": 63.49532900087069,
+      "peak_alloc_MiB_mean": 595.376953125,
+      "steps_note": "\u914d\u5bf9\u89c6\u56fe\u8bad\u7ec3 (\u542b aug CE)"
+    },
+    {
+      "method": "DuPO",
+      "dataset": "CUB",
+      "template_run": "CUB_hybrid_isda_x4_seed1",
+      "n_train": 4790,
+      "steps_per_epoch": 19,
+      "batch_size": 256,
+      "build_seconds": 13.534063300001435,
+      "precompute_seconds_mean": 0.24040393333416432,
+      "n_trainable_params": 63224,
+      "n_session_params": 63224,
+      "constant_numel": 194268,
+      "clean_inference_equals_model_logits": true,
+      "epoch_seconds_mean": 0.8859007999883033,
+      "epoch_seconds_std": 0.06998084260216918,
+      "epoch_seconds_median": 0.9104666499770246,
+      "epoch100_seconds": 88.59007999883033,
+      "peak_alloc_MiB_mean": 939.123046875,
+      "steps_note": "\u5355\u89c6\u56fe\u8bad\u7ec3",
+      "ld_generator_numel": 194064
+    },
+    {
+      "method": "Base",
+      "dataset": "OfficeHome",
+      "template_run": "OfficeHome_I0_r2_seed1",
+      "n_train": 2788,
+      "steps_per_epoch": 22,
+      "batch_size": 128,
+      "build_seconds": 13.421419300022535,
+      "precompute_seconds_mean": 7.466645911335945e-06,
+      "n_trainable_params": 7636,
+      "n_session_params": 7636,
+      "constant_numel": 204,
+      "clean_inference_equals_model_logits": true,
+      "epoch_seconds_mean": 0.20161599999410101,
+      "epoch_seconds_std": 0.01918367638888969,
+      "epoch_seconds_median": 0.19683504998101853,
+      "epoch100_seconds": 20.1615999994101,
+      "peak_alloc_MiB_mean": 133.96044921875,
+      "steps_note": "\u914d\u5bf9\u89c6\u56fe\u8bad\u7ec3 (\u542b aug CE)"
+    },
+    {
+      "method": "Free",
+      "dataset": "OfficeHome",
+      "template_run": "OfficeHome_I7ddo_r2_seed1",
+      "n_train": 2788,
+      "steps_per_epoch": 22,
+      "batch_size": 128,
+      "build_seconds": 12.851650500029791,
+      "precompute_seconds_mean": 7.766667598237595e-06,
+      "n_trainable_params": 56788,
+      "n_session_params": 56788,
+      "constant_numel": 204,
+      "clean_inference_equals_model_logits": true,
+      "epoch_seconds_mean": 0.299177639989648,
+      "epoch_seconds_std": 0.022340210691321447,
+      "epoch_seconds_median": 0.2966020500170998,
+      "epoch100_seconds": 29.9177639989648,
+      "peak_alloc_MiB_mean": 135.11669921875,
+      "steps_note": "\u914d\u5bf9\u89c6\u56fe\u8bad\u7ec3 (\u542b aug CE)"
+    },
+    {
+      "method": "DuPO",
+      "dataset": "OfficeHome",
+      "status": "N/A",
+      "reason": "OfficeHome \u65e0 DuPO \u6807\u5b9a (stage1c_calibration_OfficeHome.json \u4e0d\u5b58\u5728), \u4e0d\u505a\u65e0\u4f9d\u636e\u4f30\u7b97"
+    }
+  ],
+  "x3_rows": [
+    {
+      "method_group": "X3",
+      "dataset": "CUB",
+      "fitting_seconds_seed1": 0.06263210001634434,
+      "fitting_seconds_seeds2_5": [
+        0.020504300016909838,
+        0.018815700022969395,
+        0.029931000026408583,
+        0.0186789000290446
+      ],
+      "fitting_seconds_mean5": 0.03011240002233535,
+      "statistical_storage_elements": 125312,
+      "trainable_params_added_by_x3": 0,
+      "inference_batch256_seconds": [
+        0.0008568000048398972,
+        0.0006508000078611076,
+        0.0008210000232793391
+      ],
+      "inference_ms_per_image": 0.003032031296849406,
+      "inference_ms_per_image_alone": 0.002598437580066578,
+      "inference_path_note": "ms_per_image = X3+Free \u90e8\u7f72\u8def\u5f84 (\u5224\u522b\u8def\u7ecf Adapter); ms_per_image_alone = X3 Alone (\u4e24\u8def\u5747\u8bfb\u539f\u59cb\u6982\u5ff5, \u65e0 Adapter)",
+      "n_images_timed": 256
+    },
+    {
+      "method_group": "X3",
+      "dataset": "OfficeHome",
+      "fitting_seconds_seed1": 0.015673100017011166,
+      "fitting_seconds_seeds2_5": [
+        0.015053400013130158,
+        0.01725940004689619,
+        0.019134200003463775,
+        0.014052400016225874
+      ],
+      "fitting_seconds_mean5": 0.016234500019345434,
+      "statistical_storage_elements": 14868,
+      "trainable_params_added_by_x3": 0,
+      "inference_batch256_seconds": [
+        0.008089400012977421,
+        0.0016953999875113368,
+        0.0012722000246867537
+      ],
+      "inference_ms_per_image": 0.014397135449447282,
+      "inference_ms_per_image_alone": 0.004251041673342115,
+      "inference_path_note": "ms_per_image = X3+Free \u90e8\u7f72\u8def\u5f84 (\u5224\u522b\u8def\u7ecf Adapter); ms_per_image_alone = X3 Alone (\u4e24\u8def\u5747\u8bfb\u539f\u59cb\u6982\u5ff5, \u65e0 Adapter)",
+      "n_images_timed": 256
+    }
+  ],
+  "bench_crosscheck_cub_dupo": {
+    "bench_epoch_seconds_mean": 0.37497082600195425,
+    "mine": 0.8859007999883033,
+    "rel_diff": 1.362585936175435,
+    "note": "\u73af\u5883\u6f02\u79fb\u63d0\u793a (\u975e\u786c\u95f8)"
+  }
+}

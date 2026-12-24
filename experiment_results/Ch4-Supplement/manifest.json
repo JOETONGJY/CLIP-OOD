@@ -1,0 +1,171 @@
+{
+ "created": "2026-12-24 12:39:40",
+ "code": {
+  "commit": "3b6e1a30824b77e9fca22ca7906ef4f715efc9da",
+  "dirty": true,
+  "tracked_dirty": false,
+  "dirty_files": [
+   "?? audit_ch4_five.py",
+   "?? audit_concept_metric.py",
+   "?? audit_cub_headwise.py",
+   "?? audit_reference_head.py",
+   "?? audit_x3_delivery.py",
+   "?? build_ch4_supplement.py",
+   "?? ch4_supp_a_fusion.py",
+   "?? ch4_supp_b_statistics.py",
+   "?? ch4_supp_c_classifiers.py",
+   "?? ch4_supp_d_interpretability.py",
+   "?? ch4_supp_e_regularization.py",
+   "?? ch4_supp_f_efficiency.py",
+   "?? ch4_supp_repro.py",
+   "?? confirm_reference_domainnet.py",
+   "?? \"doc/GPT/Codex_X3\\346\\234\\200\\347\\273\\210\\345\\244\\215\\346\\240\\270\\344\\270\\216\\347\\254\\254\\345\\233\\233\\347\\253\\240\\344\\270\\273\\347\\272\\277.md\"",
+   "?? \"doc/GPT/Codex_\\344\\272\\224\\347\\247\\215\\345\\255\\220\\345\\244\\215\\346\\240\\270\\344\\270\\216PACS\\350\\243\\201\\345\\206\\263.md\"",
+   "?? \"doc/GPT/X3_\\346\\225\\260\\345\\255\\246\\345\\205\\254\\345\\274\\217\\346\\216\\250\\345\\257\\274.md\"",
+   "?? \"doc/GPT/X3_\\347\\233\\270\\345\\205\\263\\345\\267\\245\\344\\275\\234\\351\\207\\215\\345\\220\\210\\345\\272\\246\\345\\256\\241\\346\\237\\245.md\"",
+   "?? \"doc/GPT/\\347\\254\\254\\345\\233\\233\\347\\253\\240_X3\\345\\217\\214\\350\\267\\257\\346\\246\\202\\345\\277\\265\\345\\210\\244\\345\\210\\253\\345\\244\\264\\344\\270\\216GLM\\344\\273\\273\\345\\212\\241.md\"",
+   "?? \"doc/\\347\\254\\254\\345\\233\\233\\347\\253\\240_\\346\\246\\202\\345\\277\\265\\345\\210\\244\\345\\210\\253\\345\\244\\264\\345\\210\\235\\347\\255\\233.md\"",
+   "?? eval_pacs_seed_cross.py",
+   "?? experiment_results/Ch4-Supplement/",
+   "?? experiment_results/ch4_candidates_v1.json",
+   "?? experiment_results/ch4_compare_v1.json",
+   "?? experiment_results/ch4_proto_clean_v1.json",
+   "?? experiment_results/ch4_proto_v1.json",
+   "?? experiment_results/ch4_proto_v2.json",
+   "?? experiment_results/codex_ch4_five.json",
+   "?? experiment_results/codex_cub_headwise.json",
+   "?? experiment_results/codex_pacs_cross.json",
+   "?? experiment_results/codex_x3_domainnet_branches.json",
+   "?? experiment_results/codex_x3_review.json",
+   "?? experiment_results/concept_metric_officehome_extra.json",
+   "?? experiment_results/concept_metric_pacs_extra.json",
+   "?? experiment_results/concept_metric_v1.json",
+   "?? experiment_results/joint_eval_all.json",
+   "?? experiment_results/joint_src123.json",
+   "?? experiment_results/reference_controls.json",
+   "?? experiment_results/reference_eval_all.json",
+   "?? experiment_results/reference_summary.json",
+   "?? model/ch4_candidates.py",
+   "?? model/concept_metric.py",
+   "?? model/joint_readout.py",
+   "?? model/reference_head.py",
+   "?? pacs_seed_cross.py",
+   "?? pacs_swap_init.py",
+   "?? probe_concept_metric.py",
+   "?? probe_metric_domains.py",
+   "?? report_ch4_candidates.py",
+   "?? report_metric_domains.py"
+  ]
+ },
+ "tasks": {
+  "repro": "repro_default.json (§3.4 复现闸门, 逐种子与 reference_summary 偏差 0)",
+  "A": "A_fusion_weight/ (融合权重 11 点扫描; 默认 0.5 = 扫描最优)",
+  "B": "B_statistics_ablation/ (统计分量消融 B0-B5; B4≡官方逐位断言)",
+  "C": "C_classifier_comparison/ (分类头对比 C0-C8 + learned; 五重交叉核对)",
+  "D": "D_interpretability/ (D1 类级语义 + D2 概念干预 + D3 案例导出; 仅 CUB 源域)",
+  "E": "E_regularization/ (两路正则独立 7 点扫描; 1× 逐位断言)",
+  "F": "F_efficiency/ (零训练计时; Accuracy 复用)"
+ },
+ "files": {
+  "README.md": {
+   "sha256": "f97de2b8af7330fd34b16ef24b132826c86e9799b8ef385a897b898121901910",
+   "bytes": 1249
+  },
+  "final_report.md": {
+   "sha256": "d6db17039f9f8ad6883c78d153cf032bf1592fb11df18157f9525547234459f6",
+   "bytes": 12984
+  },
+  "independent_audit.md": {
+   "sha256": "3f7eaeb5ba4b5c6947f1deedd877944e138d8b83c4a3a923ca31127a69657d3a",
+   "bytes": 4488
+  },
+  "inventory.md": {
+   "sha256": "b466ddd43c089fb151034f4f232ca1ce19ea73bf45e33fd83b614b03db76787e",
+   "bytes": 5721
+  },
+  "repro_default.json": {
+   "sha256": "686582c6a457d5e925efaa0a173dd70d525b26d3de997c949e7bdc1e48741575",
+   "bytes": 374923
+  },
+  "unified_main.md": {
+   "sha256": "64cf440c292acf68e2b76acece96cdd14a6004b6796f265de0588cfd64219356",
+   "bytes": 6077
+  },
+  "A_fusion_weight/per_seed.csv": {
+   "sha256": "3dcb71d87192b937509f67e916417cf9ef7f3a26d7f916512c6fcbb5a9807e92",
+   "bytes": 16023
+  },
+  "A_fusion_weight/results.json": {
+   "sha256": "e8e3429095d062087bcbb326a7b82970173b0651af33c88e3a577f887ae48dc7",
+   "bytes": 450819
+  },
+  "A_fusion_weight/summary.md": {
+   "sha256": "1d8e724d89dda80b87f03e2ae4aabdc0be4770fc8cf31d8eac11557769191552",
+   "bytes": 1721
+  },
+  "B_statistics_ablation/math_implementation.md": {
+   "sha256": "09d065aa05a7a802bb745f3e6867dcc32b8e2b9f0e7dd347e03924e2c5306d25",
+   "bytes": 9518
+  },
+  "B_statistics_ablation/per_seed.csv": {
+   "sha256": "2cd04dc5edc3e711e0bfaeb3da8600920c066e57eae2d51401c1f43ecf15b47a",
+   "bytes": 8185
+  },
+  "B_statistics_ablation/results.json": {
+   "sha256": "3e66aa4629cf2da79af3ae5cbd4841a9a0e21979fced1e3942a6db51b78ec985",
+   "bytes": 429153
+  },
+  "B_statistics_ablation/summary.md": {
+   "sha256": "be81b08892f28a4ea218a7b7425e568eea89c29ace693a7e255323d3ede2ae9a",
+   "bytes": 2411
+  },
+  "C_classifier_comparison/per_seed.csv": {
+   "sha256": "93f5f03de7c6db4bab7674bb02f064f519a0ea61e98831f5d465d86633d358d4",
+   "bytes": 13812
+  },
+  "C_classifier_comparison/results.json": {
+   "sha256": "c0e8610ab475309c76107041b5b79c49e09d0e7be7f41417e043c6f111c7aad3",
+   "bytes": 198241
+  },
+  "C_classifier_comparison/summary.md": {
+   "sha256": "0ed6363248e66949388f5b79697bf3d0dab553a9eba997344ffe5d95e815d157",
+   "bytes": 2200
+  },
+  "D_interpretability/d2_intervention.csv": {
+   "sha256": "c11eea49e948d4d7e932579c6bc620b6d0242686bc7afe585a8aaf584cddf541",
+   "bytes": 24326
+  },
+  "D_interpretability/results.json": {
+   "sha256": "0d9053c85ac726a61f3c765c9fd106a313b1cd9eb0fb068f4a4e639058e886a7",
+   "bytes": 77253
+  },
+  "D_interpretability/summary.md": {
+   "sha256": "c1e1e577e1a47ffb547b6ebe27d4ba1c47530907552d31ce1c6212d2696dec1e",
+   "bytes": 12096
+  },
+  "D_interpretability/case_studies/candidates_seed1.json": {
+   "sha256": "d1f64168c4d16d9522d9f595e377d6060521bd2e206c7f51a7381224212b6510",
+   "bytes": 129102
+  },
+  "E_regularization/per_seed.csv": {
+   "sha256": "d86a3a69808e38a88efff548b01b584a12a2c04aecca360027a70d0ed7a14a26",
+   "bytes": 15825
+  },
+  "E_regularization/results.json": {
+   "sha256": "cc6f95c5732e434835eb5b7bafff96b95bd9cd1e65983f63384d595d9072263c",
+   "bytes": 731792
+  },
+  "E_regularization/summary.md": {
+   "sha256": "1127bd7ecfb51d419a86fbbbdffa14c839fe3f86538331d52b6ad7a5d953127d",
+   "bytes": 2692
+  },
+  "F_efficiency/results.json": {
+   "sha256": "7dbbc72d18f1e38d57f0cff7707025ecc7be242c42e4d7ffd97002975802c8e9",
+   "bytes": 10684
+  },
+  "F_efficiency/summary.md": {
+   "sha256": "071946632c00c07be398ca40502402c6d32f00dfd5ac81de9e0d8cafb30b1974",
+   "bytes": 1930
+  }
+ }
+}

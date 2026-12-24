@@ -1,0 +1,5193 @@
+{
+ "type1_ang_ok_disc_wrong_fuse_ok": [
+  {
+   "sample_id": 202,
+   "image_path": "007.Parakeet_Auklet/Parakeet_Auklet_0074_795976.jpg",
+   "ground_truth": 6,
+   "angular_prediction": 6,
+   "distance_prediction": 4,
+   "fusion_prediction": 6,
+   "branch_scores": {
+    "angular_top": 0.289357453584671,
+    "disc_top": 0.24873854219913483,
+    "fusion_top": 0.5375461578369141,
+    "fusion_margin": 0.005286574363708496
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 37,
+      "concept": "a red coloured upper body",
+      "activation": 0.24418513476848602
+     },
+     {
+      "idx": 165,
+      "concept": "a red coloured forehead",
+      "activation": 0.2430165410041809
+     },
+     {
+      "idx": 96,
+      "concept": "a crested pattern in the head",
+      "activation": 0.23857481777668
+     },
+     {
+      "idx": 147,
+      "concept": "a red coloured eye",
+      "activation": 0.23666799068450928
+     },
+     {
+      "idx": 94,
+      "concept": "a spotted pattern in the head",
+      "activation": 0.2351660430431366
+     }
+    ],
+    "disc": [
+     {
+      "idx": 147,
+      "concept": "a red coloured eye",
+      "activation": 0.1786077916622162
+     },
+     {
+      "idx": 144,
+      "concept": "a orange coloured eye",
+      "activation": 0.17858509719371796
+     },
+     {
+      "idx": 99,
+      "concept": "a eyebrow pattern in the head",
+      "activation": 0.1619298905134201
+     },
+     {
+      "idx": 94,
+      "concept": "a spotted pattern in the head",
+      "activation": 0.16074053943157196
+     },
+     {
+      "idx": 145,
+      "concept": "a black coloured eye",
+      "activation": 0.1582288295030594
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 650,
+   "image_path": "022.Chuck_will_Widow/Chuck_Will_Widow_0035_796985.jpg",
+   "ground_truth": 21,
+   "angular_prediction": 21,
+   "distance_prediction": 104,
+   "fusion_prediction": 21,
+   "branch_scores": {
+    "angular_top": 0.48704418540000916,
+    "disc_top": 0.3533722162246704,
+    "fusion_top": 0.831290602684021,
+    "fusion_margin": 0.005382657051086426
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 226,
+      "concept": "a owl-like body shape",
+      "activation": 0.24864041805267334
+     },
+     {
+      "idx": 231,
+      "concept": "a hawk-like body shape",
+      "activation": 0.24784116446971893
+     },
+     {
+      "idx": 235,
+      "concept": "a perching-like body shape",
+      "activation": 0.24150268733501434
+     },
+     {
+      "idx": 222,
+      "concept": "a upright-perching_water-like body shape",
+      "activation": 0.23927059769630432
+     },
+     {
+      "idx": 96,
+      "concept": "a crested pattern in the head",
+      "activation": 0.2377319633960724
+     }
+    ],
+    "disc": [
+     {
+      "idx": 143,
+      "concept": "a pink coloured eye",
+      "activation": 0.1580413579940796
+     },
+     {
+      "idx": 129,
+      "concept": "a pink coloured throat",
+      "activation": 0.15250810980796814
+     },
+     {
+      "idx": 137,
+      "concept": "a purple coloured eye",
+      "activation": 0.14802402257919312
+     },
+     {
+      "idx": 67,
+      "concept": "a pink coloured back",
+      "activation": 0.14776767790317535
+     },
+     {
+      "idx": 122,
+      "concept": "a iridescent coloured throat",
+      "activation": 0.14370588958263397
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 661,
+   "image_path": "023.Brandt_Cormorant/Brandt_Cormorant_0014_23050.jpg",
+   "ground_truth": 22,
+   "angular_prediction": 22,
+   "distance_prediction": 24,
+   "fusion_prediction": 22,
+   "branch_scores": {
+    "angular_top": 0.33298778533935547,
+    "disc_top": 0.2901983857154846,
+    "fusion_top": 0.6223723292350769,
+    "fusion_margin": 2.6881694793701172e-05
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 35,
+      "concept": "a black coloured upper body",
+      "activation": 0.2665693461894989
+     },
+     {
+      "idx": 193,
+      "concept": "a black coloured nape",
+      "activation": 0.24877917766571045
+     },
+     {
+      "idx": 222,
+      "concept": "a upright-perching_water-like body shape",
+      "activation": 0.24758359789848328
+     },
+     {
+      "idx": 90,
+      "concept": "a black coloured upper tail",
+      "activation": 0.24507179856300354
+     },
+     {
+      "idx": 223,
+      "concept": "a chicken-like-marsh body shape",
+      "activation": 0.2360067069530487
+     }
+    ],
+    "disc": [
+     {
+      "idx": 193,
+      "concept": "a black coloured nape",
+      "activation": 0.13503031432628632
+     },
+     {
+      "idx": 184,
+      "concept": "a iridescent coloured nape",
+      "activation": 0.13333600759506226
+     },
+     {
+      "idx": 189,
+      "concept": "a olive coloured nape",
+      "activation": 0.13056577742099762
+     },
+     {
+      "idx": 35,
+      "concept": "a black coloured upper body",
+      "activation": 0.12845949828624725
+     },
+     {
+      "idx": 4,
+      "concept": "a bill like a hooked-seabird",
+      "activation": 0.11937491595745087
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 980,
+   "image_path": "033.Yellow_billed_Cuckoo/Yellow_Billed_Cuckoo_0026_26794.jpg",
+   "ground_truth": 32,
+   "angular_prediction": 32,
+   "distance_prediction": 30,
+   "fusion_prediction": 32,
+   "branch_scores": {
+    "angular_top": 0.2979825437068939,
+    "disc_top": 0.19658732414245605,
+    "fusion_top": 0.4783792495727539,
+    "fusion_margin": 0.01139819622039795
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 121,
+      "concept": "a brown coloured throat",
+      "activation": 0.27582740783691406
+     },
+     {
+      "idx": 132,
+      "concept": "a white coloured throat",
+      "activation": 0.26648765802383423
+     },
+     {
+      "idx": 134,
+      "concept": "a buff coloured throat",
+      "activation": 0.2595093250274658
+     },
+     {
+      "idx": 127,
+      "concept": "a olive coloured throat",
+      "activation": 0.25918281078338623
+     },
+     {
+      "idx": 125,
+      "concept": "a grey coloured throat",
+      "activation": 0.25255197286605835
+     }
+    ],
+    "disc": [
+     {
+      "idx": 132,
+      "concept": "a white coloured throat",
+      "activation": 0.1283537745475769
+     },
+     {
+      "idx": 84,
+      "concept": "a grey coloured upper tail",
+      "activation": 0.12306622415781021
+     },
+     {
+      "idx": 186,
+      "concept": "a rufous coloured nape",
+      "activation": 0.12012404203414917
+     },
+     {
+      "idx": 78,
+      "concept": "a squared tail",
+      "activation": 0.11966587603092194
+     },
+     {
+      "idx": 230,
+      "concept": "a tree-clinging-like body shape",
+      "activation": 0.11461146175861359
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 1141,
+   "image_path": "039.Least_Flycatcher/Least_Flycatcher_0001_30221.jpg",
+   "ground_truth": 38,
+   "angular_prediction": 38,
+   "distance_prediction": 154,
+   "fusion_prediction": 38,
+   "branch_scores": {
+    "angular_top": 0.25569671392440796,
+    "disc_top": 0.17394734919071198,
+    "fusion_top": 0.418201744556427,
+    "fusion_margin": 0.007612287998199463
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 32,
+      "concept": "a green coloured upper body",
+      "activation": 0.25944963097572327
+     },
+     {
+      "idx": 128,
+      "concept": "a green coloured throat",
+      "activation": 0.25710445642471313
+     },
+     {
+      "idx": 86,
+      "concept": "a olive coloured upper tail",
+      "activation": 0.2548364996910095
+     },
+     {
+      "idx": 31,
+      "concept": "a olive coloured upper body",
+      "activation": 0.2544116973876953
+     },
+     {
+      "idx": 87,
+      "concept": "a green coloured upper tail",
+      "activation": 0.25262314081192017
+     }
+    ],
+    "disc": [
+     {
+      "idx": 87,
+      "concept": "a green coloured upper tail",
+      "activation": 0.1379367560148239
+     },
+     {
+      "idx": 301,
+      "concept": "a green coloured crown",
+      "activation": 0.13661879301071167
+     },
+     {
+      "idx": 205,
+      "concept": "a green coloured belly",
+      "activation": 0.12998338043689728
+     },
+     {
+      "idx": 300,
+      "concept": "a olive coloured crown",
+      "activation": 0.12763053178787231
+     },
+     {
+      "idx": 128,
+      "concept": "a green coloured throat",
+      "activation": 0.12747079133987427
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 1144,
+   "image_path": "039.Least_Flycatcher/Least_Flycatcher_0096_30233.jpg",
+   "ground_truth": 38,
+   "angular_prediction": 38,
+   "distance_prediction": 101,
+   "fusion_prediction": 38,
+   "branch_scores": {
+    "angular_top": 0.2771265506744385,
+    "disc_top": 0.18141162395477295,
+    "fusion_top": 0.45041167736053467,
+    "fusion_margin": 0.003894209861755371
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 80,
+      "concept": "a brown coloured upper tail",
+      "activation": 0.2459915578365326
+     },
+     {
+      "idx": 29,
+      "concept": "a grey coloured upper body",
+      "activation": 0.24438676238059998
+     },
+     {
+      "idx": 84,
+      "concept": "a grey coloured upper tail",
+      "activation": 0.2433938980102539
+     },
+     {
+      "idx": 235,
+      "concept": "a perching-like body shape",
+      "activation": 0.2433246672153473
+     },
+     {
+      "idx": 86,
+      "concept": "a olive coloured upper tail",
+      "activation": 0.24316999316215515
+     }
+    ],
+    "disc": [
+     {
+      "idx": 84,
+      "concept": "a grey coloured upper tail",
+      "activation": 0.1225876659154892
+     },
+     {
+      "idx": 238,
+      "concept": "a striped pattern in the back",
+      "activation": 0.11822213977575302
+     },
+     {
+      "idx": 88,
+      "concept": "a pink coloured upper tail",
+      "activation": 0.11158794164657593
+     },
+     {
+      "idx": 161,
+      "concept": "a pink coloured forehead",
+      "activation": 0.10883533954620361
+     },
+     {
+      "idx": 172,
+      "concept": "a grey coloured under tail",
+      "activation": 0.10814981162548065
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 1227,
+   "image_path": "041.Scissor_tailed_Flycatcher/Scissor_Tailed_Flycatcher_0109_41720.jpg",
+   "ground_truth": 40,
+   "angular_prediction": 40,
+   "distance_prediction": 77,
+   "fusion_prediction": 40,
+   "branch_scores": {
+    "angular_top": 0.2925680875778198,
+    "disc_top": 0.14983947575092316,
+    "fusion_top": 0.429220587015152,
+    "fusion_margin": 0.042805880308151245
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 91,
+      "concept": "a white coloured upper tail",
+      "activation": 0.22619326412677765
+     },
+     {
+      "idx": 234,
+      "concept": "a swallow-like body shape",
+      "activation": 0.2221786081790924
+     },
+     {
+      "idx": 290,
+      "concept": "a white coloured bill",
+      "activation": 0.21702058613300323
+     },
+     {
+      "idx": 221,
+      "concept": "a very small bird",
+      "activation": 0.21632668375968933
+     },
+     {
+      "idx": 218,
+      "concept": "a small bird",
+      "activation": 0.21603141725063324
+     }
+    ],
+    "disc": [
+     {
+      "idx": 287,
+      "concept": "a pink coloured bill",
+      "activation": 0.12505847215652466
+     },
+     {
+      "idx": 5,
+      "concept": "a spatulated bill",
+      "activation": 0.11891072988510132
+     },
+     {
+      "idx": 228,
+      "concept": "a hummingbird-like body shape",
+      "activation": 0.11482875049114227
+     },
+     {
+      "idx": 18,
+      "concept": "a pink coloured wing",
+      "activation": 0.10596346855163574
+     },
+     {
+      "idx": 310,
+      "concept": "a striped wing pattern",
+      "activation": 0.10392200946807861
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 1347,
+   "image_path": "045.Northern_Fulmar/Northern_Fulmar_0099_44015.jpg",
+   "ground_truth": 44,
+   "angular_prediction": 44,
+   "distance_prediction": 71,
+   "fusion_prediction": 44,
+   "branch_scores": {
+    "angular_top": 0.30106043815612793,
+    "disc_top": 0.27535369992256165,
+    "fusion_top": 0.5622284412384033,
+    "fusion_margin": 0.007199645042419434
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 35,
+      "concept": "a black coloured upper body",
+      "activation": 0.2549145817756653
+     },
+     {
+      "idx": 80,
+      "concept": "a brown coloured upper tail",
+      "activation": 0.25475582480430603
+     },
+     {
+      "idx": 90,
+      "concept": "a black coloured upper tail",
+      "activation": 0.25401246547698975
+     },
+     {
+      "idx": 46,
+      "concept": "a olive coloured lower body",
+      "activation": 0.25380414724349976
+     },
+     {
+      "idx": 25,
+      "concept": "a brown coloured upper body",
+      "activation": 0.2531011700630188
+     }
+    ],
+    "disc": [
+     {
+      "idx": 4,
+      "concept": "a bill like a hooked-seabird",
+      "activation": 0.13163430988788605
+     },
+     {
+      "idx": 277,
+      "concept": "a buff coloured leg",
+      "activation": 0.12705270946025848
+     },
+     {
+      "idx": 16,
+      "concept": "a olive coloured wing",
+      "activation": 0.12672120332717896
+     },
+     {
+      "idx": 285,
+      "concept": "a olive coloured bill",
+      "activation": 0.12641984224319458
+     },
+     {
+      "idx": 88,
+      "concept": "a pink coloured upper tail",
+      "activation": 0.12610960006713867
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 1398,
+   "image_path": "047.American_Goldfinch/American_Goldfinch_0037_32071.jpg",
+   "ground_truth": 46,
+   "angular_prediction": 46,
+   "distance_prediction": 156,
+   "fusion_prediction": 46,
+   "branch_scores": {
+    "angular_top": 0.2615511417388916,
+    "disc_top": 0.16549915075302124,
+    "fusion_top": 0.42512765526771545,
+    "fusion_margin": 0.0252377986907959
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 85,
+      "concept": "a yellow coloured upper tail",
+      "activation": 0.2427595853805542
+     },
+     {
+      "idx": 284,
+      "concept": "a yellow coloured bill",
+      "activation": 0.22746120393276215
+     },
+     {
+      "idx": 30,
+      "concept": "a yellow coloured upper body",
+      "activation": 0.22527678310871124
+     },
+     {
+      "idx": 91,
+      "concept": "a white coloured upper tail",
+      "activation": 0.22158899903297424
+     },
+     {
+      "idx": 86,
+      "concept": "a olive coloured upper tail",
+      "activation": 0.2201993763446808
+     }
+    ],
+    "disc": [
+     {
+      "idx": 88,
+      "concept": "a pink coloured upper tail",
+      "activation": 0.11020495742559433
+     },
+     {
+      "idx": 85,
+      "concept": "a yellow coloured upper tail",
+      "activation": 0.10742039233446121
+     },
+     {
+      "idx": 70,
+      "concept": "a white coloured back",
+      "activation": 0.10684093832969666
+     },
+     {
+      "idx": 91,
+      "concept": "a white coloured upper tail",
+      "activation": 0.10467846691608429
+     },
+     {
+      "idx": 191,
+      "concept": "a pink coloured nape",
+      "activation": 0.10426630079746246
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 1443,
+   "image_path": "049.Boat_tailed_Grackle/Boat_Tailed_Grackle_0112_33841.jpg",
+   "ground_truth": 48,
+   "angular_prediction": 48,
+   "distance_prediction": 133,
+   "fusion_prediction": 48,
+   "branch_scores": {
+    "angular_top": 0.26006850600242615,
+    "disc_top": 0.18037322163581848,
+    "fusion_top": 0.4352228045463562,
+    "fusion_margin": 0.0025260448455810547
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 235,
+      "concept": "a perching-like body shape",
+      "activation": 0.25069963932037354
+     },
+     {
+      "idx": 222,
+      "concept": "a upright-perching_water-like body shape",
+      "activation": 0.24726602435112
+     },
+     {
+      "idx": 79,
+      "concept": "a blue coloured upper tail",
+      "activation": 0.24588386714458466
+     },
+     {
+      "idx": 278,
+      "concept": "a blue coloured bill",
+      "activation": 0.2427394986152649
+     },
+     {
+      "idx": 90,
+      "concept": "a black coloured upper tail",
+      "activation": 0.24110011756420135
+     }
+    ],
+    "disc": [
+     {
+      "idx": 268,
+      "concept": "a grey coloured leg",
+      "activation": 0.12271855771541595
+     },
+     {
+      "idx": 263,
+      "concept": "a blue coloured leg",
+      "activation": 0.1203959509730339
+     },
+     {
+      "idx": 293,
+      "concept": "a blue coloured crown",
+      "activation": 0.11515528708696365
+     },
+     {
+      "idx": 187,
+      "concept": "a grey coloured nape",
+      "activation": 0.11090373247861862
+     },
+     {
+      "idx": 182,
+      "concept": "a blue coloured nape",
+      "activation": 0.10846501588821411
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 1590,
+   "image_path": "054.Blue_Grosbeak/Blue_Grosbeak_0073_37148.jpg",
+   "ground_truth": 53,
+   "angular_prediction": 53,
+   "distance_prediction": 13,
+   "fusion_prediction": 53,
+   "branch_scores": {
+    "angular_top": 0.3574770390987396,
+    "disc_top": 0.2162678837776184,
+    "fusion_top": 0.5721921920776367,
+    "fusion_margin": 0.03790867328643799
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 24,
+      "concept": "a blue coloured upper body",
+      "activation": 0.2650604844093323
+     },
+     {
+      "idx": 278,
+      "concept": "a blue coloured bill",
+      "activation": 0.2637314200401306
+     },
+     {
+      "idx": 79,
+      "concept": "a blue coloured upper tail",
+      "activation": 0.26053285598754883
+     },
+     {
+      "idx": 120,
+      "concept": "a blue coloured throat",
+      "activation": 0.259825199842453
+     },
+     {
+      "idx": 105,
+      "concept": "a blue coloured breast",
+      "activation": 0.25448012351989746
+     }
+    ],
+    "disc": [
+     {
+      "idx": 105,
+      "concept": "a blue coloured breast",
+      "activation": 0.17872437834739685
+     },
+     {
+      "idx": 293,
+      "concept": "a blue coloured crown",
+      "activation": 0.1681346297264099
+     },
+     {
+      "idx": 58,
+      "concept": "a blue coloured back",
+      "activation": 0.1591413915157318
+     },
+     {
+      "idx": 79,
+      "concept": "a blue coloured upper tail",
+      "activation": 0.15664711594581604
+     },
+     {
+      "idx": 152,
+      "concept": "a blue coloured forehead",
+      "activation": 0.15603914856910706
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 2513,
+   "image_path": "084.Red_legged_Kittiwake/Red_Legged_Kittiwake_0063_795453.jpg",
+   "ground_truth": 83,
+   "angular_prediction": 83,
+   "distance_prediction": 64,
+   "fusion_prediction": 83,
+   "branch_scores": {
+    "angular_top": 0.24624982476234436,
+    "disc_top": 0.22671449184417725,
+    "fusion_top": 0.46336492896080017,
+    "fusion_margin": 0.004176229238510132
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 227,
+      "concept": "a gull-like body shape",
+      "activation": 0.28762027621269226
+     },
+     {
+      "idx": 36,
+      "concept": "a white coloured upper body",
+      "activation": 0.2723672389984131
+     },
+     {
+      "idx": 212,
+      "concept": "has rounded wings",
+      "activation": 0.26241156458854675
+     },
+     {
+      "idx": 51,
+      "concept": "a white coloured lower body",
+      "activation": 0.26173046231269836
+     },
+     {
+      "idx": 37,
+      "concept": "a red coloured upper body",
+      "activation": 0.2594825327396393
+     }
+    ],
+    "disc": [
+     {
+      "idx": 227,
+      "concept": "a gull-like body shape",
+      "activation": 0.13609696924686432
+     },
+     {
+      "idx": 144,
+      "concept": "a orange coloured eye",
+      "activation": 0.1287107914686203
+     },
+     {
+      "idx": 34,
+      "concept": "a orange coloured upper body",
+      "activation": 0.12695080041885376
+     },
+     {
+      "idx": 273,
+      "concept": "a orange coloured leg",
+      "activation": 0.12645551562309265
+     },
+     {
+      "idx": 37,
+      "concept": "a red coloured upper body",
+      "activation": 0.1248774304986
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 2724,
+   "image_path": "091.Mockingbird/Mockingbird_0049_80336.jpg",
+   "ground_truth": 90,
+   "angular_prediction": 90,
+   "distance_prediction": 103,
+   "fusion_prediction": 90,
+   "branch_scores": {
+    "angular_top": 0.2571406960487366,
+    "disc_top": 0.18655912578105927,
+    "fusion_top": 0.43041104078292847,
+    "fusion_margin": 0.051795244216918945
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 232,
+      "concept": "a sandpiper-like body shape",
+      "activation": 0.29501086473464966
+     },
+     {
+      "idx": 44,
+      "concept": "a grey coloured lower body",
+      "activation": 0.274156779050827
+     },
+     {
+      "idx": 283,
+      "concept": "a grey coloured bill",
+      "activation": 0.2701767086982727
+     },
+     {
+      "idx": 29,
+      "concept": "a grey coloured upper body",
+      "activation": 0.26541030406951904
+     },
+     {
+      "idx": 2,
+      "concept": "a hooked bill",
+      "activation": 0.25903865694999695
+     }
+    ],
+    "disc": [
+     {
+      "idx": 232,
+      "concept": "a sandpiper-like body shape",
+      "activation": 0.1949310451745987
+     },
+     {
+      "idx": 44,
+      "concept": "a grey coloured lower body",
+      "activation": 0.15568064153194427
+     },
+     {
+      "idx": 283,
+      "concept": "a grey coloured bill",
+      "activation": 0.14332827925682068
+     },
+     {
+      "idx": 110,
+      "concept": "a grey coloured breast",
+      "activation": 0.13724826276302338
+     },
+     {
+      "idx": 227,
+      "concept": "a gull-like body shape",
+      "activation": 0.13421614468097687
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 2725,
+   "image_path": "091.Mockingbird/Mockingbird_0087_79600.jpg",
+   "ground_truth": 90,
+   "angular_prediction": 90,
+   "distance_prediction": 110,
+   "fusion_prediction": 90,
+   "branch_scores": {
+    "angular_top": 0.21866440773010254,
+    "disc_top": 0.15915611386299133,
+    "fusion_top": 0.37771713733673096,
+    "fusion_margin": 0.05117732286453247
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 121,
+      "concept": "a brown coloured throat",
+      "activation": 0.26870638132095337
+     },
+     {
+      "idx": 80,
+      "concept": "a brown coloured upper tail",
+      "activation": 0.26476210355758667
+     },
+     {
+      "idx": 292,
+      "concept": "a buff coloured bill",
+      "activation": 0.2615014910697937
+     },
+     {
+      "idx": 134,
+      "concept": "a buff coloured throat",
+      "activation": 0.2613074779510498
+     },
+     {
+      "idx": 130,
+      "concept": "a orange coloured throat",
+      "activation": 0.2605569064617157
+     }
+    ],
+    "disc": [
+     {
+      "idx": 134,
+      "concept": "a buff coloured throat",
+      "activation": 0.15499861538410187
+     },
+     {
+      "idx": 292,
+      "concept": "a buff coloured bill",
+      "activation": 0.14982058107852936
+     },
+     {
+      "idx": 132,
+      "concept": "a white coloured throat",
+      "activation": 0.14647358655929565
+     },
+     {
+      "idx": 196,
+      "concept": "a buff coloured nape",
+      "activation": 0.14620471000671387
+     },
+     {
+      "idx": 88,
+      "concept": "a pink coloured upper tail",
+      "activation": 0.14613109827041626
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 2910,
+   "image_path": "098.Scott_Oriole/Scott_Oriole_0069_92271.jpg",
+   "ground_truth": 97,
+   "angular_prediction": 97,
+   "distance_prediction": 94,
+   "fusion_prediction": 97,
+   "branch_scores": {
+    "angular_top": 0.3793196380138397,
+    "disc_top": 0.24881283938884735,
+    "fusion_top": 0.6243066191673279,
+    "fusion_margin": 0.03135603666305542
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 115,
+      "concept": "a orange coloured breast",
+      "activation": 0.2945827841758728
+     },
+     {
+      "idx": 34,
+      "concept": "a orange coloured upper body",
+      "activation": 0.2852994203567505
+     },
+     {
+      "idx": 89,
+      "concept": "a orange coloured upper tail",
+      "activation": 0.2822163701057434
+     },
+     {
+      "idx": 49,
+      "concept": "a orange coloured lower body",
+      "activation": 0.2796272039413452
+     },
+     {
+      "idx": 177,
+      "concept": "a orange coloured under tail",
+      "activation": 0.2708348035812378
+     }
+    ],
+    "disc": [
+     {
+      "idx": 115,
+      "concept": "a orange coloured breast",
+      "activation": 0.18863004446029663
+     },
+     {
+      "idx": 116,
+      "concept": "a black coloured breast",
+      "activation": 0.1574217528104782
+     },
+     {
+      "idx": 68,
+      "concept": "a orange coloured back",
+      "activation": 0.15617382526397705
+     },
+     {
+      "idx": 192,
+      "concept": "a orange coloured nape",
+      "activation": 0.1542482078075409
+     },
+     {
+      "idx": 207,
+      "concept": "a orange coloured belly",
+      "activation": 0.15115076303482056
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 2931,
+   "image_path": "098.Scott_Oriole/Scott_Oriole_0058_795849.jpg",
+   "ground_truth": 97,
+   "angular_prediction": 97,
+   "distance_prediction": 95,
+   "fusion_prediction": 97,
+   "branch_scores": {
+    "angular_top": 0.3181983530521393,
+    "disc_top": 0.22853459417819977,
+    "fusion_top": 0.5439596772193909,
+    "fusion_margin": 0.019203662872314453
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 90,
+      "concept": "a black coloured upper tail",
+      "activation": 0.27990221977233887
+     },
+     {
+      "idx": 85,
+      "concept": "a yellow coloured upper tail",
+      "activation": 0.27889636158943176
+     },
+     {
+      "idx": 35,
+      "concept": "a black coloured upper body",
+      "activation": 0.27444159984588623
+     },
+     {
+      "idx": 131,
+      "concept": "a black coloured throat",
+      "activation": 0.27071303129196167
+     },
+     {
+      "idx": 30,
+      "concept": "a yellow coloured upper body",
+      "activation": 0.26955434679985046
+     }
+    ],
+    "disc": [
+     {
+      "idx": 158,
+      "concept": "a yellow coloured forehead",
+      "activation": 0.1590050309896469
+     },
+     {
+      "idx": 163,
+      "concept": "a black coloured forehead",
+      "activation": 0.1556297093629837
+     },
+     {
+      "idx": 162,
+      "concept": "a orange coloured forehead",
+      "activation": 0.15499301254749298
+     },
+     {
+      "idx": 208,
+      "concept": "a black coloured belly",
+      "activation": 0.15282391011714935
+     },
+     {
+      "idx": 193,
+      "concept": "a black coloured nape",
+      "activation": 0.15072010457515717
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 3143,
+   "image_path": "105.Whip_poor_Will/Whip_Poor_Will_0047_796412.jpg",
+   "ground_truth": 104,
+   "angular_prediction": 104,
+   "distance_prediction": 21,
+   "fusion_prediction": 104,
+   "branch_scores": {
+    "angular_top": 0.46220502257347107,
+    "disc_top": 0.29507625102996826,
+    "fusion_top": 0.756564736366272,
+    "fusion_margin": 0.002871870994567871
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 226,
+      "concept": "a owl-like body shape",
+      "activation": 0.259692907333374
+     },
+     {
+      "idx": 127,
+      "concept": "a olive coloured throat",
+      "activation": 0.2530418038368225
+     },
+     {
+      "idx": 235,
+      "concept": "a perching-like body shape",
+      "activation": 0.24973219633102417
+     },
+     {
+      "idx": 121,
+      "concept": "a brown coloured throat",
+      "activation": 0.24910376965999603
+     },
+     {
+      "idx": 25,
+      "concept": "a brown coloured upper body",
+      "activation": 0.24850115180015564
+     }
+    ],
+    "disc": [
+     {
+      "idx": 129,
+      "concept": "a pink coloured throat",
+      "activation": 0.15168675780296326
+     },
+     {
+      "idx": 226,
+      "concept": "a owl-like body shape",
+      "activation": 0.15053187310695648
+     },
+     {
+      "idx": 230,
+      "concept": "a tree-clinging-like body shape",
+      "activation": 0.1361866295337677
+     },
+     {
+      "idx": 143,
+      "concept": "a pink coloured eye",
+      "activation": 0.13491174578666687
+     },
+     {
+      "idx": 121,
+      "concept": "a brown coloured throat",
+      "activation": 0.13415569067001343
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 3221,
+   "image_path": "108.White_necked_Raven/White_Necked_Raven_0053_797360.jpg",
+   "ground_truth": 107,
+   "angular_prediction": 107,
+   "distance_prediction": 28,
+   "fusion_prediction": 107,
+   "branch_scores": {
+    "angular_top": 0.2909556031227112,
+    "disc_top": 0.2638474702835083,
+    "fusion_top": 0.5338318943977356,
+    "fusion_margin": 0.012753009796142578
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 217,
+      "concept": "a large bird",
+      "activation": 0.227453351020813
+     },
+     {
+      "idx": 220,
+      "concept": "a medium bird",
+      "activation": 0.22618278861045837
+     },
+     {
+      "idx": 219,
+      "concept": "a very large bird",
+      "activation": 0.21741747856140137
+     },
+     {
+      "idx": 35,
+      "concept": "a black coloured upper body",
+      "activation": 0.2169937640428543
+     },
+     {
+      "idx": 90,
+      "concept": "a black coloured upper tail",
+      "activation": 0.2103080004453659
+     }
+    ],
+    "disc": [
+     {
+      "idx": 219,
+      "concept": "a very large bird",
+      "activation": 0.1489599049091339
+     },
+     {
+      "idx": 6,
+      "concept": "a all-purpose",
+      "activation": 0.14805708825588226
+     },
+     {
+      "idx": 217,
+      "concept": "a large bird",
+      "activation": 0.14494459331035614
+     },
+     {
+      "idx": 25,
+      "concept": "a brown coloured upper body",
+      "activation": 0.13004356622695923
+     },
+     {
+      "idx": 35,
+      "concept": "a black coloured upper body",
+      "activation": 0.12985169887542725
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 3700,
+   "image_path": "124.Le_Conte_Sparrow/Le_Conte_Sparrow_0084_795189.jpg",
+   "ground_truth": 123,
+   "angular_prediction": 123,
+   "distance_prediction": 125,
+   "fusion_prediction": 123,
+   "branch_scores": {
+    "angular_top": 0.30262675881385803,
+    "disc_top": 0.18954959511756897,
+    "fusion_top": 0.4863855242729187,
+    "fusion_margin": 0.020139992237091064
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 252,
+      "concept": "has primary colour rufous",
+      "activation": 0.2558274567127228
+     },
+     {
+      "idx": 109,
+      "concept": "a rufous coloured breast",
+      "activation": 0.24316240847110748
+     },
+     {
+      "idx": 89,
+      "concept": "a orange coloured upper tail",
+      "activation": 0.23820552229881287
+     },
+     {
+      "idx": 297,
+      "concept": "a rufous coloured crown",
+      "activation": 0.2365541160106659
+     },
+     {
+      "idx": 282,
+      "concept": "a rufous coloured bill",
+      "activation": 0.2365100085735321
+     }
+    ],
+    "disc": [
+     {
+      "idx": 303,
+      "concept": "a orange coloured crown",
+      "activation": 0.13429352641105652
+     },
+     {
+      "idx": 7,
+      "concept": "a cone shaped bill",
+      "activation": 0.130290225148201
+     },
+     {
+      "idx": 103,
+      "concept": "a striped pattern in the head",
+      "activation": 0.1253327876329422
+     },
+     {
+      "idx": 56,
+      "concept": "a striped pattern in the breast",
+      "activation": 0.12468156218528748
+     },
+     {
+      "idx": 297,
+      "concept": "a rufous coloured crown",
+      "activation": 0.1241605132818222
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 3759,
+   "image_path": "126.Nelson_Sharp_tailed_Sparrow/Nelson_Sharp_Tailed_Sparrow_0056_117974.jpg",
+   "ground_truth": 125,
+   "angular_prediction": 125,
+   "distance_prediction": 120,
+   "fusion_prediction": 125,
+   "branch_scores": {
+    "angular_top": 0.2754104733467102,
+    "disc_top": 0.1786794364452362,
+    "fusion_top": 0.4500758647918701,
+    "fusion_margin": 0.01270824670791626
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 252,
+      "concept": "has primary colour rufous",
+      "activation": 0.22788038849830627
+     },
+     {
+      "idx": 235,
+      "concept": "a perching-like body shape",
+      "activation": 0.2032770961523056
+     },
+     {
+      "idx": 222,
+      "concept": "a upright-perching_water-like body shape",
+      "activation": 0.19862744212150574
+     },
+     {
+      "idx": 282,
+      "concept": "a rufous coloured bill",
+      "activation": 0.1961316168308258
+     },
+     {
+      "idx": 220,
+      "concept": "a medium bird",
+      "activation": 0.19361871480941772
+     }
+    ],
+    "disc": [
+     {
+      "idx": 3,
+      "concept": "a needle shaped bill",
+      "activation": 0.10253618657588959
+     },
+     {
+      "idx": 242,
+      "concept": "a striped tail pattern",
+      "activation": 0.10249064117670059
+     },
+     {
+      "idx": 177,
+      "concept": "a orange coloured under tail",
+      "activation": 0.09721925854682922
+     },
+     {
+      "idx": 56,
+      "concept": "a striped pattern in the breast",
+      "activation": 0.09666124731302261
+     },
+     {
+      "idx": 224,
+      "concept": "a long-legged-like body shape",
+      "activation": 0.09613673388957977
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  }
+ ],
+ "type2_ang_wrong_disc_ok_fuse_ok": [
+  {
+   "sample_id": 67,
+   "image_path": "003.Sooty_Albatross/Sooty_Albatross_0070_796346.jpg",
+   "ground_truth": 2,
+   "angular_prediction": 70,
+   "distance_prediction": 2,
+   "fusion_prediction": 2,
+   "branch_scores": {
+    "angular_top": 0.22469036281108856,
+    "disc_top": 0.2296101301908493,
+    "fusion_top": 0.44326022267341614,
+    "fusion_margin": 0.010537415742874146
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 227,
+      "concept": "a gull-like body shape",
+      "activation": 0.261185884475708
+     },
+     {
+      "idx": 233,
+      "concept": "a upland-ground-like body shape",
+      "activation": 0.2386654019355774
+     },
+     {
+      "idx": 4,
+      "concept": "a bill like a hooked-seabird",
+      "activation": 0.2369319200515747
+     },
+     {
+      "idx": 29,
+      "concept": "a grey coloured upper body",
+      "activation": 0.22911854088306427
+     },
+     {
+      "idx": 223,
+      "concept": "a chicken-like-marsh body shape",
+      "activation": 0.2287733107805252
+     }
+    ],
+    "disc": [
+     {
+      "idx": 227,
+      "concept": "a gull-like body shape",
+      "activation": 0.15593096613883972
+     },
+     {
+      "idx": 263,
+      "concept": "a blue coloured leg",
+      "activation": 0.13829806447029114
+     },
+     {
+      "idx": 219,
+      "concept": "a very large bird",
+      "activation": 0.1374240666627884
+     },
+     {
+      "idx": 182,
+      "concept": "a blue coloured nape",
+      "activation": 0.13654346764087677
+     },
+     {
+      "idx": 197,
+      "concept": "a blue coloured belly",
+      "activation": 0.1353389173746109
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 216,
+   "image_path": "008.Rhinoceros_Auklet/Rhinoceros_Auklet_0030_797509.jpg",
+   "ground_truth": 7,
+   "angular_prediction": 85,
+   "distance_prediction": 7,
+   "fusion_prediction": 7,
+   "branch_scores": {
+    "angular_top": 0.27074629068374634,
+    "disc_top": 0.2419983446598053,
+    "fusion_top": 0.505391001701355,
+    "fusion_margin": 0.003144979476928711
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 289,
+      "concept": "a black coloured bill",
+      "activation": 0.23013059794902802
+     },
+     {
+      "idx": 14,
+      "concept": "a grey coloured wing",
+      "activation": 0.2271004468202591
+     },
+     {
+      "idx": 283,
+      "concept": "a grey coloured bill",
+      "activation": 0.22648365795612335
+     },
+     {
+      "idx": 227,
+      "concept": "a gull-like body shape",
+      "activation": 0.22410841286182404
+     },
+     {
+      "idx": 212,
+      "concept": "has rounded wings",
+      "activation": 0.22080616652965546
+     }
+    ],
+    "disc": [
+     {
+      "idx": 237,
+      "concept": "a spotted pattern in the back",
+      "activation": 0.1508198082447052
+     },
+     {
+      "idx": 84,
+      "concept": "a grey coloured upper tail",
+      "activation": 0.1379157453775406
+     },
+     {
+      "idx": 285,
+      "concept": "a olive coloured bill",
+      "activation": 0.12597493827342987
+     },
+     {
+      "idx": 245,
+      "concept": "a spotted pattern in the belly",
+      "activation": 0.1257929652929306
+     },
+     {
+      "idx": 268,
+      "concept": "a grey coloured leg",
+      "activation": 0.12412494421005249
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 1838,
+   "image_path": "062.Herring_Gull/Herring_Gull_0047_46218.jpg",
+   "ground_truth": 61,
+   "angular_prediction": 62,
+   "distance_prediction": 61,
+   "fusion_prediction": 61,
+   "branch_scores": {
+    "angular_top": 0.2429048717021942,
+    "disc_top": 0.21333885192871094,
+    "fusion_top": 0.44461849331855774,
+    "fusion_margin": 0.002799004316329956
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 227,
+      "concept": "a gull-like body shape",
+      "activation": 0.2629493176937103
+     },
+     {
+      "idx": 290,
+      "concept": "a white coloured bill",
+      "activation": 0.2384340465068817
+     },
+     {
+      "idx": 220,
+      "concept": "a medium bird",
+      "activation": 0.2379133105278015
+     },
+     {
+      "idx": 275,
+      "concept": "a white coloured leg",
+      "activation": 0.23525772988796234
+     },
+     {
+      "idx": 283,
+      "concept": "a grey coloured bill",
+      "activation": 0.2330111265182495
+     }
+    ],
+    "disc": [
+     {
+      "idx": 227,
+      "concept": "a gull-like body shape",
+      "activation": 0.13241025805473328
+     },
+     {
+      "idx": 21,
+      "concept": "a white coloured wing",
+      "activation": 0.11643000692129135
+     },
+     {
+      "idx": 70,
+      "concept": "a white coloured back",
+      "activation": 0.11097279191017151
+     },
+     {
+      "idx": 275,
+      "concept": "a white coloured leg",
+      "activation": 0.10797379165887833
+     },
+     {
+      "idx": 146,
+      "concept": "a white coloured eye",
+      "activation": 0.10796907544136047
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 2108,
+   "image_path": "071.Long_tailed_Jaeger/Long_Tailed_Jaeger_0038_797077.jpg",
+   "ground_truth": 70,
+   "angular_prediction": 43,
+   "distance_prediction": 70,
+   "fusion_prediction": 70,
+   "branch_scores": {
+    "angular_top": 0.28017252683639526,
+    "disc_top": 0.27097010612487793,
+    "fusion_top": 0.5196353197097778,
+    "fusion_margin": 0.013919949531555176
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 234,
+      "concept": "a swallow-like body shape",
+      "activation": 0.233533576130867
+     },
+     {
+      "idx": 212,
+      "concept": "has rounded wings",
+      "activation": 0.2307775914669037
+     },
+     {
+      "idx": 4,
+      "concept": "a bill like a hooked-seabird",
+      "activation": 0.22082564234733582
+     },
+     {
+      "idx": 216,
+      "concept": "has long wings",
+      "activation": 0.21656575798988342
+     },
+     {
+      "idx": 214,
+      "concept": "has broad wings",
+      "activation": 0.21628844738006592
+     }
+    ],
+    "disc": [
+     {
+      "idx": 4,
+      "concept": "a bill like a hooked-seabird",
+      "activation": 0.12128336727619171
+     },
+     {
+      "idx": 8,
+      "concept": "a specialized bill",
+      "activation": 0.11790525913238525
+     },
+     {
+      "idx": 234,
+      "concept": "a swallow-like body shape",
+      "activation": 0.11779985576868057
+     },
+     {
+      "idx": 216,
+      "concept": "has long wings",
+      "activation": 0.11457397043704987
+     },
+     {
+      "idx": 132,
+      "concept": "a white coloured throat",
+      "activation": 0.10507286339998245
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 3298,
+   "image_path": "111.Loggerhead_Shrike/Loggerhead_Shrike_0046_104998.jpg",
+   "ground_truth": 110,
+   "angular_prediction": 111,
+   "distance_prediction": 110,
+   "fusion_prediction": 110,
+   "branch_scores": {
+    "angular_top": 0.4134325385093689,
+    "disc_top": 0.2507757246494293,
+    "fusion_top": 0.6598235964775085,
+    "fusion_margin": 0.005196869373321533
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 235,
+      "concept": "a perching-like body shape",
+      "activation": 0.255697101354599
+     },
+     {
+      "idx": 91,
+      "concept": "a white coloured upper tail",
+      "activation": 0.25280526280403137
+     },
+     {
+      "idx": 222,
+      "concept": "a upright-perching_water-like body shape",
+      "activation": 0.2517048120498657
+     },
+     {
+      "idx": 90,
+      "concept": "a black coloured upper tail",
+      "activation": 0.2470860779285431
+     },
+     {
+      "idx": 233,
+      "concept": "a upland-ground-like body shape",
+      "activation": 0.24696078896522522
+     }
+    ],
+    "disc": [
+     {
+      "idx": 209,
+      "concept": "a white coloured belly",
+      "activation": 0.1620631068944931
+     },
+     {
+      "idx": 305,
+      "concept": "a white coloured crown",
+      "activation": 0.14251430332660675
+     },
+     {
+      "idx": 117,
+      "concept": "a white coloured breast",
+      "activation": 0.13216522336006165
+     },
+     {
+      "idx": 194,
+      "concept": "a white coloured nape",
+      "activation": 0.129801943898201
+     },
+     {
+      "idx": 202,
+      "concept": "a grey coloured belly",
+      "activation": 0.12281631678342819
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 3325,
+   "image_path": "112.Great_Grey_Shrike/Great_Grey_Shrike_0056_106752.jpg",
+   "ground_truth": 111,
+   "angular_prediction": 110,
+   "distance_prediction": 111,
+   "fusion_prediction": 111,
+   "branch_scores": {
+    "angular_top": 0.38841262459754944,
+    "disc_top": 0.2737315893173218,
+    "fusion_top": 0.6573655009269714,
+    "fusion_margin": 0.0011695027351379395
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 283,
+      "concept": "a grey coloured bill",
+      "activation": 0.2730405330657959
+     },
+     {
+      "idx": 290,
+      "concept": "a white coloured bill",
+      "activation": 0.26718127727508545
+     },
+     {
+      "idx": 29,
+      "concept": "a grey coloured upper body",
+      "activation": 0.2649083137512207
+     },
+     {
+      "idx": 36,
+      "concept": "a white coloured upper body",
+      "activation": 0.2637207806110382
+     },
+     {
+      "idx": 91,
+      "concept": "a white coloured upper tail",
+      "activation": 0.2632156312465668
+     }
+    ],
+    "disc": [
+     {
+      "idx": 194,
+      "concept": "a white coloured nape",
+      "activation": 0.1512991338968277
+     },
+     {
+      "idx": 209,
+      "concept": "a white coloured belly",
+      "activation": 0.14610417187213898
+     },
+     {
+      "idx": 164,
+      "concept": "a white coloured forehead",
+      "activation": 0.13662618398666382
+     },
+     {
+      "idx": 117,
+      "concept": "a white coloured breast",
+      "activation": 0.13284024596214294
+     },
+     {
+      "idx": 166,
+      "concept": "a buff coloured forehead",
+      "activation": 0.13258840143680573
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 3423,
+   "image_path": "115.Brewer_Sparrow/Brewer_Sparrow_0069_796709.jpg",
+   "ground_truth": 114,
+   "angular_prediction": 130,
+   "distance_prediction": 114,
+   "fusion_prediction": 114,
+   "branch_scores": {
+    "angular_top": 0.2811836004257202,
+    "disc_top": 0.1891973316669464,
+    "fusion_top": 0.46675941348075867,
+    "fusion_margin": 0.0017032921314239502
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 235,
+      "concept": "a perching-like body shape",
+      "activation": 0.21129417419433594
+     },
+     {
+      "idx": 214,
+      "concept": "has broad wings",
+      "activation": 0.21061262488365173
+     },
+     {
+      "idx": 218,
+      "concept": "a small bird",
+      "activation": 0.20956242084503174
+     },
+     {
+      "idx": 221,
+      "concept": "a very small bird",
+      "activation": 0.20828533172607422
+     },
+     {
+      "idx": 73,
+      "concept": "a forked tail",
+      "activation": 0.20709578692913055
+     }
+    ],
+    "disc": [
+     {
+      "idx": 76,
+      "concept": "a fan-shaped tail",
+      "activation": 0.08539961278438568
+     },
+     {
+      "idx": 105,
+      "concept": "a blue coloured breast",
+      "activation": 0.08478260040283203
+     },
+     {
+      "idx": 167,
+      "concept": "a blue coloured under tail",
+      "activation": 0.08207716792821884
+     },
+     {
+      "idx": 168,
+      "concept": "a brown coloured under tail",
+      "activation": 0.07799974083900452
+     },
+     {
+      "idx": 78,
+      "concept": "a squared tail",
+      "activation": 0.0756445825099945
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 3633,
+   "image_path": "122.Harris_Sparrow/Harris_Sparrow_0016_116661.jpg",
+   "ground_truth": 121,
+   "angular_prediction": 125,
+   "distance_prediction": 121,
+   "fusion_prediction": 121,
+   "branch_scores": {
+    "angular_top": 0.24867932498455048,
+    "disc_top": 0.18748418986797333,
+    "fusion_top": 0.4141421318054199,
+    "fusion_margin": 0.0282517671585083
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 80,
+      "concept": "a brown coloured upper tail",
+      "activation": 0.2238435298204422
+     },
+     {
+      "idx": 86,
+      "concept": "a olive coloured upper tail",
+      "activation": 0.22280606627464294
+     },
+     {
+      "idx": 93,
+      "concept": "a buff coloured upper tail",
+      "activation": 0.21448010206222534
+     },
+     {
+      "idx": 88,
+      "concept": "a pink coloured upper tail",
+      "activation": 0.21053330600261688
+     },
+     {
+      "idx": 212,
+      "concept": "has rounded wings",
+      "activation": 0.21031074225902557
+     }
+    ],
+    "disc": [
+     {
+      "idx": 109,
+      "concept": "a rufous coloured breast",
+      "activation": 0.1181296557188034
+     },
+     {
+      "idx": 302,
+      "concept": "a pink coloured crown",
+      "activation": 0.11106422543525696
+     },
+     {
+      "idx": 88,
+      "concept": "a pink coloured upper tail",
+      "activation": 0.10826920717954636
+     },
+     {
+      "idx": 297,
+      "concept": "a rufous coloured crown",
+      "activation": 0.10822021216154099
+     },
+     {
+      "idx": 114,
+      "concept": "a pink coloured breast",
+      "activation": 0.10771113634109497
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 4446,
+   "image_path": "149.Brown_Thrasher/Brown_Thrasher_0081_155256.jpg",
+   "ground_truth": 148,
+   "angular_prediction": 149,
+   "distance_prediction": 148,
+   "fusion_prediction": 148,
+   "branch_scores": {
+    "angular_top": 0.3411403000354767,
+    "disc_top": 0.2328779250383377,
+    "fusion_top": 0.5721881985664368,
+    "fusion_margin": 0.007510840892791748
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 25,
+      "concept": "a brown coloured upper body",
+      "activation": 0.25279000401496887
+     },
+     {
+      "idx": 80,
+      "concept": "a brown coloured upper tail",
+      "activation": 0.2479640543460846
+     },
+     {
+      "idx": 279,
+      "concept": "a brown coloured bill",
+      "activation": 0.24312695860862732
+     },
+     {
+      "idx": 30,
+      "concept": "a yellow coloured upper body",
+      "activation": 0.23620903491973877
+     },
+     {
+      "idx": 31,
+      "concept": "a olive coloured upper body",
+      "activation": 0.23616647720336914
+     }
+    ],
+    "disc": [
+     {
+      "idx": 155,
+      "concept": "a purple coloured forehead",
+      "activation": 0.1256161779165268
+     },
+     {
+      "idx": 264,
+      "concept": "a brown coloured leg",
+      "activation": 0.11935527622699738
+     },
+     {
+      "idx": 266,
+      "concept": "a purple coloured leg",
+      "activation": 0.117464080452919
+     },
+     {
+      "idx": 183,
+      "concept": "a brown coloured nape",
+      "activation": 0.11638817191123962
+     },
+     {
+      "idx": 185,
+      "concept": "a purple coloured nape",
+      "activation": 0.11419569700956345
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 4964,
+   "image_path": "166.Golden_winged_Warbler/Golden_Winged_Warbler_0018_164558.jpg",
+   "ground_truth": 165,
+   "angular_prediction": 178,
+   "distance_prediction": 165,
+   "fusion_prediction": 165,
+   "branch_scores": {
+    "angular_top": 0.24793604016304016,
+    "disc_top": 0.15548112988471985,
+    "fusion_top": 0.39185962080955505,
+    "fusion_margin": 0.01299634575843811
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 30,
+      "concept": "a yellow coloured upper body",
+      "activation": 0.2673587203025818
+     },
+     {
+      "idx": 85,
+      "concept": "a yellow coloured upper tail",
+      "activation": 0.252651572227478
+     },
+     {
+      "idx": 45,
+      "concept": "a yellow coloured lower body",
+      "activation": 0.2525140643119812
+     },
+     {
+      "idx": 126,
+      "concept": "a yellow coloured throat",
+      "activation": 0.24232864379882812
+     },
+     {
+      "idx": 188,
+      "concept": "a yellow coloured nape",
+      "activation": 0.23967345058918
+     }
+    ],
+    "disc": [
+     {
+      "idx": 249,
+      "concept": "has primary colour brown",
+      "activation": 0.12170594930648804
+     },
+     {
+      "idx": 255,
+      "concept": "has primary colour olive",
+      "activation": 0.1207987442612648
+     },
+     {
+      "idx": 126,
+      "concept": "a yellow coloured throat",
+      "activation": 0.11992226541042328
+     },
+     {
+      "idx": 299,
+      "concept": "a yellow coloured crown",
+      "activation": 0.11985093355178833
+     },
+     {
+      "idx": 254,
+      "concept": "has primary colour yellow",
+      "activation": 0.11912596225738525
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 5120,
+   "image_path": "171.Myrtle_Warbler/Myrtle_Warbler_0089_166896.jpg",
+   "ground_truth": 170,
+   "angular_prediction": 168,
+   "distance_prediction": 170,
+   "fusion_prediction": 170,
+   "branch_scores": {
+    "angular_top": 0.24795876443386078,
+    "disc_top": 0.16551895439624786,
+    "fusion_top": 0.4129544496536255,
+    "fusion_margin": 0.0070593953132629395
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 30,
+      "concept": "a yellow coloured upper body",
+      "activation": 0.23052068054676056
+     },
+     {
+      "idx": 85,
+      "concept": "a yellow coloured upper tail",
+      "activation": 0.22711753845214844
+     },
+     {
+      "idx": 38,
+      "concept": "a buff coloured upper body",
+      "activation": 0.22171740233898163
+     },
+     {
+      "idx": 126,
+      "concept": "a yellow coloured throat",
+      "activation": 0.22093605995178223
+     },
+     {
+      "idx": 93,
+      "concept": "a buff coloured upper tail",
+      "activation": 0.21890690922737122
+     }
+    ],
+    "disc": [
+     {
+      "idx": 204,
+      "concept": "a olive coloured belly",
+      "activation": 0.10156375169754028
+     },
+     {
+      "idx": 211,
+      "concept": "a buff coloured belly",
+      "activation": 0.10007224977016449
+     },
+     {
+      "idx": 202,
+      "concept": "a grey coloured belly",
+      "activation": 0.09971757233142853
+     },
+     {
+      "idx": 148,
+      "concept": "a buff coloured eye",
+      "activation": 0.09120035171508789
+     },
+     {
+      "idx": 126,
+      "concept": "a yellow coloured throat",
+      "activation": 0.0909363254904747
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 5587,
+   "image_path": "187.American_Three_toed_Woodpecker/American_Three_Toed_Woodpecker_0004_179908.jpg",
+   "ground_truth": 186,
+   "angular_prediction": 91,
+   "distance_prediction": 186,
+   "fusion_prediction": 186,
+   "branch_scores": {
+    "angular_top": 0.2730625569820404,
+    "disc_top": 0.2116222083568573,
+    "fusion_top": 0.4649663269519806,
+    "fusion_margin": 0.004721283912658691
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 90,
+      "concept": "a black coloured upper tail",
+      "activation": 0.25889113545417786
+     },
+     {
+      "idx": 35,
+      "concept": "a black coloured upper body",
+      "activation": 0.2516554296016693
+     },
+     {
+      "idx": 178,
+      "concept": "a black coloured under tail",
+      "activation": 0.24415026605129242
+     },
+     {
+      "idx": 289,
+      "concept": "a black coloured bill",
+      "activation": 0.24288998544216156
+     },
+     {
+      "idx": 231,
+      "concept": "a hawk-like body shape",
+      "activation": 0.24274972081184387
+     }
+    ],
+    "disc": [
+     {
+      "idx": 183,
+      "concept": "a brown coloured nape",
+      "activation": 0.17592710256576538
+     },
+     {
+      "idx": 237,
+      "concept": "a spotted pattern in the back",
+      "activation": 0.16284538805484772
+     },
+     {
+      "idx": 193,
+      "concept": "a black coloured nape",
+      "activation": 0.15815643966197968
+     },
+     {
+      "idx": 59,
+      "concept": "a brown coloured back",
+      "activation": 0.15645349025726318
+     },
+     {
+      "idx": 185,
+      "concept": "a purple coloured nape",
+      "activation": 0.15417711436748505
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 5862,
+   "image_path": "196.House_Wren/House_Wren_0107_187230.jpg",
+   "ground_truth": 195,
+   "angular_prediction": 197,
+   "distance_prediction": 195,
+   "fusion_prediction": 195,
+   "branch_scores": {
+    "angular_top": 0.26801571249961853,
+    "disc_top": 0.19589167833328247,
+    "fusion_top": 0.44995811581611633,
+    "fusion_margin": 0.0055227577686309814
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 121,
+      "concept": "a brown coloured throat",
+      "activation": 0.22796066105365753
+     },
+     {
+      "idx": 134,
+      "concept": "a buff coloured throat",
+      "activation": 0.21568861603736877
+     },
+     {
+      "idx": 252,
+      "concept": "has primary colour rufous",
+      "activation": 0.21072450280189514
+     },
+     {
+      "idx": 220,
+      "concept": "a medium bird",
+      "activation": 0.2074851393699646
+     },
+     {
+      "idx": 222,
+      "concept": "a upright-perching_water-like body shape",
+      "activation": 0.2051296830177307
+     }
+    ],
+    "disc": [
+     {
+      "idx": 121,
+      "concept": "a brown coloured throat",
+      "activation": 0.10060622543096542
+     },
+     {
+      "idx": 1,
+      "concept": "a dagger shaped bill",
+      "activation": 0.09882565587759018
+     },
+     {
+      "idx": 120,
+      "concept": "a blue coloured throat",
+      "activation": 0.09453684091567993
+     },
+     {
+      "idx": 62,
+      "concept": "a rufous coloured back",
+      "activation": 0.09224657714366913
+     },
+     {
+      "idx": 125,
+      "concept": "a grey coloured throat",
+      "activation": 0.09118903428316116
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  }
+ ],
+ "type3_both_correct": [
+  {
+   "sample_id": 7,
+   "image_path": "001.Black_footed_Albatross/Black_Footed_Albatross_0040_796066.jpg",
+   "ground_truth": 0,
+   "angular_prediction": 0,
+   "distance_prediction": 0,
+   "fusion_prediction": 0,
+   "branch_scores": {
+    "angular_top": 0.3581022322177887,
+    "disc_top": 0.3066346049308777,
+    "fusion_top": 0.6647368669509888,
+    "fusion_margin": 0.0720294713973999
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 4,
+      "concept": "a bill like a hooked-seabird",
+      "activation": 0.24687440693378448
+     },
+     {
+      "idx": 3,
+      "concept": "a needle shaped bill",
+      "activation": 0.2267259657382965
+     },
+     {
+      "idx": 35,
+      "concept": "a black coloured upper body",
+      "activation": 0.22636179625988007
+     },
+     {
+      "idx": 285,
+      "concept": "a olive coloured bill",
+      "activation": 0.22612982988357544
+     },
+     {
+      "idx": 25,
+      "concept": "a brown coloured upper body",
+      "activation": 0.2250460684299469
+     }
+    ],
+    "disc": [
+     {
+      "idx": 4,
+      "concept": "a bill like a hooked-seabird",
+      "activation": 0.13761086761951447
+     },
+     {
+      "idx": 3,
+      "concept": "a needle shaped bill",
+      "activation": 0.11421802639961243
+     },
+     {
+      "idx": 285,
+      "concept": "a olive coloured bill",
+      "activation": 0.11254177987575531
+     },
+     {
+      "idx": 105,
+      "concept": "a blue coloured breast",
+      "activation": 0.11199690401554108
+     },
+     {
+      "idx": 18,
+      "concept": "a pink coloured wing",
+      "activation": 0.11168874800205231
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 10,
+   "image_path": "001.Black_footed_Albatross/Black_Footed_Albatross_0060_796076.jpg",
+   "ground_truth": 0,
+   "angular_prediction": 0,
+   "distance_prediction": 0,
+   "fusion_prediction": 0,
+   "branch_scores": {
+    "angular_top": 0.3239867389202118,
+    "disc_top": 0.28803911805152893,
+    "fusion_top": 0.6120258569717407,
+    "fusion_margin": 0.13839635252952576
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 279,
+      "concept": "a brown coloured bill",
+      "activation": 0.27770480513572693
+     },
+     {
+      "idx": 289,
+      "concept": "a black coloured bill",
+      "activation": 0.2725071310997009
+     },
+     {
+      "idx": 285,
+      "concept": "a olive coloured bill",
+      "activation": 0.26535531878471375
+     },
+     {
+      "idx": 25,
+      "concept": "a brown coloured upper body",
+      "activation": 0.25917959213256836
+     },
+     {
+      "idx": 283,
+      "concept": "a grey coloured bill",
+      "activation": 0.2581721544265747
+     }
+    ],
+    "disc": [
+     {
+      "idx": 280,
+      "concept": "a iridescent coloured bill",
+      "activation": 0.17990775406360626
+     },
+     {
+      "idx": 288,
+      "concept": "a orange coloured bill",
+      "activation": 0.17423537373542786
+     },
+     {
+      "idx": 279,
+      "concept": "a brown coloured bill",
+      "activation": 0.1735350340604782
+     },
+     {
+      "idx": 287,
+      "concept": "a pink coloured bill",
+      "activation": 0.1728019118309021
+     },
+     {
+      "idx": 96,
+      "concept": "a crested pattern in the head",
+      "activation": 0.17252928018569946
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 14,
+   "image_path": "001.Black_footed_Albatross/Black_Footed_Albatross_0017_796098.jpg",
+   "ground_truth": 0,
+   "angular_prediction": 0,
+   "distance_prediction": 0,
+   "fusion_prediction": 0,
+   "branch_scores": {
+    "angular_top": 0.325119286775589,
+    "disc_top": 0.28089162707328796,
+    "fusion_top": 0.606010913848877,
+    "fusion_margin": 0.1432817578315735
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 4,
+      "concept": "a bill like a hooked-seabird",
+      "activation": 0.24125917255878448
+     },
+     {
+      "idx": 212,
+      "concept": "has rounded wings",
+      "activation": 0.23535014688968658
+     },
+     {
+      "idx": 279,
+      "concept": "a brown coloured bill",
+      "activation": 0.22790545225143433
+     },
+     {
+      "idx": 227,
+      "concept": "a gull-like body shape",
+      "activation": 0.22602717578411102
+     },
+     {
+      "idx": 2,
+      "concept": "a hooked bill",
+      "activation": 0.22340866923332214
+     }
+    ],
+    "disc": [
+     {
+      "idx": 161,
+      "concept": "a pink coloured forehead",
+      "activation": 0.14752647280693054
+     },
+     {
+      "idx": 88,
+      "concept": "a pink coloured upper tail",
+      "activation": 0.14520733058452606
+     },
+     {
+      "idx": 176,
+      "concept": "a pink coloured under tail",
+      "activation": 0.14465945959091187
+     },
+     {
+      "idx": 287,
+      "concept": "a pink coloured bill",
+      "activation": 0.13677586615085602
+     },
+     {
+      "idx": 288,
+      "concept": "a orange coloured bill",
+      "activation": 0.13676844537258148
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 19,
+   "image_path": "001.Black_footed_Albatross/Black_Footed_Albatross_0077_796114.jpg",
+   "ground_truth": 0,
+   "angular_prediction": 0,
+   "distance_prediction": 0,
+   "fusion_prediction": 0,
+   "branch_scores": {
+    "angular_top": 0.3363240361213684,
+    "disc_top": 0.30079126358032227,
+    "fusion_top": 0.6371152997016907,
+    "fusion_margin": 0.08580923080444336
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 4,
+      "concept": "a bill like a hooked-seabird",
+      "activation": 0.2511621117591858
+     },
+     {
+      "idx": 227,
+      "concept": "a gull-like body shape",
+      "activation": 0.23598848283290863
+     },
+     {
+      "idx": 2,
+      "concept": "a hooked bill",
+      "activation": 0.23142844438552856
+     },
+     {
+      "idx": 212,
+      "concept": "has rounded wings",
+      "activation": 0.2293930947780609
+     },
+     {
+      "idx": 25,
+      "concept": "a brown coloured upper body",
+      "activation": 0.22473017871379852
+     }
+    ],
+    "disc": [
+     {
+      "idx": 4,
+      "concept": "a bill like a hooked-seabird",
+      "activation": 0.139121413230896
+     },
+     {
+      "idx": 56,
+      "concept": "a striped pattern in the breast",
+      "activation": 0.1250939816236496
+     },
+     {
+      "idx": 103,
+      "concept": "a striped pattern in the head",
+      "activation": 0.12251535803079605
+     },
+     {
+      "idx": 99,
+      "concept": "a eyebrow pattern in the head",
+      "activation": 0.1223447173833847
+     },
+     {
+      "idx": 177,
+      "concept": "a orange coloured under tail",
+      "activation": 0.12085084617137909
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 20,
+   "image_path": "001.Black_footed_Albatross/Black_Footed_Albatross_0032_796115.jpg",
+   "ground_truth": 0,
+   "angular_prediction": 0,
+   "distance_prediction": 0,
+   "fusion_prediction": 0,
+   "branch_scores": {
+    "angular_top": 0.3415737748146057,
+    "disc_top": 0.30899226665496826,
+    "fusion_top": 0.650566041469574,
+    "fusion_margin": 0.06230860948562622
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 4,
+      "concept": "a bill like a hooked-seabird",
+      "activation": 0.24220344424247742
+     },
+     {
+      "idx": 212,
+      "concept": "has rounded wings",
+      "activation": 0.2269037812948227
+     },
+     {
+      "idx": 214,
+      "concept": "has broad wings",
+      "activation": 0.22423797845840454
+     },
+     {
+      "idx": 216,
+      "concept": "has long wings",
+      "activation": 0.2175734043121338
+     },
+     {
+      "idx": 222,
+      "concept": "a upright-perching_water-like body shape",
+      "activation": 0.21541857719421387
+     }
+    ],
+    "disc": [
+     {
+      "idx": 4,
+      "concept": "a bill like a hooked-seabird",
+      "activation": 0.12903565168380737
+     },
+     {
+      "idx": 168,
+      "concept": "a brown coloured under tail",
+      "activation": 0.11827000230550766
+     },
+     {
+      "idx": 10,
+      "concept": "a brown coloured wing",
+      "activation": 0.11315040290355682
+     },
+     {
+      "idx": 263,
+      "concept": "a blue coloured leg",
+      "activation": 0.10707424581050873
+     },
+     {
+      "idx": 176,
+      "concept": "a pink coloured under tail",
+      "activation": 0.10679972171783447
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 39,
+   "image_path": "002.Laysan_Albatross/Laysan_Albatross_0055_570.jpg",
+   "ground_truth": 1,
+   "angular_prediction": 1,
+   "distance_prediction": 1,
+   "fusion_prediction": 1,
+   "branch_scores": {
+    "angular_top": 0.3020857870578766,
+    "disc_top": 0.24867728352546692,
+    "fusion_top": 0.5507630705833435,
+    "fusion_margin": 0.06437939405441284
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 223,
+      "concept": "a chicken-like-marsh body shape",
+      "activation": 0.2547406852245331
+     },
+     {
+      "idx": 96,
+      "concept": "a crested pattern in the head",
+      "activation": 0.25389137864112854
+     },
+     {
+      "idx": 35,
+      "concept": "a black coloured upper body",
+      "activation": 0.24778270721435547
+     },
+     {
+      "idx": 50,
+      "concept": "a black coloured lower body",
+      "activation": 0.238822340965271
+     },
+     {
+      "idx": 222,
+      "concept": "a upright-perching_water-like body shape",
+      "activation": 0.23872151970863342
+     }
+    ],
+    "disc": [
+     {
+      "idx": 96,
+      "concept": "a crested pattern in the head",
+      "activation": 0.15483129024505615
+     },
+     {
+      "idx": 206,
+      "concept": "a pink coloured belly",
+      "activation": 0.15159572660923004
+     },
+     {
+      "idx": 272,
+      "concept": "a pink coloured leg",
+      "activation": 0.14105409383773804
+     },
+     {
+      "idx": 4,
+      "concept": "a bill like a hooked-seabird",
+      "activation": 0.1383357048034668
+     },
+     {
+      "idx": 265,
+      "concept": "a iridescent coloured leg",
+      "activation": 0.13749535381793976
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 44,
+   "image_path": "002.Laysan_Albatross/Laysan_Albatross_0047_619.jpg",
+   "ground_truth": 1,
+   "angular_prediction": 1,
+   "distance_prediction": 1,
+   "fusion_prediction": 1,
+   "branch_scores": {
+    "angular_top": 0.27261561155319214,
+    "disc_top": 0.2530185580253601,
+    "fusion_top": 0.5256341695785522,
+    "fusion_margin": 0.019213438034057617
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 227,
+      "concept": "a gull-like body shape",
+      "activation": 0.2612055540084839
+     },
+     {
+      "idx": 4,
+      "concept": "a bill like a hooked-seabird",
+      "activation": 0.25431931018829346
+     },
+     {
+      "idx": 212,
+      "concept": "has rounded wings",
+      "activation": 0.2502361536026001
+     },
+     {
+      "idx": 223,
+      "concept": "a chicken-like-marsh body shape",
+      "activation": 0.24629388749599457
+     },
+     {
+      "idx": 2,
+      "concept": "a hooked bill",
+      "activation": 0.2405584454536438
+     }
+    ],
+    "disc": [
+     {
+      "idx": 4,
+      "concept": "a bill like a hooked-seabird",
+      "activation": 0.13361458480358124
+     },
+     {
+      "idx": 227,
+      "concept": "a gull-like body shape",
+      "activation": 0.12915866076946259
+     },
+     {
+      "idx": 246,
+      "concept": "a striped pattern in the belly",
+      "activation": 0.12434121966362
+     },
+     {
+      "idx": 164,
+      "concept": "a white coloured forehead",
+      "activation": 0.11910151690244675
+     },
+     {
+      "idx": 175,
+      "concept": "a green coloured under tail",
+      "activation": 0.11385650932788849
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 45,
+   "image_path": "002.Laysan_Albatross/Laysan_Albatross_0088_883.jpg",
+   "ground_truth": 1,
+   "angular_prediction": 1,
+   "distance_prediction": 1,
+   "fusion_prediction": 1,
+   "branch_scores": {
+    "angular_top": 0.34718799591064453,
+    "disc_top": 0.2853689193725586,
+    "fusion_top": 0.6325569152832031,
+    "fusion_margin": 0.11718612909317017
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 4,
+      "concept": "a bill like a hooked-seabird",
+      "activation": 0.24222035706043243
+     },
+     {
+      "idx": 227,
+      "concept": "a gull-like body shape",
+      "activation": 0.218470498919487
+     },
+     {
+      "idx": 223,
+      "concept": "a chicken-like-marsh body shape",
+      "activation": 0.2148064225912094
+     },
+     {
+      "idx": 0,
+      "concept": "a curved bill",
+      "activation": 0.21219943463802338
+     },
+     {
+      "idx": 96,
+      "concept": "a crested pattern in the head",
+      "activation": 0.21206800639629364
+     }
+    ],
+    "disc": [
+     {
+      "idx": 99,
+      "concept": "a eyebrow pattern in the head",
+      "activation": 0.13707339763641357
+     },
+     {
+      "idx": 4,
+      "concept": "a bill like a hooked-seabird",
+      "activation": 0.13640141487121582
+     },
+     {
+      "idx": 144,
+      "concept": "a orange coloured eye",
+      "activation": 0.12757740914821625
+     },
+     {
+      "idx": 142,
+      "concept": "a green coloured eye",
+      "activation": 0.12472495436668396
+     },
+     {
+      "idx": 160,
+      "concept": "a green coloured forehead",
+      "activation": 0.12364867329597473
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 55,
+   "image_path": "002.Laysan_Albatross/Laysan_Albatross_0029_482.jpg",
+   "ground_truth": 1,
+   "angular_prediction": 1,
+   "distance_prediction": 1,
+   "fusion_prediction": 1,
+   "branch_scores": {
+    "angular_top": 0.34000852704048157,
+    "disc_top": 0.2846531569957733,
+    "fusion_top": 0.6246616840362549,
+    "fusion_margin": 0.08870285749435425
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 4,
+      "concept": "a bill like a hooked-seabird",
+      "activation": 0.251625657081604
+     },
+     {
+      "idx": 227,
+      "concept": "a gull-like body shape",
+      "activation": 0.23380053043365479
+     },
+     {
+      "idx": 223,
+      "concept": "a chicken-like-marsh body shape",
+      "activation": 0.2287033200263977
+     },
+     {
+      "idx": 36,
+      "concept": "a white coloured upper body",
+      "activation": 0.22799234092235565
+     },
+     {
+      "idx": 290,
+      "concept": "a white coloured bill",
+      "activation": 0.22666524350643158
+     }
+    ],
+    "disc": [
+     {
+      "idx": 4,
+      "concept": "a bill like a hooked-seabird",
+      "activation": 0.14103305339813232
+     },
+     {
+      "idx": 173,
+      "concept": "a yellow coloured under tail",
+      "activation": 0.11183720082044601
+     },
+     {
+      "idx": 0,
+      "concept": "a curved bill",
+      "activation": 0.11020328849554062
+     },
+     {
+      "idx": 107,
+      "concept": "a iridescent coloured breast",
+      "activation": 0.10905249416828156
+     },
+     {
+      "idx": 122,
+      "concept": "a iridescent coloured throat",
+      "activation": 0.10636109858751297
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 57,
+   "image_path": "002.Laysan_Albatross/Laysan_Albatross_0083_756.jpg",
+   "ground_truth": 1,
+   "angular_prediction": 1,
+   "distance_prediction": 1,
+   "fusion_prediction": 1,
+   "branch_scores": {
+    "angular_top": 0.2797912359237671,
+    "disc_top": 0.23313285410404205,
+    "fusion_top": 0.512924075126648,
+    "fusion_margin": 0.09712505340576172
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 227,
+      "concept": "a gull-like body shape",
+      "activation": 0.24424384534358978
+     },
+     {
+      "idx": 4,
+      "concept": "a bill like a hooked-seabird",
+      "activation": 0.23051178455352783
+     },
+     {
+      "idx": 220,
+      "concept": "a medium bird",
+      "activation": 0.22399842739105225
+     },
+     {
+      "idx": 223,
+      "concept": "a chicken-like-marsh body shape",
+      "activation": 0.22248375415802002
+     },
+     {
+      "idx": 235,
+      "concept": "a perching-like body shape",
+      "activation": 0.22194543480873108
+     }
+    ],
+    "disc": [
+     {
+      "idx": 4,
+      "concept": "a bill like a hooked-seabird",
+      "activation": 0.11728304624557495
+     },
+     {
+      "idx": 227,
+      "concept": "a gull-like body shape",
+      "activation": 0.112145334482193
+     },
+     {
+      "idx": 209,
+      "concept": "a white coloured belly",
+      "activation": 0.1074797585606575
+     },
+     {
+      "idx": 205,
+      "concept": "a green coloured belly",
+      "activation": 0.10273237526416779
+     },
+     {
+      "idx": 197,
+      "concept": "a blue coloured belly",
+      "activation": 0.10246546566486359
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 58,
+   "image_path": "002.Laysan_Albatross/Laysan_Albatross_0094_1013.jpg",
+   "ground_truth": 1,
+   "angular_prediction": 1,
+   "distance_prediction": 1,
+   "fusion_prediction": 1,
+   "branch_scores": {
+    "angular_top": 0.30821824073791504,
+    "disc_top": 0.2675186097621918,
+    "fusion_top": 0.5757368803024292,
+    "fusion_margin": 0.040248990058898926
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 4,
+      "concept": "a bill like a hooked-seabird",
+      "activation": 0.25488755106925964
+     },
+     {
+      "idx": 227,
+      "concept": "a gull-like body shape",
+      "activation": 0.24656102061271667
+     },
+     {
+      "idx": 212,
+      "concept": "has rounded wings",
+      "activation": 0.2412944734096527
+     },
+     {
+      "idx": 3,
+      "concept": "a needle shaped bill",
+      "activation": 0.23496414721012115
+     },
+     {
+      "idx": 214,
+      "concept": "has broad wings",
+      "activation": 0.23369859158992767
+     }
+    ],
+    "disc": [
+     {
+      "idx": 4,
+      "concept": "a bill like a hooked-seabird",
+      "activation": 0.13654932379722595
+     },
+     {
+      "idx": 175,
+      "concept": "a green coloured under tail",
+      "activation": 0.1170579195022583
+     },
+     {
+      "idx": 285,
+      "concept": "a olive coloured bill",
+      "activation": 0.1155247762799263
+     },
+     {
+      "idx": 176,
+      "concept": "a pink coloured under tail",
+      "activation": 0.11195900291204453
+     },
+     {
+      "idx": 286,
+      "concept": "a green coloured bill",
+      "activation": 0.10989698022603989
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 62,
+   "image_path": "003.Sooty_Albatross/Sooty_Albatross_0001_1071.jpg",
+   "ground_truth": 2,
+   "angular_prediction": 2,
+   "distance_prediction": 2,
+   "fusion_prediction": 2,
+   "branch_scores": {
+    "angular_top": 0.2850179970264435,
+    "disc_top": 0.21736837923526764,
+    "fusion_top": 0.5023863911628723,
+    "fusion_margin": 0.10798346996307373
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 227,
+      "concept": "a gull-like body shape",
+      "activation": 0.25407612323760986
+     },
+     {
+      "idx": 223,
+      "concept": "a chicken-like-marsh body shape",
+      "activation": 0.24394232034683228
+     },
+     {
+      "idx": 222,
+      "concept": "a upright-perching_water-like body shape",
+      "activation": 0.23836493492126465
+     },
+     {
+      "idx": 232,
+      "concept": "a sandpiper-like body shape",
+      "activation": 0.23708675801753998
+     },
+     {
+      "idx": 4,
+      "concept": "a bill like a hooked-seabird",
+      "activation": 0.2370670586824417
+     }
+    ],
+    "disc": [
+     {
+      "idx": 197,
+      "concept": "a blue coloured belly",
+      "activation": 0.14639736711978912
+     },
+     {
+      "idx": 182,
+      "concept": "a blue coloured nape",
+      "activation": 0.1463756114244461
+     },
+     {
+      "idx": 227,
+      "concept": "a gull-like body shape",
+      "activation": 0.14290158450603485
+     },
+     {
+      "idx": 263,
+      "concept": "a blue coloured leg",
+      "activation": 0.13964645564556122
+     },
+     {
+      "idx": 135,
+      "concept": "a blue coloured eye",
+      "activation": 0.13958583772182465
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 66,
+   "image_path": "003.Sooty_Albatross/Sooty_Albatross_0063_1101.jpg",
+   "ground_truth": 2,
+   "angular_prediction": 2,
+   "distance_prediction": 2,
+   "fusion_prediction": 2,
+   "branch_scores": {
+    "angular_top": 0.3224842846393585,
+    "disc_top": 0.2955625653266907,
+    "fusion_top": 0.6180468797683716,
+    "fusion_margin": 0.06424176692962646
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 4,
+      "concept": "a bill like a hooked-seabird",
+      "activation": 0.2325313687324524
+     },
+     {
+      "idx": 90,
+      "concept": "a black coloured upper tail",
+      "activation": 0.22588589787483215
+     },
+     {
+      "idx": 234,
+      "concept": "a swallow-like body shape",
+      "activation": 0.22522637248039246
+     },
+     {
+      "idx": 227,
+      "concept": "a gull-like body shape",
+      "activation": 0.21978159248828888
+     },
+     {
+      "idx": 73,
+      "concept": "a forked tail",
+      "activation": 0.21565072238445282
+     }
+    ],
+    "disc": [
+     {
+      "idx": 4,
+      "concept": "a bill like a hooked-seabird",
+      "activation": 0.142132967710495
+     },
+     {
+      "idx": 135,
+      "concept": "a blue coloured eye",
+      "activation": 0.14134131371974945
+     },
+     {
+      "idx": 167,
+      "concept": "a blue coloured under tail",
+      "activation": 0.1378566026687622
+     },
+     {
+      "idx": 152,
+      "concept": "a blue coloured forehead",
+      "activation": 0.13375388085842133
+     },
+     {
+      "idx": 79,
+      "concept": "a blue coloured upper tail",
+      "activation": 0.13139893114566803
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 71,
+   "image_path": "003.Sooty_Albatross/Sooty_Albatross_0045_1162.jpg",
+   "ground_truth": 2,
+   "angular_prediction": 2,
+   "distance_prediction": 2,
+   "fusion_prediction": 2,
+   "branch_scores": {
+    "angular_top": 0.2838931381702423,
+    "disc_top": 0.2650722861289978,
+    "fusion_top": 0.5489654541015625,
+    "fusion_margin": 0.1460985541343689
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 183,
+      "concept": "a brown coloured nape",
+      "activation": 0.25242990255355835
+     },
+     {
+      "idx": 279,
+      "concept": "a brown coloured bill",
+      "activation": 0.24912190437316895
+     },
+     {
+      "idx": 25,
+      "concept": "a brown coloured upper body",
+      "activation": 0.24693657457828522
+     },
+     {
+      "idx": 35,
+      "concept": "a black coloured upper body",
+      "activation": 0.24678070843219757
+     },
+     {
+      "idx": 29,
+      "concept": "a grey coloured upper body",
+      "activation": 0.24356622993946075
+     }
+    ],
+    "disc": [
+     {
+      "idx": 183,
+      "concept": "a brown coloured nape",
+      "activation": 0.1844945251941681
+     },
+     {
+      "idx": 99,
+      "concept": "a eyebrow pattern in the head",
+      "activation": 0.16572557389736176
+     },
+     {
+      "idx": 10,
+      "concept": "a brown coloured wing",
+      "activation": 0.16566102206707
+     },
+     {
+      "idx": 148,
+      "concept": "a buff coloured eye",
+      "activation": 0.16207000613212585
+     },
+     {
+      "idx": 136,
+      "concept": "a brown coloured eye",
+      "activation": 0.16048821806907654
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 73,
+   "image_path": "003.Sooty_Albatross/Sooty_Albatross_0074_1221.jpg",
+   "ground_truth": 2,
+   "angular_prediction": 2,
+   "distance_prediction": 2,
+   "fusion_prediction": 2,
+   "branch_scores": {
+    "angular_top": 0.35020458698272705,
+    "disc_top": 0.29547765851020813,
+    "fusion_top": 0.6456822156906128,
+    "fusion_margin": 0.11892026662826538
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 4,
+      "concept": "a bill like a hooked-seabird",
+      "activation": 0.24846060574054718
+     },
+     {
+      "idx": 279,
+      "concept": "a brown coloured bill",
+      "activation": 0.24526074528694153
+     },
+     {
+      "idx": 285,
+      "concept": "a olive coloured bill",
+      "activation": 0.2391585111618042
+     },
+     {
+      "idx": 283,
+      "concept": "a grey coloured bill",
+      "activation": 0.2359643578529358
+     },
+     {
+      "idx": 289,
+      "concept": "a black coloured bill",
+      "activation": 0.23384374380111694
+     }
+    ],
+    "disc": [
+     {
+      "idx": 4,
+      "concept": "a bill like a hooked-seabird",
+      "activation": 0.1394716203212738
+     },
+     {
+      "idx": 10,
+      "concept": "a brown coloured wing",
+      "activation": 0.13763704895973206
+     },
+     {
+      "idx": 148,
+      "concept": "a buff coloured eye",
+      "activation": 0.13673612475395203
+     },
+     {
+      "idx": 285,
+      "concept": "a olive coloured bill",
+      "activation": 0.13170143961906433
+     },
+     {
+      "idx": 168,
+      "concept": "a brown coloured under tail",
+      "activation": 0.1310957968235016
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 74,
+   "image_path": "003.Sooty_Albatross/Sooty_Albatross_0021_796339.jpg",
+   "ground_truth": 2,
+   "angular_prediction": 2,
+   "distance_prediction": 2,
+   "fusion_prediction": 2,
+   "branch_scores": {
+    "angular_top": 0.3536251187324524,
+    "disc_top": 0.31159359216690063,
+    "fusion_top": 0.665218710899353,
+    "fusion_margin": 0.10867339372634888
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 4,
+      "concept": "a bill like a hooked-seabird",
+      "activation": 0.24905693531036377
+     },
+     {
+      "idx": 35,
+      "concept": "a black coloured upper body",
+      "activation": 0.24410924315452576
+     },
+     {
+      "idx": 227,
+      "concept": "a gull-like body shape",
+      "activation": 0.23735356330871582
+     },
+     {
+      "idx": 29,
+      "concept": "a grey coloured upper body",
+      "activation": 0.23588448762893677
+     },
+     {
+      "idx": 289,
+      "concept": "a black coloured bill",
+      "activation": 0.23519200086593628
+     }
+    ],
+    "disc": [
+     {
+      "idx": 4,
+      "concept": "a bill like a hooked-seabird",
+      "activation": 0.1506832391023636
+     },
+     {
+      "idx": 145,
+      "concept": "a black coloured eye",
+      "activation": 0.1342775672674179
+     },
+     {
+      "idx": 135,
+      "concept": "a blue coloured eye",
+      "activation": 0.1326940655708313
+     },
+     {
+      "idx": 263,
+      "concept": "a blue coloured leg",
+      "activation": 0.13256382942199707
+     },
+     {
+      "idx": 140,
+      "concept": "a yellow coloured eye",
+      "activation": 0.13157027959823608
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 102,
+   "image_path": "004.Groove_billed_Ani/Groove_Billed_Ani_0076_1661.jpg",
+   "ground_truth": 3,
+   "angular_prediction": 3,
+   "distance_prediction": 3,
+   "fusion_prediction": 3,
+   "branch_scores": {
+    "angular_top": 0.34425193071365356,
+    "disc_top": 0.23364584147930145,
+    "fusion_top": 0.5778977870941162,
+    "fusion_margin": 0.1020861268043518
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 131,
+      "concept": "a black coloured throat",
+      "activation": 0.2705162465572357
+     },
+     {
+      "idx": 90,
+      "concept": "a black coloured upper tail",
+      "activation": 0.2608010768890381
+     },
+     {
+      "idx": 127,
+      "concept": "a olive coloured throat",
+      "activation": 0.2558514177799225
+     },
+     {
+      "idx": 289,
+      "concept": "a black coloured bill",
+      "activation": 0.25257885456085205
+     },
+     {
+      "idx": 274,
+      "concept": "a black coloured leg",
+      "activation": 0.2524448037147522
+     }
+    ],
+    "disc": [
+     {
+      "idx": 268,
+      "concept": "a grey coloured leg",
+      "activation": 0.1490323841571808
+     },
+     {
+      "idx": 274,
+      "concept": "a black coloured leg",
+      "activation": 0.14092743396759033
+     },
+     {
+      "idx": 193,
+      "concept": "a black coloured nape",
+      "activation": 0.1349736750125885
+     },
+     {
+      "idx": 187,
+      "concept": "a grey coloured nape",
+      "activation": 0.13209813833236694
+     },
+     {
+      "idx": 183,
+      "concept": "a brown coloured nape",
+      "activation": 0.1298912763595581
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 104,
+   "image_path": "004.Groove_billed_Ani/Groove_Billed_Ani_0072_1696.jpg",
+   "ground_truth": 3,
+   "angular_prediction": 3,
+   "distance_prediction": 3,
+   "fusion_prediction": 3,
+   "branch_scores": {
+    "angular_top": 0.3160686492919922,
+    "disc_top": 0.22348825633525848,
+    "fusion_top": 0.5395569205284119,
+    "fusion_margin": 0.10454899072647095
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 90,
+      "concept": "a black coloured upper tail",
+      "activation": 0.2903423607349396
+     },
+     {
+      "idx": 178,
+      "concept": "a black coloured under tail",
+      "activation": 0.2675115168094635
+     },
+     {
+      "idx": 80,
+      "concept": "a brown coloured upper tail",
+      "activation": 0.2600557208061218
+     },
+     {
+      "idx": 131,
+      "concept": "a black coloured throat",
+      "activation": 0.2586701810359955
+     },
+     {
+      "idx": 50,
+      "concept": "a black coloured lower body",
+      "activation": 0.25298935174942017
+     }
+    ],
+    "disc": [
+     {
+      "idx": 116,
+      "concept": "a black coloured breast",
+      "activation": 0.13431978225708008
+     },
+     {
+      "idx": 274,
+      "concept": "a black coloured leg",
+      "activation": 0.13233843445777893
+     },
+     {
+      "idx": 90,
+      "concept": "a black coloured upper tail",
+      "activation": 0.12123916298151016
+     },
+     {
+      "idx": 131,
+      "concept": "a black coloured throat",
+      "activation": 0.12025136500597
+     },
+     {
+      "idx": 193,
+      "concept": "a black coloured nape",
+      "activation": 0.1167483925819397
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 105,
+   "image_path": "004.Groove_billed_Ani/Groove_Billed_Ani_0047_1706.jpg",
+   "ground_truth": 3,
+   "angular_prediction": 3,
+   "distance_prediction": 3,
+   "fusion_prediction": 3,
+   "branch_scores": {
+    "angular_top": 0.3498459756374359,
+    "disc_top": 0.2657696306705475,
+    "fusion_top": 0.6156156063079834,
+    "fusion_margin": 0.12628716230392456
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 35,
+      "concept": "a black coloured upper body",
+      "activation": 0.2954729199409485
+     },
+     {
+      "idx": 90,
+      "concept": "a black coloured upper tail",
+      "activation": 0.2949395179748535
+     },
+     {
+      "idx": 50,
+      "concept": "a black coloured lower body",
+      "activation": 0.28396347165107727
+     },
+     {
+      "idx": 178,
+      "concept": "a black coloured under tail",
+      "activation": 0.2737716734409332
+     },
+     {
+      "idx": 289,
+      "concept": "a black coloured bill",
+      "activation": 0.27078747749328613
+     }
+    ],
+    "disc": [
+     {
+      "idx": 274,
+      "concept": "a black coloured leg",
+      "activation": 0.1337241232395172
+     },
+     {
+      "idx": 145,
+      "concept": "a black coloured eye",
+      "activation": 0.1306111365556717
+     },
+     {
+      "idx": 116,
+      "concept": "a black coloured breast",
+      "activation": 0.13055771589279175
+     },
+     {
+      "idx": 108,
+      "concept": "a purple coloured breast",
+      "activation": 0.1282370388507843
+     },
+     {
+      "idx": 82,
+      "concept": "a purple coloured upper tail",
+      "activation": 0.12741082906723022
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 107,
+   "image_path": "004.Groove_billed_Ani/Groove_Billed_Ani_0091_1728.jpg",
+   "ground_truth": 3,
+   "angular_prediction": 3,
+   "distance_prediction": 3,
+   "fusion_prediction": 3,
+   "branch_scores": {
+    "angular_top": 0.3418676257133484,
+    "disc_top": 0.23703986406326294,
+    "fusion_top": 0.5789074897766113,
+    "fusion_margin": 0.12508970499038696
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 90,
+      "concept": "a black coloured upper tail",
+      "activation": 0.3017927408218384
+     },
+     {
+      "idx": 20,
+      "concept": "a black coloured wing",
+      "activation": 0.27191275358200073
+     },
+     {
+      "idx": 178,
+      "concept": "a black coloured under tail",
+      "activation": 0.26920822262763977
+     },
+     {
+      "idx": 84,
+      "concept": "a grey coloured upper tail",
+      "activation": 0.2663455009460449
+     },
+     {
+      "idx": 131,
+      "concept": "a black coloured throat",
+      "activation": 0.26127952337265015
+     }
+    ],
+    "disc": [
+     {
+      "idx": 84,
+      "concept": "a grey coloured upper tail",
+      "activation": 0.15426437556743622
+     },
+     {
+      "idx": 76,
+      "concept": "a fan-shaped tail",
+      "activation": 0.15036961436271667
+     },
+     {
+      "idx": 90,
+      "concept": "a black coloured upper tail",
+      "activation": 0.14927035570144653
+     },
+     {
+      "idx": 78,
+      "concept": "a squared tail",
+      "activation": 0.14577937126159668
+     },
+     {
+      "idx": 193,
+      "concept": "a black coloured nape",
+      "activation": 0.14385932683944702
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  }
+ ],
+ "type4_fusion_failed": [
+  {
+   "sample_id": 6,
+   "image_path": "001.Black_footed_Albatross/Black_Footed_Albatross_0023_796059.jpg",
+   "ground_truth": 0,
+   "angular_prediction": 2,
+   "distance_prediction": 2,
+   "fusion_prediction": 2,
+   "branch_scores": {
+    "angular_top": 0.2951188385486603,
+    "disc_top": 0.2918761074542999,
+    "fusion_top": 0.5869949460029602,
+    "fusion_margin": 0.03231608867645264
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 227,
+      "concept": "a gull-like body shape",
+      "activation": 0.267049640417099
+     },
+     {
+      "idx": 4,
+      "concept": "a bill like a hooked-seabird",
+      "activation": 0.2571256160736084
+     },
+     {
+      "idx": 3,
+      "concept": "a needle shaped bill",
+      "activation": 0.25612175464630127
+     },
+     {
+      "idx": 212,
+      "concept": "has rounded wings",
+      "activation": 0.2551475763320923
+     },
+     {
+      "idx": 223,
+      "concept": "a chicken-like-marsh body shape",
+      "activation": 0.2502277195453644
+     }
+    ],
+    "disc": [
+     {
+      "idx": 4,
+      "concept": "a bill like a hooked-seabird",
+      "activation": 0.14465659856796265
+     },
+     {
+      "idx": 99,
+      "concept": "a eyebrow pattern in the head",
+      "activation": 0.14396265149116516
+     },
+     {
+      "idx": 161,
+      "concept": "a pink coloured forehead",
+      "activation": 0.13897502422332764
+     },
+     {
+      "idx": 160,
+      "concept": "a green coloured forehead",
+      "activation": 0.1361687332391739
+     },
+     {
+      "idx": 166,
+      "concept": "a buff coloured forehead",
+      "activation": 0.1353645622730255
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 119,
+   "image_path": "004.Groove_billed_Ani/Groove_Billed_Ani_0012_1784.jpg",
+   "ground_truth": 3,
+   "angular_prediction": 29,
+   "distance_prediction": 29,
+   "fusion_prediction": 29,
+   "branch_scores": {
+    "angular_top": 0.2872830629348755,
+    "disc_top": 0.22209252417087555,
+    "fusion_top": 0.5093755722045898,
+    "fusion_margin": 0.03135615587234497
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 90,
+      "concept": "a black coloured upper tail",
+      "activation": 0.28715744614601135
+     },
+     {
+      "idx": 193,
+      "concept": "a black coloured nape",
+      "activation": 0.2676960825920105
+     },
+     {
+      "idx": 178,
+      "concept": "a black coloured under tail",
+      "activation": 0.2623589336872101
+     },
+     {
+      "idx": 35,
+      "concept": "a black coloured upper body",
+      "activation": 0.26132073998451233
+     },
+     {
+      "idx": 69,
+      "concept": "a black coloured back",
+      "activation": 0.25074928998947144
+     }
+    ],
+    "disc": [
+     {
+      "idx": 193,
+      "concept": "a black coloured nape",
+      "activation": 0.15932674705982208
+     },
+     {
+      "idx": 304,
+      "concept": "a black coloured crown",
+      "activation": 0.1481371521949768
+     },
+     {
+      "idx": 95,
+      "concept": "a malar pattern in the head",
+      "activation": 0.14363832771778107
+     },
+     {
+      "idx": 90,
+      "concept": "a black coloured upper tail",
+      "activation": 0.1388765424489975
+     },
+     {
+      "idx": 274,
+      "concept": "a black coloured leg",
+      "activation": 0.13866014778614044
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 145,
+   "image_path": "005.Crested_Auklet/Crested_Auklet_0075_785259.jpg",
+   "ground_truth": 4,
+   "angular_prediction": 7,
+   "distance_prediction": 7,
+   "fusion_prediction": 7,
+   "branch_scores": {
+    "angular_top": 0.2444278746843338,
+    "disc_top": 0.23734554648399353,
+    "fusion_top": 0.4817734360694885,
+    "fusion_margin": 0.08706587553024292
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 35,
+      "concept": "a black coloured upper body",
+      "activation": 0.27150675654411316
+     },
+     {
+      "idx": 29,
+      "concept": "a grey coloured upper body",
+      "activation": 0.26981231570243835
+     },
+     {
+      "idx": 225,
+      "concept": "a duck-like body shape",
+      "activation": 0.2692692279815674
+     },
+     {
+      "idx": 223,
+      "concept": "a chicken-like-marsh body shape",
+      "activation": 0.2689814865589142
+     },
+     {
+      "idx": 90,
+      "concept": "a black coloured upper tail",
+      "activation": 0.268216073513031
+     }
+    ],
+    "disc": [
+     {
+      "idx": 245,
+      "concept": "a spotted pattern in the belly",
+      "activation": 0.13765710592269897
+     },
+     {
+      "idx": 122,
+      "concept": "a iridescent coloured throat",
+      "activation": 0.13558967411518097
+     },
+     {
+      "idx": 237,
+      "concept": "a spotted pattern in the back",
+      "activation": 0.13425005972385406
+     },
+     {
+      "idx": 202,
+      "concept": "a grey coloured belly",
+      "activation": 0.1325792372226715
+     },
+     {
+      "idx": 225,
+      "concept": "a duck-like body shape",
+      "activation": 0.12851464748382568
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 244,
+   "image_path": "009.Brewer_Blackbird/Brewer_Blackbird_0095_2610.jpg",
+   "ground_truth": 8,
+   "angular_prediction": 10,
+   "distance_prediction": 10,
+   "fusion_prediction": 10,
+   "branch_scores": {
+    "angular_top": 0.2796093821525574,
+    "disc_top": 0.2085893303155899,
+    "fusion_top": 0.4881986975669861,
+    "fusion_margin": 0.11625659465789795
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 80,
+      "concept": "a brown coloured upper tail",
+      "activation": 0.2739454209804535
+     },
+     {
+      "idx": 25,
+      "concept": "a brown coloured upper body",
+      "activation": 0.2717736065387726
+     },
+     {
+      "idx": 279,
+      "concept": "a brown coloured bill",
+      "activation": 0.27023595571517944
+     },
+     {
+      "idx": 35,
+      "concept": "a black coloured upper body",
+      "activation": 0.2683759331703186
+     },
+     {
+      "idx": 106,
+      "concept": "a brown coloured breast",
+      "activation": 0.2626078426837921
+     }
+    ],
+    "disc": [
+     {
+      "idx": 249,
+      "concept": "has primary colour brown",
+      "activation": 0.14256815612316132
+     },
+     {
+      "idx": 105,
+      "concept": "a blue coloured breast",
+      "activation": 0.1395138055086136
+     },
+     {
+      "idx": 106,
+      "concept": "a brown coloured breast",
+      "activation": 0.13610710203647614
+     },
+     {
+      "idx": 278,
+      "concept": "a blue coloured bill",
+      "activation": 0.13471655547618866
+     },
+     {
+      "idx": 281,
+      "concept": "a purple coloured bill",
+      "activation": 0.1304863840341568
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 245,
+   "image_path": "009.Brewer_Blackbird/Brewer_Blackbird_0035_2611.jpg",
+   "ground_truth": 8,
+   "angular_prediction": 26,
+   "distance_prediction": 25,
+   "fusion_prediction": 25,
+   "branch_scores": {
+    "angular_top": 0.29373887181282043,
+    "disc_top": 0.23332057893276215,
+    "fusion_top": 0.5227106213569641,
+    "fusion_margin": 0.0004621744155883789
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 35,
+      "concept": "a black coloured upper body",
+      "activation": 0.28449884057044983
+     },
+     {
+      "idx": 90,
+      "concept": "a black coloured upper tail",
+      "activation": 0.26921239495277405
+     },
+     {
+      "idx": 289,
+      "concept": "a black coloured bill",
+      "activation": 0.26145491003990173
+     },
+     {
+      "idx": 50,
+      "concept": "a black coloured lower body",
+      "activation": 0.2598714232444763
+     },
+     {
+      "idx": 131,
+      "concept": "a black coloured throat",
+      "activation": 0.2590477168560028
+     }
+    ],
+    "disc": [
+     {
+      "idx": 193,
+      "concept": "a black coloured nape",
+      "activation": 0.13807053864002228
+     },
+     {
+      "idx": 196,
+      "concept": "a buff coloured nape",
+      "activation": 0.13609084486961365
+     },
+     {
+      "idx": 274,
+      "concept": "a black coloured leg",
+      "activation": 0.1322566568851471
+     },
+     {
+      "idx": 220,
+      "concept": "a medium bird",
+      "activation": 0.131300151348114
+     },
+     {
+      "idx": 304,
+      "concept": "a black coloured crown",
+      "activation": 0.12972240149974823
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 256,
+   "image_path": "009.Brewer_Blackbird/Brewer_Blackbird_0103_2273.jpg",
+   "ground_truth": 8,
+   "angular_prediction": 26,
+   "distance_prediction": 26,
+   "fusion_prediction": 26,
+   "branch_scores": {
+    "angular_top": 0.28702449798583984,
+    "disc_top": 0.20131641626358032,
+    "fusion_top": 0.48834091424942017,
+    "fusion_margin": 0.014979660511016846
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 90,
+      "concept": "a black coloured upper tail",
+      "activation": 0.28155428171157837
+     },
+     {
+      "idx": 35,
+      "concept": "a black coloured upper body",
+      "activation": 0.2815307676792145
+     },
+     {
+      "idx": 79,
+      "concept": "a blue coloured upper tail",
+      "activation": 0.2687167823314667
+     },
+     {
+      "idx": 24,
+      "concept": "a blue coloured upper body",
+      "activation": 0.2682173252105713
+     },
+     {
+      "idx": 235,
+      "concept": "a perching-like body shape",
+      "activation": 0.2638911008834839
+     }
+    ],
+    "disc": [
+     {
+      "idx": 277,
+      "concept": "a buff coloured leg",
+      "activation": 0.15284496545791626
+     },
+     {
+      "idx": 263,
+      "concept": "a blue coloured leg",
+      "activation": 0.1476690173149109
+     },
+     {
+      "idx": 274,
+      "concept": "a black coloured leg",
+      "activation": 0.1468801349401474
+     },
+     {
+      "idx": 5,
+      "concept": "a spatulated bill",
+      "activation": 0.14613133668899536
+     },
+     {
+      "idx": 196,
+      "concept": "a buff coloured nape",
+      "activation": 0.14537781476974487
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 259,
+   "image_path": "009.Brewer_Blackbird/Brewer_Blackbird_0115_2279.jpg",
+   "ground_truth": 8,
+   "angular_prediction": 10,
+   "distance_prediction": 10,
+   "fusion_prediction": 10,
+   "branch_scores": {
+    "angular_top": 0.27135565876960754,
+    "disc_top": 0.21191726624965668,
+    "fusion_top": 0.483272910118103,
+    "fusion_margin": 0.028358876705169678
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 121,
+      "concept": "a brown coloured throat",
+      "activation": 0.23904746770858765
+     },
+     {
+      "idx": 289,
+      "concept": "a black coloured bill",
+      "activation": 0.23899459838867188
+     },
+     {
+      "idx": 35,
+      "concept": "a black coloured upper body",
+      "activation": 0.23826400935649872
+     },
+     {
+      "idx": 90,
+      "concept": "a black coloured upper tail",
+      "activation": 0.2379235476255417
+     },
+     {
+      "idx": 131,
+      "concept": "a black coloured throat",
+      "activation": 0.2372473180294037
+     }
+    ],
+    "disc": [
+     {
+      "idx": 263,
+      "concept": "a blue coloured leg",
+      "activation": 0.11342264711856842
+     },
+     {
+      "idx": 196,
+      "concept": "a buff coloured nape",
+      "activation": 0.11088217794895172
+     },
+     {
+      "idx": 264,
+      "concept": "a brown coloured leg",
+      "activation": 0.10948726534843445
+     },
+     {
+      "idx": 274,
+      "concept": "a black coloured leg",
+      "activation": 0.10947494953870773
+     },
+     {
+      "idx": 277,
+      "concept": "a buff coloured leg",
+      "activation": 0.10892561823129654
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 266,
+   "image_path": "009.Brewer_Blackbird/Brewer_Blackbird_0070_2325.jpg",
+   "ground_truth": 8,
+   "angular_prediction": 10,
+   "distance_prediction": 10,
+   "fusion_prediction": 10,
+   "branch_scores": {
+    "angular_top": 0.2159353494644165,
+    "disc_top": 0.23221704363822937,
+    "fusion_top": 0.4481523931026459,
+    "fusion_margin": 0.028062045574188232
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 80,
+      "concept": "a brown coloured upper tail",
+      "activation": 0.23248445987701416
+     },
+     {
+      "idx": 222,
+      "concept": "a upright-perching_water-like body shape",
+      "activation": 0.22839587926864624
+     },
+     {
+      "idx": 121,
+      "concept": "a brown coloured throat",
+      "activation": 0.22772152721881866
+     },
+     {
+      "idx": 234,
+      "concept": "a swallow-like body shape",
+      "activation": 0.22541718184947968
+     },
+     {
+      "idx": 228,
+      "concept": "a hummingbird-like body shape",
+      "activation": 0.22437463700771332
+     }
+    ],
+    "disc": [
+     {
+      "idx": 263,
+      "concept": "a blue coloured leg",
+      "activation": 0.12583807110786438
+     },
+     {
+      "idx": 39,
+      "concept": "a blue coloured lower body",
+      "activation": 0.12068014591932297
+     },
+     {
+      "idx": 182,
+      "concept": "a blue coloured nape",
+      "activation": 0.11851310729980469
+     },
+     {
+      "idx": 228,
+      "concept": "a hummingbird-like body shape",
+      "activation": 0.11515498161315918
+     },
+     {
+      "idx": 135,
+      "concept": "a blue coloured eye",
+      "activation": 0.11302734911441803
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 598,
+   "image_path": "020.Yellow_breasted_Chat/Yellow_Breasted_Chat_0097_21748.jpg",
+   "ground_truth": 19,
+   "angular_prediction": 199,
+   "distance_prediction": 199,
+   "fusion_prediction": 199,
+   "branch_scores": {
+    "angular_top": 0.32452744245529175,
+    "disc_top": 0.18755654990673065,
+    "fusion_top": 0.5120840072631836,
+    "fusion_margin": 0.14922547340393066
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 126,
+      "concept": "a yellow coloured throat",
+      "activation": 0.2573990523815155
+     },
+     {
+      "idx": 85,
+      "concept": "a yellow coloured upper tail",
+      "activation": 0.23612436652183533
+     },
+     {
+      "idx": 222,
+      "concept": "a upright-perching_water-like body shape",
+      "activation": 0.23581358790397644
+     },
+     {
+      "idx": 45,
+      "concept": "a yellow coloured lower body",
+      "activation": 0.23198994994163513
+     },
+     {
+      "idx": 131,
+      "concept": "a black coloured throat",
+      "activation": 0.23187194764614105
+     }
+    ],
+    "disc": [
+     {
+      "idx": 126,
+      "concept": "a yellow coloured throat",
+      "activation": 0.10439302027225494
+     },
+     {
+      "idx": 132,
+      "concept": "a white coloured throat",
+      "activation": 0.09221873432397842
+     },
+     {
+      "idx": 76,
+      "concept": "a fan-shaped tail",
+      "activation": 0.0905604287981987
+     },
+     {
+      "idx": 47,
+      "concept": "a green coloured lower body",
+      "activation": 0.08840133249759674
+     },
+     {
+      "idx": 131,
+      "concept": "a black coloured throat",
+      "activation": 0.08380991220474243
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 645,
+   "image_path": "022.Chuck_will_Widow/Chuck_Will_Widow_0040_796976.jpg",
+   "ground_truth": 21,
+   "angular_prediction": 104,
+   "distance_prediction": 21,
+   "fusion_prediction": 104,
+   "branch_scores": {
+    "angular_top": 0.4391571581363678,
+    "disc_top": 0.31484678387641907,
+    "fusion_top": 0.7529595494270325,
+    "fusion_margin": 0.0012490153312683105
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 25,
+      "concept": "a brown coloured upper body",
+      "activation": 0.26621919870376587
+     },
+     {
+      "idx": 226,
+      "concept": "a owl-like body shape",
+      "activation": 0.2657163143157959
+     },
+     {
+      "idx": 231,
+      "concept": "a hawk-like body shape",
+      "activation": 0.2637142241001129
+     },
+     {
+      "idx": 222,
+      "concept": "a upright-perching_water-like body shape",
+      "activation": 0.2631765604019165
+     },
+     {
+      "idx": 235,
+      "concept": "a perching-like body shape",
+      "activation": 0.262647420167923
+     }
+    ],
+    "disc": [
+     {
+      "idx": 129,
+      "concept": "a pink coloured throat",
+      "activation": 0.15120472013950348
+     },
+     {
+      "idx": 121,
+      "concept": "a brown coloured throat",
+      "activation": 0.1498696506023407
+     },
+     {
+      "idx": 191,
+      "concept": "a pink coloured nape",
+      "activation": 0.1467522829771042
+     },
+     {
+      "idx": 226,
+      "concept": "a owl-like body shape",
+      "activation": 0.14456748962402344
+     },
+     {
+      "idx": 143,
+      "concept": "a pink coloured eye",
+      "activation": 0.14364822208881378
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 664,
+   "image_path": "023.Brandt_Cormorant/Brandt_Cormorant_0016_23077.jpg",
+   "ground_truth": 22,
+   "angular_prediction": 24,
+   "distance_prediction": 22,
+   "fusion_prediction": 24,
+   "branch_scores": {
+    "angular_top": 0.27708402276039124,
+    "disc_top": 0.2654702663421631,
+    "fusion_top": 0.5412771701812744,
+    "fusion_margin": 0.005203366279602051
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 4,
+      "concept": "a bill like a hooked-seabird",
+      "activation": 0.2608063519001007
+     },
+     {
+      "idx": 2,
+      "concept": "a hooked bill",
+      "activation": 0.24603357911109924
+     },
+     {
+      "idx": 289,
+      "concept": "a black coloured bill",
+      "activation": 0.21825368702411652
+     },
+     {
+      "idx": 274,
+      "concept": "a black coloured leg",
+      "activation": 0.21805092692375183
+     },
+     {
+      "idx": 131,
+      "concept": "a black coloured throat",
+      "activation": 0.20897486805915833
+     }
+    ],
+    "disc": [
+     {
+      "idx": 4,
+      "concept": "a bill like a hooked-seabird",
+      "activation": 0.13613562285900116
+     },
+     {
+      "idx": 274,
+      "concept": "a black coloured leg",
+      "activation": 0.12777060270309448
+     },
+     {
+      "idx": 122,
+      "concept": "a iridescent coloured throat",
+      "activation": 0.11477597057819366
+     },
+     {
+      "idx": 130,
+      "concept": "a orange coloured throat",
+      "activation": 0.10954433679580688
+     },
+     {
+      "idx": 2,
+      "concept": "a hooked bill",
+      "activation": 0.10935172438621521
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 687,
+   "image_path": "023.Brandt_Cormorant/Brandt_Cormorant_0068_23019.jpg",
+   "ground_truth": 22,
+   "angular_prediction": 24,
+   "distance_prediction": 24,
+   "fusion_prediction": 24,
+   "branch_scores": {
+    "angular_top": 0.3032001554965973,
+    "disc_top": 0.2730129063129425,
+    "fusion_top": 0.5762130618095398,
+    "fusion_margin": 0.03470247983932495
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 20,
+      "concept": "a black coloured wing",
+      "activation": 0.23395328223705292
+     },
+     {
+      "idx": 212,
+      "concept": "has rounded wings",
+      "activation": 0.23160851001739502
+     },
+     {
+      "idx": 274,
+      "concept": "a black coloured leg",
+      "activation": 0.2291947901248932
+     },
+     {
+      "idx": 35,
+      "concept": "a black coloured upper body",
+      "activation": 0.22832056879997253
+     },
+     {
+      "idx": 90,
+      "concept": "a black coloured upper tail",
+      "activation": 0.22643978893756866
+     }
+    ],
+    "disc": [
+     {
+      "idx": 274,
+      "concept": "a black coloured leg",
+      "activation": 0.13962233066558838
+     },
+     {
+      "idx": 193,
+      "concept": "a black coloured nape",
+      "activation": 0.12606289982795715
+     },
+     {
+      "idx": 0,
+      "concept": "a curved bill",
+      "activation": 0.11996957659721375
+     },
+     {
+      "idx": 189,
+      "concept": "a olive coloured nape",
+      "activation": 0.11828137934207916
+     },
+     {
+      "idx": 215,
+      "concept": "has tapered wings",
+      "activation": 0.11790771782398224
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 740,
+   "image_path": "025.Pelagic_Cormorant/Pelagic_Cormorant_0047_23718.jpg",
+   "ground_truth": 24,
+   "angular_prediction": 22,
+   "distance_prediction": 22,
+   "fusion_prediction": 22,
+   "branch_scores": {
+    "angular_top": 0.2777444124221802,
+    "disc_top": 0.26118454337120056,
+    "fusion_top": 0.5389289855957031,
+    "fusion_margin": 0.0087813138961792
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 20,
+      "concept": "a black coloured wing",
+      "activation": 0.22414162755012512
+     },
+     {
+      "idx": 4,
+      "concept": "a bill like a hooked-seabird",
+      "activation": 0.22398418188095093
+     },
+     {
+      "idx": 289,
+      "concept": "a black coloured bill",
+      "activation": 0.21340228617191315
+     },
+     {
+      "idx": 227,
+      "concept": "a gull-like body shape",
+      "activation": 0.21060118079185486
+     },
+     {
+      "idx": 222,
+      "concept": "a upright-perching_water-like body shape",
+      "activation": 0.20792493224143982
+     }
+    ],
+    "disc": [
+     {
+      "idx": 20,
+      "concept": "a black coloured wing",
+      "activation": 0.12280957400798798
+     },
+     {
+      "idx": 4,
+      "concept": "a bill like a hooked-seabird",
+      "activation": 0.12133786082267761
+     },
+     {
+      "idx": 274,
+      "concept": "a black coloured leg",
+      "activation": 0.11905521154403687
+     },
+     {
+      "idx": 280,
+      "concept": "a iridescent coloured bill",
+      "activation": 0.11634824424982071
+     },
+     {
+      "idx": 193,
+      "concept": "a black coloured nape",
+      "activation": 0.11510433256626129
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 789,
+   "image_path": "027.Shiny_Cowbird/Shiny_Cowbird_0010_24439.jpg",
+   "ground_truth": 26,
+   "angular_prediction": 29,
+   "distance_prediction": 25,
+   "fusion_prediction": 25,
+   "branch_scores": {
+    "angular_top": 0.2905539870262146,
+    "disc_top": 0.2362854927778244,
+    "fusion_top": 0.5233930945396423,
+    "fusion_margin": 0.008601963520050049
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 35,
+      "concept": "a black coloured upper body",
+      "activation": 0.30217644572257996
+     },
+     {
+      "idx": 90,
+      "concept": "a black coloured upper tail",
+      "activation": 0.2822742462158203
+     },
+     {
+      "idx": 50,
+      "concept": "a black coloured lower body",
+      "activation": 0.28052955865859985
+     },
+     {
+      "idx": 289,
+      "concept": "a black coloured bill",
+      "activation": 0.26952019333839417
+     },
+     {
+      "idx": 116,
+      "concept": "a black coloured breast",
+      "activation": 0.26341649889945984
+     }
+    ],
+    "disc": [
+     {
+      "idx": 145,
+      "concept": "a black coloured eye",
+      "activation": 0.13370969891548157
+     },
+     {
+      "idx": 193,
+      "concept": "a black coloured nape",
+      "activation": 0.1224244087934494
+     },
+     {
+      "idx": 100,
+      "concept": "a eyering pattern in the head",
+      "activation": 0.12159359455108643
+     },
+     {
+      "idx": 304,
+      "concept": "a black coloured crown",
+      "activation": 0.12151704728603363
+     },
+     {
+      "idx": 102,
+      "concept": "a eyeline pattern in the head",
+      "activation": 0.11920297890901566
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 804,
+   "image_path": "027.Shiny_Cowbird/Shiny_Cowbird_0061_796874.jpg",
+   "ground_truth": 26,
+   "angular_prediction": 29,
+   "distance_prediction": 28,
+   "fusion_prediction": 29,
+   "branch_scores": {
+    "angular_top": 0.33528265357017517,
+    "disc_top": 0.25472500920295715,
+    "fusion_top": 0.5890172719955444,
+    "fusion_margin": 0.003033161163330078
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 35,
+      "concept": "a black coloured upper body",
+      "activation": 0.2798777222633362
+     },
+     {
+      "idx": 90,
+      "concept": "a black coloured upper tail",
+      "activation": 0.27458685636520386
+     },
+     {
+      "idx": 50,
+      "concept": "a black coloured lower body",
+      "activation": 0.25546613335609436
+     },
+     {
+      "idx": 69,
+      "concept": "a black coloured back",
+      "activation": 0.2527557611465454
+     },
+     {
+      "idx": 20,
+      "concept": "a black coloured wing",
+      "activation": 0.24688667058944702
+     }
+    ],
+    "disc": [
+     {
+      "idx": 304,
+      "concept": "a black coloured crown",
+      "activation": 0.13309001922607422
+     },
+     {
+      "idx": 193,
+      "concept": "a black coloured nape",
+      "activation": 0.12765829265117645
+     },
+     {
+      "idx": 69,
+      "concept": "a black coloured back",
+      "activation": 0.12685319781303406
+     },
+     {
+      "idx": 208,
+      "concept": "a black coloured belly",
+      "activation": 0.12240683287382126
+     },
+     {
+      "idx": 90,
+      "concept": "a black coloured upper tail",
+      "activation": 0.12100737541913986
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 827,
+   "image_path": "028.Brown_Creeper/Brown_Creeper_0083_24967.jpg",
+   "ground_truth": 27,
+   "angular_prediction": 192,
+   "distance_prediction": 192,
+   "fusion_prediction": 192,
+   "branch_scores": {
+    "angular_top": 0.2193298190832138,
+    "disc_top": 0.14409206807613373,
+    "fusion_top": 0.36342188715934753,
+    "fusion_margin": 0.03326258063316345
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 80,
+      "concept": "a brown coloured upper tail",
+      "activation": 0.25881701707839966
+     },
+     {
+      "idx": 121,
+      "concept": "a brown coloured throat",
+      "activation": 0.2567446231842041
+     },
+     {
+      "idx": 222,
+      "concept": "a upright-perching_water-like body shape",
+      "activation": 0.24020281434059143
+     },
+     {
+      "idx": 125,
+      "concept": "a grey coloured throat",
+      "activation": 0.23993586003780365
+     },
+     {
+      "idx": 127,
+      "concept": "a olive coloured throat",
+      "activation": 0.2379799485206604
+     }
+    ],
+    "disc": [
+     {
+      "idx": 76,
+      "concept": "a fan-shaped tail",
+      "activation": 0.10621733218431473
+     },
+     {
+      "idx": 78,
+      "concept": "a squared tail",
+      "activation": 0.10413787513971329
+     },
+     {
+      "idx": 84,
+      "concept": "a grey coloured upper tail",
+      "activation": 0.10147933661937714
+     },
+     {
+      "idx": 172,
+      "concept": "a grey coloured under tail",
+      "activation": 0.09874943643808365
+     },
+     {
+      "idx": 132,
+      "concept": "a white coloured throat",
+      "activation": 0.09706248342990875
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 854,
+   "image_path": "029.American_Crow/American_Crow_0116_25199.jpg",
+   "ground_truth": 28,
+   "angular_prediction": 106,
+   "distance_prediction": 106,
+   "fusion_prediction": 106,
+   "branch_scores": {
+    "angular_top": 0.341642290353775,
+    "disc_top": 0.2919950783252716,
+    "fusion_top": 0.6336373686790466,
+    "fusion_margin": 0.009072721004486084
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 90,
+      "concept": "a black coloured upper tail",
+      "activation": 0.2529430091381073
+     },
+     {
+      "idx": 35,
+      "concept": "a black coloured upper body",
+      "activation": 0.23234784603118896
+     },
+     {
+      "idx": 220,
+      "concept": "a medium bird",
+      "activation": 0.22905102372169495
+     },
+     {
+      "idx": 20,
+      "concept": "a black coloured wing",
+      "activation": 0.2223726212978363
+     },
+     {
+      "idx": 235,
+      "concept": "a perching-like body shape",
+      "activation": 0.22172576189041138
+     }
+    ],
+    "disc": [
+     {
+      "idx": 219,
+      "concept": "a very large bird",
+      "activation": 0.1170654296875
+     },
+     {
+      "idx": 217,
+      "concept": "a large bird",
+      "activation": 0.11046451330184937
+     },
+     {
+      "idx": 90,
+      "concept": "a black coloured upper tail",
+      "activation": 0.10733649879693985
+     },
+     {
+      "idx": 220,
+      "concept": "a medium bird",
+      "activation": 0.10483144223690033
+     },
+     {
+      "idx": 82,
+      "concept": "a purple coloured upper tail",
+      "activation": 0.10332554578781128
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 855,
+   "image_path": "029.American_Crow/American_Crow_0134_25206.jpg",
+   "ground_truth": 28,
+   "angular_prediction": 26,
+   "distance_prediction": 26,
+   "fusion_prediction": 26,
+   "branch_scores": {
+    "angular_top": 0.29729679226875305,
+    "disc_top": 0.2214222401380539,
+    "fusion_top": 0.5187190175056458,
+    "fusion_margin": 0.02859833836555481
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 35,
+      "concept": "a black coloured upper body",
+      "activation": 0.2846356928348541
+     },
+     {
+      "idx": 90,
+      "concept": "a black coloured upper tail",
+      "activation": 0.27659693360328674
+     },
+     {
+      "idx": 50,
+      "concept": "a black coloured lower body",
+      "activation": 0.2619156241416931
+     },
+     {
+      "idx": 178,
+      "concept": "a black coloured under tail",
+      "activation": 0.24850276112556458
+     },
+     {
+      "idx": 235,
+      "concept": "a perching-like body shape",
+      "activation": 0.24763000011444092
+     }
+    ],
+    "disc": [
+     {
+      "idx": 193,
+      "concept": "a black coloured nape",
+      "activation": 0.11207756400108337
+     },
+     {
+      "idx": 116,
+      "concept": "a black coloured breast",
+      "activation": 0.1113673746585846
+     },
+     {
+      "idx": 145,
+      "concept": "a black coloured eye",
+      "activation": 0.11099332571029663
+     },
+     {
+      "idx": 274,
+      "concept": "a black coloured leg",
+      "activation": 0.1098623275756836
+     },
+     {
+      "idx": 35,
+      "concept": "a black coloured upper body",
+      "activation": 0.10795929282903671
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 865,
+   "image_path": "029.American_Crow/American_Crow_0094_25576.jpg",
+   "ground_truth": 28,
+   "angular_prediction": 106,
+   "distance_prediction": 106,
+   "fusion_prediction": 106,
+   "branch_scores": {
+    "angular_top": 0.3819305896759033,
+    "disc_top": 0.3014858365058899,
+    "fusion_top": 0.6834164261817932,
+    "fusion_margin": 0.03763025999069214
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 35,
+      "concept": "a black coloured upper body",
+      "activation": 0.24336200952529907
+     },
+     {
+      "idx": 90,
+      "concept": "a black coloured upper tail",
+      "activation": 0.23406830430030823
+     },
+     {
+      "idx": 50,
+      "concept": "a black coloured lower body",
+      "activation": 0.22688919305801392
+     },
+     {
+      "idx": 220,
+      "concept": "a medium bird",
+      "activation": 0.22539958357810974
+     },
+     {
+      "idx": 274,
+      "concept": "a black coloured leg",
+      "activation": 0.2191719114780426
+     }
+    ],
+    "disc": [
+     {
+      "idx": 304,
+      "concept": "a black coloured crown",
+      "activation": 0.10904261469841003
+     },
+     {
+      "idx": 259,
+      "concept": "has primary colour black",
+      "activation": 0.10665567219257355
+     },
+     {
+      "idx": 219,
+      "concept": "a very large bird",
+      "activation": 0.10403473675251007
+     },
+     {
+      "idx": 35,
+      "concept": "a black coloured upper body",
+      "activation": 0.10194575786590576
+     },
+     {
+      "idx": 251,
+      "concept": "has primary colour purple",
+      "activation": 0.10189198702573776
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  },
+  {
+   "sample_id": 878,
+   "image_path": "030.Fish_Crow/Fish_Crow_0083_25949.jpg",
+   "ground_truth": 29,
+   "angular_prediction": 106,
+   "distance_prediction": 106,
+   "fusion_prediction": 106,
+   "branch_scores": {
+    "angular_top": 0.3881242573261261,
+    "disc_top": 0.31075403094291687,
+    "fusion_top": 0.698878288269043,
+    "fusion_margin": 0.029831409454345703
+   },
+   "top_concepts": {
+    "angular": [
+     {
+      "idx": 90,
+      "concept": "a black coloured upper tail",
+      "activation": 0.24560563266277313
+     },
+     {
+      "idx": 20,
+      "concept": "a black coloured wing",
+      "activation": 0.2395418882369995
+     },
+     {
+      "idx": 35,
+      "concept": "a black coloured upper body",
+      "activation": 0.2323058396577835
+     },
+     {
+      "idx": 213,
+      "concept": "has pointed wings",
+      "activation": 0.22559958696365356
+     },
+     {
+      "idx": 212,
+      "concept": "has rounded wings",
+      "activation": 0.2254856675863266
+     }
+    ],
+    "disc": [
+     {
+      "idx": 185,
+      "concept": "a purple coloured nape",
+      "activation": 0.12034369260072708
+     },
+     {
+      "idx": 304,
+      "concept": "a black coloured crown",
+      "activation": 0.1179075837135315
+     },
+     {
+      "idx": 296,
+      "concept": "a purple coloured crown",
+      "activation": 0.11712396144866943
+     },
+     {
+      "idx": 82,
+      "concept": "a purple coloured upper tail",
+      "activation": 0.11508407443761826
+     },
+     {
+      "idx": 90,
+      "concept": "a black coloured upper tail",
+      "activation": 0.11498464643955231
+     }
+    ]
+   },
+   "attribute_mapping": "index-aligned (名表不可验证)"
+  }
+ ]
+}
