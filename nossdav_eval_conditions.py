@@ -73,7 +73,7 @@ def eval_head_on(s, loader, device):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--dataset", choices=DATASETS)
+    ap.add_argument("--dataset", choices=DATASETS + ["LADV", "LADA"])
     ap.add_argument("--conditions", nargs="*", default=condition_names(),
                     help="默认 = Phase 1 条件; 密集/联合轴完成后用 --phase2_conditions")
     ap.add_argument("--phase2_conditions", action="store_true",
@@ -186,6 +186,20 @@ def main():
                    "code": git_info(), "clip_sha16": clip_sha16, "seeds": a.seeds,
                    "methods": METHOD_ORDER, "heads": {m: heads_map[m]["strength"] for m in METHOD_ORDER},
                    "results": results}
+        if os.path.exists(outj):
+            # 合并写 (审查教训: 子集覆写会挤掉既有条件覆盖); gate_a/gate_b 为 Phase 1 结果, 保留
+            with open(outj, encoding="utf-8") as f:
+                old = json.load(f)
+            for split, conds in old.get("results", {}).items():
+                if split == "gate_a" or isinstance(conds, dict):
+                    dst = payload["results"].setdefault(split, {})
+                    for c, v in conds.items():
+                        dst.setdefault(c, v)
+            for k in ("gate_a", "gate_a_cache", "gate_b_max_diff_pp"):
+                if k in old:
+                    payload.setdefault(k, old[k])
+            payload["created"] = old.get("created", payload["created"])
+            payload.setdefault("results", results)
         with open(outj, "w", encoding="utf-8") as f:
             json.dump(payload, f, ensure_ascii=False, indent=1, allow_nan=False)
         print(f"[saved] {outj}")

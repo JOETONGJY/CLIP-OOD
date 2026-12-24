@@ -218,9 +218,11 @@ def main():
                             if g is None:
                                 continue
                             # (S,N) × idx (bsz,N) → (S,bsz,N): 先对图像维 axis=2 求每重采样均值得 (S,bsz),
-                            # 再对 seeds 维 axis=0 得 (bsz,) = 每重采样的 3-seed 均值精度 (审查 critical 修正)
-                            accb[c] = g[:, idx].mean(axis=2).mean(axis=0)
+                            # 再对 seeds 维 axis=0 得 (bsz,) = 每重采样的 3-seed 均值精度;
+                            # ×100 与 summary json 的百分数口径对齐 (单位一致性审查修正)
+                            accb[c] = 100.0 * g[:, idx].mean(axis=2).mean(axis=0)
                             assert accb[c].shape == (bsz,), f"bootstrap 形状回归: {m}/{c}"
+                            assert 0.0 <= accb[c].max() <= 100.0, f"bootstrap acc 越界: {m}/{c}"
                         kbs = np.array([kb[c] for c in accb])
                         accm = np.stack(list(accb.values()))                # (C, bsz)
                         feas = (accm >= target).any(axis=0)                 # (bsz,)

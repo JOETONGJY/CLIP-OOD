@@ -110,6 +110,19 @@ _DATASET_CFG = {
         "source_test": ("data/CUB/cub_test.txt", os.path.join("data", "CUB", "CUB_200_2011", "images"), 1),
         "target_test": ("data/CUB/cubp_test.txt", os.path.join("data", "CUB", "CUB-200-Painting"), 1),
     },
+    # P2-F 扩展: 标签直读 0 基 (lad_V_data.py/lad_A_data.py 均为 int(cls_label) 不减一;
+    # 真实性由 load_split_list 对既有缓存的逐位断言裁决)
+    "LADV": {
+        "train": ("data/LAD_vehicle/train_vehicle.txt", os.path.join("data", "LAD_vehicle", "vehicles"), 0),
+        "source_test": ("data/LAD_vehicle/test_vehicle.txt", os.path.join("data", "LAD_vehicle", "vehicles"), 0),
+        "target_test": ("data/LAD_vehicle/test_CAD_vehicles.txt", os.path.join("data", "LAD_vehicle", "CAD-vehicles"), 0),
+    },
+    "LADA": {
+        "train": ("data/LAD_animal/train_animal.txt", os.path.join("data", "LAD_animal", "animals"), 0),
+        "source_test": ("data/LAD_animal/test_animal.txt", os.path.join("data", "LAD_animal", "animals"), 0),
+        "target_test": ("data/LAD_animal/test_sculpture_animals.txt",
+                        os.path.join("data", "LAD_animal", "sculpture-animals"), 0),
+    },
 }
 
 
@@ -154,7 +167,10 @@ def load_split_list(ds, split):
 
 
 def n_concepts(ds):
-    p = "data/pacs/pacs_concepts.txt" if ds == "PACS" else "data/CUB/cub_concepts.txt"
+    p = {"PACS": "data/pacs/pacs_concepts.txt",
+         "CUB": "data/CUB/cub_concepts.txt",
+         "LADV": "data/LAD_vehicle/LAD_vehicle_conceptNet_concepts.txt",
+         "LADA": "data/LAD_animal/LAD_animal_conceptNet_concepts.txt"}[ds]
     with open(os.path.join(os.path.abspath("."), p), encoding="utf-8") as f:
         return len([x for x in f.read().splitlines() if x.strip()])
 

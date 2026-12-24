@@ -47,11 +47,12 @@ S1_COND = "q75"
 
 
 def e3_timings(ds):
-    """按数据集取 E3 分层计时: JPEG 编码逐质量 / 解码+预处理 / GPU 推理 (batch=1)。
+    """按数据集取 E3 分层计时: JPEG 编码逐质量 (+P2-B 联合配置实测) / 解码+预处理 / 推理 b1。
     clean 配置客户端直传原图, 无重编码, 编码耗时记 0。"""
     d = json.load(open(E3, encoding="utf-8"))
     dd = d["datasets"][ds]
     enc = {"clean": 0.0, **dd["jpeg_encode_ms_per_image"]}
+    enc.update(dd.get("jpegres_encode_ms_per_image", {}))
     return enc, dd["decode_preprocess_ms_per_image"], dd["inference_ms_per_image_b1"]
 
 
@@ -117,6 +118,12 @@ def main():
         fixed_ms = dec_pre_ms + infer_ms          # 服务器侧固定计算 (实测); 上传与网络时延为估算
         vc = val_curve(ds)
         conds = ["clean"] + [f"q{q}" for q in JPEG_QUALITIES]
+        # Phase 2: 联合配置建成即纳入候选集 (字节语义)
+        from nossdav_common import joint_names  # noqa: PLC0415
+        for jn in joint_names():
+            if load_pred(ds, "target_test", jn) is not None:
+                conds.append(jn)
+        conds = [c for c in conds if load_pred(ds, "target_test", c) is not None]
         npzs = {c: load_pred(ds, "target_test", c) for c in conds}
         if any(npzs[c] is None for c in conds):
             print(f"[missing] {ds} 目标域 predictions 不全")

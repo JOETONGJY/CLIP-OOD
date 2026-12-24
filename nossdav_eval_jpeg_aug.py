@@ -89,14 +89,22 @@ def gates(ds, seeds):
                         if tok == f"--{key}":
                             want = pv[i + 1]
                             break
-                    if want is not None and str(rc.get(key)) != str(want):
-                        return False, f"{run} 的 {key} ({rc.get(key)}) 与登记 argv ({want}) 不一致"
+                    if want is None:
+                        continue
+                    got = rc.get(key)
+                    try:  # 数值字段容忍 1 vs 1.0 的字符串差异 (json float 往返)
+                        same = abs(float(got) - float(want)) < 1e-12
+                    except (TypeError, ValueError):
+                        same = str(got).replace("/", "\\") == str(want).replace("/", "\\") \
+                            or str(got).endswith(str(want)) or str(want).endswith(str(got))
+                    if not same:
+                        return False, f"{run} 的 {key} ({got}) 与登记 argv ({want}) 不一致"
     return True, f"presets fingerprint={reg.get('_meta', {}).get('fingerprint', 'NA')[:12]}"
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--dataset", choices=DATASETS)
+    ap.add_argument("--dataset", choices=DATASETS + ["LADV", "LADA"])
     ap.add_argument("--conditions", nargs="*", default=condition_names(),
                     help="默认 = Phase 1 的 19 条件; 密集/联合轴完成后显式传全清单")
     ap.add_argument("--splits", nargs="*", default=["target_test", "source_test", "heldout_val"])
