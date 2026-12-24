@@ -1,0 +1,7502 @@
+{
+ "created": "2026-12-24 14:58:55",
+ "dataset": "PACS",
+ "code": {
+  "commit": "e53e9c663358bb07f9b3ef297b689a7ffc028fb5",
+  "dirty": true,
+  "tracked_dirty": false,
+  "dirty_files": [
+   "?? experiment_results/NOSSDAV2027/",
+   "?? nossdav_build_conditions.py",
+   "?? nossdav_common.py",
+   "?? nossdav_e1_tables.py",
+   "?? nossdav_e3_efficiency.py",
+   "?? nossdav_e4_rate_accuracy.py",
+   "?? nossdav_e5_bandwidth.py",
+   "?? nossdav_eval_conditions.py",
+   "?? nossdav_figures.py"
+  ]
+ },
+ "clip_sha16": "b8cca3fd41ae0c99",
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "methods": [
+  "CE-Only",
+  "DDO",
+  "DuPo-L",
+  "DuPo-V",
+  "DuPo",
+  "DDO-L2",
+  "DuPo-Rand"
+ ],
+ "heads": {
+  "CE-Only": "α=0",
+  "DDO": "α=1",
+  "DuPo-L": "1×",
+  "DuPo-V": "1×",
+  "DuPo": "2×",
+  "DDO-L2": "1×",
+  "DuPo-Rand": "1×"
+ },
+ "results": {
+  "gate_a": {
+   "PACS_p4_dose_a0_seed1": {
+    "acc": 84.326171875,
+    "ce": 0.9271447062492371,
+    "recorded": 84.326171875,
+    "diff": 0.0,
+    "pass": true
+   },
+   "PACS_p4_dose_a0_seed2": {
+    "acc": 87.060546875,
+    "ce": 0.8027384728193283,
+    "recorded": 87.060546875,
+    "diff": 0.0,
+    "pass": true
+   },
+   "PACS_p4_dose_a0_seed3": {
+    "acc": 85.791015625,
+    "ce": 0.8851124942302704,
+    "recorded": 85.791015625,
+    "diff": 0.0,
+    "pass": true
+   },
+   "PACS_p4_dose_a1_seed1": {
+    "acc": 86.1328125,
+    "ce": 1.0325008481740952,
+    "recorded": 86.1328125,
+    "diff": 0.0,
+    "pass": true
+   },
+   "PACS_p4_dose_a1_seed2": {
+    "acc": 88.18359375,
+    "ce": 0.8860094994306564,
+    "recorded": 88.18359375,
+    "diff": 0.0,
+    "pass": true
+   },
+   "PACS_p4_dose_a1_seed3": {
+    "acc": 87.5,
+    "ce": 0.9835117608308792,
+    "recorded": 87.5,
+    "diff": 0.0,
+    "pass": true
+   },
+   "PACS_p4_isda_lang_x1_seed1": {
+    "acc": 85.791015625,
+    "ce": 0.973450243473053,
+    "recorded": 85.791015625,
+    "diff": 0.0,
+    "pass": true
+   },
+   "PACS_p4_isda_lang_x1_seed2": {
+    "acc": 87.890625,
+    "ce": 0.850174754858017,
+    "recorded": 87.890625,
+    "diff": 0.0,
+    "pass": true
+   },
+   "PACS_p4_isda_lang_x1_seed3": {
+    "acc": 87.353515625,
+    "ce": 0.9469251781702042,
+    "recorded": 87.353515625,
+    "diff": 0.0,
+    "pass": true
+   },
+   "PACS_viscov_isda_x1_seed1": {
+    "acc": 84.9609375,
+    "ce": 1.0468289703130722,
+    "recorded": 84.9609375,
+    "diff": 0.0,
+    "pass": true
+   },
+   "PACS_viscov_isda_x1_seed2": {
+    "acc": 90.0390625,
+    "ce": 0.8780834376811981,
+    "recorded": 90.0390625,
+    "diff": 0.0,
+    "pass": true
+   },
+   "PACS_viscov_isda_x1_seed3": {
+    "acc": 88.037109375,
+    "ce": 0.986681342124939,
+    "recorded": 88.037109375,
+    "diff": 0.0,
+    "pass": true
+   },
+   "PACS_hybrid_isda_x2_seed1": {
+    "acc": 86.23046875,
+    "ce": 1.1078257262706757,
+    "recorded": 86.23046875,
+    "diff": 0.0,
+    "pass": true
+   },
+   "PACS_hybrid_isda_x2_seed2": {
+    "acc": 89.94140625,
+    "ce": 0.9588558375835419,
+    "recorded": 89.94140625,
+    "diff": 0.0,
+    "pass": true
+   },
+   "PACS_hybrid_isda_x2_seed3": {
+    "acc": 88.134765625,
+    "ce": 1.0557734966278076,
+    "recorded": 88.134765625,
+    "diff": 0.0,
+    "pass": true
+   },
+   "PACS_p4_l2_a1_seed1": {
+    "acc": 85.83984375,
+    "ce": 1.0005012899637222,
+    "recorded": 85.83984375,
+    "diff": 0.0,
+    "pass": true
+   },
+   "PACS_p4_l2_a1_seed2": {
+    "acc": 88.232421875,
+    "ce": 0.8711184859275818,
+    "recorded": 88.232421875,
+    "diff": 0.0,
+    "pass": true
+   },
+   "PACS_p4_l2_a1_seed3": {
+    "acc": 88.037109375,
+    "ce": 0.9623557925224304,
+    "recorded": 88.037109375,
+    "diff": 0.0,
+    "pass": true
+   },
+   "PACS_hybridrand_isda_x1_seed1": {
+    "acc": 85.546875,
+    "ce": 0.9848602563142776,
+    "recorded": 85.546875,
+    "diff": 0.0,
+    "pass": true
+   },
+   "PACS_hybridrand_isda_x1_seed2": {
+    "acc": 88.28125,
+    "ce": 0.850619375705719,
+    "recorded": 88.28125,
+    "diff": 0.0,
+    "pass": true
+   },
+   "PACS_hybridrand_isda_x1_seed3": {
+    "acc": 87.20703125,
+    "ce": 0.9573290348052979,
+    "recorded": 87.20703125,
+    "diff": 0.0,
+    "pass": true
+   }
+  },
+  "gate_a_cache": {
+   "path": "cache\\PACS_target_test.pt",
+   "sha256": "2407494704ba6cc4e97d3ece2db207352955b799a5ca48dd4205758f8e2b53c5"
+  },
+  "gate_b_max_diff_pp": 0.0,
+  "target_test": {
+   "clean": {
+    "PACS_p4_dose_a0_seed1": {
+     "method": "CE-Only",
+     "seed": 1,
+     "acc": 84.326171875,
+     "ce": 0.9271447062492371
+    },
+    "PACS_p4_dose_a0_seed2": {
+     "method": "CE-Only",
+     "seed": 2,
+     "acc": 87.060546875,
+     "ce": 0.8027384728193283
+    },
+    "PACS_p4_dose_a0_seed3": {
+     "method": "CE-Only",
+     "seed": 3,
+     "acc": 85.791015625,
+     "ce": 0.8851124942302704
+    },
+    "PACS_p4_dose_a1_seed1": {
+     "method": "DDO",
+     "seed": 1,
+     "acc": 86.1328125,
+     "ce": 1.0325008481740952
+    },
+    "PACS_p4_dose_a1_seed2": {
+     "method": "DDO",
+     "seed": 2,
+     "acc": 88.18359375,
+     "ce": 0.8860094994306564
+    },
+    "PACS_p4_dose_a1_seed3": {
+     "method": "DDO",
+     "seed": 3,
+     "acc": 87.5,
+     "ce": 0.9835117608308792
+    },
+    "PACS_p4_isda_lang_x1_seed1": {
+     "method": "DuPo-L",
+     "seed": 1,
+     "acc": 85.791015625,
+     "ce": 0.973450243473053
+    },
+    "PACS_p4_isda_lang_x1_seed2": {
+     "method": "DuPo-L",
+     "seed": 2,
+     "acc": 87.890625,
+     "ce": 0.850174754858017
+    },
+    "PACS_p4_isda_lang_x1_seed3": {
+     "method": "DuPo-L",
+     "seed": 3,
+     "acc": 87.353515625,
+     "ce": 0.9469251781702042
+    },
+    "PACS_viscov_isda_x1_seed1": {
+     "method": "DuPo-V",
+     "seed": 1,
+     "acc": 84.9609375,
+     "ce": 1.0468289703130722
+    },
+    "PACS_viscov_isda_x1_seed2": {
+     "method": "DuPo-V",
+     "seed": 2,
+     "acc": 90.0390625,
+     "ce": 0.8780834376811981
+    },
+    "PACS_viscov_isda_x1_seed3": {
+     "method": "DuPo-V",
+     "seed": 3,
+     "acc": 88.037109375,
+     "ce": 0.986681342124939
+    },
+    "PACS_hybrid_isda_x2_seed1": {
+     "method": "DuPo",
+     "seed": 1,
+     "acc": 86.23046875,
+     "ce": 1.1078257262706757
+    },
+    "PACS_hybrid_isda_x2_seed2": {
+     "method": "DuPo",
+     "seed": 2,
+     "acc": 89.94140625,
+     "ce": 0.9588558375835419
+    },
+    "PACS_hybrid_isda_x2_seed3": {
+     "method": "DuPo",
+     "seed": 3,
+     "acc": 88.134765625,
+     "ce": 1.0557734966278076
+    },
+    "PACS_p4_l2_a1_seed1": {
+     "method": "DDO-L2",
+     "seed": 1,
+     "acc": 85.83984375,
+     "ce": 1.0005012899637222
+    },
+    "PACS_p4_l2_a1_seed2": {
+     "method": "DDO-L2",
+     "seed": 2,
+     "acc": 88.232421875,
+     "ce": 0.8711184859275818
+    },
+    "PACS_p4_l2_a1_seed3": {
+     "method": "DDO-L2",
+     "seed": 3,
+     "acc": 88.037109375,
+     "ce": 0.9623557925224304
+    },
+    "PACS_hybridrand_isda_x1_seed1": {
+     "method": "DuPo-Rand",
+     "seed": 1,
+     "acc": 85.546875,
+     "ce": 0.9848602563142776
+    },
+    "PACS_hybridrand_isda_x1_seed2": {
+     "method": "DuPo-Rand",
+     "seed": 2,
+     "acc": 88.28125,
+     "ce": 0.850619375705719
+    },
+    "PACS_hybridrand_isda_x1_seed3": {
+     "method": "DuPo-Rand",
+     "seed": 3,
+     "acc": 87.20703125,
+     "ce": 0.9573290348052979
+    }
+   },
+   "q95": {
+    "PACS_p4_dose_a0_seed1": {
+     "method": "CE-Only",
+     "seed": 1,
+     "acc": 84.619140625,
+     "ce": 0.9284921139478683
+    },
+    "PACS_p4_dose_a0_seed2": {
+     "method": "CE-Only",
+     "seed": 2,
+     "acc": 87.01171875,
+     "ce": 0.806794174015522
+    },
+    "PACS_p4_dose_a0_seed3": {
+     "method": "CE-Only",
+     "seed": 3,
+     "acc": 85.3515625,
+     "ce": 0.886047899723053
+    },
+    "PACS_p4_dose_a1_seed1": {
+     "method": "DDO",
+     "seed": 1,
+     "acc": 85.9375,
+     "ce": 1.034183293581009
+    },
+    "PACS_p4_dose_a1_seed2": {
+     "method": "DDO",
+     "seed": 2,
+     "acc": 87.6953125,
+     "ce": 0.8894490450620651
+    },
+    "PACS_p4_dose_a1_seed3": {
+     "method": "DDO",
+     "seed": 3,
+     "acc": 87.5,
+     "ce": 0.984560638666153
+    },
+    "PACS_p4_isda_lang_x1_seed1": {
+     "method": "DuPo-L",
+     "seed": 1,
+     "acc": 85.546875,
+     "ce": 0.9751284569501877
+    },
+    "PACS_p4_isda_lang_x1_seed2": {
+     "method": "DuPo-L",
+     "seed": 2,
+     "acc": 87.744140625,
+     "ce": 0.8539649993181229
+    },
+    "PACS_p4_isda_lang_x1_seed3": {
+     "method": "DuPo-L",
+     "seed": 3,
+     "acc": 87.01171875,
+     "ce": 0.9482019543647766
+    },
+    "PACS_viscov_isda_x1_seed1": {
+     "method": "DuPo-V",
+     "seed": 1,
+     "acc": 84.66796875,
+     "ce": 1.047596275806427
+    },
+    "PACS_viscov_isda_x1_seed2": {
+     "method": "DuPo-V",
+     "seed": 2,
+     "acc": 89.453125,
+     "ce": 0.8808332085609436
+    },
+    "PACS_viscov_isda_x1_seed3": {
+     "method": "DuPo-V",
+     "seed": 3,
+     "acc": 87.890625,
+     "ce": 0.9876919090747833
+    },
+    "PACS_hybrid_isda_x2_seed1": {
+     "method": "DuPo",
+     "seed": 1,
+     "acc": 85.986328125,
+     "ce": 1.1090697944164276
+    },
+    "PACS_hybrid_isda_x2_seed2": {
+     "method": "DuPo",
+     "seed": 2,
+     "acc": 89.6484375,
+     "ce": 0.9615514278411865
+    },
+    "PACS_hybrid_isda_x2_seed3": {
+     "method": "DuPo",
+     "seed": 3,
+     "acc": 88.134765625,
+     "ce": 1.0567325502634048
+    },
+    "PACS_p4_l2_a1_seed1": {
+     "method": "DDO-L2",
+     "seed": 1,
+     "acc": 85.9375,
+     "ce": 1.0019629150629044
+    },
+    "PACS_p4_l2_a1_seed2": {
+     "method": "DDO-L2",
+     "seed": 2,
+     "acc": 87.890625,
+     "ce": 0.874663233757019
+    },
+    "PACS_p4_l2_a1_seed3": {
+     "method": "DDO-L2",
+     "seed": 3,
+     "acc": 87.79296875,
+     "ce": 0.9633237719535828
+    },
+    "PACS_hybridrand_isda_x1_seed1": {
+     "method": "DuPo-Rand",
+     "seed": 1,
+     "acc": 85.546875,
+     "ce": 0.9853413701057434
+    },
+    "PACS_hybridrand_isda_x1_seed2": {
+     "method": "DuPo-Rand",
+     "seed": 2,
+     "acc": 88.037109375,
+     "ce": 0.8535894900560379
+    },
+    "PACS_hybridrand_isda_x1_seed3": {
+     "method": "DuPo-Rand",
+     "seed": 3,
+     "acc": 86.962890625,
+     "ce": 0.9586197286844254
+    }
+   },
+   "q85": {
+    "PACS_p4_dose_a0_seed1": {
+     "method": "CE-Only",
+     "seed": 1,
+     "acc": 85.595703125,
+     "ce": 0.9293608069419861
+    },
+    "PACS_p4_dose_a0_seed2": {
+     "method": "CE-Only",
+     "seed": 2,
+     "acc": 87.744140625,
+     "ce": 0.8024460077285767
+    },
+    "PACS_p4_dose_a0_seed3": {
+     "method": "CE-Only",
+     "seed": 3,
+     "acc": 85.7421875,
+     "ce": 0.8824871629476547
+    },
+    "PACS_p4_dose_a1_seed1": {
+     "method": "DDO",
+     "seed": 1,
+     "acc": 87.109375,
+     "ce": 1.0309647470712662
+    },
+    "PACS_p4_dose_a1_seed2": {
+     "method": "DDO",
+     "seed": 2,
+     "acc": 88.232421875,
+     "ce": 0.8887732774019241
+    },
+    "PACS_p4_dose_a1_seed3": {
+     "method": "DDO",
+     "seed": 3,
+     "acc": 86.62109375,
+     "ce": 0.9809051156044006
+    },
+    "PACS_p4_isda_lang_x1_seed1": {
+     "method": "DuPo-L",
+     "seed": 1,
+     "acc": 87.40234375,
+     "ce": 0.9730981439352036
+    },
+    "PACS_p4_isda_lang_x1_seed2": {
+     "method": "DuPo-L",
+     "seed": 2,
+     "acc": 86.669921875,
+     "ce": 0.8554617166519165
+    },
+    "PACS_p4_isda_lang_x1_seed3": {
+     "method": "DuPo-L",
+     "seed": 3,
+     "acc": 86.376953125,
+     "ce": 0.9463274776935577
+    },
+    "PACS_viscov_isda_x1_seed1": {
+     "method": "DuPo-V",
+     "seed": 1,
+     "acc": 86.669921875,
+     "ce": 1.0431338250637054
+    },
+    "PACS_viscov_isda_x1_seed2": {
+     "method": "DuPo-V",
+     "seed": 2,
+     "acc": 90.52734375,
+     "ce": 0.8748104125261307
+    },
+    "PACS_viscov_isda_x1_seed3": {
+     "method": "DuPo-V",
+     "seed": 3,
+     "acc": 87.890625,
+     "ce": 0.984031617641449
+    },
+    "PACS_hybrid_isda_x2_seed1": {
+     "method": "DuPo",
+     "seed": 1,
+     "acc": 87.451171875,
+     "ce": 1.1051171272993088
+    },
+    "PACS_hybrid_isda_x2_seed2": {
+     "method": "DuPo",
+     "seed": 2,
+     "acc": 89.794921875,
+     "ce": 0.9599588513374329
+    },
+    "PACS_hybrid_isda_x2_seed3": {
+     "method": "DuPo",
+     "seed": 3,
+     "acc": 87.646484375,
+     "ce": 1.0551274716854095
+    },
+    "PACS_p4_l2_a1_seed1": {
+     "method": "DDO-L2",
+     "seed": 1,
+     "acc": 87.5,
+     "ce": 0.9993591159582138
+    },
+    "PACS_p4_l2_a1_seed2": {
+     "method": "DDO-L2",
+     "seed": 2,
+     "acc": 88.0859375,
+     "ce": 0.8738653659820557
+    },
+    "PACS_p4_l2_a1_seed3": {
+     "method": "DDO-L2",
+     "seed": 3,
+     "acc": 87.255859375,
+     "ce": 0.9601678848266602
+    },
+    "PACS_hybridrand_isda_x1_seed1": {
+     "method": "DuPo-Rand",
+     "seed": 1,
+     "acc": 86.328125,
+     "ce": 0.984355092048645
+    },
+    "PACS_hybridrand_isda_x1_seed2": {
+     "method": "DuPo-Rand",
+     "seed": 2,
+     "acc": 88.96484375,
+     "ce": 0.8470523953437805
+    },
+    "PACS_hybridrand_isda_x1_seed3": {
+     "method": "DuPo-Rand",
+     "seed": 3,
+     "acc": 86.62109375,
+     "ce": 0.9549254477024078
+    }
+   },
+   "q75": {
+    "PACS_p4_dose_a0_seed1": {
+     "method": "CE-Only",
+     "seed": 1,
+     "acc": 84.9609375,
+     "ce": 0.9162662625312805
+    },
+    "PACS_p4_dose_a0_seed2": {
+     "method": "CE-Only",
+     "seed": 2,
+     "acc": 87.548828125,
+     "ce": 0.7979993969202042
+    },
+    "PACS_p4_dose_a0_seed3": {
+     "method": "CE-Only",
+     "seed": 3,
+     "acc": 85.205078125,
+     "ce": 0.8895097076892853
+    },
+    "PACS_p4_dose_a1_seed1": {
+     "method": "DDO",
+     "seed": 1,
+     "acc": 86.181640625,
+     "ce": 1.022049829363823
+    },
+    "PACS_p4_dose_a1_seed2": {
+     "method": "DDO",
+     "seed": 2,
+     "acc": 88.427734375,
+     "ce": 0.883845329284668
+    },
+    "PACS_p4_dose_a1_seed3": {
+     "method": "DDO",
+     "seed": 3,
+     "acc": 86.669921875,
+     "ce": 0.986069843173027
+    },
+    "PACS_p4_isda_lang_x1_seed1": {
+     "method": "DuPo-L",
+     "seed": 1,
+     "acc": 86.962890625,
+     "ce": 0.9620818644762039
+    },
+    "PACS_p4_isda_lang_x1_seed2": {
+     "method": "DuPo-L",
+     "seed": 2,
+     "acc": 88.134765625,
+     "ce": 0.8485873639583588
+    },
+    "PACS_p4_isda_lang_x1_seed3": {
+     "method": "DuPo-L",
+     "seed": 3,
+     "acc": 86.81640625,
+     "ce": 0.9492968320846558
+    },
+    "PACS_viscov_isda_x1_seed1": {
+     "method": "DuPo-V",
+     "seed": 1,
+     "acc": 85.986328125,
+     "ce": 1.0362549275159836
+    },
+    "PACS_viscov_isda_x1_seed2": {
+     "method": "DuPo-V",
+     "seed": 2,
+     "acc": 90.576171875,
+     "ce": 0.8742338418960571
+    },
+    "PACS_viscov_isda_x1_seed3": {
+     "method": "DuPo-V",
+     "seed": 3,
+     "acc": 87.060546875,
+     "ce": 0.9891650676727295
+    },
+    "PACS_hybrid_isda_x2_seed1": {
+     "method": "DuPo",
+     "seed": 1,
+     "acc": 86.9140625,
+     "ce": 1.0979549586772919
+    },
+    "PACS_hybrid_isda_x2_seed2": {
+     "method": "DuPo",
+     "seed": 2,
+     "acc": 90.673828125,
+     "ce": 0.9568941742181778
+    },
+    "PACS_hybrid_isda_x2_seed3": {
+     "method": "DuPo",
+     "seed": 3,
+     "acc": 87.451171875,
+     "ce": 1.057399183511734
+    },
+    "PACS_p4_l2_a1_seed1": {
+     "method": "DDO-L2",
+     "seed": 1,
+     "acc": 86.62109375,
+     "ce": 0.9893115758895874
+    },
+    "PACS_p4_l2_a1_seed2": {
+     "method": "DDO-L2",
+     "seed": 2,
+     "acc": 88.427734375,
+     "ce": 0.868766263127327
+    },
+    "PACS_p4_l2_a1_seed3": {
+     "method": "DDO-L2",
+     "seed": 3,
+     "acc": 86.9140625,
+     "ce": 0.9651488810777664
+    },
+    "PACS_hybridrand_isda_x1_seed1": {
+     "method": "DuPo-Rand",
+     "seed": 1,
+     "acc": 85.302734375,
+     "ce": 0.9756599217653275
+    },
+    "PACS_hybridrand_isda_x1_seed2": {
+     "method": "DuPo-Rand",
+     "seed": 2,
+     "acc": 88.232421875,
+     "ce": 0.8474848717451096
+    },
+    "PACS_hybridrand_isda_x1_seed3": {
+     "method": "DuPo-Rand",
+     "seed": 3,
+     "acc": 86.181640625,
+     "ce": 0.9602580368518829
+    }
+   },
+   "q60": {
+    "PACS_p4_dose_a0_seed1": {
+     "method": "CE-Only",
+     "seed": 1,
+     "acc": 84.47265625,
+     "ce": 0.9419115781784058
+    },
+    "PACS_p4_dose_a0_seed2": {
+     "method": "CE-Only",
+     "seed": 2,
+     "acc": 85.25390625,
+     "ce": 0.824393980205059
+    },
+    "PACS_p4_dose_a0_seed3": {
+     "method": "CE-Only",
+     "seed": 3,
+     "acc": 83.49609375,
+     "ce": 0.9107216596603394
+    },
+    "PACS_p4_dose_a1_seed1": {
+     "method": "DDO",
+     "seed": 1,
+     "acc": 85.546875,
+     "ce": 1.0448998659849167
+    },
+    "PACS_p4_dose_a1_seed2": {
+     "method": "DDO",
+     "seed": 2,
+     "acc": 86.767578125,
+     "ce": 0.9034641981124878
+    },
+    "PACS_p4_dose_a1_seed3": {
+     "method": "DDO",
+     "seed": 3,
+     "acc": 86.083984375,
+     "ce": 1.0033531188964844
+    },
+    "PACS_p4_isda_lang_x1_seed1": {
+     "method": "DuPo-L",
+     "seed": 1,
+     "acc": 86.71875,
+     "ce": 0.9856853187084198
+    },
+    "PACS_p4_isda_lang_x1_seed2": {
+     "method": "DuPo-L",
+     "seed": 2,
+     "acc": 86.03515625,
+     "ce": 0.8686378449201584
+    },
+    "PACS_p4_isda_lang_x1_seed3": {
+     "method": "DuPo-L",
+     "seed": 3,
+     "acc": 86.81640625,
+     "ce": 0.9641244858503342
+    },
+    "PACS_viscov_isda_x1_seed1": {
+     "method": "DuPo-V",
+     "seed": 1,
+     "acc": 84.08203125,
+     "ce": 1.0594724714756012
+    },
+    "PACS_viscov_isda_x1_seed2": {
+     "method": "DuPo-V",
+     "seed": 2,
+     "acc": 88.916015625,
+     "ce": 0.897064208984375
+    },
+    "PACS_viscov_isda_x1_seed3": {
+     "method": "DuPo-V",
+     "seed": 3,
+     "acc": 86.5234375,
+     "ce": 1.008708968758583
+    },
+    "PACS_hybrid_isda_x2_seed1": {
+     "method": "DuPo",
+     "seed": 1,
+     "acc": 86.572265625,
+     "ce": 1.1174751371145248
+    },
+    "PACS_hybrid_isda_x2_seed2": {
+     "method": "DuPo",
+     "seed": 2,
+     "acc": 89.0625,
+     "ce": 0.9756475985050201
+    },
+    "PACS_hybrid_isda_x2_seed3": {
+     "method": "DuPo",
+     "seed": 3,
+     "acc": 87.6953125,
+     "ce": 1.0738254189491272
+    },
+    "PACS_p4_l2_a1_seed1": {
+     "method": "DDO-L2",
+     "seed": 1,
+     "acc": 85.9375,
+     "ce": 1.0124368071556091
+    },
+    "PACS_p4_l2_a1_seed2": {
+     "method": "DDO-L2",
+     "seed": 2,
+     "acc": 86.865234375,
+     "ce": 0.8886182755231857
+    },
+    "PACS_p4_l2_a1_seed3": {
+     "method": "DDO-L2",
+     "seed": 3,
+     "acc": 86.328125,
+     "ce": 0.9827346354722977
+    },
+    "PACS_hybridrand_isda_x1_seed1": {
+     "method": "DuPo-Rand",
+     "seed": 1,
+     "acc": 84.423828125,
+     "ce": 1.0025147795677185
+    },
+    "PACS_hybridrand_isda_x1_seed2": {
+     "method": "DuPo-Rand",
+     "seed": 2,
+     "acc": 86.81640625,
+     "ce": 0.8698583692312241
+    },
+    "PACS_hybridrand_isda_x1_seed3": {
+     "method": "DuPo-Rand",
+     "seed": 3,
+     "acc": 85.3515625,
+     "ce": 0.9793930947780609
+    }
+   },
+   "q50": {
+    "PACS_p4_dose_a0_seed1": {
+     "method": "CE-Only",
+     "seed": 1,
+     "acc": 84.130859375,
+     "ce": 0.9318811595439911
+    },
+    "PACS_p4_dose_a0_seed2": {
+     "method": "CE-Only",
+     "seed": 2,
+     "acc": 86.572265625,
+     "ce": 0.8155889064073563
+    },
+    "PACS_p4_dose_a0_seed3": {
+     "method": "CE-Only",
+     "seed": 3,
+     "acc": 85.400390625,
+     "ce": 0.8876055032014847
+    },
+    "PACS_p4_dose_a1_seed1": {
+     "method": "DDO",
+     "seed": 1,
+     "acc": 84.765625,
+     "ce": 1.0383085906505585
+    },
+    "PACS_p4_dose_a1_seed2": {
+     "method": "DDO",
+     "seed": 2,
+     "acc": 87.5,
+     "ce": 0.8966851532459259
+    },
+    "PACS_p4_dose_a1_seed3": {
+     "method": "DDO",
+     "seed": 3,
+     "acc": 87.20703125,
+     "ce": 0.9827109575271606
+    },
+    "PACS_p4_isda_lang_x1_seed1": {
+     "method": "DuPo-L",
+     "seed": 1,
+     "acc": 85.9375,
+     "ce": 0.9782893657684326
+    },
+    "PACS_p4_isda_lang_x1_seed2": {
+     "method": "DuPo-L",
+     "seed": 2,
+     "acc": 87.255859375,
+     "ce": 0.8608904480934143
+    },
+    "PACS_p4_isda_lang_x1_seed3": {
+     "method": "DuPo-L",
+     "seed": 3,
+     "acc": 88.037109375,
+     "ce": 0.9443185329437256
+    },
+    "PACS_viscov_isda_x1_seed1": {
+     "method": "DuPo-V",
+     "seed": 1,
+     "acc": 83.88671875,
+     "ce": 1.050954058766365
+    },
+    "PACS_viscov_isda_x1_seed2": {
+     "method": "DuPo-V",
+     "seed": 2,
+     "acc": 89.6484375,
+     "ce": 0.8895171284675598
+    },
+    "PACS_viscov_isda_x1_seed3": {
+     "method": "DuPo-V",
+     "seed": 3,
+     "acc": 87.59765625,
+     "ce": 0.9891279637813568
+    },
+    "PACS_hybrid_isda_x2_seed1": {
+     "method": "DuPo",
+     "seed": 1,
+     "acc": 85.400390625,
+     "ce": 1.1105753630399704
+    },
+    "PACS_hybrid_isda_x2_seed2": {
+     "method": "DuPo",
+     "seed": 2,
+     "acc": 89.501953125,
+     "ce": 0.9682736843824387
+    },
+    "PACS_hybrid_isda_x2_seed3": {
+     "method": "DuPo",
+     "seed": 3,
+     "acc": 88.28125,
+     "ce": 1.0551408976316452
+    },
+    "PACS_p4_l2_a1_seed1": {
+     "method": "DDO-L2",
+     "seed": 1,
+     "acc": 85.546875,
+     "ce": 1.0054311603307724
+    },
+    "PACS_p4_l2_a1_seed2": {
+     "method": "DDO-L2",
+     "seed": 2,
+     "acc": 87.646484375,
+     "ce": 0.8811254948377609
+    },
+    "PACS_p4_l2_a1_seed3": {
+     "method": "DDO-L2",
+     "seed": 3,
+     "acc": 87.40234375,
+     "ce": 0.9613880068063736
+    },
+    "PACS_hybridrand_isda_x1_seed1": {
+     "method": "DuPo-Rand",
+     "seed": 1,
+     "acc": 83.7890625,
+     "ce": 0.991497740149498
+    },
+    "PACS_hybridrand_isda_x1_seed2": {
+     "method": "DuPo-Rand",
+     "seed": 2,
+     "acc": 87.060546875,
+     "ce": 0.8611703515052795
+    },
+    "PACS_hybridrand_isda_x1_seed3": {
+     "method": "DuPo-Rand",
+     "seed": 3,
+     "acc": 86.083984375,
+     "ce": 0.9577745348215103
+    }
+   },
+   "q40": {
+    "PACS_p4_dose_a0_seed1": {
+     "method": "CE-Only",
+     "seed": 1,
+     "acc": 83.740234375,
+     "ce": 0.9373713880777359
+    },
+    "PACS_p4_dose_a0_seed2": {
+     "method": "CE-Only",
+     "seed": 2,
+     "acc": 87.3046875,
+     "ce": 0.8191810846328735
+    },
+    "PACS_p4_dose_a0_seed3": {
+     "method": "CE-Only",
+     "seed": 3,
+     "acc": 82.958984375,
+     "ce": 0.8970585465431213
+    },
+    "PACS_p4_dose_a1_seed1": {
+     "method": "DDO",
+     "seed": 1,
+     "acc": 85.546875,
+     "ce": 1.0394590646028519
+    },
+    "PACS_p4_dose_a1_seed2": {
+     "method": "DDO",
+     "seed": 2,
+     "acc": 87.548828125,
+     "ce": 0.9051479548215866
+    },
+    "PACS_p4_dose_a1_seed3": {
+     "method": "DDO",
+     "seed": 3,
+     "acc": 85.7421875,
+     "ce": 0.9900975972414017
+    },
+    "PACS_p4_isda_lang_x1_seed1": {
+     "method": "DuPo-L",
+     "seed": 1,
+     "acc": 85.7421875,
+     "ce": 0.9811082780361176
+    },
+    "PACS_p4_isda_lang_x1_seed2": {
+     "method": "DuPo-L",
+     "seed": 2,
+     "acc": 87.3046875,
+     "ce": 0.8711525350809097
+    },
+    "PACS_p4_isda_lang_x1_seed3": {
+     "method": "DuPo-L",
+     "seed": 3,
+     "acc": 85.400390625,
+     "ce": 0.9552096575498581
+    },
+    "PACS_viscov_isda_x1_seed1": {
+     "method": "DuPo-V",
+     "seed": 1,
+     "acc": 84.130859375,
+     "ce": 1.051081731915474
+    },
+    "PACS_viscov_isda_x1_seed2": {
+     "method": "DuPo-V",
+     "seed": 2,
+     "acc": 89.6484375,
+     "ce": 0.8922438323497772
+    },
+    "PACS_viscov_isda_x1_seed3": {
+     "method": "DuPo-V",
+     "seed": 3,
+     "acc": 84.86328125,
+     "ce": 1.0005889385938644
+    },
+    "PACS_hybrid_isda_x2_seed1": {
+     "method": "DuPo",
+     "seed": 1,
+     "acc": 85.15625,
+     "ce": 1.1137957274913788
+    },
+    "PACS_hybrid_isda_x2_seed2": {
+     "method": "DuPo",
+     "seed": 2,
+     "acc": 89.84375,
+     "ce": 0.974836140871048
+    },
+    "PACS_hybrid_isda_x2_seed3": {
+     "method": "DuPo",
+     "seed": 3,
+     "acc": 86.474609375,
+     "ce": 1.0672610253095627
+    },
+    "PACS_p4_l2_a1_seed1": {
+     "method": "DDO-L2",
+     "seed": 1,
+     "acc": 85.7421875,
+     "ce": 1.0070098787546158
+    },
+    "PACS_p4_l2_a1_seed2": {
+     "method": "DDO-L2",
+     "seed": 2,
+     "acc": 87.79296875,
+     "ce": 0.8890259712934494
+    },
+    "PACS_p4_l2_a1_seed3": {
+     "method": "DDO-L2",
+     "seed": 3,
+     "acc": 86.279296875,
+     "ce": 0.9698306620121002
+    },
+    "PACS_hybridrand_isda_x1_seed1": {
+     "method": "DuPo-Rand",
+     "seed": 1,
+     "acc": 84.619140625,
+     "ce": 0.9926852732896805
+    },
+    "PACS_hybridrand_isda_x1_seed2": {
+     "method": "DuPo-Rand",
+     "seed": 2,
+     "acc": 87.841796875,
+     "ce": 0.8612001687288284
+    },
+    "PACS_hybridrand_isda_x1_seed3": {
+     "method": "DuPo-Rand",
+     "seed": 3,
+     "acc": 83.740234375,
+     "ce": 0.9683555215597153
+    }
+   },
+   "q30": {
+    "PACS_p4_dose_a0_seed1": {
+     "method": "CE-Only",
+     "seed": 1,
+     "acc": 83.154296875,
+     "ce": 0.9368720054626465
+    },
+    "PACS_p4_dose_a0_seed2": {
+     "method": "CE-Only",
+     "seed": 2,
+     "acc": 86.669921875,
+     "ce": 0.813807412981987
+    },
+    "PACS_p4_dose_a0_seed3": {
+     "method": "CE-Only",
+     "seed": 3,
+     "acc": 84.375,
+     "ce": 0.8954556733369827
+    },
+    "PACS_p4_dose_a1_seed1": {
+     "method": "DDO",
+     "seed": 1,
+     "acc": 85.546875,
+     "ce": 1.038526028394699
+    },
+    "PACS_p4_dose_a1_seed2": {
+     "method": "DDO",
+     "seed": 2,
+     "acc": 86.865234375,
+     "ce": 0.9037066102027893
+    },
+    "PACS_p4_dose_a1_seed3": {
+     "method": "DDO",
+     "seed": 3,
+     "acc": 86.083984375,
+     "ce": 0.9909694343805313
+    },
+    "PACS_p4_isda_lang_x1_seed1": {
+     "method": "DuPo-L",
+     "seed": 1,
+     "acc": 84.619140625,
+     "ce": 0.9829709529876709
+    },
+    "PACS_p4_isda_lang_x1_seed2": {
+     "method": "DuPo-L",
+     "seed": 2,
+     "acc": 86.5234375,
+     "ce": 0.870046004652977
+    },
+    "PACS_p4_isda_lang_x1_seed3": {
+     "method": "DuPo-L",
+     "seed": 3,
+     "acc": 85.791015625,
+     "ce": 0.956300288438797
+    },
+    "PACS_viscov_isda_x1_seed1": {
+     "method": "DuPo-V",
+     "seed": 1,
+     "acc": 85.205078125,
+     "ce": 1.0445486754179
+    },
+    "PACS_viscov_isda_x1_seed2": {
+     "method": "DuPo-V",
+     "seed": 2,
+     "acc": 89.453125,
+     "ce": 0.8849605619907379
+    },
+    "PACS_viscov_isda_x1_seed3": {
+     "method": "DuPo-V",
+     "seed": 3,
+     "acc": 85.693359375,
+     "ce": 1.000211015343666
+    },
+    "PACS_hybrid_isda_x2_seed1": {
+     "method": "DuPo",
+     "seed": 1,
+     "acc": 85.595703125,
+     "ce": 1.1112773418426514
+    },
+    "PACS_hybrid_isda_x2_seed2": {
+     "method": "DuPo",
+     "seed": 2,
+     "acc": 89.35546875,
+     "ce": 0.9703868627548218
+    },
+    "PACS_hybrid_isda_x2_seed3": {
+     "method": "DuPo",
+     "seed": 3,
+     "acc": 86.279296875,
+     "ce": 1.0690287947654724
+    },
+    "PACS_p4_l2_a1_seed1": {
+     "method": "DDO-L2",
+     "seed": 1,
+     "acc": 85.205078125,
+     "ce": 1.0063015222549438
+    },
+    "PACS_p4_l2_a1_seed2": {
+     "method": "DDO-L2",
+     "seed": 2,
+     "acc": 86.71875,
+     "ce": 0.8867533504962921
+    },
+    "PACS_p4_l2_a1_seed3": {
+     "method": "DDO-L2",
+     "seed": 3,
+     "acc": 86.279296875,
+     "ce": 0.9707183241844177
+    },
+    "PACS_hybridrand_isda_x1_seed1": {
+     "method": "DuPo-Rand",
+     "seed": 1,
+     "acc": 85.05859375,
+     "ce": 0.9883213192224503
+    },
+    "PACS_hybridrand_isda_x1_seed2": {
+     "method": "DuPo-Rand",
+     "seed": 2,
+     "acc": 87.890625,
+     "ce": 0.8548346310853958
+    },
+    "PACS_hybridrand_isda_x1_seed3": {
+     "method": "DuPo-Rand",
+     "seed": 3,
+     "acc": 84.1796875,
+     "ce": 0.9658142328262329
+    }
+   },
+   "q20": {
+    "PACS_p4_dose_a0_seed1": {
+     "method": "CE-Only",
+     "seed": 1,
+     "acc": 81.34765625,
+     "ce": 0.9597083926200867
+    },
+    "PACS_p4_dose_a0_seed2": {
+     "method": "CE-Only",
+     "seed": 2,
+     "acc": 85.83984375,
+     "ce": 0.8332332968711853
+    },
+    "PACS_p4_dose_a0_seed3": {
+     "method": "CE-Only",
+     "seed": 3,
+     "acc": 82.861328125,
+     "ce": 0.9162627309560776
+    },
+    "PACS_p4_dose_a1_seed1": {
+     "method": "DDO",
+     "seed": 1,
+     "acc": 83.935546875,
+     "ce": 1.0549249798059464
+    },
+    "PACS_p4_dose_a1_seed2": {
+     "method": "DDO",
+     "seed": 2,
+     "acc": 85.595703125,
+     "ce": 0.9233296811580658
+    },
+    "PACS_p4_dose_a1_seed3": {
+     "method": "DDO",
+     "seed": 3,
+     "acc": 85.83984375,
+     "ce": 1.0065450817346573
+    },
+    "PACS_p4_isda_lang_x1_seed1": {
+     "method": "DuPo-L",
+     "seed": 1,
+     "acc": 84.228515625,
+     "ce": 0.9988114386796951
+    },
+    "PACS_p4_isda_lang_x1_seed2": {
+     "method": "DuPo-L",
+     "seed": 2,
+     "acc": 85.302734375,
+     "ce": 0.8916309028863907
+    },
+    "PACS_p4_isda_lang_x1_seed3": {
+     "method": "DuPo-L",
+     "seed": 3,
+     "acc": 85.693359375,
+     "ce": 0.9745156168937683
+    },
+    "PACS_viscov_isda_x1_seed1": {
+     "method": "DuPo-V",
+     "seed": 1,
+     "acc": 83.447265625,
+     "ce": 1.063564494252205
+    },
+    "PACS_viscov_isda_x1_seed2": {
+     "method": "DuPo-V",
+     "seed": 2,
+     "acc": 88.4765625,
+     "ce": 0.9039251953363419
+    },
+    "PACS_viscov_isda_x1_seed3": {
+     "method": "DuPo-V",
+     "seed": 3,
+     "acc": 83.837890625,
+     "ce": 1.0227711647748947
+    },
+    "PACS_hybrid_isda_x2_seed1": {
+     "method": "DuPo",
+     "seed": 1,
+     "acc": 84.1796875,
+     "ce": 1.1274822354316711
+    },
+    "PACS_hybrid_isda_x2_seed2": {
+     "method": "DuPo",
+     "seed": 2,
+     "acc": 87.98828125,
+     "ce": 0.9895510971546173
+    },
+    "PACS_hybrid_isda_x2_seed3": {
+     "method": "DuPo",
+     "seed": 3,
+     "acc": 85.7421875,
+     "ce": 1.0881276428699493
+    },
+    "PACS_p4_l2_a1_seed1": {
+     "method": "DDO-L2",
+     "seed": 1,
+     "acc": 84.47265625,
+     "ce": 1.023062914609909
+    },
+    "PACS_p4_l2_a1_seed2": {
+     "method": "DDO-L2",
+     "seed": 2,
+     "acc": 86.03515625,
+     "ce": 0.9063523560762405
+    },
+    "PACS_p4_l2_a1_seed3": {
+     "method": "DDO-L2",
+     "seed": 3,
+     "acc": 86.03515625,
+     "ce": 0.9876628518104553
+    },
+    "PACS_hybridrand_isda_x1_seed1": {
+     "method": "DuPo-Rand",
+     "seed": 1,
+     "acc": 83.447265625,
+     "ce": 1.0097119212150574
+    },
+    "PACS_hybridrand_isda_x1_seed2": {
+     "method": "DuPo-Rand",
+     "seed": 2,
+     "acc": 87.40234375,
+     "ce": 0.8731586039066315
+    },
+    "PACS_hybridrand_isda_x1_seed3": {
+     "method": "DuPo-Rand",
+     "seed": 3,
+     "acc": 81.54296875,
+     "ce": 0.988413393497467
+    }
+   },
+   "q10": {
+    "PACS_p4_dose_a0_seed1": {
+     "method": "CE-Only",
+     "seed": 1,
+     "acc": 78.125,
+     "ce": 1.0364795625209808
+    },
+    "PACS_p4_dose_a0_seed2": {
+     "method": "CE-Only",
+     "seed": 2,
+     "acc": 81.73828125,
+     "ce": 0.8986363857984543
+    },
+    "PACS_p4_dose_a0_seed3": {
+     "method": "CE-Only",
+     "seed": 3,
+     "acc": 81.0546875,
+     "ce": 0.9637344777584076
+    },
+    "PACS_p4_dose_a1_seed1": {
+     "method": "DDO",
+     "seed": 1,
+     "acc": 79.39453125,
+     "ce": 1.1267625391483307
+    },
+    "PACS_p4_dose_a1_seed2": {
+     "method": "DDO",
+     "seed": 2,
+     "acc": 81.73828125,
+     "ce": 0.9845572710037231
+    },
+    "PACS_p4_dose_a1_seed3": {
+     "method": "DDO",
+     "seed": 3,
+     "acc": 83.3984375,
+     "ce": 1.0547584295272827
+    },
+    "PACS_p4_isda_lang_x1_seed1": {
+     "method": "DuPo-L",
+     "seed": 1,
+     "acc": 79.6875,
+     "ce": 1.072627678513527
+    },
+    "PACS_p4_isda_lang_x1_seed2": {
+     "method": "DuPo-L",
+     "seed": 2,
+     "acc": 81.298828125,
+     "ce": 0.9550872892141342
+    },
+    "PACS_p4_isda_lang_x1_seed3": {
+     "method": "DuPo-L",
+     "seed": 3,
+     "acc": 83.0078125,
+     "ce": 1.0220211148262024
+    },
+    "PACS_viscov_isda_x1_seed1": {
+     "method": "DuPo-V",
+     "seed": 1,
+     "acc": 78.173828125,
+     "ce": 1.1316566169261932
+    },
+    "PACS_viscov_isda_x1_seed2": {
+     "method": "DuPo-V",
+     "seed": 2,
+     "acc": 85.400390625,
+     "ce": 0.961867481470108
+    },
+    "PACS_viscov_isda_x1_seed3": {
+     "method": "DuPo-V",
+     "seed": 3,
+     "acc": 82.470703125,
+     "ce": 1.0653725862503052
+    },
+    "PACS_hybrid_isda_x2_seed1": {
+     "method": "DuPo",
+     "seed": 1,
+     "acc": 78.90625,
+     "ce": 1.1896628439426422
+    },
+    "PACS_hybrid_isda_x2_seed2": {
+     "method": "DuPo",
+     "seed": 2,
+     "acc": 84.47265625,
+     "ce": 1.0456501096487045
+    },
+    "PACS_hybrid_isda_x2_seed3": {
+     "method": "DuPo",
+     "seed": 3,
+     "acc": 83.88671875,
+     "ce": 1.1303237825632095
+    },
+    "PACS_p4_l2_a1_seed1": {
+     "method": "DDO-L2",
+     "seed": 1,
+     "acc": 79.833984375,
+     "ce": 1.0963584780693054
+    },
+    "PACS_p4_l2_a1_seed2": {
+     "method": "DDO-L2",
+     "seed": 2,
+     "acc": 81.8359375,
+     "ce": 0.9675080329179764
+    },
+    "PACS_p4_l2_a1_seed3": {
+     "method": "DDO-L2",
+     "seed": 3,
+     "acc": 83.203125,
+     "ce": 1.0355146676301956
+    },
+    "PACS_hybridrand_isda_x1_seed1": {
+     "method": "DuPo-Rand",
+     "seed": 1,
+     "acc": 78.90625,
+     "ce": 1.0839265882968903
+    },
+    "PACS_hybridrand_isda_x1_seed2": {
+     "method": "DuPo-Rand",
+     "seed": 2,
+     "acc": 83.935546875,
+     "ce": 0.9380288124084473
+    },
+    "PACS_hybridrand_isda_x1_seed3": {
+     "method": "DuPo-Rand",
+     "seed": 3,
+     "acc": 80.322265625,
+     "ce": 1.0335083603858948
+    }
+   },
+   "r512": {
+    "PACS_p4_dose_a0_seed1": {
+     "method": "CE-Only",
+     "seed": 1,
+     "acc": 84.326171875,
+     "ce": 0.9271447062492371
+    },
+    "PACS_p4_dose_a0_seed2": {
+     "method": "CE-Only",
+     "seed": 2,
+     "acc": 87.060546875,
+     "ce": 0.8027384728193283
+    },
+    "PACS_p4_dose_a0_seed3": {
+     "method": "CE-Only",
+     "seed": 3,
+     "acc": 85.791015625,
+     "ce": 0.8851124942302704
+    },
+    "PACS_p4_dose_a1_seed1": {
+     "method": "DDO",
+     "seed": 1,
+     "acc": 86.1328125,
+     "ce": 1.0325008481740952
+    },
+    "PACS_p4_dose_a1_seed2": {
+     "method": "DDO",
+     "seed": 2,
+     "acc": 88.18359375,
+     "ce": 0.8860094994306564
+    },
+    "PACS_p4_dose_a1_seed3": {
+     "method": "DDO",
+     "seed": 3,
+     "acc": 87.5,
+     "ce": 0.9835117608308792
+    },
+    "PACS_p4_isda_lang_x1_seed1": {
+     "method": "DuPo-L",
+     "seed": 1,
+     "acc": 85.791015625,
+     "ce": 0.973450243473053
+    },
+    "PACS_p4_isda_lang_x1_seed2": {
+     "method": "DuPo-L",
+     "seed": 2,
+     "acc": 87.890625,
+     "ce": 0.850174754858017
+    },
+    "PACS_p4_isda_lang_x1_seed3": {
+     "method": "DuPo-L",
+     "seed": 3,
+     "acc": 87.353515625,
+     "ce": 0.9469251781702042
+    },
+    "PACS_viscov_isda_x1_seed1": {
+     "method": "DuPo-V",
+     "seed": 1,
+     "acc": 84.9609375,
+     "ce": 1.0468289703130722
+    },
+    "PACS_viscov_isda_x1_seed2": {
+     "method": "DuPo-V",
+     "seed": 2,
+     "acc": 90.0390625,
+     "ce": 0.8780834376811981
+    },
+    "PACS_viscov_isda_x1_seed3": {
+     "method": "DuPo-V",
+     "seed": 3,
+     "acc": 88.037109375,
+     "ce": 0.986681342124939
+    },
+    "PACS_hybrid_isda_x2_seed1": {
+     "method": "DuPo",
+     "seed": 1,
+     "acc": 86.23046875,
+     "ce": 1.1078257262706757
+    },
+    "PACS_hybrid_isda_x2_seed2": {
+     "method": "DuPo",
+     "seed": 2,
+     "acc": 89.94140625,
+     "ce": 0.9588558375835419
+    },
+    "PACS_hybrid_isda_x2_seed3": {
+     "method": "DuPo",
+     "seed": 3,
+     "acc": 88.134765625,
+     "ce": 1.0557734966278076
+    },
+    "PACS_p4_l2_a1_seed1": {
+     "method": "DDO-L2",
+     "seed": 1,
+     "acc": 85.83984375,
+     "ce": 1.0005012899637222
+    },
+    "PACS_p4_l2_a1_seed2": {
+     "method": "DDO-L2",
+     "seed": 2,
+     "acc": 88.232421875,
+     "ce": 0.8711184859275818
+    },
+    "PACS_p4_l2_a1_seed3": {
+     "method": "DDO-L2",
+     "seed": 3,
+     "acc": 88.037109375,
+     "ce": 0.9623557925224304
+    },
+    "PACS_hybridrand_isda_x1_seed1": {
+     "method": "DuPo-Rand",
+     "seed": 1,
+     "acc": 85.546875,
+     "ce": 0.9848602563142776
+    },
+    "PACS_hybridrand_isda_x1_seed2": {
+     "method": "DuPo-Rand",
+     "seed": 2,
+     "acc": 88.28125,
+     "ce": 0.850619375705719
+    },
+    "PACS_hybridrand_isda_x1_seed3": {
+     "method": "DuPo-Rand",
+     "seed": 3,
+     "acc": 87.20703125,
+     "ce": 0.9573290348052979
+    }
+   },
+   "r384": {
+    "PACS_p4_dose_a0_seed1": {
+     "method": "CE-Only",
+     "seed": 1,
+     "acc": 84.326171875,
+     "ce": 0.9271447062492371
+    },
+    "PACS_p4_dose_a0_seed2": {
+     "method": "CE-Only",
+     "seed": 2,
+     "acc": 87.060546875,
+     "ce": 0.8027384728193283
+    },
+    "PACS_p4_dose_a0_seed3": {
+     "method": "CE-Only",
+     "seed": 3,
+     "acc": 85.791015625,
+     "ce": 0.8851124942302704
+    },
+    "PACS_p4_dose_a1_seed1": {
+     "method": "DDO",
+     "seed": 1,
+     "acc": 86.1328125,
+     "ce": 1.0325008481740952
+    },
+    "PACS_p4_dose_a1_seed2": {
+     "method": "DDO",
+     "seed": 2,
+     "acc": 88.18359375,
+     "ce": 0.8860094994306564
+    },
+    "PACS_p4_dose_a1_seed3": {
+     "method": "DDO",
+     "seed": 3,
+     "acc": 87.5,
+     "ce": 0.9835117608308792
+    },
+    "PACS_p4_isda_lang_x1_seed1": {
+     "method": "DuPo-L",
+     "seed": 1,
+     "acc": 85.791015625,
+     "ce": 0.973450243473053
+    },
+    "PACS_p4_isda_lang_x1_seed2": {
+     "method": "DuPo-L",
+     "seed": 2,
+     "acc": 87.890625,
+     "ce": 0.850174754858017
+    },
+    "PACS_p4_isda_lang_x1_seed3": {
+     "method": "DuPo-L",
+     "seed": 3,
+     "acc": 87.353515625,
+     "ce": 0.9469251781702042
+    },
+    "PACS_viscov_isda_x1_seed1": {
+     "method": "DuPo-V",
+     "seed": 1,
+     "acc": 84.9609375,
+     "ce": 1.0468289703130722
+    },
+    "PACS_viscov_isda_x1_seed2": {
+     "method": "DuPo-V",
+     "seed": 2,
+     "acc": 90.0390625,
+     "ce": 0.8780834376811981
+    },
+    "PACS_viscov_isda_x1_seed3": {
+     "method": "DuPo-V",
+     "seed": 3,
+     "acc": 88.037109375,
+     "ce": 0.986681342124939
+    },
+    "PACS_hybrid_isda_x2_seed1": {
+     "method": "DuPo",
+     "seed": 1,
+     "acc": 86.23046875,
+     "ce": 1.1078257262706757
+    },
+    "PACS_hybrid_isda_x2_seed2": {
+     "method": "DuPo",
+     "seed": 2,
+     "acc": 89.94140625,
+     "ce": 0.9588558375835419
+    },
+    "PACS_hybrid_isda_x2_seed3": {
+     "method": "DuPo",
+     "seed": 3,
+     "acc": 88.134765625,
+     "ce": 1.0557734966278076
+    },
+    "PACS_p4_l2_a1_seed1": {
+     "method": "DDO-L2",
+     "seed": 1,
+     "acc": 85.83984375,
+     "ce": 1.0005012899637222
+    },
+    "PACS_p4_l2_a1_seed2": {
+     "method": "DDO-L2",
+     "seed": 2,
+     "acc": 88.232421875,
+     "ce": 0.8711184859275818
+    },
+    "PACS_p4_l2_a1_seed3": {
+     "method": "DDO-L2",
+     "seed": 3,
+     "acc": 88.037109375,
+     "ce": 0.9623557925224304
+    },
+    "PACS_hybridrand_isda_x1_seed1": {
+     "method": "DuPo-Rand",
+     "seed": 1,
+     "acc": 85.546875,
+     "ce": 0.9848602563142776
+    },
+    "PACS_hybridrand_isda_x1_seed2": {
+     "method": "DuPo-Rand",
+     "seed": 2,
+     "acc": 88.28125,
+     "ce": 0.850619375705719
+    },
+    "PACS_hybridrand_isda_x1_seed3": {
+     "method": "DuPo-Rand",
+     "seed": 3,
+     "acc": 87.20703125,
+     "ce": 0.9573290348052979
+    }
+   },
+   "r256": {
+    "PACS_p4_dose_a0_seed1": {
+     "method": "CE-Only",
+     "seed": 1,
+     "acc": 84.326171875,
+     "ce": 0.9271447062492371
+    },
+    "PACS_p4_dose_a0_seed2": {
+     "method": "CE-Only",
+     "seed": 2,
+     "acc": 87.060546875,
+     "ce": 0.8027384728193283
+    },
+    "PACS_p4_dose_a0_seed3": {
+     "method": "CE-Only",
+     "seed": 3,
+     "acc": 85.791015625,
+     "ce": 0.8851124942302704
+    },
+    "PACS_p4_dose_a1_seed1": {
+     "method": "DDO",
+     "seed": 1,
+     "acc": 86.1328125,
+     "ce": 1.0325008481740952
+    },
+    "PACS_p4_dose_a1_seed2": {
+     "method": "DDO",
+     "seed": 2,
+     "acc": 88.18359375,
+     "ce": 0.8860094994306564
+    },
+    "PACS_p4_dose_a1_seed3": {
+     "method": "DDO",
+     "seed": 3,
+     "acc": 87.5,
+     "ce": 0.9835117608308792
+    },
+    "PACS_p4_isda_lang_x1_seed1": {
+     "method": "DuPo-L",
+     "seed": 1,
+     "acc": 85.791015625,
+     "ce": 0.973450243473053
+    },
+    "PACS_p4_isda_lang_x1_seed2": {
+     "method": "DuPo-L",
+     "seed": 2,
+     "acc": 87.890625,
+     "ce": 0.850174754858017
+    },
+    "PACS_p4_isda_lang_x1_seed3": {
+     "method": "DuPo-L",
+     "seed": 3,
+     "acc": 87.353515625,
+     "ce": 0.9469251781702042
+    },
+    "PACS_viscov_isda_x1_seed1": {
+     "method": "DuPo-V",
+     "seed": 1,
+     "acc": 84.9609375,
+     "ce": 1.0468289703130722
+    },
+    "PACS_viscov_isda_x1_seed2": {
+     "method": "DuPo-V",
+     "seed": 2,
+     "acc": 90.0390625,
+     "ce": 0.8780834376811981
+    },
+    "PACS_viscov_isda_x1_seed3": {
+     "method": "DuPo-V",
+     "seed": 3,
+     "acc": 88.037109375,
+     "ce": 0.986681342124939
+    },
+    "PACS_hybrid_isda_x2_seed1": {
+     "method": "DuPo",
+     "seed": 1,
+     "acc": 86.23046875,
+     "ce": 1.1078257262706757
+    },
+    "PACS_hybrid_isda_x2_seed2": {
+     "method": "DuPo",
+     "seed": 2,
+     "acc": 89.94140625,
+     "ce": 0.9588558375835419
+    },
+    "PACS_hybrid_isda_x2_seed3": {
+     "method": "DuPo",
+     "seed": 3,
+     "acc": 88.134765625,
+     "ce": 1.0557734966278076
+    },
+    "PACS_p4_l2_a1_seed1": {
+     "method": "DDO-L2",
+     "seed": 1,
+     "acc": 85.83984375,
+     "ce": 1.0005012899637222
+    },
+    "PACS_p4_l2_a1_seed2": {
+     "method": "DDO-L2",
+     "seed": 2,
+     "acc": 88.232421875,
+     "ce": 0.8711184859275818
+    },
+    "PACS_p4_l2_a1_seed3": {
+     "method": "DDO-L2",
+     "seed": 3,
+     "acc": 88.037109375,
+     "ce": 0.9623557925224304
+    },
+    "PACS_hybridrand_isda_x1_seed1": {
+     "method": "DuPo-Rand",
+     "seed": 1,
+     "acc": 85.546875,
+     "ce": 0.9848602563142776
+    },
+    "PACS_hybridrand_isda_x1_seed2": {
+     "method": "DuPo-Rand",
+     "seed": 2,
+     "acc": 88.28125,
+     "ce": 0.850619375705719
+    },
+    "PACS_hybridrand_isda_x1_seed3": {
+     "method": "DuPo-Rand",
+     "seed": 3,
+     "acc": 87.20703125,
+     "ce": 0.9573290348052979
+    }
+   },
+   "r224": {
+    "PACS_p4_dose_a0_seed1": {
+     "method": "CE-Only",
+     "seed": 1,
+     "acc": 84.27734375,
+     "ce": 0.9263064116239548
+    },
+    "PACS_p4_dose_a0_seed2": {
+     "method": "CE-Only",
+     "seed": 2,
+     "acc": 87.548828125,
+     "ce": 0.7993050292134285
+    },
+    "PACS_p4_dose_a0_seed3": {
+     "method": "CE-Only",
+     "seed": 3,
+     "acc": 86.1328125,
+     "ce": 0.8801632076501846
+    },
+    "PACS_p4_dose_a1_seed1": {
+     "method": "DDO",
+     "seed": 1,
+     "acc": 86.328125,
+     "ce": 1.0319595485925674
+    },
+    "PACS_p4_dose_a1_seed2": {
+     "method": "DDO",
+     "seed": 2,
+     "acc": 88.37890625,
+     "ce": 0.8832365870475769
+    },
+    "PACS_p4_dose_a1_seed3": {
+     "method": "DDO",
+     "seed": 3,
+     "acc": 87.5,
+     "ce": 0.9797791987657547
+    },
+    "PACS_p4_isda_lang_x1_seed1": {
+     "method": "DuPo-L",
+     "seed": 1,
+     "acc": 86.083984375,
+     "ce": 0.9728022515773773
+    },
+    "PACS_p4_isda_lang_x1_seed2": {
+     "method": "DuPo-L",
+     "seed": 2,
+     "acc": 87.890625,
+     "ce": 0.8472769558429718
+    },
+    "PACS_p4_isda_lang_x1_seed3": {
+     "method": "DuPo-L",
+     "seed": 3,
+     "acc": 87.5,
+     "ce": 0.9429183453321457
+    },
+    "PACS_viscov_isda_x1_seed1": {
+     "method": "DuPo-V",
+     "seed": 1,
+     "acc": 84.765625,
+     "ce": 1.045945480465889
+    },
+    "PACS_viscov_isda_x1_seed2": {
+     "method": "DuPo-V",
+     "seed": 2,
+     "acc": 90.185546875,
+     "ce": 0.8748382776975632
+    },
+    "PACS_viscov_isda_x1_seed3": {
+     "method": "DuPo-V",
+     "seed": 3,
+     "acc": 88.134765625,
+     "ce": 0.9831510633230209
+    },
+    "PACS_hybrid_isda_x2_seed1": {
+     "method": "DuPo",
+     "seed": 1,
+     "acc": 86.279296875,
+     "ce": 1.107097715139389
+    },
+    "PACS_hybrid_isda_x2_seed2": {
+     "method": "DuPo",
+     "seed": 2,
+     "acc": 89.892578125,
+     "ce": 0.9564761221408844
+    },
+    "PACS_hybrid_isda_x2_seed3": {
+     "method": "DuPo",
+     "seed": 3,
+     "acc": 87.939453125,
+     "ce": 1.0527916699647903
+    },
+    "PACS_p4_l2_a1_seed1": {
+     "method": "DDO-L2",
+     "seed": 1,
+     "acc": 86.1328125,
+     "ce": 0.999965026974678
+    },
+    "PACS_p4_l2_a1_seed2": {
+     "method": "DDO-L2",
+     "seed": 2,
+     "acc": 88.330078125,
+     "ce": 0.8682392537593842
+    },
+    "PACS_p4_l2_a1_seed3": {
+     "method": "DDO-L2",
+     "seed": 3,
+     "acc": 87.939453125,
+     "ce": 0.9584228247404099
+    },
+    "PACS_hybridrand_isda_x1_seed1": {
+     "method": "DuPo-Rand",
+     "seed": 1,
+     "acc": 85.546875,
+     "ce": 0.9837329834699631
+    },
+    "PACS_hybridrand_isda_x1_seed2": {
+     "method": "DuPo-Rand",
+     "seed": 2,
+     "acc": 88.4765625,
+     "ce": 0.847467690706253
+    },
+    "PACS_hybridrand_isda_x1_seed3": {
+     "method": "DuPo-Rand",
+     "seed": 3,
+     "acc": 87.40234375,
+     "ce": 0.953126072883606
+    }
+   },
+   "r160": {
+    "PACS_p4_dose_a0_seed1": {
+     "method": "CE-Only",
+     "seed": 1,
+     "acc": 84.619140625,
+     "ce": 0.9462549388408661
+    },
+    "PACS_p4_dose_a0_seed2": {
+     "method": "CE-Only",
+     "seed": 2,
+     "acc": 86.669921875,
+     "ce": 0.8273754864931107
+    },
+    "PACS_p4_dose_a0_seed3": {
+     "method": "CE-Only",
+     "seed": 3,
+     "acc": 85.15625,
+     "ce": 0.9055789709091187
+    },
+    "PACS_p4_dose_a1_seed1": {
+     "method": "DDO",
+     "seed": 1,
+     "acc": 85.83984375,
+     "ce": 1.0492073744535446
+    },
+    "PACS_p4_dose_a1_seed2": {
+     "method": "DDO",
+     "seed": 2,
+     "acc": 87.841796875,
+     "ce": 0.910745307803154
+    },
+    "PACS_p4_dose_a1_seed3": {
+     "method": "DDO",
+     "seed": 3,
+     "acc": 85.83984375,
+     "ce": 1.0031142234802246
+    },
+    "PACS_p4_isda_lang_x1_seed1": {
+     "method": "DuPo-L",
+     "seed": 1,
+     "acc": 85.693359375,
+     "ce": 0.9918206632137299
+    },
+    "PACS_p4_isda_lang_x1_seed2": {
+     "method": "DuPo-L",
+     "seed": 2,
+     "acc": 87.255859375,
+     "ce": 0.8760757297277451
+    },
+    "PACS_p4_isda_lang_x1_seed3": {
+     "method": "DuPo-L",
+     "seed": 3,
+     "acc": 86.181640625,
+     "ce": 0.9660743176937103
+    },
+    "PACS_viscov_isda_x1_seed1": {
+     "method": "DuPo-V",
+     "seed": 1,
+     "acc": 85.15625,
+     "ce": 1.0610043555498123
+    },
+    "PACS_viscov_isda_x1_seed2": {
+     "method": "DuPo-V",
+     "seed": 2,
+     "acc": 89.990234375,
+     "ce": 0.8989536166191101
+    },
+    "PACS_viscov_isda_x1_seed3": {
+     "method": "DuPo-V",
+     "seed": 3,
+     "acc": 87.060546875,
+     "ce": 1.002716764807701
+    },
+    "PACS_hybrid_isda_x2_seed1": {
+     "method": "DuPo",
+     "seed": 1,
+     "acc": 86.42578125,
+     "ce": 1.1224631518125534
+    },
+    "PACS_hybrid_isda_x2_seed2": {
+     "method": "DuPo",
+     "seed": 2,
+     "acc": 89.892578125,
+     "ce": 0.9790748953819275
+    },
+    "PACS_hybrid_isda_x2_seed3": {
+     "method": "DuPo",
+     "seed": 3,
+     "acc": 87.255859375,
+     "ce": 1.0723118036985397
+    },
+    "PACS_p4_l2_a1_seed1": {
+     "method": "DDO-L2",
+     "seed": 1,
+     "acc": 86.083984375,
+     "ce": 1.0170387923717499
+    },
+    "PACS_p4_l2_a1_seed2": {
+     "method": "DDO-L2",
+     "seed": 2,
+     "acc": 88.28125,
+     "ce": 0.8957147598266602
+    },
+    "PACS_p4_l2_a1_seed3": {
+     "method": "DDO-L2",
+     "seed": 3,
+     "acc": 86.083984375,
+     "ce": 0.9824211448431015
+    },
+    "PACS_hybridrand_isda_x1_seed1": {
+     "method": "DuPo-Rand",
+     "seed": 1,
+     "acc": 85.595703125,
+     "ce": 1.0008054077625275
+    },
+    "PACS_hybridrand_isda_x1_seed2": {
+     "method": "DuPo-Rand",
+     "seed": 2,
+     "acc": 87.548828125,
+     "ce": 0.8715457320213318
+    },
+    "PACS_hybridrand_isda_x1_seed3": {
+     "method": "DuPo-Rand",
+     "seed": 3,
+     "acc": 86.23046875,
+     "ce": 0.9744808524847031
+    }
+   },
+   "r128": {
+    "PACS_p4_dose_a0_seed1": {
+     "method": "CE-Only",
+     "seed": 1,
+     "acc": 84.228515625,
+     "ce": 0.9638879895210266
+    },
+    "PACS_p4_dose_a0_seed2": {
+     "method": "CE-Only",
+     "seed": 2,
+     "acc": 85.9375,
+     "ce": 0.8465873897075653
+    },
+    "PACS_p4_dose_a0_seed3": {
+     "method": "CE-Only",
+     "seed": 3,
+     "acc": 84.521484375,
+     "ce": 0.9190082848072052
+    },
+    "PACS_p4_dose_a1_seed1": {
+     "method": "DDO",
+     "seed": 1,
+     "acc": 84.86328125,
+     "ce": 1.0670232474803925
+    },
+    "PACS_p4_dose_a1_seed2": {
+     "method": "DDO",
+     "seed": 2,
+     "acc": 86.5234375,
+     "ce": 0.9294887632131577
+    },
+    "PACS_p4_dose_a1_seed3": {
+     "method": "DDO",
+     "seed": 3,
+     "acc": 85.44921875,
+     "ce": 1.0163413733243942
+    },
+    "PACS_p4_isda_lang_x1_seed1": {
+     "method": "DuPo-L",
+     "seed": 1,
+     "acc": 85.44921875,
+     "ce": 1.0106865167617798
+    },
+    "PACS_p4_isda_lang_x1_seed2": {
+     "method": "DuPo-L",
+     "seed": 2,
+     "acc": 86.62109375,
+     "ce": 0.8954409062862396
+    },
+    "PACS_p4_isda_lang_x1_seed3": {
+     "method": "DuPo-L",
+     "seed": 3,
+     "acc": 86.1328125,
+     "ce": 0.9804245233535767
+    },
+    "PACS_viscov_isda_x1_seed1": {
+     "method": "DuPo-V",
+     "seed": 1,
+     "acc": 85.3515625,
+     "ce": 1.0763542205095291
+    },
+    "PACS_viscov_isda_x1_seed2": {
+     "method": "DuPo-V",
+     "seed": 2,
+     "acc": 89.501953125,
+     "ce": 0.9174984246492386
+    },
+    "PACS_viscov_isda_x1_seed3": {
+     "method": "DuPo-V",
+     "seed": 3,
+     "acc": 86.03515625,
+     "ce": 1.0175134241580963
+    },
+    "PACS_hybrid_isda_x2_seed1": {
+     "method": "DuPo",
+     "seed": 1,
+     "acc": 85.83984375,
+     "ce": 1.138688936829567
+    },
+    "PACS_hybrid_isda_x2_seed2": {
+     "method": "DuPo",
+     "seed": 2,
+     "acc": 90.0390625,
+     "ce": 0.9958074986934662
+    },
+    "PACS_hybrid_isda_x2_seed3": {
+     "method": "DuPo",
+     "seed": 3,
+     "acc": 86.328125,
+     "ce": 1.087130606174469
+    },
+    "PACS_p4_l2_a1_seed1": {
+     "method": "DDO-L2",
+     "seed": 1,
+     "acc": 85.302734375,
+     "ce": 1.0350226163864136
+    },
+    "PACS_p4_l2_a1_seed2": {
+     "method": "DDO-L2",
+     "seed": 2,
+     "acc": 87.158203125,
+     "ce": 0.9139547049999237
+    },
+    "PACS_p4_l2_a1_seed3": {
+     "method": "DDO-L2",
+     "seed": 3,
+     "acc": 86.03515625,
+     "ce": 0.9960208237171173
+    },
+    "PACS_hybridrand_isda_x1_seed1": {
+     "method": "DuPo-Rand",
+     "seed": 1,
+     "acc": 85.05859375,
+     "ce": 1.016250878572464
+    },
+    "PACS_hybridrand_isda_x1_seed2": {
+     "method": "DuPo-Rand",
+     "seed": 2,
+     "acc": 87.646484375,
+     "ce": 0.8872508108615875
+    },
+    "PACS_hybridrand_isda_x1_seed3": {
+     "method": "DuPo-Rand",
+     "seed": 3,
+     "acc": 84.814453125,
+     "ce": 0.9878832548856735
+    }
+   },
+   "r96": {
+    "PACS_p4_dose_a0_seed1": {
+     "method": "CE-Only",
+     "seed": 1,
+     "acc": 80.17578125,
+     "ce": 1.024603620171547
+    },
+    "PACS_p4_dose_a0_seed2": {
+     "method": "CE-Only",
+     "seed": 2,
+     "acc": 84.033203125,
+     "ce": 0.8994821310043335
+    },
+    "PACS_p4_dose_a0_seed3": {
+     "method": "CE-Only",
+     "seed": 3,
+     "acc": 82.861328125,
+     "ce": 0.9535624235868454
+    },
+    "PACS_p4_dose_a1_seed1": {
+     "method": "DDO",
+     "seed": 1,
+     "acc": 81.591796875,
+     "ce": 1.1212362349033356
+    },
+    "PACS_p4_dose_a1_seed2": {
+     "method": "DDO",
+     "seed": 2,
+     "acc": 84.716796875,
+     "ce": 0.9795177429914474
+    },
+    "PACS_p4_dose_a1_seed3": {
+     "method": "DDO",
+     "seed": 3,
+     "acc": 84.228515625,
+     "ce": 1.0480217039585114
+    },
+    "PACS_p4_isda_lang_x1_seed1": {
+     "method": "DuPo-L",
+     "seed": 1,
+     "acc": 81.201171875,
+     "ce": 1.0693661868572235
+    },
+    "PACS_p4_isda_lang_x1_seed2": {
+     "method": "DuPo-L",
+     "seed": 2,
+     "acc": 84.130859375,
+     "ce": 0.950048178434372
+    },
+    "PACS_p4_isda_lang_x1_seed3": {
+     "method": "DuPo-L",
+     "seed": 3,
+     "acc": 84.619140625,
+     "ce": 1.0134435296058655
+    },
+    "PACS_viscov_isda_x1_seed1": {
+     "method": "DuPo-V",
+     "seed": 1,
+     "acc": 81.93359375,
+     "ce": 1.1255818903446198
+    },
+    "PACS_viscov_isda_x1_seed2": {
+     "method": "DuPo-V",
+     "seed": 2,
+     "acc": 87.548828125,
+     "ce": 0.965445950627327
+    },
+    "PACS_viscov_isda_x1_seed3": {
+     "method": "DuPo-V",
+     "seed": 3,
+     "acc": 83.7890625,
+     "ce": 1.0516859292984009
+    },
+    "PACS_hybrid_isda_x2_seed1": {
+     "method": "DuPo",
+     "seed": 1,
+     "acc": 81.884765625,
+     "ce": 1.1868074834346771
+    },
+    "PACS_hybrid_isda_x2_seed2": {
+     "method": "DuPo",
+     "seed": 2,
+     "acc": 87.40234375,
+     "ce": 1.0419466346502304
+    },
+    "PACS_hybrid_isda_x2_seed3": {
+     "method": "DuPo",
+     "seed": 3,
+     "acc": 84.228515625,
+     "ce": 1.119687020778656
+    },
+    "PACS_p4_l2_a1_seed1": {
+     "method": "DDO-L2",
+     "seed": 1,
+     "acc": 81.93359375,
+     "ce": 1.0903318524360657
+    },
+    "PACS_p4_l2_a1_seed2": {
+     "method": "DDO-L2",
+     "seed": 2,
+     "acc": 85.05859375,
+     "ce": 0.9641629159450531
+    },
+    "PACS_p4_l2_a1_seed3": {
+     "method": "DDO-L2",
+     "seed": 3,
+     "acc": 84.228515625,
+     "ce": 1.028758481144905
+    },
+    "PACS_hybridrand_isda_x1_seed1": {
+     "method": "DuPo-Rand",
+     "seed": 1,
+     "acc": 81.982421875,
+     "ce": 1.0710819959640503
+    },
+    "PACS_hybridrand_isda_x1_seed2": {
+     "method": "DuPo-Rand",
+     "seed": 2,
+     "acc": 85.693359375,
+     "ce": 0.9343134015798569
+    },
+    "PACS_hybridrand_isda_x1_seed3": {
+     "method": "DuPo-Rand",
+     "seed": 3,
+     "acc": 82.421875,
+     "ce": 1.0220577418804169
+    }
+   },
+   "r64": {
+    "PACS_p4_dose_a0_seed1": {
+     "method": "CE-Only",
+     "seed": 1,
+     "acc": 76.611328125,
+     "ce": 1.0951614081859589
+    },
+    "PACS_p4_dose_a0_seed2": {
+     "method": "CE-Only",
+     "seed": 2,
+     "acc": 80.859375,
+     "ce": 0.9728110432624817
+    },
+    "PACS_p4_dose_a0_seed3": {
+     "method": "CE-Only",
+     "seed": 3,
+     "acc": 81.54296875,
+     "ce": 1.003832757472992
+    },
+    "PACS_p4_dose_a1_seed1": {
+     "method": "DDO",
+     "seed": 1,
+     "acc": 79.98046875,
+     "ce": 1.1787786185741425
+    },
+    "PACS_p4_dose_a1_seed2": {
+     "method": "DDO",
+     "seed": 2,
+     "acc": 79.052734375,
+     "ce": 1.0568419396877289
+    },
+    "PACS_p4_dose_a1_seed3": {
+     "method": "DDO",
+     "seed": 3,
+     "acc": 82.12890625,
+     "ce": 1.1023681461811066
+    },
+    "PACS_p4_isda_lang_x1_seed1": {
+     "method": "DuPo-L",
+     "seed": 1,
+     "acc": 79.248046875,
+     "ce": 1.1347635388374329
+    },
+    "PACS_p4_isda_lang_x1_seed2": {
+     "method": "DuPo-L",
+     "seed": 2,
+     "acc": 78.369140625,
+     "ce": 1.0329532325267792
+    },
+    "PACS_p4_isda_lang_x1_seed3": {
+     "method": "DuPo-L",
+     "seed": 3,
+     "acc": 81.982421875,
+     "ce": 1.0679446905851364
+    },
+    "PACS_viscov_isda_x1_seed1": {
+     "method": "DuPo-V",
+     "seed": 1,
+     "acc": 81.25,
+     "ce": 1.176481232047081
+    },
+    "PACS_viscov_isda_x1_seed2": {
+     "method": "DuPo-V",
+     "seed": 2,
+     "acc": 85.400390625,
+     "ce": 1.0230688452720642
+    },
+    "PACS_viscov_isda_x1_seed3": {
+     "method": "DuPo-V",
+     "seed": 3,
+     "acc": 84.47265625,
+     "ce": 1.0987841188907623
+    },
+    "PACS_hybrid_isda_x2_seed1": {
+     "method": "DuPo",
+     "seed": 1,
+     "acc": 80.56640625,
+     "ce": 1.2375075966119766
+    },
+    "PACS_hybrid_isda_x2_seed2": {
+     "method": "DuPo",
+     "seed": 2,
+     "acc": 82.958984375,
+     "ce": 1.1039486527442932
+    },
+    "PACS_hybrid_isda_x2_seed3": {
+     "method": "DuPo",
+     "seed": 3,
+     "acc": 83.935546875,
+     "ce": 1.1669983118772507
+    },
+    "PACS_p4_l2_a1_seed1": {
+     "method": "DDO-L2",
+     "seed": 1,
+     "acc": 80.56640625,
+     "ce": 1.1490994095802307
+    },
+    "PACS_p4_l2_a1_seed2": {
+     "method": "DDO-L2",
+     "seed": 2,
+     "acc": 79.931640625,
+     "ce": 1.0406997203826904
+    },
+    "PACS_p4_l2_a1_seed3": {
+     "method": "DDO-L2",
+     "seed": 3,
+     "acc": 81.982421875,
+     "ce": 1.0843104422092438
+    },
+    "PACS_hybridrand_isda_x1_seed1": {
+     "method": "DuPo-Rand",
+     "seed": 1,
+     "acc": 78.564453125,
+     "ce": 1.1368849575519562
+    },
+    "PACS_hybridrand_isda_x1_seed2": {
+     "method": "DuPo-Rand",
+     "seed": 2,
+     "acc": 83.154296875,
+     "ce": 0.9976945221424103
+    },
+    "PACS_hybridrand_isda_x1_seed3": {
+     "method": "DuPo-Rand",
+     "seed": 3,
+     "acc": 83.447265625,
+     "ce": 1.0683073997497559
+    }
+   },
+   "r48": {
+    "PACS_p4_dose_a0_seed1": {
+     "method": "CE-Only",
+     "seed": 1,
+     "acc": 68.45703125,
+     "ce": 1.2578667551279068
+    },
+    "PACS_p4_dose_a0_seed2": {
+     "method": "CE-Only",
+     "seed": 2,
+     "acc": 72.265625,
+     "ce": 1.1344078183174133
+    },
+    "PACS_p4_dose_a0_seed3": {
+     "method": "CE-Only",
+     "seed": 3,
+     "acc": 74.51171875,
+     "ce": 1.1530871093273163
+    },
+    "PACS_p4_dose_a1_seed1": {
+     "method": "DDO",
+     "seed": 1,
+     "acc": 72.802734375,
+     "ce": 1.3138840645551682
+    },
+    "PACS_p4_dose_a1_seed2": {
+     "method": "DDO",
+     "seed": 2,
+     "acc": 70.263671875,
+     "ce": 1.2044942080974579
+    },
+    "PACS_p4_dose_a1_seed3": {
+     "method": "DDO",
+     "seed": 3,
+     "acc": 74.70703125,
+     "ce": 1.2309099733829498
+    },
+    "PACS_p4_isda_lang_x1_seed1": {
+     "method": "DuPo-L",
+     "seed": 1,
+     "acc": 71.826171875,
+     "ce": 1.2813395708799362
+    },
+    "PACS_p4_isda_lang_x1_seed2": {
+     "method": "DuPo-L",
+     "seed": 2,
+     "acc": 67.28515625,
+     "ce": 1.194996178150177
+    },
+    "PACS_p4_isda_lang_x1_seed3": {
+     "method": "DuPo-L",
+     "seed": 3,
+     "acc": 72.55859375,
+     "ce": 1.2072336077690125
+    },
+    "PACS_viscov_isda_x1_seed1": {
+     "method": "DuPo-V",
+     "seed": 1,
+     "acc": 75.5859375,
+     "ce": 1.3035154342651367
+    },
+    "PACS_viscov_isda_x1_seed2": {
+     "method": "DuPo-V",
+     "seed": 2,
+     "acc": 78.80859375,
+     "ce": 1.1578039079904556
+    },
+    "PACS_viscov_isda_x1_seed3": {
+     "method": "DuPo-V",
+     "seed": 3,
+     "acc": 78.515625,
+     "ce": 1.2303412854671478
+    },
+    "PACS_hybrid_isda_x2_seed1": {
+     "method": "DuPo",
+     "seed": 1,
+     "acc": 73.583984375,
+     "ce": 1.359287440776825
+    },
+    "PACS_hybrid_isda_x2_seed2": {
+     "method": "DuPo",
+     "seed": 2,
+     "acc": 74.951171875,
+     "ce": 1.2346367985010147
+    },
+    "PACS_hybrid_isda_x2_seed3": {
+     "method": "DuPo",
+     "seed": 3,
+     "acc": 77.24609375,
+     "ce": 1.291089504957199
+    },
+    "PACS_p4_l2_a1_seed1": {
+     "method": "DDO-L2",
+     "seed": 1,
+     "acc": 74.0234375,
+     "ce": 1.287265345454216
+    },
+    "PACS_p4_l2_a1_seed2": {
+     "method": "DDO-L2",
+     "seed": 2,
+     "acc": 70.80078125,
+     "ce": 1.1894790977239609
+    },
+    "PACS_p4_l2_a1_seed3": {
+     "method": "DDO-L2",
+     "seed": 3,
+     "acc": 74.169921875,
+     "ce": 1.2179311662912369
+    },
+    "PACS_hybridrand_isda_x1_seed1": {
+     "method": "DuPo-Rand",
+     "seed": 1,
+     "acc": 70.703125,
+     "ce": 1.2860610038042068
+    },
+    "PACS_hybridrand_isda_x1_seed2": {
+     "method": "DuPo-Rand",
+     "seed": 2,
+     "acc": 74.951171875,
+     "ce": 1.1437737941741943
+    },
+    "PACS_hybridrand_isda_x1_seed3": {
+     "method": "DuPo-Rand",
+     "seed": 3,
+     "acc": 74.8046875,
+     "ce": 1.2057587802410126
+    }
+   }
+  },
+  "source_test": {
+   "clean": {
+    "PACS_p4_dose_a0_seed1": {
+     "method": "CE-Only",
+     "seed": 1,
+     "acc": 96.7065868263473,
+     "ce": 0.6733378336101234
+    },
+    "PACS_p4_dose_a0_seed2": {
+     "method": "CE-Only",
+     "seed": 2,
+     "acc": 97.90419161676647,
+     "ce": 0.5186316210352732
+    },
+    "PACS_p4_dose_a0_seed3": {
+     "method": "CE-Only",
+     "seed": 3,
+     "acc": 97.60479041916167,
+     "ce": 0.6216098990982878
+    },
+    "PACS_p4_dose_a1_seed1": {
+     "method": "DDO",
+     "seed": 1,
+     "acc": 98.20359281437126,
+     "ce": 0.7952979538968937
+    },
+    "PACS_p4_dose_a1_seed2": {
+     "method": "DDO",
+     "seed": 2,
+     "acc": 98.50299401197604,
+     "ce": 0.6261338559453359
+    },
+    "PACS_p4_dose_a1_seed3": {
+     "method": "DDO",
+     "seed": 3,
+     "acc": 97.90419161676647,
+     "ce": 0.7410690398987182
+    },
+    "PACS_p4_isda_lang_x1_seed1": {
+     "method": "DuPo-L",
+     "seed": 1,
+     "acc": 97.60479041916167,
+     "ce": 0.7315824588615737
+    },
+    "PACS_p4_isda_lang_x1_seed2": {
+     "method": "DuPo-L",
+     "seed": 2,
+     "acc": 98.50299401197604,
+     "ce": 0.5807222834604229
+    },
+    "PACS_p4_isda_lang_x1_seed3": {
+     "method": "DuPo-L",
+     "seed": 3,
+     "acc": 97.60479041916167,
+     "ce": 0.696250504362369
+    },
+    "PACS_viscov_isda_x1_seed1": {
+     "method": "DuPo-V",
+     "seed": 1,
+     "acc": 98.20359281437126,
+     "ce": 0.7835650415477639
+    },
+    "PACS_viscov_isda_x1_seed2": {
+     "method": "DuPo-V",
+     "seed": 2,
+     "acc": 98.50299401197604,
+     "ce": 0.6102483600913408
+    },
+    "PACS_viscov_isda_x1_seed3": {
+     "method": "DuPo-V",
+     "seed": 3,
+     "acc": 98.50299401197604,
+     "ce": 0.7377272280390391
+    },
+    "PACS_hybrid_isda_x2_seed1": {
+     "method": "DuPo",
+     "seed": 1,
+     "acc": 98.50299401197604,
+     "ce": 0.8619216644835329
+    },
+    "PACS_hybrid_isda_x2_seed2": {
+     "method": "DuPo",
+     "seed": 2,
+     "acc": 98.80239520958084,
+     "ce": 0.7041587144314886
+    },
+    "PACS_hybrid_isda_x2_seed3": {
+     "method": "DuPo",
+     "seed": 3,
+     "acc": 98.20359281437126,
+     "ce": 0.8227880786279005
+    },
+    "PACS_p4_l2_a1_seed1": {
+     "method": "DDO-L2",
+     "seed": 1,
+     "acc": 97.90419161676647,
+     "ce": 0.7646589450493544
+    },
+    "PACS_p4_l2_a1_seed2": {
+     "method": "DDO-L2",
+     "seed": 2,
+     "acc": 98.80239520958084,
+     "ce": 0.611728416945406
+    },
+    "PACS_p4_l2_a1_seed3": {
+     "method": "DDO-L2",
+     "seed": 3,
+     "acc": 98.20359281437126,
+     "ce": 0.7192775703475861
+    },
+    "PACS_hybridrand_isda_x1_seed1": {
+     "method": "DuPo-Rand",
+     "seed": 1,
+     "acc": 97.30538922155688,
+     "ce": 0.7387226584428799
+    },
+    "PACS_hybridrand_isda_x1_seed2": {
+     "method": "DuPo-Rand",
+     "seed": 2,
+     "acc": 97.90419161676647,
+     "ce": 0.5808516176874766
+    },
+    "PACS_hybridrand_isda_x1_seed3": {
+     "method": "DuPo-Rand",
+     "seed": 3,
+     "acc": 98.20359281437126,
+     "ce": 0.691658888034478
+    }
+   },
+   "q95": {
+    "PACS_p4_dose_a0_seed1": {
+     "method": "CE-Only",
+     "seed": 1,
+     "acc": 96.7065868263473,
+     "ce": 0.670593718568722
+    },
+    "PACS_p4_dose_a0_seed2": {
+     "method": "CE-Only",
+     "seed": 2,
+     "acc": 97.90419161676647,
+     "ce": 0.5185370530910834
+    },
+    "PACS_p4_dose_a0_seed3": {
+     "method": "CE-Only",
+     "seed": 3,
+     "acc": 98.20359281437126,
+     "ce": 0.6191001480924869
+    },
+    "PACS_p4_dose_a1_seed1": {
+     "method": "DDO",
+     "seed": 1,
+     "acc": 98.20359281437126,
+     "ce": 0.7934296202516842
+    },
+    "PACS_p4_dose_a1_seed2": {
+     "method": "DDO",
+     "seed": 2,
+     "acc": 98.50299401197604,
+     "ce": 0.6254728397209487
+    },
+    "PACS_p4_dose_a1_seed3": {
+     "method": "DDO",
+     "seed": 3,
+     "acc": 98.20359281437126,
+     "ce": 0.7387891301137959
+    },
+    "PACS_p4_isda_lang_x1_seed1": {
+     "method": "DuPo-L",
+     "seed": 1,
+     "acc": 97.60479041916167,
+     "ce": 0.7292694274536864
+    },
+    "PACS_p4_isda_lang_x1_seed2": {
+     "method": "DuPo-L",
+     "seed": 2,
+     "acc": 98.50299401197604,
+     "ce": 0.5799808159559786
+    },
+    "PACS_p4_isda_lang_x1_seed3": {
+     "method": "DuPo-L",
+     "seed": 3,
+     "acc": 98.20359281437126,
+     "ce": 0.6938196056617234
+    },
+    "PACS_viscov_isda_x1_seed1": {
+     "method": "DuPo-V",
+     "seed": 1,
+     "acc": 98.20359281437126,
+     "ce": 0.7818270928845434
+    },
+    "PACS_viscov_isda_x1_seed2": {
+     "method": "DuPo-V",
+     "seed": 2,
+     "acc": 98.50299401197604,
+     "ce": 0.6104209123257391
+    },
+    "PACS_viscov_isda_x1_seed3": {
+     "method": "DuPo-V",
+     "seed": 3,
+     "acc": 98.50299401197604,
+     "ce": 0.7362580442143057
+    },
+    "PACS_hybrid_isda_x2_seed1": {
+     "method": "DuPo",
+     "seed": 1,
+     "acc": 99.10179640718563,
+     "ce": 0.8603652679991579
+    },
+    "PACS_hybrid_isda_x2_seed2": {
+     "method": "DuPo",
+     "seed": 2,
+     "acc": 98.50299401197604,
+     "ce": 0.7040127508654566
+    },
+    "PACS_hybrid_isda_x2_seed3": {
+     "method": "DuPo",
+     "seed": 3,
+     "acc": 98.50299401197604,
+     "ce": 0.8212006163454342
+    },
+    "PACS_p4_l2_a1_seed1": {
+     "method": "DDO-L2",
+     "seed": 1,
+     "acc": 98.20359281437126,
+     "ce": 0.7626363788536209
+    },
+    "PACS_p4_l2_a1_seed2": {
+     "method": "DDO-L2",
+     "seed": 2,
+     "acc": 98.80239520958084,
+     "ce": 0.6110806493702049
+    },
+    "PACS_p4_l2_a1_seed3": {
+     "method": "DDO-L2",
+     "seed": 3,
+     "acc": 98.20359281437126,
+     "ce": 0.7168742653852451
+    },
+    "PACS_hybridrand_isda_x1_seed1": {
+     "method": "DuPo-Rand",
+     "seed": 1,
+     "acc": 97.0059880239521,
+     "ce": 0.7361964151530922
+    },
+    "PACS_hybridrand_isda_x1_seed2": {
+     "method": "DuPo-Rand",
+     "seed": 2,
+     "acc": 97.90419161676647,
+     "ce": 0.5806301825060816
+    },
+    "PACS_hybridrand_isda_x1_seed3": {
+     "method": "DuPo-Rand",
+     "seed": 3,
+     "acc": 98.50299401197604,
+     "ce": 0.6897190116836639
+    }
+   },
+   "q85": {
+    "PACS_p4_dose_a0_seed1": {
+     "method": "CE-Only",
+     "seed": 1,
+     "acc": 97.60479041916167,
+     "ce": 0.6831591486217019
+    },
+    "PACS_p4_dose_a0_seed2": {
+     "method": "CE-Only",
+     "seed": 2,
+     "acc": 99.10179640718563,
+     "ce": 0.5181332890858907
+    },
+    "PACS_p4_dose_a0_seed3": {
+     "method": "CE-Only",
+     "seed": 3,
+     "acc": 98.50299401197604,
+     "ce": 0.6159624111152695
+    },
+    "PACS_p4_dose_a1_seed1": {
+     "method": "DDO",
+     "seed": 1,
+     "acc": 97.90419161676647,
+     "ce": 0.8018917609117702
+    },
+    "PACS_p4_dose_a1_seed2": {
+     "method": "DDO",
+     "seed": 2,
+     "acc": 98.80239520958084,
+     "ce": 0.6161380242444798
+    },
+    "PACS_p4_dose_a1_seed3": {
+     "method": "DDO",
+     "seed": 3,
+     "acc": 97.60479041916167,
+     "ce": 0.726258512028677
+    },
+    "PACS_p4_isda_lang_x1_seed1": {
+     "method": "DuPo-L",
+     "seed": 1,
+     "acc": 97.90419161676647,
+     "ce": 0.738725765022689
+    },
+    "PACS_p4_isda_lang_x1_seed2": {
+     "method": "DuPo-L",
+     "seed": 2,
+     "acc": 98.50299401197604,
+     "ce": 0.572552344042384
+    },
+    "PACS_p4_isda_lang_x1_seed3": {
+     "method": "DuPo-L",
+     "seed": 3,
+     "acc": 98.20359281437126,
+     "ce": 0.6826229894946435
+    },
+    "PACS_viscov_isda_x1_seed1": {
+     "method": "DuPo-V",
+     "seed": 1,
+     "acc": 97.90419161676647,
+     "ce": 0.79947347127035
+    },
+    "PACS_viscov_isda_x1_seed2": {
+     "method": "DuPo-V",
+     "seed": 2,
+     "acc": 99.40119760479043,
+     "ce": 0.6115311491275262
+    },
+    "PACS_viscov_isda_x1_seed3": {
+     "method": "DuPo-V",
+     "seed": 3,
+     "acc": 99.10179640718563,
+     "ce": 0.7295977198435161
+    },
+    "PACS_hybrid_isda_x2_seed1": {
+     "method": "DuPo",
+     "seed": 1,
+     "acc": 97.60479041916167,
+     "ce": 0.874205355158823
+    },
+    "PACS_hybrid_isda_x2_seed2": {
+     "method": "DuPo",
+     "seed": 2,
+     "acc": 98.80239520958084,
+     "ce": 0.6990351419962809
+    },
+    "PACS_hybrid_isda_x2_seed3": {
+     "method": "DuPo",
+     "seed": 3,
+     "acc": 98.50299401197604,
+     "ce": 0.8090441127023297
+    },
+    "PACS_p4_l2_a1_seed1": {
+     "method": "DDO-L2",
+     "seed": 1,
+     "acc": 97.30538922155688,
+     "ce": 0.770198616438997
+    },
+    "PACS_p4_l2_a1_seed2": {
+     "method": "DDO-L2",
+     "seed": 2,
+     "acc": 98.80239520958084,
+     "ce": 0.6034280011753836
+    },
+    "PACS_p4_l2_a1_seed3": {
+     "method": "DDO-L2",
+     "seed": 3,
+     "acc": 97.90419161676647,
+     "ce": 0.7049177706598522
+    },
+    "PACS_hybridrand_isda_x1_seed1": {
+     "method": "DuPo-Rand",
+     "seed": 1,
+     "acc": 97.60479041916167,
+     "ce": 0.7519443534805389
+    },
+    "PACS_hybridrand_isda_x1_seed2": {
+     "method": "DuPo-Rand",
+     "seed": 2,
+     "acc": 98.50299401197604,
+     "ce": 0.5839318829382251
+    },
+    "PACS_hybridrand_isda_x1_seed3": {
+     "method": "DuPo-Rand",
+     "seed": 3,
+     "acc": 98.80239520958084,
+     "ce": 0.6876181870877386
+    }
+   },
+   "q75": {
+    "PACS_p4_dose_a0_seed1": {
+     "method": "CE-Only",
+     "seed": 1,
+     "acc": 97.30538922155688,
+     "ce": 0.6629751970668039
+    },
+    "PACS_p4_dose_a0_seed2": {
+     "method": "CE-Only",
+     "seed": 2,
+     "acc": 98.20359281437126,
+     "ce": 0.5188837108497848
+    },
+    "PACS_p4_dose_a0_seed3": {
+     "method": "CE-Only",
+     "seed": 3,
+     "acc": 97.90419161676647,
+     "ce": 0.6070811562909337
+    },
+    "PACS_p4_dose_a1_seed1": {
+     "method": "DDO",
+     "seed": 1,
+     "acc": 98.80239520958084,
+     "ce": 0.789084977018619
+    },
+    "PACS_p4_dose_a1_seed2": {
+     "method": "DDO",
+     "seed": 2,
+     "acc": 98.80239520958084,
+     "ce": 0.6261442264396987
+    },
+    "PACS_p4_dose_a1_seed3": {
+     "method": "DDO",
+     "seed": 3,
+     "acc": 97.90419161676647,
+     "ce": 0.7240928604217347
+    },
+    "PACS_p4_isda_lang_x1_seed1": {
+     "method": "DuPo-L",
+     "seed": 1,
+     "acc": 98.20359281437126,
+     "ce": 0.7236137161711733
+    },
+    "PACS_p4_isda_lang_x1_seed2": {
+     "method": "DuPo-L",
+     "seed": 2,
+     "acc": 99.10179640718563,
+     "ce": 0.5798922784314184
+    },
+    "PACS_p4_isda_lang_x1_seed3": {
+     "method": "DuPo-L",
+     "seed": 3,
+     "acc": 97.90419161676647,
+     "ce": 0.6820533432646426
+    },
+    "PACS_viscov_isda_x1_seed1": {
+     "method": "DuPo-V",
+     "seed": 1,
+     "acc": 98.20359281437126,
+     "ce": 0.7791272009204248
+    },
+    "PACS_viscov_isda_x1_seed2": {
+     "method": "DuPo-V",
+     "seed": 2,
+     "acc": 98.50299401197604,
+     "ce": 0.611953369871585
+    },
+    "PACS_viscov_isda_x1_seed3": {
+     "method": "DuPo-V",
+     "seed": 3,
+     "acc": 98.80239520958084,
+     "ce": 0.7264836933798419
+    },
+    "PACS_hybrid_isda_x2_seed1": {
+     "method": "DuPo",
+     "seed": 1,
+     "acc": 97.60479041916167,
+     "ce": 0.8591766357421875
+    },
+    "PACS_hybrid_isda_x2_seed2": {
+     "method": "DuPo",
+     "seed": 2,
+     "acc": 98.50299401197604,
+     "ce": 0.7050956680389222
+    },
+    "PACS_hybrid_isda_x2_seed3": {
+     "method": "DuPo",
+     "seed": 3,
+     "acc": 98.20359281437126,
+     "ce": 0.8094069429500375
+    },
+    "PACS_p4_l2_a1_seed1": {
+     "method": "DDO-L2",
+     "seed": 1,
+     "acc": 98.50299401197604,
+     "ce": 0.7575366083019508
+    },
+    "PACS_p4_l2_a1_seed2": {
+     "method": "DDO-L2",
+     "seed": 2,
+     "acc": 99.10179640718563,
+     "ce": 0.6119124361141
+    },
+    "PACS_p4_l2_a1_seed3": {
+     "method": "DDO-L2",
+     "seed": 3,
+     "acc": 98.20359281437126,
+     "ce": 0.7024956434786677
+    },
+    "PACS_hybridrand_isda_x1_seed1": {
+     "method": "DuPo-Rand",
+     "seed": 1,
+     "acc": 97.90419161676647,
+     "ce": 0.7314041960025262
+    },
+    "PACS_hybridrand_isda_x1_seed2": {
+     "method": "DuPo-Rand",
+     "seed": 2,
+     "acc": 97.90419161676647,
+     "ce": 0.5822133503988117
+    },
+    "PACS_hybridrand_isda_x1_seed3": {
+     "method": "DuPo-Rand",
+     "seed": 3,
+     "acc": 98.50299401197604,
+     "ce": 0.6798718389636742
+    }
+   },
+   "q60": {
+    "PACS_p4_dose_a0_seed1": {
+     "method": "CE-Only",
+     "seed": 1,
+     "acc": 97.0059880239521,
+     "ce": 0.6992726582966878
+    },
+    "PACS_p4_dose_a0_seed2": {
+     "method": "CE-Only",
+     "seed": 2,
+     "acc": 98.20359281437126,
+     "ce": 0.5464951749333364
+    },
+    "PACS_p4_dose_a0_seed3": {
+     "method": "CE-Only",
+     "seed": 3,
+     "acc": 98.80239520958084,
+     "ce": 0.6095328873502994
+    },
+    "PACS_p4_dose_a1_seed1": {
+     "method": "DDO",
+     "seed": 1,
+     "acc": 97.30538922155688,
+     "ce": 0.8286836361456774
+    },
+    "PACS_p4_dose_a1_seed2": {
+     "method": "DDO",
+     "seed": 2,
+     "acc": 98.50299401197604,
+     "ce": 0.6555872934307166
+    },
+    "PACS_p4_dose_a1_seed3": {
+     "method": "DDO",
+     "seed": 3,
+     "acc": 98.50299401197604,
+     "ce": 0.7354542166886929
+    },
+    "PACS_p4_isda_lang_x1_seed1": {
+     "method": "DuPo-L",
+     "seed": 1,
+     "acc": 97.0059880239521,
+     "ce": 0.7646103818973381
+    },
+    "PACS_p4_isda_lang_x1_seed2": {
+     "method": "DuPo-L",
+     "seed": 2,
+     "acc": 98.50299401197604,
+     "ce": 0.609827784007181
+    },
+    "PACS_p4_isda_lang_x1_seed3": {
+     "method": "DuPo-L",
+     "seed": 3,
+     "acc": 98.50299401197604,
+     "ce": 0.6901565825867796
+    },
+    "PACS_viscov_isda_x1_seed1": {
+     "method": "DuPo-V",
+     "seed": 1,
+     "acc": 97.0059880239521,
+     "ce": 0.8096086878976422
+    },
+    "PACS_viscov_isda_x1_seed2": {
+     "method": "DuPo-V",
+     "seed": 2,
+     "acc": 98.20359281437126,
+     "ce": 0.6348448427851329
+    },
+    "PACS_viscov_isda_x1_seed3": {
+     "method": "DuPo-V",
+     "seed": 3,
+     "acc": 98.80239520958084,
+     "ce": 0.7359582592627245
+    },
+    "PACS_hybrid_isda_x2_seed1": {
+     "method": "DuPo",
+     "seed": 1,
+     "acc": 97.60479041916167,
+     "ce": 0.8950438356685068
+    },
+    "PACS_hybrid_isda_x2_seed2": {
+     "method": "DuPo",
+     "seed": 2,
+     "acc": 98.20359281437126,
+     "ce": 0.7282422459767964
+    },
+    "PACS_hybrid_isda_x2_seed3": {
+     "method": "DuPo",
+     "seed": 3,
+     "acc": 98.50299401197604,
+     "ce": 0.8238278691640157
+    },
+    "PACS_p4_l2_a1_seed1": {
+     "method": "DDO-L2",
+     "seed": 1,
+     "acc": 97.0059880239521,
+     "ce": 0.797146094773344
+    },
+    "PACS_p4_l2_a1_seed2": {
+     "method": "DDO-L2",
+     "seed": 2,
+     "acc": 98.20359281437126,
+     "ce": 0.639776903712107
+    },
+    "PACS_p4_l2_a1_seed3": {
+     "method": "DDO-L2",
+     "seed": 3,
+     "acc": 98.80239520958084,
+     "ce": 0.712437840992819
+    },
+    "PACS_hybridrand_isda_x1_seed1": {
+     "method": "DuPo-Rand",
+     "seed": 1,
+     "acc": 97.30538922155688,
+     "ce": 0.7646057677126217
+    },
+    "PACS_hybridrand_isda_x1_seed2": {
+     "method": "DuPo-Rand",
+     "seed": 2,
+     "acc": 97.90419161676647,
+     "ce": 0.6095232935008889
+    },
+    "PACS_hybridrand_isda_x1_seed3": {
+     "method": "DuPo-Rand",
+     "seed": 3,
+     "acc": 98.80239520958084,
+     "ce": 0.684475196335844
+    }
+   },
+   "q50": {
+    "PACS_p4_dose_a0_seed1": {
+     "method": "CE-Only",
+     "seed": 1,
+     "acc": 96.10778443113773,
+     "ce": 0.6768618829236059
+    },
+    "PACS_p4_dose_a0_seed2": {
+     "method": "CE-Only",
+     "seed": 2,
+     "acc": 98.50299401197604,
+     "ce": 0.5309279207697886
+    },
+    "PACS_p4_dose_a0_seed3": {
+     "method": "CE-Only",
+     "seed": 3,
+     "acc": 98.50299401197604,
+     "ce": 0.5811640573832804
+    },
+    "PACS_p4_dose_a1_seed1": {
+     "method": "DDO",
+     "seed": 1,
+     "acc": 97.90419161676647,
+     "ce": 0.8067552029729603
+    },
+    "PACS_p4_dose_a1_seed2": {
+     "method": "DDO",
+     "seed": 2,
+     "acc": 99.10179640718563,
+     "ce": 0.6399211769332429
+    },
+    "PACS_p4_dose_a1_seed3": {
+     "method": "DDO",
+     "seed": 3,
+     "acc": 98.50299401197604,
+     "ce": 0.7008080396823541
+    },
+    "PACS_p4_isda_lang_x1_seed1": {
+     "method": "DuPo-L",
+     "seed": 1,
+     "acc": 96.7065868263473,
+     "ce": 0.7418128830230165
+    },
+    "PACS_p4_isda_lang_x1_seed2": {
+     "method": "DuPo-L",
+     "seed": 2,
+     "acc": 98.20359281437126,
+     "ce": 0.5938407304044255
+    },
+    "PACS_p4_isda_lang_x1_seed3": {
+     "method": "DuPo-L",
+     "seed": 3,
+     "acc": 98.50299401197604,
+     "ce": 0.6583690072248082
+    },
+    "PACS_viscov_isda_x1_seed1": {
+     "method": "DuPo-V",
+     "seed": 1,
+     "acc": 97.0059880239521,
+     "ce": 0.7889708558956307
+    },
+    "PACS_viscov_isda_x1_seed2": {
+     "method": "DuPo-V",
+     "seed": 2,
+     "acc": 98.50299401197604,
+     "ce": 0.6225715226042057
+    },
+    "PACS_viscov_isda_x1_seed3": {
+     "method": "DuPo-V",
+     "seed": 3,
+     "acc": 99.10179640718563,
+     "ce": 0.7063362898226984
+    },
+    "PACS_hybrid_isda_x2_seed1": {
+     "method": "DuPo",
+     "seed": 1,
+     "acc": 97.90419161676647,
+     "ce": 0.875987435529332
+    },
+    "PACS_hybrid_isda_x2_seed2": {
+     "method": "DuPo",
+     "seed": 2,
+     "acc": 98.80239520958084,
+     "ce": 0.717786686149186
+    },
+    "PACS_hybrid_isda_x2_seed3": {
+     "method": "DuPo",
+     "seed": 3,
+     "acc": 98.50299401197604,
+     "ce": 0.7919302386438062
+    },
+    "PACS_p4_l2_a1_seed1": {
+     "method": "DDO-L2",
+     "seed": 1,
+     "acc": 97.30538922155688,
+     "ce": 0.7755523498900636
+    },
+    "PACS_p4_l2_a1_seed2": {
+     "method": "DDO-L2",
+     "seed": 2,
+     "acc": 98.50299401197604,
+     "ce": 0.6238494233456914
+    },
+    "PACS_p4_l2_a1_seed3": {
+     "method": "DDO-L2",
+     "seed": 3,
+     "acc": 98.80239520958084,
+     "ce": 0.6786713286074336
+    },
+    "PACS_hybridrand_isda_x1_seed1": {
+     "method": "DuPo-Rand",
+     "seed": 1,
+     "acc": 96.40718562874251,
+     "ce": 0.7428905007368076
+    },
+    "PACS_hybridrand_isda_x1_seed2": {
+     "method": "DuPo-Rand",
+     "seed": 2,
+     "acc": 97.90419161676647,
+     "ce": 0.5919372649963744
+    },
+    "PACS_hybridrand_isda_x1_seed3": {
+     "method": "DuPo-Rand",
+     "seed": 3,
+     "acc": 98.80239520958084,
+     "ce": 0.6561377976468937
+    }
+   },
+   "q40": {
+    "PACS_p4_dose_a0_seed1": {
+     "method": "CE-Only",
+     "seed": 1,
+     "acc": 97.30538922155688,
+     "ce": 0.6846646063342066
+    },
+    "PACS_p4_dose_a0_seed2": {
+     "method": "CE-Only",
+     "seed": 2,
+     "acc": 98.20359281437126,
+     "ce": 0.528732893709651
+    },
+    "PACS_p4_dose_a0_seed3": {
+     "method": "CE-Only",
+     "seed": 3,
+     "acc": 97.60479041916167,
+     "ce": 0.6028142232380941
+    },
+    "PACS_p4_dose_a1_seed1": {
+     "method": "DDO",
+     "seed": 1,
+     "acc": 97.90419161676647,
+     "ce": 0.8114859758023016
+    },
+    "PACS_p4_dose_a1_seed2": {
+     "method": "DDO",
+     "seed": 2,
+     "acc": 98.80239520958084,
+     "ce": 0.6328920375801133
+    },
+    "PACS_p4_dose_a1_seed3": {
+     "method": "DDO",
+     "seed": 3,
+     "acc": 97.60479041916167,
+     "ce": 0.7116611960405361
+    },
+    "PACS_p4_isda_lang_x1_seed1": {
+     "method": "DuPo-L",
+     "seed": 1,
+     "acc": 98.20359281437126,
+     "ce": 0.7462309420465709
+    },
+    "PACS_p4_isda_lang_x1_seed2": {
+     "method": "DuPo-L",
+     "seed": 2,
+     "acc": 98.80239520958084,
+     "ce": 0.5889254358714212
+    },
+    "PACS_p4_isda_lang_x1_seed3": {
+     "method": "DuPo-L",
+     "seed": 3,
+     "acc": 97.90419161676647,
+     "ce": 0.6711208320663361
+    },
+    "PACS_viscov_isda_x1_seed1": {
+     "method": "DuPo-V",
+     "seed": 1,
+     "acc": 97.90419161676647,
+     "ce": 0.7998059666799214
+    },
+    "PACS_viscov_isda_x1_seed2": {
+     "method": "DuPo-V",
+     "seed": 2,
+     "acc": 98.50299401197604,
+     "ce": 0.6237817181798513
+    },
+    "PACS_viscov_isda_x1_seed3": {
+     "method": "DuPo-V",
+     "seed": 3,
+     "acc": 98.80239520958084,
+     "ce": 0.7211239295091457
+    },
+    "PACS_hybrid_isda_x2_seed1": {
+     "method": "DuPo",
+     "seed": 1,
+     "acc": 98.80239520958084,
+     "ce": 0.8820663726258421
+    },
+    "PACS_hybrid_isda_x2_seed2": {
+     "method": "DuPo",
+     "seed": 2,
+     "acc": 98.50299401197604,
+     "ce": 0.7150821343153536
+    },
+    "PACS_hybrid_isda_x2_seed3": {
+     "method": "DuPo",
+     "seed": 3,
+     "acc": 98.20359281437126,
+     "ce": 0.801743376040887
+    },
+    "PACS_p4_l2_a1_seed1": {
+     "method": "DDO-L2",
+     "seed": 1,
+     "acc": 98.20359281437126,
+     "ce": 0.7800430023741579
+    },
+    "PACS_p4_l2_a1_seed2": {
+     "method": "DDO-L2",
+     "seed": 2,
+     "acc": 98.50299401197604,
+     "ce": 0.6179762971615363
+    },
+    "PACS_p4_l2_a1_seed3": {
+     "method": "DDO-L2",
+     "seed": 3,
+     "acc": 97.90419161676647,
+     "ce": 0.6912800680377527
+    },
+    "PACS_hybridrand_isda_x1_seed1": {
+     "method": "DuPo-Rand",
+     "seed": 1,
+     "acc": 97.60479041916167,
+     "ce": 0.7527896629836031
+    },
+    "PACS_hybridrand_isda_x1_seed2": {
+     "method": "DuPo-Rand",
+     "seed": 2,
+     "acc": 97.60479041916167,
+     "ce": 0.5927092043939465
+    },
+    "PACS_hybridrand_isda_x1_seed3": {
+     "method": "DuPo-Rand",
+     "seed": 3,
+     "acc": 97.90419161676647,
+     "ce": 0.6750041481977451
+    }
+   },
+   "q30": {
+    "PACS_p4_dose_a0_seed1": {
+     "method": "CE-Only",
+     "seed": 1,
+     "acc": 96.10778443113773,
+     "ce": 0.6863804434587856
+    },
+    "PACS_p4_dose_a0_seed2": {
+     "method": "CE-Only",
+     "seed": 2,
+     "acc": 97.90419161676647,
+     "ce": 0.528702376131526
+    },
+    "PACS_p4_dose_a0_seed3": {
+     "method": "CE-Only",
+     "seed": 3,
+     "acc": 96.7065868263473,
+     "ce": 0.5949925405536584
+    },
+    "PACS_p4_dose_a1_seed1": {
+     "method": "DDO",
+     "seed": 1,
+     "acc": 97.60479041916167,
+     "ce": 0.8091966092229603
+    },
+    "PACS_p4_dose_a1_seed2": {
+     "method": "DDO",
+     "seed": 2,
+     "acc": 99.10179640718563,
+     "ce": 0.636826383853387
+    },
+    "PACS_p4_dose_a1_seed3": {
+     "method": "DDO",
+     "seed": 3,
+     "acc": 97.60479041916167,
+     "ce": 0.7065468062897642
+    },
+    "PACS_p4_isda_lang_x1_seed1": {
+     "method": "DuPo-L",
+     "seed": 1,
+     "acc": 97.60479041916167,
+     "ce": 0.7453794650688856
+    },
+    "PACS_p4_isda_lang_x1_seed2": {
+     "method": "DuPo-L",
+     "seed": 2,
+     "acc": 98.80239520958084,
+     "ce": 0.5917465301330932
+    },
+    "PACS_p4_isda_lang_x1_seed3": {
+     "method": "DuPo-L",
+     "seed": 3,
+     "acc": 97.60479041916167,
+     "ce": 0.6653277916822605
+    },
+    "PACS_viscov_isda_x1_seed1": {
+     "method": "DuPo-V",
+     "seed": 1,
+     "acc": 97.60479041916167,
+     "ce": 0.7991482854603293
+    },
+    "PACS_viscov_isda_x1_seed2": {
+     "method": "DuPo-V",
+     "seed": 2,
+     "acc": 98.20359281437126,
+     "ce": 0.6257596958183242
+    },
+    "PACS_viscov_isda_x1_seed3": {
+     "method": "DuPo-V",
+     "seed": 3,
+     "acc": 98.50299401197604,
+     "ce": 0.7175263273501824
+    },
+    "PACS_hybrid_isda_x2_seed1": {
+     "method": "DuPo",
+     "seed": 1,
+     "acc": 98.50299401197604,
+     "ce": 0.8813666612088323
+    },
+    "PACS_hybrid_isda_x2_seed2": {
+     "method": "DuPo",
+     "seed": 2,
+     "acc": 99.10179640718563,
+     "ce": 0.7206192473451535
+    },
+    "PACS_hybrid_isda_x2_seed3": {
+     "method": "DuPo",
+     "seed": 3,
+     "acc": 98.20359281437126,
+     "ce": 0.7997940885806512
+    },
+    "PACS_p4_l2_a1_seed1": {
+     "method": "DDO-L2",
+     "seed": 1,
+     "acc": 97.90419161676647,
+     "ce": 0.7792820730609095
+    },
+    "PACS_p4_l2_a1_seed2": {
+     "method": "DDO-L2",
+     "seed": 2,
+     "acc": 98.50299401197604,
+     "ce": 0.6213180633362182
+    },
+    "PACS_p4_l2_a1_seed3": {
+     "method": "DDO-L2",
+     "seed": 3,
+     "acc": 97.90419161676647,
+     "ce": 0.6862119571891373
+    },
+    "PACS_hybridrand_isda_x1_seed1": {
+     "method": "DuPo-Rand",
+     "seed": 1,
+     "acc": 96.7065868263473,
+     "ce": 0.7538613873327563
+    },
+    "PACS_hybridrand_isda_x1_seed2": {
+     "method": "DuPo-Rand",
+     "seed": 2,
+     "acc": 97.90419161676647,
+     "ce": 0.5914313950224551
+    },
+    "PACS_hybridrand_isda_x1_seed3": {
+     "method": "DuPo-Rand",
+     "seed": 3,
+     "acc": 97.60479041916167,
+     "ce": 0.6679915011286022
+    }
+   },
+   "q20": {
+    "PACS_p4_dose_a0_seed1": {
+     "method": "CE-Only",
+     "seed": 1,
+     "acc": 97.0059880239521,
+     "ce": 0.6914224224890063
+    },
+    "PACS_p4_dose_a0_seed2": {
+     "method": "CE-Only",
+     "seed": 2,
+     "acc": 98.80239520958084,
+     "ce": 0.5361327668150028
+    },
+    "PACS_p4_dose_a0_seed3": {
+     "method": "CE-Only",
+     "seed": 3,
+     "acc": 95.80838323353294,
+     "ce": 0.6177414762759637
+    },
+    "PACS_p4_dose_a1_seed1": {
+     "method": "DDO",
+     "seed": 1,
+     "acc": 98.80239520958084,
+     "ce": 0.8170038097632859
+    },
+    "PACS_p4_dose_a1_seed2": {
+     "method": "DDO",
+     "seed": 2,
+     "acc": 98.80239520958084,
+     "ce": 0.6439493601907513
+    },
+    "PACS_p4_dose_a1_seed3": {
+     "method": "DDO",
+     "seed": 3,
+     "acc": 98.20359281437126,
+     "ce": 0.7266419005251217
+    },
+    "PACS_p4_isda_lang_x1_seed1": {
+     "method": "DuPo-L",
+     "seed": 1,
+     "acc": 98.50299401197604,
+     "ce": 0.7528136932921267
+    },
+    "PACS_p4_isda_lang_x1_seed2": {
+     "method": "DuPo-L",
+     "seed": 2,
+     "acc": 98.80239520958084,
+     "ce": 0.6010636198306512
+    },
+    "PACS_p4_isda_lang_x1_seed3": {
+     "method": "DuPo-L",
+     "seed": 3,
+     "acc": 97.0059880239521,
+     "ce": 0.6845249929827845
+    },
+    "PACS_viscov_isda_x1_seed1": {
+     "method": "DuPo-V",
+     "seed": 1,
+     "acc": 97.90419161676647,
+     "ce": 0.8106285597749813
+    },
+    "PACS_viscov_isda_x1_seed2": {
+     "method": "DuPo-V",
+     "seed": 2,
+     "acc": 99.10179640718563,
+     "ce": 0.6339891171027087
+    },
+    "PACS_viscov_isda_x1_seed3": {
+     "method": "DuPo-V",
+     "seed": 3,
+     "acc": 97.90419161676647,
+     "ce": 0.7394760040465943
+    },
+    "PACS_hybrid_isda_x2_seed1": {
+     "method": "DuPo",
+     "seed": 1,
+     "acc": 98.80239520958084,
+     "ce": 0.8932263037401759
+    },
+    "PACS_hybrid_isda_x2_seed2": {
+     "method": "DuPo",
+     "seed": 2,
+     "acc": 99.10179640718563,
+     "ce": 0.7298940327353106
+    },
+    "PACS_hybrid_isda_x2_seed3": {
+     "method": "DuPo",
+     "seed": 3,
+     "acc": 98.50299401197604,
+     "ce": 0.8208621818862275
+    },
+    "PACS_p4_l2_a1_seed1": {
+     "method": "DDO-L2",
+     "seed": 1,
+     "acc": 98.80239520958084,
+     "ce": 0.7862294819540606
+    },
+    "PACS_p4_l2_a1_seed2": {
+     "method": "DDO-L2",
+     "seed": 2,
+     "acc": 99.10179640718563,
+     "ce": 0.6285552521665653
+    },
+    "PACS_p4_l2_a1_seed3": {
+     "method": "DDO-L2",
+     "seed": 3,
+     "acc": 97.90419161676647,
+     "ce": 0.7061670725930951
+    },
+    "PACS_hybridrand_isda_x1_seed1": {
+     "method": "DuPo-Rand",
+     "seed": 1,
+     "acc": 97.60479041916167,
+     "ce": 0.7620530728094592
+    },
+    "PACS_hybridrand_isda_x1_seed2": {
+     "method": "DuPo-Rand",
+     "seed": 2,
+     "acc": 98.20359281437126,
+     "ce": 0.6026145798003603
+    },
+    "PACS_hybridrand_isda_x1_seed3": {
+     "method": "DuPo-Rand",
+     "seed": 3,
+     "acc": 96.40718562874251,
+     "ce": 0.6922933155904987
+    }
+   },
+   "q10": {
+    "PACS_p4_dose_a0_seed1": {
+     "method": "CE-Only",
+     "seed": 1,
+     "acc": 95.20958083832335,
+     "ce": 0.7050959878339025
+    },
+    "PACS_p4_dose_a0_seed2": {
+     "method": "CE-Only",
+     "seed": 2,
+     "acc": 98.20359281437126,
+     "ce": 0.560405160138707
+    },
+    "PACS_p4_dose_a0_seed3": {
+     "method": "CE-Only",
+     "seed": 3,
+     "acc": 95.20958083832335,
+     "ce": 0.6341177203698073
+    },
+    "PACS_p4_dose_a1_seed1": {
+     "method": "DDO",
+     "seed": 1,
+     "acc": 97.30538922155688,
+     "ce": 0.8202367542746538
+    },
+    "PACS_p4_dose_a1_seed2": {
+     "method": "DDO",
+     "seed": 2,
+     "acc": 99.10179640718563,
+     "ce": 0.6585369909594873
+    },
+    "PACS_p4_dose_a1_seed3": {
+     "method": "DDO",
+     "seed": 3,
+     "acc": 97.0059880239521,
+     "ce": 0.7466456247660929
+    },
+    "PACS_p4_isda_lang_x1_seed1": {
+     "method": "DuPo-L",
+     "seed": 1,
+     "acc": 96.7065868263473,
+     "ce": 0.7569403734035834
+    },
+    "PACS_p4_isda_lang_x1_seed2": {
+     "method": "DuPo-L",
+     "seed": 2,
+     "acc": 99.10179640718563,
+     "ce": 0.6174730769174541
+    },
+    "PACS_p4_isda_lang_x1_seed3": {
+     "method": "DuPo-L",
+     "seed": 3,
+     "acc": 96.7065868263473,
+     "ce": 0.7016534405554126
+    },
+    "PACS_viscov_isda_x1_seed1": {
+     "method": "DuPo-V",
+     "seed": 1,
+     "acc": 97.0059880239521,
+     "ce": 0.8170906112579528
+    },
+    "PACS_viscov_isda_x1_seed2": {
+     "method": "DuPo-V",
+     "seed": 2,
+     "acc": 98.50299401197604,
+     "ce": 0.6547304256233627
+    },
+    "PACS_viscov_isda_x1_seed3": {
+     "method": "DuPo-V",
+     "seed": 3,
+     "acc": 97.90419161676647,
+     "ce": 0.756071810236948
+    },
+    "PACS_hybrid_isda_x2_seed1": {
+     "method": "DuPo",
+     "seed": 1,
+     "acc": 97.0059880239521,
+     "ce": 0.8926285612369012
+    },
+    "PACS_hybrid_isda_x2_seed2": {
+     "method": "DuPo",
+     "seed": 2,
+     "acc": 98.80239520958084,
+     "ce": 0.7429921955405595
+    },
+    "PACS_hybrid_isda_x2_seed3": {
+     "method": "DuPo",
+     "seed": 3,
+     "acc": 97.60479041916167,
+     "ce": 0.8371085892180483
+    },
+    "PACS_p4_l2_a1_seed1": {
+     "method": "DDO-L2",
+     "seed": 1,
+     "acc": 97.30538922155688,
+     "ce": 0.7893271075037425
+    },
+    "PACS_p4_l2_a1_seed2": {
+     "method": "DDO-L2",
+     "seed": 2,
+     "acc": 98.80239520958084,
+     "ce": 0.6442837286852077
+    },
+    "PACS_p4_l2_a1_seed3": {
+     "method": "DDO-L2",
+     "seed": 3,
+     "acc": 97.0059880239521,
+     "ce": 0.7255037045050524
+    },
+    "PACS_hybridrand_isda_x1_seed1": {
+     "method": "DuPo-Rand",
+     "seed": 1,
+     "acc": 96.7065868263473,
+     "ce": 0.7747216139011041
+    },
+    "PACS_hybridrand_isda_x1_seed2": {
+     "method": "DuPo-Rand",
+     "seed": 2,
+     "acc": 98.50299401197604,
+     "ce": 0.6226845016022642
+    },
+    "PACS_hybridrand_isda_x1_seed3": {
+     "method": "DuPo-Rand",
+     "seed": 3,
+     "acc": 96.40718562874251,
+     "ce": 0.7080486548874907
+    }
+   },
+   "r512": {
+    "PACS_p4_dose_a0_seed1": {
+     "method": "CE-Only",
+     "seed": 1,
+     "acc": 96.7065868263473,
+     "ce": 0.6733378336101234
+    },
+    "PACS_p4_dose_a0_seed2": {
+     "method": "CE-Only",
+     "seed": 2,
+     "acc": 97.90419161676647,
+     "ce": 0.5186316210352732
+    },
+    "PACS_p4_dose_a0_seed3": {
+     "method": "CE-Only",
+     "seed": 3,
+     "acc": 97.60479041916167,
+     "ce": 0.6216098990982878
+    },
+    "PACS_p4_dose_a1_seed1": {
+     "method": "DDO",
+     "seed": 1,
+     "acc": 98.20359281437126,
+     "ce": 0.7952979538968937
+    },
+    "PACS_p4_dose_a1_seed2": {
+     "method": "DDO",
+     "seed": 2,
+     "acc": 98.50299401197604,
+     "ce": 0.6261338559453359
+    },
+    "PACS_p4_dose_a1_seed3": {
+     "method": "DDO",
+     "seed": 3,
+     "acc": 97.90419161676647,
+     "ce": 0.7410690398987182
+    },
+    "PACS_p4_isda_lang_x1_seed1": {
+     "method": "DuPo-L",
+     "seed": 1,
+     "acc": 97.60479041916167,
+     "ce": 0.7315824588615737
+    },
+    "PACS_p4_isda_lang_x1_seed2": {
+     "method": "DuPo-L",
+     "seed": 2,
+     "acc": 98.50299401197604,
+     "ce": 0.5807222834604229
+    },
+    "PACS_p4_isda_lang_x1_seed3": {
+     "method": "DuPo-L",
+     "seed": 3,
+     "acc": 97.60479041916167,
+     "ce": 0.696250504362369
+    },
+    "PACS_viscov_isda_x1_seed1": {
+     "method": "DuPo-V",
+     "seed": 1,
+     "acc": 98.20359281437126,
+     "ce": 0.7835650415477639
+    },
+    "PACS_viscov_isda_x1_seed2": {
+     "method": "DuPo-V",
+     "seed": 2,
+     "acc": 98.50299401197604,
+     "ce": 0.6102483600913408
+    },
+    "PACS_viscov_isda_x1_seed3": {
+     "method": "DuPo-V",
+     "seed": 3,
+     "acc": 98.50299401197604,
+     "ce": 0.7377272280390391
+    },
+    "PACS_hybrid_isda_x2_seed1": {
+     "method": "DuPo",
+     "seed": 1,
+     "acc": 98.50299401197604,
+     "ce": 0.8619216644835329
+    },
+    "PACS_hybrid_isda_x2_seed2": {
+     "method": "DuPo",
+     "seed": 2,
+     "acc": 98.80239520958084,
+     "ce": 0.7041587144314886
+    },
+    "PACS_hybrid_isda_x2_seed3": {
+     "method": "DuPo",
+     "seed": 3,
+     "acc": 98.20359281437126,
+     "ce": 0.8227880786279005
+    },
+    "PACS_p4_l2_a1_seed1": {
+     "method": "DDO-L2",
+     "seed": 1,
+     "acc": 97.90419161676647,
+     "ce": 0.7646589450493544
+    },
+    "PACS_p4_l2_a1_seed2": {
+     "method": "DDO-L2",
+     "seed": 2,
+     "acc": 98.80239520958084,
+     "ce": 0.611728416945406
+    },
+    "PACS_p4_l2_a1_seed3": {
+     "method": "DDO-L2",
+     "seed": 3,
+     "acc": 98.20359281437126,
+     "ce": 0.7192775703475861
+    },
+    "PACS_hybridrand_isda_x1_seed1": {
+     "method": "DuPo-Rand",
+     "seed": 1,
+     "acc": 97.30538922155688,
+     "ce": 0.7387226584428799
+    },
+    "PACS_hybridrand_isda_x1_seed2": {
+     "method": "DuPo-Rand",
+     "seed": 2,
+     "acc": 97.90419161676647,
+     "ce": 0.5808516176874766
+    },
+    "PACS_hybridrand_isda_x1_seed3": {
+     "method": "DuPo-Rand",
+     "seed": 3,
+     "acc": 98.20359281437126,
+     "ce": 0.691658888034478
+    }
+   },
+   "r384": {
+    "PACS_p4_dose_a0_seed1": {
+     "method": "CE-Only",
+     "seed": 1,
+     "acc": 96.7065868263473,
+     "ce": 0.6733378336101234
+    },
+    "PACS_p4_dose_a0_seed2": {
+     "method": "CE-Only",
+     "seed": 2,
+     "acc": 97.90419161676647,
+     "ce": 0.5186316210352732
+    },
+    "PACS_p4_dose_a0_seed3": {
+     "method": "CE-Only",
+     "seed": 3,
+     "acc": 97.60479041916167,
+     "ce": 0.6216098990982878
+    },
+    "PACS_p4_dose_a1_seed1": {
+     "method": "DDO",
+     "seed": 1,
+     "acc": 98.20359281437126,
+     "ce": 0.7952979538968937
+    },
+    "PACS_p4_dose_a1_seed2": {
+     "method": "DDO",
+     "seed": 2,
+     "acc": 98.50299401197604,
+     "ce": 0.6261338559453359
+    },
+    "PACS_p4_dose_a1_seed3": {
+     "method": "DDO",
+     "seed": 3,
+     "acc": 97.90419161676647,
+     "ce": 0.7410690398987182
+    },
+    "PACS_p4_isda_lang_x1_seed1": {
+     "method": "DuPo-L",
+     "seed": 1,
+     "acc": 97.60479041916167,
+     "ce": 0.7315824588615737
+    },
+    "PACS_p4_isda_lang_x1_seed2": {
+     "method": "DuPo-L",
+     "seed": 2,
+     "acc": 98.50299401197604,
+     "ce": 0.5807222834604229
+    },
+    "PACS_p4_isda_lang_x1_seed3": {
+     "method": "DuPo-L",
+     "seed": 3,
+     "acc": 97.60479041916167,
+     "ce": 0.696250504362369
+    },
+    "PACS_viscov_isda_x1_seed1": {
+     "method": "DuPo-V",
+     "seed": 1,
+     "acc": 98.20359281437126,
+     "ce": 0.7835650415477639
+    },
+    "PACS_viscov_isda_x1_seed2": {
+     "method": "DuPo-V",
+     "seed": 2,
+     "acc": 98.50299401197604,
+     "ce": 0.6102483600913408
+    },
+    "PACS_viscov_isda_x1_seed3": {
+     "method": "DuPo-V",
+     "seed": 3,
+     "acc": 98.50299401197604,
+     "ce": 0.7377272280390391
+    },
+    "PACS_hybrid_isda_x2_seed1": {
+     "method": "DuPo",
+     "seed": 1,
+     "acc": 98.50299401197604,
+     "ce": 0.8619216644835329
+    },
+    "PACS_hybrid_isda_x2_seed2": {
+     "method": "DuPo",
+     "seed": 2,
+     "acc": 98.80239520958084,
+     "ce": 0.7041587144314886
+    },
+    "PACS_hybrid_isda_x2_seed3": {
+     "method": "DuPo",
+     "seed": 3,
+     "acc": 98.20359281437126,
+     "ce": 0.8227880786279005
+    },
+    "PACS_p4_l2_a1_seed1": {
+     "method": "DDO-L2",
+     "seed": 1,
+     "acc": 97.90419161676647,
+     "ce": 0.7646589450493544
+    },
+    "PACS_p4_l2_a1_seed2": {
+     "method": "DDO-L2",
+     "seed": 2,
+     "acc": 98.80239520958084,
+     "ce": 0.611728416945406
+    },
+    "PACS_p4_l2_a1_seed3": {
+     "method": "DDO-L2",
+     "seed": 3,
+     "acc": 98.20359281437126,
+     "ce": 0.7192775703475861
+    },
+    "PACS_hybridrand_isda_x1_seed1": {
+     "method": "DuPo-Rand",
+     "seed": 1,
+     "acc": 97.30538922155688,
+     "ce": 0.7387226584428799
+    },
+    "PACS_hybridrand_isda_x1_seed2": {
+     "method": "DuPo-Rand",
+     "seed": 2,
+     "acc": 97.90419161676647,
+     "ce": 0.5808516176874766
+    },
+    "PACS_hybridrand_isda_x1_seed3": {
+     "method": "DuPo-Rand",
+     "seed": 3,
+     "acc": 98.20359281437126,
+     "ce": 0.691658888034478
+    }
+   },
+   "r256": {
+    "PACS_p4_dose_a0_seed1": {
+     "method": "CE-Only",
+     "seed": 1,
+     "acc": 96.7065868263473,
+     "ce": 0.6733378336101234
+    },
+    "PACS_p4_dose_a0_seed2": {
+     "method": "CE-Only",
+     "seed": 2,
+     "acc": 97.90419161676647,
+     "ce": 0.5186316210352732
+    },
+    "PACS_p4_dose_a0_seed3": {
+     "method": "CE-Only",
+     "seed": 3,
+     "acc": 97.60479041916167,
+     "ce": 0.6216098990982878
+    },
+    "PACS_p4_dose_a1_seed1": {
+     "method": "DDO",
+     "seed": 1,
+     "acc": 98.20359281437126,
+     "ce": 0.7952979538968937
+    },
+    "PACS_p4_dose_a1_seed2": {
+     "method": "DDO",
+     "seed": 2,
+     "acc": 98.50299401197604,
+     "ce": 0.6261338559453359
+    },
+    "PACS_p4_dose_a1_seed3": {
+     "method": "DDO",
+     "seed": 3,
+     "acc": 97.90419161676647,
+     "ce": 0.7410690398987182
+    },
+    "PACS_p4_isda_lang_x1_seed1": {
+     "method": "DuPo-L",
+     "seed": 1,
+     "acc": 97.60479041916167,
+     "ce": 0.7315824588615737
+    },
+    "PACS_p4_isda_lang_x1_seed2": {
+     "method": "DuPo-L",
+     "seed": 2,
+     "acc": 98.50299401197604,
+     "ce": 0.5807222834604229
+    },
+    "PACS_p4_isda_lang_x1_seed3": {
+     "method": "DuPo-L",
+     "seed": 3,
+     "acc": 97.60479041916167,
+     "ce": 0.696250504362369
+    },
+    "PACS_viscov_isda_x1_seed1": {
+     "method": "DuPo-V",
+     "seed": 1,
+     "acc": 98.20359281437126,
+     "ce": 0.7835650415477639
+    },
+    "PACS_viscov_isda_x1_seed2": {
+     "method": "DuPo-V",
+     "seed": 2,
+     "acc": 98.50299401197604,
+     "ce": 0.6102483600913408
+    },
+    "PACS_viscov_isda_x1_seed3": {
+     "method": "DuPo-V",
+     "seed": 3,
+     "acc": 98.50299401197604,
+     "ce": 0.7377272280390391
+    },
+    "PACS_hybrid_isda_x2_seed1": {
+     "method": "DuPo",
+     "seed": 1,
+     "acc": 98.50299401197604,
+     "ce": 0.8619216644835329
+    },
+    "PACS_hybrid_isda_x2_seed2": {
+     "method": "DuPo",
+     "seed": 2,
+     "acc": 98.80239520958084,
+     "ce": 0.7041587144314886
+    },
+    "PACS_hybrid_isda_x2_seed3": {
+     "method": "DuPo",
+     "seed": 3,
+     "acc": 98.20359281437126,
+     "ce": 0.8227880786279005
+    },
+    "PACS_p4_l2_a1_seed1": {
+     "method": "DDO-L2",
+     "seed": 1,
+     "acc": 97.90419161676647,
+     "ce": 0.7646589450493544
+    },
+    "PACS_p4_l2_a1_seed2": {
+     "method": "DDO-L2",
+     "seed": 2,
+     "acc": 98.80239520958084,
+     "ce": 0.611728416945406
+    },
+    "PACS_p4_l2_a1_seed3": {
+     "method": "DDO-L2",
+     "seed": 3,
+     "acc": 98.20359281437126,
+     "ce": 0.7192775703475861
+    },
+    "PACS_hybridrand_isda_x1_seed1": {
+     "method": "DuPo-Rand",
+     "seed": 1,
+     "acc": 97.30538922155688,
+     "ce": 0.7387226584428799
+    },
+    "PACS_hybridrand_isda_x1_seed2": {
+     "method": "DuPo-Rand",
+     "seed": 2,
+     "acc": 97.90419161676647,
+     "ce": 0.5808516176874766
+    },
+    "PACS_hybridrand_isda_x1_seed3": {
+     "method": "DuPo-Rand",
+     "seed": 3,
+     "acc": 98.20359281437126,
+     "ce": 0.691658888034478
+    }
+   },
+   "r224": {
+    "PACS_p4_dose_a0_seed1": {
+     "method": "CE-Only",
+     "seed": 1,
+     "acc": 96.7065868263473,
+     "ce": 0.6728934099574289
+    },
+    "PACS_p4_dose_a0_seed2": {
+     "method": "CE-Only",
+     "seed": 2,
+     "acc": 97.90419161676647,
+     "ce": 0.5183174909945734
+    },
+    "PACS_p4_dose_a0_seed3": {
+     "method": "CE-Only",
+     "seed": 3,
+     "acc": 97.90419161676647,
+     "ce": 0.6282572489298747
+    },
+    "PACS_p4_dose_a1_seed1": {
+     "method": "DDO",
+     "seed": 1,
+     "acc": 97.30538922155688,
+     "ce": 0.7929205066429641
+    },
+    "PACS_p4_dose_a1_seed2": {
+     "method": "DDO",
+     "seed": 2,
+     "acc": 97.60479041916167,
+     "ce": 0.6228570538366626
+    },
+    "PACS_p4_dose_a1_seed3": {
+     "method": "DDO",
+     "seed": 3,
+     "acc": 97.90419161676647,
+     "ce": 0.745948014858954
+    },
+    "PACS_p4_isda_lang_x1_seed1": {
+     "method": "DuPo-L",
+     "seed": 1,
+     "acc": 97.30538922155688,
+     "ce": 0.72943636043343
+    },
+    "PACS_p4_isda_lang_x1_seed2": {
+     "method": "DuPo-L",
+     "seed": 2,
+     "acc": 97.60479041916167,
+     "ce": 0.5779686202546079
+    },
+    "PACS_p4_isda_lang_x1_seed3": {
+     "method": "DuPo-L",
+     "seed": 3,
+     "acc": 98.20359281437126,
+     "ce": 0.7003983823125234
+    },
+    "PACS_viscov_isda_x1_seed1": {
+     "method": "DuPo-V",
+     "seed": 1,
+     "acc": 97.90419161676647,
+     "ce": 0.7825061546828218
+    },
+    "PACS_viscov_isda_x1_seed2": {
+     "method": "DuPo-V",
+     "seed": 2,
+     "acc": 98.20359281437126,
+     "ce": 0.609650115053097
+    },
+    "PACS_viscov_isda_x1_seed3": {
+     "method": "DuPo-V",
+     "seed": 3,
+     "acc": 98.20359281437126,
+     "ce": 0.7420138056406718
+    },
+    "PACS_hybrid_isda_x2_seed1": {
+     "method": "DuPo",
+     "seed": 1,
+     "acc": 98.50299401197604,
+     "ce": 0.859149316113866
+    },
+    "PACS_hybrid_isda_x2_seed2": {
+     "method": "DuPo",
+     "seed": 2,
+     "acc": 98.80239520958084,
+     "ce": 0.7012582653296922
+    },
+    "PACS_hybrid_isda_x2_seed3": {
+     "method": "DuPo",
+     "seed": 3,
+     "acc": 98.50299401197604,
+     "ce": 0.8256859693698541
+    },
+    "PACS_p4_l2_a1_seed1": {
+     "method": "DDO-L2",
+     "seed": 1,
+     "acc": 97.30538922155688,
+     "ce": 0.7623076296138193
+    },
+    "PACS_p4_l2_a1_seed2": {
+     "method": "DDO-L2",
+     "seed": 2,
+     "acc": 97.90419161676647,
+     "ce": 0.608914632283285
+    },
+    "PACS_p4_l2_a1_seed3": {
+     "method": "DDO-L2",
+     "seed": 3,
+     "acc": 97.90419161676647,
+     "ce": 0.7242648187511695
+    },
+    "PACS_hybridrand_isda_x1_seed1": {
+     "method": "DuPo-Rand",
+     "seed": 1,
+     "acc": 96.40718562874251,
+     "ce": 0.7381377991088136
+    },
+    "PACS_hybridrand_isda_x1_seed2": {
+     "method": "DuPo-Rand",
+     "seed": 2,
+     "acc": 97.60479041916167,
+     "ce": 0.5807262123701815
+    },
+    "PACS_hybridrand_isda_x1_seed3": {
+     "method": "DuPo-Rand",
+     "seed": 3,
+     "acc": 98.50299401197604,
+     "ce": 0.6974775577019788
+    }
+   },
+   "r160": {
+    "PACS_p4_dose_a0_seed1": {
+     "method": "CE-Only",
+     "seed": 1,
+     "acc": 98.20359281437126,
+     "ce": 0.708393896411279
+    },
+    "PACS_p4_dose_a0_seed2": {
+     "method": "CE-Only",
+     "seed": 2,
+     "acc": 98.20359281437126,
+     "ce": 0.5375895700054968
+    },
+    "PACS_p4_dose_a0_seed3": {
+     "method": "CE-Only",
+     "seed": 3,
+     "acc": 98.50299401197604,
+     "ce": 0.6186590137595902
+    },
+    "PACS_p4_dose_a1_seed1": {
+     "method": "DDO",
+     "seed": 1,
+     "acc": 97.0059880239521,
+     "ce": 0.8343578955370509
+    },
+    "PACS_p4_dose_a1_seed2": {
+     "method": "DDO",
+     "seed": 2,
+     "acc": 99.40119760479043,
+     "ce": 0.6528016964118638
+    },
+    "PACS_p4_dose_a1_seed3": {
+     "method": "DDO",
+     "seed": 3,
+     "acc": 98.50299401197604,
+     "ce": 0.7385194515753649
+    },
+    "PACS_p4_isda_lang_x1_seed1": {
+     "method": "DuPo-L",
+     "seed": 1,
+     "acc": 98.20359281437126,
+     "ce": 0.772711474024607
+    },
+    "PACS_p4_isda_lang_x1_seed2": {
+     "method": "DuPo-L",
+     "seed": 2,
+     "acc": 99.10179640718563,
+     "ce": 0.6060382591750093
+    },
+    "PACS_p4_isda_lang_x1_seed3": {
+     "method": "DuPo-L",
+     "seed": 3,
+     "acc": 98.20359281437126,
+     "ce": 0.6963732142648297
+    },
+    "PACS_viscov_isda_x1_seed1": {
+     "method": "DuPo-V",
+     "seed": 1,
+     "acc": 97.30538922155688,
+     "ce": 0.8204757781799682
+    },
+    "PACS_viscov_isda_x1_seed2": {
+     "method": "DuPo-V",
+     "seed": 2,
+     "acc": 98.80239520958084,
+     "ce": 0.6277942771683196
+    },
+    "PACS_viscov_isda_x1_seed3": {
+     "method": "DuPo-V",
+     "seed": 3,
+     "acc": 98.50299401197604,
+     "ce": 0.7376435788091785
+    },
+    "PACS_hybrid_isda_x2_seed1": {
+     "method": "DuPo",
+     "seed": 1,
+     "acc": 97.60479041916167,
+     "ce": 0.9038202891092815
+    },
+    "PACS_hybrid_isda_x2_seed2": {
+     "method": "DuPo",
+     "seed": 2,
+     "acc": 99.40119760479043,
+     "ce": 0.7268696859211266
+    },
+    "PACS_hybrid_isda_x2_seed3": {
+     "method": "DuPo",
+     "seed": 3,
+     "acc": 98.20359281437126,
+     "ce": 0.8255134628204528
+    },
+    "PACS_p4_l2_a1_seed1": {
+     "method": "DDO-L2",
+     "seed": 1,
+     "acc": 97.60479041916167,
+     "ce": 0.8032374581890905
+    },
+    "PACS_p4_l2_a1_seed2": {
+     "method": "DDO-L2",
+     "seed": 2,
+     "acc": 99.40119760479043,
+     "ce": 0.6367285265893994
+    },
+    "PACS_p4_l2_a1_seed3": {
+     "method": "DDO-L2",
+     "seed": 3,
+     "acc": 98.50299401197604,
+     "ce": 0.7171045634560956
+    },
+    "PACS_hybridrand_isda_x1_seed1": {
+     "method": "DuPo-Rand",
+     "seed": 1,
+     "acc": 97.30538922155688,
+     "ce": 0.7723874760245135
+    },
+    "PACS_hybridrand_isda_x1_seed2": {
+     "method": "DuPo-Rand",
+     "seed": 2,
+     "acc": 98.50299401197604,
+     "ce": 0.5975610881508467
+    },
+    "PACS_hybridrand_isda_x1_seed3": {
+     "method": "DuPo-Rand",
+     "seed": 3,
+     "acc": 98.50299401197604,
+     "ce": 0.6909599989474177
+    }
+   },
+   "r128": {
+    "PACS_p4_dose_a0_seed1": {
+     "method": "CE-Only",
+     "seed": 1,
+     "acc": 97.30538922155688,
+     "ce": 0.7515834420027133
+    },
+    "PACS_p4_dose_a0_seed2": {
+     "method": "CE-Only",
+     "seed": 2,
+     "acc": 98.50299401197604,
+     "ce": 0.5645178149560255
+    },
+    "PACS_p4_dose_a0_seed3": {
+     "method": "CE-Only",
+     "seed": 3,
+     "acc": 98.50299401197604,
+     "ce": 0.6247135550675992
+    },
+    "PACS_p4_dose_a1_seed1": {
+     "method": "DDO",
+     "seed": 1,
+     "acc": 97.30538922155688,
+     "ce": 0.8746783776197605
+    },
+    "PACS_p4_dose_a1_seed2": {
+     "method": "DDO",
+     "seed": 2,
+     "acc": 99.40119760479043,
+     "ce": 0.6867298423173185
+    },
+    "PACS_p4_dose_a1_seed3": {
+     "method": "DDO",
+     "seed": 3,
+     "acc": 98.50299401197604,
+     "ce": 0.751156835498924
+    },
+    "PACS_p4_isda_lang_x1_seed1": {
+     "method": "DuPo-L",
+     "seed": 1,
+     "acc": 97.60479041916167,
+     "ce": 0.8128899671360404
+    },
+    "PACS_p4_isda_lang_x1_seed2": {
+     "method": "DuPo-L",
+     "seed": 2,
+     "acc": 99.40119760479043,
+     "ce": 0.6378890168880988
+    },
+    "PACS_p4_isda_lang_x1_seed3": {
+     "method": "DuPo-L",
+     "seed": 3,
+     "acc": 98.80239520958084,
+     "ce": 0.7092767589820359
+    },
+    "PACS_viscov_isda_x1_seed1": {
+     "method": "DuPo-V",
+     "seed": 1,
+     "acc": 97.60479041916167,
+     "ce": 0.8559641581095622
+    },
+    "PACS_viscov_isda_x1_seed2": {
+     "method": "DuPo-V",
+     "seed": 2,
+     "acc": 99.10179640718563,
+     "ce": 0.6512826245701956
+    },
+    "PACS_viscov_isda_x1_seed3": {
+     "method": "DuPo-V",
+     "seed": 3,
+     "acc": 98.80239520958084,
+     "ce": 0.7489376410752714
+    },
+    "PACS_hybrid_isda_x2_seed1": {
+     "method": "DuPo",
+     "seed": 1,
+     "acc": 97.90419161676647,
+     "ce": 0.9410108006642964
+    },
+    "PACS_hybrid_isda_x2_seed2": {
+     "method": "DuPo",
+     "seed": 2,
+     "acc": 99.10179640718563,
+     "ce": 0.7551767497719405
+    },
+    "PACS_hybrid_isda_x2_seed3": {
+     "method": "DuPo",
+     "seed": 3,
+     "acc": 98.80239520958084,
+     "ce": 0.8402967624321669
+    },
+    "PACS_p4_l2_a1_seed1": {
+     "method": "DDO-L2",
+     "seed": 1,
+     "acc": 97.60479041916167,
+     "ce": 0.8430678316219125
+    },
+    "PACS_p4_l2_a1_seed2": {
+     "method": "DDO-L2",
+     "seed": 2,
+     "acc": 99.40119760479043,
+     "ce": 0.6696161509987837
+    },
+    "PACS_p4_l2_a1_seed3": {
+     "method": "DDO-L2",
+     "seed": 3,
+     "acc": 98.50299401197604,
+     "ce": 0.7292022705078125
+    },
+    "PACS_hybridrand_isda_x1_seed1": {
+     "method": "DuPo-Rand",
+     "seed": 1,
+     "acc": 97.0059880239521,
+     "ce": 0.8092497865596932
+    },
+    "PACS_hybridrand_isda_x1_seed2": {
+     "method": "DuPo-Rand",
+     "seed": 2,
+     "acc": 98.50299401197604,
+     "ce": 0.6217846898975486
+    },
+    "PACS_hybridrand_isda_x1_seed3": {
+     "method": "DuPo-Rand",
+     "seed": 3,
+     "acc": 98.80239520958084,
+     "ce": 0.6976847848492468
+    }
+   },
+   "r96": {
+    "PACS_p4_dose_a0_seed1": {
+     "method": "CE-Only",
+     "seed": 1,
+     "acc": 96.40718562874251,
+     "ce": 0.7883129005660554
+    },
+    "PACS_p4_dose_a0_seed2": {
+     "method": "CE-Only",
+     "seed": 2,
+     "acc": 98.80239520958084,
+     "ce": 0.6078594459031157
+    },
+    "PACS_p4_dose_a0_seed3": {
+     "method": "CE-Only",
+     "seed": 3,
+     "acc": 98.20359281437126,
+     "ce": 0.6536904523472586
+    },
+    "PACS_p4_dose_a1_seed1": {
+     "method": "DDO",
+     "seed": 1,
+     "acc": 97.30538922155688,
+     "ce": 0.9051516412974832
+    },
+    "PACS_p4_dose_a1_seed2": {
+     "method": "DDO",
+     "seed": 2,
+     "acc": 99.10179640718563,
+     "ce": 0.732489306055857
+    },
+    "PACS_p4_dose_a1_seed3": {
+     "method": "DDO",
+     "seed": 3,
+     "acc": 98.20359281437126,
+     "ce": 0.7853820252561283
+    },
+    "PACS_p4_isda_lang_x1_seed1": {
+     "method": "DuPo-L",
+     "seed": 1,
+     "acc": 97.0059880239521,
+     "ce": 0.8454816441336078
+    },
+    "PACS_p4_isda_lang_x1_seed2": {
+     "method": "DuPo-L",
+     "seed": 2,
+     "acc": 99.40119760479043,
+     "ce": 0.6822685196014222
+    },
+    "PACS_p4_isda_lang_x1_seed3": {
+     "method": "DuPo-L",
+     "seed": 3,
+     "acc": 97.60479041916167,
+     "ce": 0.7425320562488305
+    },
+    "PACS_viscov_isda_x1_seed1": {
+     "method": "DuPo-V",
+     "seed": 1,
+     "acc": 97.30538922155688,
+     "ce": 0.8862227936704715
+    },
+    "PACS_viscov_isda_x1_seed2": {
+     "method": "DuPo-V",
+     "seed": 2,
+     "acc": 99.10179640718563,
+     "ce": 0.6897096919442365
+    },
+    "PACS_viscov_isda_x1_seed3": {
+     "method": "DuPo-V",
+     "seed": 3,
+     "acc": 98.80239520958084,
+     "ce": 0.7790169173372006
+    },
+    "PACS_hybrid_isda_x2_seed1": {
+     "method": "DuPo",
+     "seed": 1,
+     "acc": 97.30538922155688,
+     "ce": 0.9680081670155782
+    },
+    "PACS_hybrid_isda_x2_seed2": {
+     "method": "DuPo",
+     "seed": 2,
+     "acc": 98.80239520958084,
+     "ce": 0.7918706654074663
+    },
+    "PACS_hybrid_isda_x2_seed3": {
+     "method": "DuPo",
+     "seed": 3,
+     "acc": 98.80239520958084,
+     "ce": 0.8715738993204997
+    },
+    "PACS_p4_l2_a1_seed1": {
+     "method": "DDO-L2",
+     "seed": 1,
+     "acc": 97.90419161676647,
+     "ce": 0.8734963240023859
+    },
+    "PACS_p4_l2_a1_seed2": {
+     "method": "DDO-L2",
+     "seed": 2,
+     "acc": 99.40119760479043,
+     "ce": 0.7154029343656437
+    },
+    "PACS_p4_l2_a1_seed3": {
+     "method": "DDO-L2",
+     "seed": 3,
+     "acc": 97.60479041916167,
+     "ce": 0.7628305400916916
+    },
+    "PACS_hybridrand_isda_x1_seed1": {
+     "method": "DuPo-Rand",
+     "seed": 1,
+     "acc": 96.7065868263473,
+     "ce": 0.8414564304009169
+    },
+    "PACS_hybridrand_isda_x1_seed2": {
+     "method": "DuPo-Rand",
+     "seed": 2,
+     "acc": 98.50299401197604,
+     "ce": 0.663134911816991
+    },
+    "PACS_hybridrand_isda_x1_seed3": {
+     "method": "DuPo-Rand",
+     "seed": 3,
+     "acc": 98.50299401197604,
+     "ce": 0.7287901004631362
+    }
+   },
+   "r64": {
+    "PACS_p4_dose_a0_seed1": {
+     "method": "CE-Only",
+     "seed": 1,
+     "acc": 96.7065868263473,
+     "ce": 0.8028125877151946
+    },
+    "PACS_p4_dose_a0_seed2": {
+     "method": "CE-Only",
+     "seed": 2,
+     "acc": 99.40119760479043,
+     "ce": 0.6206915392847119
+    },
+    "PACS_p4_dose_a0_seed3": {
+     "method": "CE-Only",
+     "seed": 3,
+     "acc": 96.7065868263473,
+     "ce": 0.6856221638753742
+    },
+    "PACS_p4_dose_a1_seed1": {
+     "method": "DDO",
+     "seed": 1,
+     "acc": 97.30538922155688,
+     "ce": 0.9199728594568675
+    },
+    "PACS_p4_dose_a1_seed2": {
+     "method": "DDO",
+     "seed": 2,
+     "acc": 98.80239520958084,
+     "ce": 0.7525558014829715
+    },
+    "PACS_p4_dose_a1_seed3": {
+     "method": "DDO",
+     "seed": 3,
+     "acc": 95.80838323353294,
+     "ce": 0.8253601439698728
+    },
+    "PACS_p4_isda_lang_x1_seed1": {
+     "method": "DuPo-L",
+     "seed": 1,
+     "acc": 96.40718562874251,
+     "ce": 0.8592229603293413
+    },
+    "PACS_p4_isda_lang_x1_seed2": {
+     "method": "DuPo-L",
+     "seed": 2,
+     "acc": 98.50299401197604,
+     "ce": 0.6999119284624111
+    },
+    "PACS_p4_isda_lang_x1_seed3": {
+     "method": "DuPo-L",
+     "seed": 3,
+     "acc": 96.10778443113773,
+     "ce": 0.7807046125035086
+    },
+    "PACS_viscov_isda_x1_seed1": {
+     "method": "DuPo-V",
+     "seed": 1,
+     "acc": 98.20359281437126,
+     "ce": 0.9044709348393057
+    },
+    "PACS_viscov_isda_x1_seed2": {
+     "method": "DuPo-V",
+     "seed": 2,
+     "acc": 99.40119760479043,
+     "ce": 0.7080732334159805
+    },
+    "PACS_viscov_isda_x1_seed3": {
+     "method": "DuPo-V",
+     "seed": 3,
+     "acc": 96.7065868263473,
+     "ce": 0.8123567318488024
+    },
+    "PACS_hybrid_isda_x2_seed1": {
+     "method": "DuPo",
+     "seed": 1,
+     "acc": 97.30538922155688,
+     "ce": 0.9876454975790606
+    },
+    "PACS_hybrid_isda_x2_seed2": {
+     "method": "DuPo",
+     "seed": 2,
+     "acc": 98.80239520958084,
+     "ce": 0.8120560331972774
+    },
+    "PACS_hybrid_isda_x2_seed3": {
+     "method": "DuPo",
+     "seed": 3,
+     "acc": 96.7065868263473,
+     "ce": 0.9097889426225674
+    },
+    "PACS_p4_l2_a1_seed1": {
+     "method": "DDO-L2",
+     "seed": 1,
+     "acc": 97.30538922155688,
+     "ce": 0.8867505467580464
+    },
+    "PACS_p4_l2_a1_seed2": {
+     "method": "DDO-L2",
+     "seed": 2,
+     "acc": 98.80239520958084,
+     "ce": 0.7342900259052209
+    },
+    "PACS_p4_l2_a1_seed3": {
+     "method": "DDO-L2",
+     "seed": 3,
+     "acc": 94.91017964071857,
+     "ce": 0.8016995184435816
+    },
+    "PACS_hybridrand_isda_x1_seed1": {
+     "method": "DuPo-Rand",
+     "seed": 1,
+     "acc": 96.40718562874251,
+     "ce": 0.8587624555576348
+    },
+    "PACS_hybridrand_isda_x1_seed2": {
+     "method": "DuPo-Rand",
+     "seed": 2,
+     "acc": 99.10179640718563,
+     "ce": 0.6787519626274794
+    },
+    "PACS_hybridrand_isda_x1_seed3": {
+     "method": "DuPo-Rand",
+     "seed": 3,
+     "acc": 96.10778443113773,
+     "ce": 0.7630777416115035
+    }
+   },
+   "r48": {
+    "PACS_p4_dose_a0_seed1": {
+     "method": "CE-Only",
+     "seed": 1,
+     "acc": 90.7185628742515,
+     "ce": 0.9358790962995883
+    },
+    "PACS_p4_dose_a0_seed2": {
+     "method": "CE-Only",
+     "seed": 2,
+     "acc": 97.60479041916167,
+     "ce": 0.7450375585498924
+    },
+    "PACS_p4_dose_a0_seed3": {
+     "method": "CE-Only",
+     "seed": 3,
+     "acc": 93.41317365269461,
+     "ce": 0.786697022215335
+    },
+    "PACS_p4_dose_a1_seed1": {
+     "method": "DDO",
+     "seed": 1,
+     "acc": 92.51497005988024,
+     "ce": 1.0280807403747194
+    },
+    "PACS_p4_dose_a1_seed2": {
+     "method": "DDO",
+     "seed": 2,
+     "acc": 96.40718562874251,
+     "ce": 0.8643195786162051
+    },
+    "PACS_p4_dose_a1_seed3": {
+     "method": "DDO",
+     "seed": 3,
+     "acc": 93.41317365269461,
+     "ce": 0.9214283834674402
+    },
+    "PACS_p4_isda_lang_x1_seed1": {
+     "method": "DuPo-L",
+     "seed": 1,
+     "acc": 92.21556886227545,
+     "ce": 0.9753014113374813
+    },
+    "PACS_p4_isda_lang_x1_seed2": {
+     "method": "DuPo-L",
+     "seed": 2,
+     "acc": 96.7065868263473,
+     "ce": 0.8201978306570453
+    },
+    "PACS_p4_isda_lang_x1_seed3": {
+     "method": "DuPo-L",
+     "seed": 3,
+     "acc": 92.51497005988024,
+     "ce": 0.8812494335060348
+    },
+    "PACS_viscov_isda_x1_seed1": {
+     "method": "DuPo-V",
+     "seed": 1,
+     "acc": 95.50898203592814,
+     "ce": 1.015184962107036
+    },
+    "PACS_viscov_isda_x1_seed2": {
+     "method": "DuPo-V",
+     "seed": 2,
+     "acc": 98.50299401197604,
+     "ce": 0.817881966779332
+    },
+    "PACS_viscov_isda_x1_seed3": {
+     "method": "DuPo-V",
+     "seed": 3,
+     "acc": 94.31137724550898,
+     "ce": 0.9127915433780875
+    },
+    "PACS_hybrid_isda_x2_seed1": {
+     "method": "DuPo",
+     "seed": 1,
+     "acc": 94.31137724550898,
+     "ce": 1.090564385145724
+    },
+    "PACS_hybrid_isda_x2_seed2": {
+     "method": "DuPo",
+     "seed": 2,
+     "acc": 98.20359281437126,
+     "ce": 0.9163297550406998
+    },
+    "PACS_hybrid_isda_x2_seed3": {
+     "method": "DuPo",
+     "seed": 3,
+     "acc": 93.7125748502994,
+     "ce": 1.004523728422062
+    },
+    "PACS_p4_l2_a1_seed1": {
+     "method": "DDO-L2",
+     "seed": 1,
+     "acc": 93.7125748502994,
+     "ce": 0.9958552743146519
+    },
+    "PACS_p4_l2_a1_seed2": {
+     "method": "DDO-L2",
+     "seed": 2,
+     "acc": 96.7065868263473,
+     "ce": 0.8493332548769649
+    },
+    "PACS_p4_l2_a1_seed3": {
+     "method": "DDO-L2",
+     "seed": 3,
+     "acc": 93.41317365269461,
+     "ce": 0.8996799491836639
+    },
+    "PACS_hybridrand_isda_x1_seed1": {
+     "method": "DuPo-Rand",
+     "seed": 1,
+     "acc": 94.0119760479042,
+     "ce": 0.9801548026992889
+    },
+    "PACS_hybridrand_isda_x1_seed2": {
+     "method": "DuPo-Rand",
+     "seed": 2,
+     "acc": 97.90419161676647,
+     "ce": 0.7917438438552582
+    },
+    "PACS_hybridrand_isda_x1_seed3": {
+     "method": "DuPo-Rand",
+     "seed": 3,
+     "acc": 92.21556886227545,
+     "ce": 0.8645805313201722
+    }
+   }
+  },
+  "heldout_val": {
+   "clean": {
+    "PACS_p4_dose_a0_seed1": {
+     "method": "CE-Only",
+     "seed": 1,
+     "acc": 94.38202247191012,
+     "ce": 0.6764741819003102
+    },
+    "PACS_p4_dose_a0_seed2": {
+     "method": "CE-Only",
+     "seed": 2,
+     "acc": 96.25468164794007,
+     "ce": 0.5410780317327949
+    },
+    "PACS_p4_dose_a0_seed3": {
+     "method": "CE-Only",
+     "seed": 3,
+     "acc": 97.00374531835206,
+     "ce": 0.6293156655986657
+    },
+    "PACS_p4_dose_a1_seed1": {
+     "method": "DDO",
+     "seed": 1,
+     "acc": 95.1310861423221,
+     "ce": 0.7983399580480454
+    },
+    "PACS_p4_dose_a1_seed2": {
+     "method": "DDO",
+     "seed": 2,
+     "acc": 96.62921348314607,
+     "ce": 0.6417218611927961
+    },
+    "PACS_p4_dose_a1_seed3": {
+     "method": "DDO",
+     "seed": 3,
+     "acc": 98.50187265917603,
+     "ce": 0.7463356618131145
+    },
+    "PACS_p4_isda_lang_x1_seed1": {
+     "method": "DuPo-L",
+     "seed": 1,
+     "acc": 95.88014981273409,
+     "ce": 0.7328861536604635
+    },
+    "PACS_p4_isda_lang_x1_seed2": {
+     "method": "DuPo-L",
+     "seed": 2,
+     "acc": 96.62921348314607,
+     "ce": 0.5943086888459738
+    },
+    "PACS_p4_isda_lang_x1_seed3": {
+     "method": "DuPo-L",
+     "seed": 3,
+     "acc": 98.87640449438203,
+     "ce": 0.7028459984711494
+    },
+    "PACS_viscov_isda_x1_seed1": {
+     "method": "DuPo-V",
+     "seed": 1,
+     "acc": 97.00374531835206,
+     "ce": 0.7879154619652681
+    },
+    "PACS_viscov_isda_x1_seed2": {
+     "method": "DuPo-V",
+     "seed": 2,
+     "acc": 96.62921348314607,
+     "ce": 0.6226903793963601
+    },
+    "PACS_viscov_isda_x1_seed3": {
+     "method": "DuPo-V",
+     "seed": 3,
+     "acc": 98.50187265917603,
+     "ce": 0.7457830879125702
+    },
+    "PACS_hybrid_isda_x2_seed1": {
+     "method": "DuPo",
+     "seed": 1,
+     "acc": 97.37827715355806,
+     "ce": 0.8655828697404612
+    },
+    "PACS_hybrid_isda_x2_seed2": {
+     "method": "DuPo",
+     "seed": 2,
+     "acc": 96.62921348314607,
+     "ce": 0.7146932194741924
+    },
+    "PACS_hybrid_isda_x2_seed3": {
+     "method": "DuPo",
+     "seed": 3,
+     "acc": 98.87640449438203,
+     "ce": 0.8292876397179307
+    },
+    "PACS_p4_l2_a1_seed1": {
+     "method": "DDO-L2",
+     "seed": 1,
+     "acc": 95.1310861423221,
+     "ce": 0.7671607085381554
+    },
+    "PACS_p4_l2_a1_seed2": {
+     "method": "DDO-L2",
+     "seed": 2,
+     "acc": 96.25468164794007,
+     "ce": 0.627371055803049
+    },
+    "PACS_p4_l2_a1_seed3": {
+     "method": "DDO-L2",
+     "seed": 3,
+     "acc": 98.50187265917603,
+     "ce": 0.7246661811285697
+    },
+    "PACS_hybridrand_isda_x1_seed1": {
+     "method": "DuPo-Rand",
+     "seed": 1,
+     "acc": 96.62921348314607,
+     "ce": 0.7421374374561096
+    },
+    "PACS_hybridrand_isda_x1_seed2": {
+     "method": "DuPo-Rand",
+     "seed": 2,
+     "acc": 97.00374531835206,
+     "ce": 0.599176299705934
+    },
+    "PACS_hybridrand_isda_x1_seed3": {
+     "method": "DuPo-Rand",
+     "seed": 3,
+     "acc": 98.50187265917603,
+     "ce": 0.6987758450740286
+    }
+   },
+   "q95": {
+    "PACS_p4_dose_a0_seed1": {
+     "method": "CE-Only",
+     "seed": 1,
+     "acc": 94.00749063670412,
+     "ce": 0.6761109427119909
+    },
+    "PACS_p4_dose_a0_seed2": {
+     "method": "CE-Only",
+     "seed": 2,
+     "acc": 96.25468164794007,
+     "ce": 0.5446040121357093
+    },
+    "PACS_p4_dose_a0_seed3": {
+     "method": "CE-Only",
+     "seed": 3,
+     "acc": 97.00374531835206,
+     "ce": 0.6324718918246723
+    },
+    "PACS_p4_dose_a1_seed1": {
+     "method": "DDO",
+     "seed": 1,
+     "acc": 95.50561797752809,
+     "ce": 0.7986722224660581
+    },
+    "PACS_p4_dose_a1_seed2": {
+     "method": "DDO",
+     "seed": 2,
+     "acc": 96.62921348314607,
+     "ce": 0.6445337074079763
+    },
+    "PACS_p4_dose_a1_seed3": {
+     "method": "DDO",
+     "seed": 3,
+     "acc": 98.12734082397004,
+     "ce": 0.7484341167778558
+    },
+    "PACS_p4_isda_lang_x1_seed1": {
+     "method": "DuPo-L",
+     "seed": 1,
+     "acc": 95.50561797752809,
+     "ce": 0.7330678875526685
+    },
+    "PACS_p4_isda_lang_x1_seed2": {
+     "method": "DuPo-L",
+     "seed": 2,
+     "acc": 96.62921348314607,
+     "ce": 0.5971864278843341
+    },
+    "PACS_p4_isda_lang_x1_seed3": {
+     "method": "DuPo-L",
+     "seed": 3,
+     "acc": 98.87640449438203,
+     "ce": 0.7050806395569991
+    },
+    "PACS_viscov_isda_x1_seed1": {
+     "method": "DuPo-V",
+     "seed": 1,
+     "acc": 97.00374531835206,
+     "ce": 0.7886206237564373
+    },
+    "PACS_viscov_isda_x1_seed2": {
+     "method": "DuPo-V",
+     "seed": 2,
+     "acc": 96.62921348314607,
+     "ce": 0.6260714298776919
+    },
+    "PACS_viscov_isda_x1_seed3": {
+     "method": "DuPo-V",
+     "seed": 3,
+     "acc": 98.50187265917603,
+     "ce": 0.7486544834094101
+    },
+    "PACS_hybrid_isda_x2_seed1": {
+     "method": "DuPo",
+     "seed": 1,
+     "acc": 97.37827715355806,
+     "ce": 0.8660916103405899
+    },
+    "PACS_hybrid_isda_x2_seed2": {
+     "method": "DuPo",
+     "seed": 2,
+     "acc": 96.62921348314607,
+     "ce": 0.7176667974236306
+    },
+    "PACS_hybrid_isda_x2_seed3": {
+     "method": "DuPo",
+     "seed": 3,
+     "acc": 98.87640449438203,
+     "ce": 0.8315611421392205
+    },
+    "PACS_p4_l2_a1_seed1": {
+     "method": "DDO-L2",
+     "seed": 1,
+     "acc": 95.50561797752809,
+     "ce": 0.7673712455378043
+    },
+    "PACS_p4_l2_a1_seed2": {
+     "method": "DDO-L2",
+     "seed": 2,
+     "acc": 96.25468164794007,
+     "ce": 0.6302385080173221
+    },
+    "PACS_p4_l2_a1_seed3": {
+     "method": "DDO-L2",
+     "seed": 3,
+     "acc": 98.12734082397004,
+     "ce": 0.7267314325111189
+    },
+    "PACS_hybridrand_isda_x1_seed1": {
+     "method": "DuPo-Rand",
+     "seed": 1,
+     "acc": 96.25468164794007,
+     "ce": 0.7421963009494967
+    },
+    "PACS_hybridrand_isda_x1_seed2": {
+     "method": "DuPo-Rand",
+     "seed": 2,
+     "acc": 97.00374531835206,
+     "ce": 0.6025001440155372
+    },
+    "PACS_hybridrand_isda_x1_seed3": {
+     "method": "DuPo-Rand",
+     "seed": 3,
+     "acc": 98.12734082397004,
+     "ce": 0.7019547594620494
+    }
+   },
+   "q85": {
+    "PACS_p4_dose_a0_seed1": {
+     "method": "CE-Only",
+     "seed": 1,
+     "acc": 95.88014981273409,
+     "ce": 0.6919365929307116
+    },
+    "PACS_p4_dose_a0_seed2": {
+     "method": "CE-Only",
+     "seed": 2,
+     "acc": 96.62921348314607,
+     "ce": 0.5420021314299508
+    },
+    "PACS_p4_dose_a0_seed3": {
+     "method": "CE-Only",
+     "seed": 3,
+     "acc": 97.75280898876404,
+     "ce": 0.621947270654114
+    },
+    "PACS_p4_dose_a1_seed1": {
+     "method": "DDO",
+     "seed": 1,
+     "acc": 95.88014981273409,
+     "ce": 0.8128569527958216
+    },
+    "PACS_p4_dose_a1_seed2": {
+     "method": "DDO",
+     "seed": 2,
+     "acc": 97.37827715355806,
+     "ce": 0.6400277355636996
+    },
+    "PACS_p4_dose_a1_seed3": {
+     "method": "DDO",
+     "seed": 3,
+     "acc": 98.50187265917603,
+     "ce": 0.7320210317547402
+    },
+    "PACS_p4_isda_lang_x1_seed1": {
+     "method": "DuPo-L",
+     "seed": 1,
+     "acc": 96.62921348314607,
+     "ce": 0.7471248326676615
+    },
+    "PACS_p4_isda_lang_x1_seed2": {
+     "method": "DuPo-L",
+     "seed": 2,
+     "acc": 97.00374531835206,
+     "ce": 0.5935055736298864
+    },
+    "PACS_p4_isda_lang_x1_seed3": {
+     "method": "DuPo-L",
+     "seed": 3,
+     "acc": 98.12734082397004,
+     "ce": 0.6905230118540789
+    },
+    "PACS_viscov_isda_x1_seed1": {
+     "method": "DuPo-V",
+     "seed": 1,
+     "acc": 97.00374531835206,
+     "ce": 0.8064468898130267
+    },
+    "PACS_viscov_isda_x1_seed2": {
+     "method": "DuPo-V",
+     "seed": 2,
+     "acc": 97.75280898876404,
+     "ce": 0.6247658033049508
+    },
+    "PACS_viscov_isda_x1_seed3": {
+     "method": "DuPo-V",
+     "seed": 3,
+     "acc": 98.50187265917603,
+     "ce": 0.734765327825082
+    },
+    "PACS_hybrid_isda_x2_seed1": {
+     "method": "DuPo",
+     "seed": 1,
+     "acc": 97.37827715355806,
+     "ce": 0.8833944484982151
+    },
+    "PACS_hybrid_isda_x2_seed2": {
+     "method": "DuPo",
+     "seed": 2,
+     "acc": 97.00374531835206,
+     "ce": 0.7149977666161926
+    },
+    "PACS_hybrid_isda_x2_seed3": {
+     "method": "DuPo",
+     "seed": 3,
+     "acc": 98.50187265917603,
+     "ce": 0.815955687104986
+    },
+    "PACS_p4_l2_a1_seed1": {
+     "method": "DDO-L2",
+     "seed": 1,
+     "acc": 95.88014981273409,
+     "ce": 0.7809479102659761
+    },
+    "PACS_p4_l2_a1_seed2": {
+     "method": "DDO-L2",
+     "seed": 2,
+     "acc": 97.00374531835206,
+     "ce": 0.6261904141429658
+    },
+    "PACS_p4_l2_a1_seed3": {
+     "method": "DDO-L2",
+     "seed": 3,
+     "acc": 98.50187265917603,
+     "ce": 0.7105633453483439
+    },
+    "PACS_hybridrand_isda_x1_seed1": {
+     "method": "DuPo-Rand",
+     "seed": 1,
+     "acc": 95.88014981273409,
+     "ce": 0.7602866526400105
+    },
+    "PACS_hybridrand_isda_x1_seed2": {
+     "method": "DuPo-Rand",
+     "seed": 2,
+     "acc": 97.75280898876404,
+     "ce": 0.6031529573019078
+    },
+    "PACS_hybridrand_isda_x1_seed3": {
+     "method": "DuPo-Rand",
+     "seed": 3,
+     "acc": 98.12734082397004,
+     "ce": 0.6917233699269956
+    }
+   },
+   "q75": {
+    "PACS_p4_dose_a0_seed1": {
+     "method": "CE-Only",
+     "seed": 1,
+     "acc": 94.7565543071161,
+     "ce": 0.6781149874912219
+    },
+    "PACS_p4_dose_a0_seed2": {
+     "method": "CE-Only",
+     "seed": 2,
+     "acc": 95.88014981273409,
+     "ce": 0.5471892624758603
+    },
+    "PACS_p4_dose_a0_seed3": {
+     "method": "CE-Only",
+     "seed": 3,
+     "acc": 97.75280898876404,
+     "ce": 0.6225445350904143
+    },
+    "PACS_p4_dose_a1_seed1": {
+     "method": "DDO",
+     "seed": 1,
+     "acc": 94.7565543071161,
+     "ce": 0.8038848991251171
+    },
+    "PACS_p4_dose_a1_seed2": {
+     "method": "DDO",
+     "seed": 2,
+     "acc": 95.88014981273409,
+     "ce": 0.6480098538630911
+    },
+    "PACS_p4_dose_a1_seed3": {
+     "method": "DDO",
+     "seed": 3,
+     "acc": 98.50187265917603,
+     "ce": 0.7388069067108497
+    },
+    "PACS_p4_isda_lang_x1_seed1": {
+     "method": "DuPo-L",
+     "seed": 1,
+     "acc": 95.88014981273409,
+     "ce": 0.7372573109601768
+    },
+    "PACS_p4_isda_lang_x1_seed2": {
+     "method": "DuPo-L",
+     "seed": 2,
+     "acc": 95.88014981273409,
+     "ce": 0.6000023316801264
+    },
+    "PACS_p4_isda_lang_x1_seed3": {
+     "method": "DuPo-L",
+     "seed": 3,
+     "acc": 97.75280898876404,
+     "ce": 0.6971572704529494
+    },
+    "PACS_viscov_isda_x1_seed1": {
+     "method": "DuPo-V",
+     "seed": 1,
+     "acc": 97.00374531835206,
+     "ce": 0.7903787562909644
+    },
+    "PACS_viscov_isda_x1_seed2": {
+     "method": "DuPo-V",
+     "seed": 2,
+     "acc": 97.00374531835206,
+     "ce": 0.6268775739919826
+    },
+    "PACS_viscov_isda_x1_seed3": {
+     "method": "DuPo-V",
+     "seed": 3,
+     "acc": 98.50187265917603,
+     "ce": 0.741552460059691
+    },
+    "PACS_hybrid_isda_x2_seed1": {
+     "method": "DuPo",
+     "seed": 1,
+     "acc": 97.37827715355806,
+     "ce": 0.8705698077598315
+    },
+    "PACS_hybrid_isda_x2_seed2": {
+     "method": "DuPo",
+     "seed": 2,
+     "acc": 96.62921348314607,
+     "ce": 0.7189936834328183
+    },
+    "PACS_hybrid_isda_x2_seed3": {
+     "method": "DuPo",
+     "seed": 3,
+     "acc": 98.12734082397004,
+     "ce": 0.8249473428904787
+    },
+    "PACS_p4_l2_a1_seed1": {
+     "method": "DDO-L2",
+     "seed": 1,
+     "acc": 94.7565543071161,
+     "ce": 0.7718713310327423
+    },
+    "PACS_p4_l2_a1_seed2": {
+     "method": "DDO-L2",
+     "seed": 2,
+     "acc": 96.25468164794007,
+     "ce": 0.6337108826369382
+    },
+    "PACS_p4_l2_a1_seed3": {
+     "method": "DDO-L2",
+     "seed": 3,
+     "acc": 98.50187265917603,
+     "ce": 0.7165418760606859
+    },
+    "PACS_hybridrand_isda_x1_seed1": {
+     "method": "DuPo-Rand",
+     "seed": 1,
+     "acc": 95.50561797752809,
+     "ce": 0.7440391283356742
+    },
+    "PACS_hybridrand_isda_x1_seed2": {
+     "method": "DuPo-Rand",
+     "seed": 2,
+     "acc": 96.25468164794007,
+     "ce": 0.6047393570232035
+    },
+    "PACS_hybridrand_isda_x1_seed3": {
+     "method": "DuPo-Rand",
+     "seed": 3,
+     "acc": 97.75280898876404,
+     "ce": 0.6926715865117333
+    }
+   },
+   "q60": {
+    "PACS_p4_dose_a0_seed1": {
+     "method": "CE-Only",
+     "seed": 1,
+     "acc": 94.7565543071161,
+     "ce": 0.7109922487637523
+    },
+    "PACS_p4_dose_a0_seed2": {
+     "method": "CE-Only",
+     "seed": 2,
+     "acc": 95.50561797752809,
+     "ce": 0.5710024030021067
+    },
+    "PACS_p4_dose_a0_seed3": {
+     "method": "CE-Only",
+     "seed": 3,
+     "acc": 96.62921348314607,
+     "ce": 0.6171442381898116
+    },
+    "PACS_p4_dose_a1_seed1": {
+     "method": "DDO",
+     "seed": 1,
+     "acc": 94.00749063670412,
+     "ce": 0.8388442707418949
+    },
+    "PACS_p4_dose_a1_seed2": {
+     "method": "DDO",
+     "seed": 2,
+     "acc": 95.88014981273409,
+     "ce": 0.6769550337773583
+    },
+    "PACS_p4_dose_a1_seed3": {
+     "method": "DDO",
+     "seed": 3,
+     "acc": 98.50187265917603,
+     "ce": 0.7403382147742568
+    },
+    "PACS_p4_isda_lang_x1_seed1": {
+     "method": "DuPo-L",
+     "seed": 1,
+     "acc": 94.38202247191012,
+     "ce": 0.7724281339609668
+    },
+    "PACS_p4_isda_lang_x1_seed2": {
+     "method": "DuPo-L",
+     "seed": 2,
+     "acc": 96.25468164794007,
+     "ce": 0.6278621373551615
+    },
+    "PACS_p4_isda_lang_x1_seed3": {
+     "method": "DuPo-L",
+     "seed": 3,
+     "acc": 98.50187265917603,
+     "ce": 0.6950768174303605
+    },
+    "PACS_viscov_isda_x1_seed1": {
+     "method": "DuPo-V",
+     "seed": 1,
+     "acc": 97.00374531835206,
+     "ce": 0.8220606886045763
+    },
+    "PACS_viscov_isda_x1_seed2": {
+     "method": "DuPo-V",
+     "seed": 2,
+     "acc": 97.37827715355806,
+     "ce": 0.6502788415115871
+    },
+    "PACS_viscov_isda_x1_seed3": {
+     "method": "DuPo-V",
+     "seed": 3,
+     "acc": 98.50187265917603,
+     "ce": 0.7428152820144254
+    },
+    "PACS_hybrid_isda_x2_seed1": {
+     "method": "DuPo",
+     "seed": 1,
+     "acc": 97.00374531835206,
+     "ce": 0.9035246774051966
+    },
+    "PACS_hybrid_isda_x2_seed2": {
+     "method": "DuPo",
+     "seed": 2,
+     "acc": 95.50561797752809,
+     "ce": 0.742411809914121
+    },
+    "PACS_hybrid_isda_x2_seed3": {
+     "method": "DuPo",
+     "seed": 3,
+     "acc": 98.50187265917603,
+     "ce": 0.8292163177375936
+    },
+    "PACS_p4_l2_a1_seed1": {
+     "method": "DDO-L2",
+     "seed": 1,
+     "acc": 94.38202247191012,
+     "ce": 0.8070883875929015
+    },
+    "PACS_p4_l2_a1_seed2": {
+     "method": "DDO-L2",
+     "seed": 2,
+     "acc": 95.88014981273409,
+     "ce": 0.660754371671641
+    },
+    "PACS_p4_l2_a1_seed3": {
+     "method": "DDO-L2",
+     "seed": 3,
+     "acc": 98.50187265917603,
+     "ce": 0.7172749265749356
+    },
+    "PACS_hybridrand_isda_x1_seed1": {
+     "method": "DuPo-Rand",
+     "seed": 1,
+     "acc": 95.50561797752809,
+     "ce": 0.7750344151414735
+    },
+    "PACS_hybridrand_isda_x1_seed2": {
+     "method": "DuPo-Rand",
+     "seed": 2,
+     "acc": 96.62921348314607,
+     "ce": 0.6300794051381086
+    },
+    "PACS_hybridrand_isda_x1_seed3": {
+     "method": "DuPo-Rand",
+     "seed": 3,
+     "acc": 97.75280898876404,
+     "ce": 0.6899408919087956
+    }
+   },
+   "q50": {
+    "PACS_p4_dose_a0_seed1": {
+     "method": "CE-Only",
+     "seed": 1,
+     "acc": 94.38202247191012,
+     "ce": 0.6915659243694405
+    },
+    "PACS_p4_dose_a0_seed2": {
+     "method": "CE-Only",
+     "seed": 2,
+     "acc": 96.25468164794007,
+     "ce": 0.5531952247191011
+    },
+    "PACS_p4_dose_a0_seed3": {
+     "method": "CE-Only",
+     "seed": 3,
+     "acc": 98.12734082397004,
+     "ce": 0.591130745991339
+    },
+    "PACS_p4_dose_a1_seed1": {
+     "method": "DDO",
+     "seed": 1,
+     "acc": 94.00749063670412,
+     "ce": 0.820314443066772
+    },
+    "PACS_p4_dose_a1_seed2": {
+     "method": "DDO",
+     "seed": 2,
+     "acc": 96.62921348314607,
+     "ce": 0.6561314729269078
+    },
+    "PACS_p4_dose_a1_seed3": {
+     "method": "DDO",
+     "seed": 3,
+     "acc": 98.87640449438203,
+     "ce": 0.7074281499626931
+    },
+    "PACS_p4_isda_lang_x1_seed1": {
+     "method": "DuPo-L",
+     "seed": 1,
+     "acc": 95.50561797752809,
+     "ce": 0.7538287559252107
+    },
+    "PACS_p4_isda_lang_x1_seed2": {
+     "method": "DuPo-L",
+     "seed": 2,
+     "acc": 96.62921348314607,
+     "ce": 0.6078494068388636
+    },
+    "PACS_p4_isda_lang_x1_seed3": {
+     "method": "DuPo-L",
+     "seed": 3,
+     "acc": 98.87640449438203,
+     "ce": 0.6654200178853581
+    },
+    "PACS_viscov_isda_x1_seed1": {
+     "method": "DuPo-V",
+     "seed": 1,
+     "acc": 95.88014981273409,
+     "ce": 0.8037656862637523
+    },
+    "PACS_viscov_isda_x1_seed2": {
+     "method": "DuPo-V",
+     "seed": 2,
+     "acc": 97.00374531835206,
+     "ce": 0.6346733864773525
+    },
+    "PACS_viscov_isda_x1_seed3": {
+     "method": "DuPo-V",
+     "seed": 3,
+     "acc": 98.87640449438203,
+     "ce": 0.7152791112549742
+    },
+    "PACS_hybrid_isda_x2_seed1": {
+     "method": "DuPo",
+     "seed": 1,
+     "acc": 96.25468164794007,
+     "ce": 0.8884008743343282
+    },
+    "PACS_hybrid_isda_x2_seed2": {
+     "method": "DuPo",
+     "seed": 2,
+     "acc": 96.62921348314607,
+     "ce": 0.7272450879272003
+    },
+    "PACS_hybrid_isda_x2_seed3": {
+     "method": "DuPo",
+     "seed": 3,
+     "acc": 98.87640449438203,
+     "ce": 0.7980894167325023
+    },
+    "PACS_p4_l2_a1_seed1": {
+     "method": "DDO-L2",
+     "seed": 1,
+     "acc": 94.00749063670412,
+     "ce": 0.7890153520562676
+    },
+    "PACS_p4_l2_a1_seed2": {
+     "method": "DDO-L2",
+     "seed": 2,
+     "acc": 96.62921348314607,
+     "ce": 0.6405254464024461
+    },
+    "PACS_p4_l2_a1_seed3": {
+     "method": "DDO-L2",
+     "seed": 3,
+     "acc": 98.87640449438203,
+     "ce": 0.6853049060378629
+    },
+    "PACS_hybridrand_isda_x1_seed1": {
+     "method": "DuPo-Rand",
+     "seed": 1,
+     "acc": 95.88014981273409,
+     "ce": 0.7580069781242685
+    },
+    "PACS_hybridrand_isda_x1_seed2": {
+     "method": "DuPo-Rand",
+     "seed": 2,
+     "acc": 96.25468164794007,
+     "ce": 0.6099751790364584
+    },
+    "PACS_hybridrand_isda_x1_seed3": {
+     "method": "DuPo-Rand",
+     "seed": 3,
+     "acc": 97.75280898876404,
+     "ce": 0.664985228120611
+    }
+   },
+   "q40": {
+    "PACS_p4_dose_a0_seed1": {
+     "method": "CE-Only",
+     "seed": 1,
+     "acc": 93.63295880149813,
+     "ce": 0.6962960346807702
+    },
+    "PACS_p4_dose_a0_seed2": {
+     "method": "CE-Only",
+     "seed": 2,
+     "acc": 96.25468164794007,
+     "ce": 0.5556871507051733
+    },
+    "PACS_p4_dose_a0_seed3": {
+     "method": "CE-Only",
+     "seed": 3,
+     "acc": 95.88014981273409,
+     "ce": 0.6114153344086494
+    },
+    "PACS_p4_dose_a1_seed1": {
+     "method": "DDO",
+     "seed": 1,
+     "acc": 94.00749063670412,
+     "ce": 0.8203151860040672
+    },
+    "PACS_p4_dose_a1_seed2": {
+     "method": "DDO",
+     "seed": 2,
+     "acc": 95.50561797752809,
+     "ce": 0.6524926232041491
+    },
+    "PACS_p4_dose_a1_seed3": {
+     "method": "DDO",
+     "seed": 3,
+     "acc": 98.12734082397004,
+     "ce": 0.7179017370559749
+    },
+    "PACS_p4_isda_lang_x1_seed1": {
+     "method": "DuPo-L",
+     "seed": 1,
+     "acc": 94.7565543071161,
+     "ce": 0.7546059826340121
+    },
+    "PACS_p4_isda_lang_x1_seed2": {
+     "method": "DuPo-L",
+     "seed": 2,
+     "acc": 94.7565543071161,
+     "ce": 0.6070238320568527
+    },
+    "PACS_p4_isda_lang_x1_seed3": {
+     "method": "DuPo-L",
+     "seed": 3,
+     "acc": 97.75280898876404,
+     "ce": 0.6771339102184282
+    },
+    "PACS_viscov_isda_x1_seed1": {
+     "method": "DuPo-V",
+     "seed": 1,
+     "acc": 95.1310861423221,
+     "ce": 0.8094175531623069
+    },
+    "PACS_viscov_isda_x1_seed2": {
+     "method": "DuPo-V",
+     "seed": 2,
+     "acc": 96.62921348314607,
+     "ce": 0.6384305918261353
+    },
+    "PACS_viscov_isda_x1_seed3": {
+     "method": "DuPo-V",
+     "seed": 3,
+     "acc": 97.37827715355806,
+     "ce": 0.7293640593910932
+    },
+    "PACS_hybrid_isda_x2_seed1": {
+     "method": "DuPo",
+     "seed": 1,
+     "acc": 96.25468164794007,
+     "ce": 0.889045858204588
+    },
+    "PACS_hybrid_isda_x2_seed2": {
+     "method": "DuPo",
+     "seed": 2,
+     "acc": 96.25468164794007,
+     "ce": 0.7273561856273408
+    },
+    "PACS_hybrid_isda_x2_seed3": {
+     "method": "DuPo",
+     "seed": 3,
+     "acc": 98.12734082397004,
+     "ce": 0.8067853263254916
+    },
+    "PACS_p4_l2_a1_seed1": {
+     "method": "DDO-L2",
+     "seed": 1,
+     "acc": 94.00749063670412,
+     "ce": 0.7895759839690133
+    },
+    "PACS_p4_l2_a1_seed2": {
+     "method": "DDO-L2",
+     "seed": 2,
+     "acc": 95.1310861423221,
+     "ce": 0.6381162722012523
+    },
+    "PACS_p4_l2_a1_seed3": {
+     "method": "DDO-L2",
+     "seed": 3,
+     "acc": 98.12734082397004,
+     "ce": 0.6968530090560627
+    },
+    "PACS_hybridrand_isda_x1_seed1": {
+     "method": "DuPo-Rand",
+     "seed": 1,
+     "acc": 94.7565543071161,
+     "ce": 0.7635511762640449
+    },
+    "PACS_hybridrand_isda_x1_seed2": {
+     "method": "DuPo-Rand",
+     "seed": 2,
+     "acc": 96.25468164794007,
+     "ce": 0.6144734357626697
+    },
+    "PACS_hybridrand_isda_x1_seed3": {
+     "method": "DuPo-Rand",
+     "seed": 3,
+     "acc": 97.37827715355806,
+     "ce": 0.6839488168780723
+    }
+   },
+   "q30": {
+    "PACS_p4_dose_a0_seed1": {
+     "method": "CE-Only",
+     "seed": 1,
+     "acc": 94.7565543071161,
+     "ce": 0.6926231812895014
+    },
+    "PACS_p4_dose_a0_seed2": {
+     "method": "CE-Only",
+     "seed": 2,
+     "acc": 96.62921348314607,
+     "ce": 0.5537759730878394
+    },
+    "PACS_p4_dose_a0_seed3": {
+     "method": "CE-Only",
+     "seed": 3,
+     "acc": 97.37827715355806,
+     "ce": 0.6084675878174742
+    },
+    "PACS_p4_dose_a1_seed1": {
+     "method": "DDO",
+     "seed": 1,
+     "acc": 94.7565543071161,
+     "ce": 0.8165506084313553
+    },
+    "PACS_p4_dose_a1_seed2": {
+     "method": "DDO",
+     "seed": 2,
+     "acc": 96.25468164794007,
+     "ce": 0.6572742247849368
+    },
+    "PACS_p4_dose_a1_seed3": {
+     "method": "DDO",
+     "seed": 3,
+     "acc": 97.75280898876404,
+     "ce": 0.7196929588746489
+    },
+    "PACS_p4_isda_lang_x1_seed1": {
+     "method": "DuPo-L",
+     "seed": 1,
+     "acc": 95.1310861423221,
+     "ce": 0.7518154530043013
+    },
+    "PACS_p4_isda_lang_x1_seed2": {
+     "method": "DuPo-L",
+     "seed": 2,
+     "acc": 96.25468164794007,
+     "ce": 0.6101547412658006
+    },
+    "PACS_p4_isda_lang_x1_seed3": {
+     "method": "DuPo-L",
+     "seed": 3,
+     "acc": 98.12734082397004,
+     "ce": 0.6787760302368622
+    },
+    "PACS_viscov_isda_x1_seed1": {
+     "method": "DuPo-V",
+     "seed": 1,
+     "acc": 95.50561797752809,
+     "ce": 0.8048648334174567
+    },
+    "PACS_viscov_isda_x1_seed2": {
+     "method": "DuPo-V",
+     "seed": 2,
+     "acc": 97.00374531835206,
+     "ce": 0.6394408722495318
+    },
+    "PACS_viscov_isda_x1_seed3": {
+     "method": "DuPo-V",
+     "seed": 3,
+     "acc": 97.75280898876404,
+     "ce": 0.7347483545653383
+    },
+    "PACS_hybrid_isda_x2_seed1": {
+     "method": "DuPo",
+     "seed": 1,
+     "acc": 96.25468164794007,
+     "ce": 0.8868642514118095
+    },
+    "PACS_hybrid_isda_x2_seed2": {
+     "method": "DuPo",
+     "seed": 2,
+     "acc": 97.00374531835206,
+     "ce": 0.7337579048528207
+    },
+    "PACS_hybrid_isda_x2_seed3": {
+     "method": "DuPo",
+     "seed": 3,
+     "acc": 98.12734082397004,
+     "ce": 0.8153045311402739
+    },
+    "PACS_p4_l2_a1_seed1": {
+     "method": "DDO-L2",
+     "seed": 1,
+     "acc": 94.7565543071161,
+     "ce": 0.7864835360523467
+    },
+    "PACS_p4_l2_a1_seed2": {
+     "method": "DDO-L2",
+     "seed": 2,
+     "acc": 95.88014981273409,
+     "ce": 0.6415373841475012
+    },
+    "PACS_p4_l2_a1_seed3": {
+     "method": "DDO-L2",
+     "seed": 3,
+     "acc": 98.12734082397004,
+     "ce": 0.6988835138328067
+    },
+    "PACS_hybridrand_isda_x1_seed1": {
+     "method": "DuPo-Rand",
+     "seed": 1,
+     "acc": 95.50561797752809,
+     "ce": 0.7583575302295471
+    },
+    "PACS_hybridrand_isda_x1_seed2": {
+     "method": "DuPo-Rand",
+     "seed": 2,
+     "acc": 97.00374531835206,
+     "ce": 0.6128854358687383
+    },
+    "PACS_hybridrand_isda_x1_seed3": {
+     "method": "DuPo-Rand",
+     "seed": 3,
+     "acc": 97.37827715355806,
+     "ce": 0.6833199490322156
+    }
+   },
+   "q20": {
+    "PACS_p4_dose_a0_seed1": {
+     "method": "CE-Only",
+     "seed": 1,
+     "acc": 95.1310861423221,
+     "ce": 0.7130012083589361
+    },
+    "PACS_p4_dose_a0_seed2": {
+     "method": "CE-Only",
+     "seed": 2,
+     "acc": 95.88014981273409,
+     "ce": 0.5666449614678429
+    },
+    "PACS_p4_dose_a0_seed3": {
+     "method": "CE-Only",
+     "seed": 3,
+     "acc": 96.62921348314607,
+     "ce": 0.6271870930989584
+    },
+    "PACS_p4_dose_a1_seed1": {
+     "method": "DDO",
+     "seed": 1,
+     "acc": 94.7565543071161,
+     "ce": 0.835608207331168
+    },
+    "PACS_p4_dose_a1_seed2": {
+     "method": "DDO",
+     "seed": 2,
+     "acc": 96.25468164794007,
+     "ce": 0.6701457277219394
+    },
+    "PACS_p4_dose_a1_seed3": {
+     "method": "DDO",
+     "seed": 3,
+     "acc": 97.75280898876404,
+     "ce": 0.734788644626346
+    },
+    "PACS_p4_isda_lang_x1_seed1": {
+     "method": "DuPo-L",
+     "seed": 1,
+     "acc": 95.1310861423221,
+     "ce": 0.7699863848168306
+    },
+    "PACS_p4_isda_lang_x1_seed2": {
+     "method": "DuPo-L",
+     "seed": 2,
+     "acc": 97.00374531835206,
+     "ce": 0.6241114469949672
+    },
+    "PACS_p4_isda_lang_x1_seed3": {
+     "method": "DuPo-L",
+     "seed": 3,
+     "acc": 97.00374531835206,
+     "ce": 0.6941675193300855
+    },
+    "PACS_viscov_isda_x1_seed1": {
+     "method": "DuPo-V",
+     "seed": 1,
+     "acc": 96.62921348314607,
+     "ce": 0.8265423721142029
+    },
+    "PACS_viscov_isda_x1_seed2": {
+     "method": "DuPo-V",
+     "seed": 2,
+     "acc": 97.00374531835206,
+     "ce": 0.6537452726328418
+    },
+    "PACS_viscov_isda_x1_seed3": {
+     "method": "DuPo-V",
+     "seed": 3,
+     "acc": 97.75280898876404,
+     "ce": 0.7538437289691596
+    },
+    "PACS_hybrid_isda_x2_seed1": {
+     "method": "DuPo",
+     "seed": 1,
+     "acc": 95.1310861423221,
+     "ce": 0.9067695989144429
+    },
+    "PACS_hybrid_isda_x2_seed2": {
+     "method": "DuPo",
+     "seed": 2,
+     "acc": 96.25468164794007,
+     "ce": 0.7494410825579354
+    },
+    "PACS_hybrid_isda_x2_seed3": {
+     "method": "DuPo",
+     "seed": 3,
+     "acc": 98.12734082397004,
+     "ce": 0.8318991786085265
+    },
+    "PACS_p4_l2_a1_seed1": {
+     "method": "DDO-L2",
+     "seed": 1,
+     "acc": 95.1310861423221,
+     "ce": 0.8056378882476006
+    },
+    "PACS_p4_l2_a1_seed2": {
+     "method": "DDO-L2",
+     "seed": 2,
+     "acc": 96.25468164794007,
+     "ce": 0.6546226244294242
+    },
+    "PACS_p4_l2_a1_seed3": {
+     "method": "DDO-L2",
+     "seed": 3,
+     "acc": 97.75280898876404,
+     "ce": 0.7142057383105103
+    },
+    "PACS_hybridrand_isda_x1_seed1": {
+     "method": "DuPo-Rand",
+     "seed": 1,
+     "acc": 95.50561797752809,
+     "ce": 0.7796571424391385
+    },
+    "PACS_hybridrand_isda_x1_seed2": {
+     "method": "DuPo-Rand",
+     "seed": 2,
+     "acc": 97.00374531835206,
+     "ce": 0.6272733309742217
+    },
+    "PACS_hybridrand_isda_x1_seed3": {
+     "method": "DuPo-Rand",
+     "seed": 3,
+     "acc": 97.00374531835206,
+     "ce": 0.7034204604473899
+    }
+   },
+   "q10": {
+    "PACS_p4_dose_a0_seed1": {
+     "method": "CE-Only",
+     "seed": 1,
+     "acc": 94.00749063670412,
+     "ce": 0.7105284272954705
+    },
+    "PACS_p4_dose_a0_seed2": {
+     "method": "CE-Only",
+     "seed": 2,
+     "acc": 98.12734082397004,
+     "ce": 0.5620401789633076
+    },
+    "PACS_p4_dose_a0_seed3": {
+     "method": "CE-Only",
+     "seed": 3,
+     "acc": 96.62921348314607,
+     "ce": 0.6358362547913741
+    },
+    "PACS_p4_dose_a1_seed1": {
+     "method": "DDO",
+     "seed": 1,
+     "acc": 95.1310861423221,
+     "ce": 0.8275459089529201
+    },
+    "PACS_p4_dose_a1_seed2": {
+     "method": "DDO",
+     "seed": 2,
+     "acc": 97.75280898876404,
+     "ce": 0.6609275332104401
+    },
+    "PACS_p4_dose_a1_seed3": {
+     "method": "DDO",
+     "seed": 3,
+     "acc": 96.62921348314607,
+     "ce": 0.7495920702759247
+    },
+    "PACS_p4_isda_lang_x1_seed1": {
+     "method": "DuPo-L",
+     "seed": 1,
+     "acc": 94.7565543071161,
+     "ce": 0.762488090143668
+    },
+    "PACS_p4_isda_lang_x1_seed2": {
+     "method": "DuPo-L",
+     "seed": 2,
+     "acc": 97.75280898876404,
+     "ce": 0.616969990819581
+    },
+    "PACS_p4_isda_lang_x1_seed3": {
+     "method": "DuPo-L",
+     "seed": 3,
+     "acc": 96.62921348314607,
+     "ce": 0.7039345730556531
+    },
+    "PACS_viscov_isda_x1_seed1": {
+     "method": "DuPo-V",
+     "seed": 1,
+     "acc": 95.50561797752809,
+     "ce": 0.8188925182328242
+    },
+    "PACS_viscov_isda_x1_seed2": {
+     "method": "DuPo-V",
+     "seed": 2,
+     "acc": 98.12734082397004,
+     "ce": 0.6461401664362418
+    },
+    "PACS_viscov_isda_x1_seed3": {
+     "method": "DuPo-V",
+     "seed": 3,
+     "acc": 98.50187265917603,
+     "ce": 0.7562379872754272
+    },
+    "PACS_hybrid_isda_x2_seed1": {
+     "method": "DuPo",
+     "seed": 1,
+     "acc": 96.25468164794007,
+     "ce": 0.8950901674420646
+    },
+    "PACS_hybrid_isda_x2_seed2": {
+     "method": "DuPo",
+     "seed": 2,
+     "acc": 98.12734082397004,
+     "ce": 0.7380707701493738
+    },
+    "PACS_hybrid_isda_x2_seed3": {
+     "method": "DuPo",
+     "seed": 3,
+     "acc": 97.75280898876404,
+     "ce": 0.8386013302463717
+    },
+    "PACS_p4_l2_a1_seed1": {
+     "method": "DDO-L2",
+     "seed": 1,
+     "acc": 95.1310861423221,
+     "ce": 0.7963316270921115
+    },
+    "PACS_p4_l2_a1_seed2": {
+     "method": "DDO-L2",
+     "seed": 2,
+     "acc": 97.75280898876404,
+     "ce": 0.6462022302749005
+    },
+    "PACS_p4_l2_a1_seed3": {
+     "method": "DDO-L2",
+     "seed": 3,
+     "acc": 97.37827715355806,
+     "ce": 0.7276087271586786
+    },
+    "PACS_hybridrand_isda_x1_seed1": {
+     "method": "DuPo-Rand",
+     "seed": 1,
+     "acc": 94.7565543071161,
+     "ce": 0.7761694518814373
+    },
+    "PACS_hybridrand_isda_x1_seed2": {
+     "method": "DuPo-Rand",
+     "seed": 2,
+     "acc": 98.12734082397004,
+     "ce": 0.6218312009889981
+    },
+    "PACS_hybridrand_isda_x1_seed3": {
+     "method": "DuPo-Rand",
+     "seed": 3,
+     "acc": 98.12734082397004,
+     "ce": 0.707547134227967
+    }
+   },
+   "r512": {
+    "PACS_p4_dose_a0_seed1": {
+     "method": "CE-Only",
+     "seed": 1,
+     "acc": 94.38202247191012,
+     "ce": 0.6764741819003102
+    },
+    "PACS_p4_dose_a0_seed2": {
+     "method": "CE-Only",
+     "seed": 2,
+     "acc": 96.25468164794007,
+     "ce": 0.5410780317327949
+    },
+    "PACS_p4_dose_a0_seed3": {
+     "method": "CE-Only",
+     "seed": 3,
+     "acc": 97.00374531835206,
+     "ce": 0.6293156655986657
+    },
+    "PACS_p4_dose_a1_seed1": {
+     "method": "DDO",
+     "seed": 1,
+     "acc": 95.1310861423221,
+     "ce": 0.7983399580480454
+    },
+    "PACS_p4_dose_a1_seed2": {
+     "method": "DDO",
+     "seed": 2,
+     "acc": 96.62921348314607,
+     "ce": 0.6417218611927961
+    },
+    "PACS_p4_dose_a1_seed3": {
+     "method": "DDO",
+     "seed": 3,
+     "acc": 98.50187265917603,
+     "ce": 0.7463356618131145
+    },
+    "PACS_p4_isda_lang_x1_seed1": {
+     "method": "DuPo-L",
+     "seed": 1,
+     "acc": 95.88014981273409,
+     "ce": 0.7328861536604635
+    },
+    "PACS_p4_isda_lang_x1_seed2": {
+     "method": "DuPo-L",
+     "seed": 2,
+     "acc": 96.62921348314607,
+     "ce": 0.5943086888459738
+    },
+    "PACS_p4_isda_lang_x1_seed3": {
+     "method": "DuPo-L",
+     "seed": 3,
+     "acc": 98.87640449438203,
+     "ce": 0.7028459984711494
+    },
+    "PACS_viscov_isda_x1_seed1": {
+     "method": "DuPo-V",
+     "seed": 1,
+     "acc": 97.00374531835206,
+     "ce": 0.7879154619652681
+    },
+    "PACS_viscov_isda_x1_seed2": {
+     "method": "DuPo-V",
+     "seed": 2,
+     "acc": 96.62921348314607,
+     "ce": 0.6226903793963601
+    },
+    "PACS_viscov_isda_x1_seed3": {
+     "method": "DuPo-V",
+     "seed": 3,
+     "acc": 98.50187265917603,
+     "ce": 0.7457830879125702
+    },
+    "PACS_hybrid_isda_x2_seed1": {
+     "method": "DuPo",
+     "seed": 1,
+     "acc": 97.37827715355806,
+     "ce": 0.8655828697404612
+    },
+    "PACS_hybrid_isda_x2_seed2": {
+     "method": "DuPo",
+     "seed": 2,
+     "acc": 96.62921348314607,
+     "ce": 0.7146932194741924
+    },
+    "PACS_hybrid_isda_x2_seed3": {
+     "method": "DuPo",
+     "seed": 3,
+     "acc": 98.87640449438203,
+     "ce": 0.8292876397179307
+    },
+    "PACS_p4_l2_a1_seed1": {
+     "method": "DDO-L2",
+     "seed": 1,
+     "acc": 95.1310861423221,
+     "ce": 0.7671607085381554
+    },
+    "PACS_p4_l2_a1_seed2": {
+     "method": "DDO-L2",
+     "seed": 2,
+     "acc": 96.25468164794007,
+     "ce": 0.627371055803049
+    },
+    "PACS_p4_l2_a1_seed3": {
+     "method": "DDO-L2",
+     "seed": 3,
+     "acc": 98.50187265917603,
+     "ce": 0.7246661811285697
+    },
+    "PACS_hybridrand_isda_x1_seed1": {
+     "method": "DuPo-Rand",
+     "seed": 1,
+     "acc": 96.62921348314607,
+     "ce": 0.7421374374561096
+    },
+    "PACS_hybridrand_isda_x1_seed2": {
+     "method": "DuPo-Rand",
+     "seed": 2,
+     "acc": 97.00374531835206,
+     "ce": 0.599176299705934
+    },
+    "PACS_hybridrand_isda_x1_seed3": {
+     "method": "DuPo-Rand",
+     "seed": 3,
+     "acc": 98.50187265917603,
+     "ce": 0.6987758450740286
+    }
+   },
+   "r384": {
+    "PACS_p4_dose_a0_seed1": {
+     "method": "CE-Only",
+     "seed": 1,
+     "acc": 94.38202247191012,
+     "ce": 0.6764741819003102
+    },
+    "PACS_p4_dose_a0_seed2": {
+     "method": "CE-Only",
+     "seed": 2,
+     "acc": 96.25468164794007,
+     "ce": 0.5410780317327949
+    },
+    "PACS_p4_dose_a0_seed3": {
+     "method": "CE-Only",
+     "seed": 3,
+     "acc": 97.00374531835206,
+     "ce": 0.6293156655986657
+    },
+    "PACS_p4_dose_a1_seed1": {
+     "method": "DDO",
+     "seed": 1,
+     "acc": 95.1310861423221,
+     "ce": 0.7983399580480454
+    },
+    "PACS_p4_dose_a1_seed2": {
+     "method": "DDO",
+     "seed": 2,
+     "acc": 96.62921348314607,
+     "ce": 0.6417218611927961
+    },
+    "PACS_p4_dose_a1_seed3": {
+     "method": "DDO",
+     "seed": 3,
+     "acc": 98.50187265917603,
+     "ce": 0.7463356618131145
+    },
+    "PACS_p4_isda_lang_x1_seed1": {
+     "method": "DuPo-L",
+     "seed": 1,
+     "acc": 95.88014981273409,
+     "ce": 0.7328861536604635
+    },
+    "PACS_p4_isda_lang_x1_seed2": {
+     "method": "DuPo-L",
+     "seed": 2,
+     "acc": 96.62921348314607,
+     "ce": 0.5943086888459738
+    },
+    "PACS_p4_isda_lang_x1_seed3": {
+     "method": "DuPo-L",
+     "seed": 3,
+     "acc": 98.87640449438203,
+     "ce": 0.7028459984711494
+    },
+    "PACS_viscov_isda_x1_seed1": {
+     "method": "DuPo-V",
+     "seed": 1,
+     "acc": 97.00374531835206,
+     "ce": 0.7879154619652681
+    },
+    "PACS_viscov_isda_x1_seed2": {
+     "method": "DuPo-V",
+     "seed": 2,
+     "acc": 96.62921348314607,
+     "ce": 0.6226903793963601
+    },
+    "PACS_viscov_isda_x1_seed3": {
+     "method": "DuPo-V",
+     "seed": 3,
+     "acc": 98.50187265917603,
+     "ce": 0.7457830879125702
+    },
+    "PACS_hybrid_isda_x2_seed1": {
+     "method": "DuPo",
+     "seed": 1,
+     "acc": 97.37827715355806,
+     "ce": 0.8655828697404612
+    },
+    "PACS_hybrid_isda_x2_seed2": {
+     "method": "DuPo",
+     "seed": 2,
+     "acc": 96.62921348314607,
+     "ce": 0.7146932194741924
+    },
+    "PACS_hybrid_isda_x2_seed3": {
+     "method": "DuPo",
+     "seed": 3,
+     "acc": 98.87640449438203,
+     "ce": 0.8292876397179307
+    },
+    "PACS_p4_l2_a1_seed1": {
+     "method": "DDO-L2",
+     "seed": 1,
+     "acc": 95.1310861423221,
+     "ce": 0.7671607085381554
+    },
+    "PACS_p4_l2_a1_seed2": {
+     "method": "DDO-L2",
+     "seed": 2,
+     "acc": 96.25468164794007,
+     "ce": 0.627371055803049
+    },
+    "PACS_p4_l2_a1_seed3": {
+     "method": "DDO-L2",
+     "seed": 3,
+     "acc": 98.50187265917603,
+     "ce": 0.7246661811285697
+    },
+    "PACS_hybridrand_isda_x1_seed1": {
+     "method": "DuPo-Rand",
+     "seed": 1,
+     "acc": 96.62921348314607,
+     "ce": 0.7421374374561096
+    },
+    "PACS_hybridrand_isda_x1_seed2": {
+     "method": "DuPo-Rand",
+     "seed": 2,
+     "acc": 97.00374531835206,
+     "ce": 0.599176299705934
+    },
+    "PACS_hybridrand_isda_x1_seed3": {
+     "method": "DuPo-Rand",
+     "seed": 3,
+     "acc": 98.50187265917603,
+     "ce": 0.6987758450740286
+    }
+   },
+   "r256": {
+    "PACS_p4_dose_a0_seed1": {
+     "method": "CE-Only",
+     "seed": 1,
+     "acc": 94.38202247191012,
+     "ce": 0.6764741819003102
+    },
+    "PACS_p4_dose_a0_seed2": {
+     "method": "CE-Only",
+     "seed": 2,
+     "acc": 96.25468164794007,
+     "ce": 0.5410780317327949
+    },
+    "PACS_p4_dose_a0_seed3": {
+     "method": "CE-Only",
+     "seed": 3,
+     "acc": 97.00374531835206,
+     "ce": 0.6293156655986657
+    },
+    "PACS_p4_dose_a1_seed1": {
+     "method": "DDO",
+     "seed": 1,
+     "acc": 95.1310861423221,
+     "ce": 0.7983399580480454
+    },
+    "PACS_p4_dose_a1_seed2": {
+     "method": "DDO",
+     "seed": 2,
+     "acc": 96.62921348314607,
+     "ce": 0.6417218611927961
+    },
+    "PACS_p4_dose_a1_seed3": {
+     "method": "DDO",
+     "seed": 3,
+     "acc": 98.50187265917603,
+     "ce": 0.7463356618131145
+    },
+    "PACS_p4_isda_lang_x1_seed1": {
+     "method": "DuPo-L",
+     "seed": 1,
+     "acc": 95.88014981273409,
+     "ce": 0.7328861536604635
+    },
+    "PACS_p4_isda_lang_x1_seed2": {
+     "method": "DuPo-L",
+     "seed": 2,
+     "acc": 96.62921348314607,
+     "ce": 0.5943086888459738
+    },
+    "PACS_p4_isda_lang_x1_seed3": {
+     "method": "DuPo-L",
+     "seed": 3,
+     "acc": 98.87640449438203,
+     "ce": 0.7028459984711494
+    },
+    "PACS_viscov_isda_x1_seed1": {
+     "method": "DuPo-V",
+     "seed": 1,
+     "acc": 97.00374531835206,
+     "ce": 0.7879154619652681
+    },
+    "PACS_viscov_isda_x1_seed2": {
+     "method": "DuPo-V",
+     "seed": 2,
+     "acc": 96.62921348314607,
+     "ce": 0.6226903793963601
+    },
+    "PACS_viscov_isda_x1_seed3": {
+     "method": "DuPo-V",
+     "seed": 3,
+     "acc": 98.50187265917603,
+     "ce": 0.7457830879125702
+    },
+    "PACS_hybrid_isda_x2_seed1": {
+     "method": "DuPo",
+     "seed": 1,
+     "acc": 97.37827715355806,
+     "ce": 0.8655828697404612
+    },
+    "PACS_hybrid_isda_x2_seed2": {
+     "method": "DuPo",
+     "seed": 2,
+     "acc": 96.62921348314607,
+     "ce": 0.7146932194741924
+    },
+    "PACS_hybrid_isda_x2_seed3": {
+     "method": "DuPo",
+     "seed": 3,
+     "acc": 98.87640449438203,
+     "ce": 0.8292876397179307
+    },
+    "PACS_p4_l2_a1_seed1": {
+     "method": "DDO-L2",
+     "seed": 1,
+     "acc": 95.1310861423221,
+     "ce": 0.7671607085381554
+    },
+    "PACS_p4_l2_a1_seed2": {
+     "method": "DDO-L2",
+     "seed": 2,
+     "acc": 96.25468164794007,
+     "ce": 0.627371055803049
+    },
+    "PACS_p4_l2_a1_seed3": {
+     "method": "DDO-L2",
+     "seed": 3,
+     "acc": 98.50187265917603,
+     "ce": 0.7246661811285697
+    },
+    "PACS_hybridrand_isda_x1_seed1": {
+     "method": "DuPo-Rand",
+     "seed": 1,
+     "acc": 96.62921348314607,
+     "ce": 0.7421374374561096
+    },
+    "PACS_hybridrand_isda_x1_seed2": {
+     "method": "DuPo-Rand",
+     "seed": 2,
+     "acc": 97.00374531835206,
+     "ce": 0.599176299705934
+    },
+    "PACS_hybridrand_isda_x1_seed3": {
+     "method": "DuPo-Rand",
+     "seed": 3,
+     "acc": 98.50187265917603,
+     "ce": 0.6987758450740286
+    }
+   },
+   "r224": {
+    "PACS_p4_dose_a0_seed1": {
+     "method": "CE-Only",
+     "seed": 1,
+     "acc": 95.1310861423221,
+     "ce": 0.6751973584350128
+    },
+    "PACS_p4_dose_a0_seed2": {
+     "method": "CE-Only",
+     "seed": 2,
+     "acc": 95.88014981273409,
+     "ce": 0.5417095284336961
+    },
+    "PACS_p4_dose_a0_seed3": {
+     "method": "CE-Only",
+     "seed": 3,
+     "acc": 98.12734082397004,
+     "ce": 0.6364903253562442
+    },
+    "PACS_p4_dose_a1_seed1": {
+     "method": "DDO",
+     "seed": 1,
+     "acc": 95.1310861423221,
+     "ce": 0.7968595126148467
+    },
+    "PACS_p4_dose_a1_seed2": {
+     "method": "DDO",
+     "seed": 2,
+     "acc": 95.88014981273409,
+     "ce": 0.6400143055433638
+    },
+    "PACS_p4_dose_a1_seed3": {
+     "method": "DDO",
+     "seed": 3,
+     "acc": 98.50187265917603,
+     "ce": 0.7520158174779085
+    },
+    "PACS_p4_isda_lang_x1_seed1": {
+     "method": "DuPo-L",
+     "seed": 1,
+     "acc": 95.88014981273409,
+     "ce": 0.7308315319961376
+    },
+    "PACS_p4_isda_lang_x1_seed2": {
+     "method": "DuPo-L",
+     "seed": 2,
+     "acc": 96.25468164794007,
+     "ce": 0.5931911968559808
+    },
+    "PACS_p4_isda_lang_x1_seed3": {
+     "method": "DuPo-L",
+     "seed": 3,
+     "acc": 98.50187265917603,
+     "ce": 0.7076524027277914
+    },
+    "PACS_viscov_isda_x1_seed1": {
+     "method": "DuPo-V",
+     "seed": 1,
+     "acc": 97.00374531835206,
+     "ce": 0.7867737959386704
+    },
+    "PACS_viscov_isda_x1_seed2": {
+     "method": "DuPo-V",
+     "seed": 2,
+     "acc": 96.25468164794007,
+     "ce": 0.6231011665715707
+    },
+    "PACS_viscov_isda_x1_seed3": {
+     "method": "DuPo-V",
+     "seed": 3,
+     "acc": 98.87640449438203,
+     "ce": 0.7504690791783708
+    },
+    "PACS_hybrid_isda_x2_seed1": {
+     "method": "DuPo",
+     "seed": 1,
+     "acc": 97.75280898876404,
+     "ce": 0.864027273342404
+    },
+    "PACS_hybrid_isda_x2_seed2": {
+     "method": "DuPo",
+     "seed": 2,
+     "acc": 96.25468164794007,
+     "ce": 0.7135047483979986
+    },
+    "PACS_hybrid_isda_x2_seed3": {
+     "method": "DuPo",
+     "seed": 3,
+     "acc": 98.87640449438203,
+     "ce": 0.8328137344188904
+    },
+    "PACS_p4_l2_a1_seed1": {
+     "method": "DDO-L2",
+     "seed": 1,
+     "acc": 95.1310861423221,
+     "ce": 0.7653593141934398
+    },
+    "PACS_p4_l2_a1_seed2": {
+     "method": "DDO-L2",
+     "seed": 2,
+     "acc": 95.88014981273409,
+     "ce": 0.6261619539296582
+    },
+    "PACS_p4_l2_a1_seed3": {
+     "method": "DDO-L2",
+     "seed": 3,
+     "acc": 98.50187265917603,
+     "ce": 0.7304832087027446
+    },
+    "PACS_hybridrand_isda_x1_seed1": {
+     "method": "DuPo-Rand",
+     "seed": 1,
+     "acc": 96.25468164794007,
+     "ce": 0.7409209633587898
+    },
+    "PACS_hybridrand_isda_x1_seed2": {
+     "method": "DuPo-Rand",
+     "seed": 2,
+     "acc": 96.62921348314607,
+     "ce": 0.6001884660470799
+    },
+    "PACS_hybridrand_isda_x1_seed3": {
+     "method": "DuPo-Rand",
+     "seed": 3,
+     "acc": 99.25093632958801,
+     "ce": 0.7049418817298689
+    }
+   },
+   "r160": {
+    "PACS_p4_dose_a0_seed1": {
+     "method": "CE-Only",
+     "seed": 1,
+     "acc": 95.1310861423221,
+     "ce": 0.7206598631898116
+    },
+    "PACS_p4_dose_a0_seed2": {
+     "method": "CE-Only",
+     "seed": 2,
+     "acc": 96.25468164794007,
+     "ce": 0.5659011669373244
+    },
+    "PACS_p4_dose_a0_seed3": {
+     "method": "CE-Only",
+     "seed": 3,
+     "acc": 97.75280898876404,
+     "ce": 0.6240205800488647
+    },
+    "PACS_p4_dose_a1_seed1": {
+     "method": "DDO",
+     "seed": 1,
+     "acc": 95.88014981273409,
+     "ce": 0.8440747207470154
+    },
+    "PACS_p4_dose_a1_seed2": {
+     "method": "DDO",
+     "seed": 2,
+     "acc": 97.00374531835206,
+     "ce": 0.674963104590941
+    },
+    "PACS_p4_dose_a1_seed3": {
+     "method": "DDO",
+     "seed": 3,
+     "acc": 98.12734082397004,
+     "ce": 0.7420418842901452
+    },
+    "PACS_p4_isda_lang_x1_seed1": {
+     "method": "DuPo-L",
+     "seed": 1,
+     "acc": 96.62921348314607,
+     "ce": 0.7814040166161926
+    },
+    "PACS_p4_isda_lang_x1_seed2": {
+     "method": "DuPo-L",
+     "seed": 2,
+     "acc": 97.37827715355806,
+     "ce": 0.6261283503043071
+    },
+    "PACS_p4_isda_lang_x1_seed3": {
+     "method": "DuPo-L",
+     "seed": 3,
+     "acc": 97.75280898876404,
+     "ce": 0.700723426618826
+    },
+    "PACS_viscov_isda_x1_seed1": {
+     "method": "DuPo-V",
+     "seed": 1,
+     "acc": 97.37827715355806,
+     "ce": 0.828676259473022
+    },
+    "PACS_viscov_isda_x1_seed2": {
+     "method": "DuPo-V",
+     "seed": 2,
+     "acc": 98.12734082397004,
+     "ce": 0.6445507378167428
+    },
+    "PACS_viscov_isda_x1_seed3": {
+     "method": "DuPo-V",
+     "seed": 3,
+     "acc": 98.50187265917603,
+     "ce": 0.7433419674076838
+    },
+    "PACS_hybrid_isda_x2_seed1": {
+     "method": "DuPo",
+     "seed": 1,
+     "acc": 97.75280898876404,
+     "ce": 0.9116604122776217
+    },
+    "PACS_hybrid_isda_x2_seed2": {
+     "method": "DuPo",
+     "seed": 2,
+     "acc": 97.75280898876404,
+     "ce": 0.7427738489729635
+    },
+    "PACS_hybrid_isda_x2_seed3": {
+     "method": "DuPo",
+     "seed": 3,
+     "acc": 98.12734082397004,
+     "ce": 0.8310107970505618
+    },
+    "PACS_p4_l2_a1_seed1": {
+     "method": "DDO-L2",
+     "seed": 1,
+     "acc": 96.25468164794007,
+     "ce": 0.8130916638320751
+    },
+    "PACS_p4_l2_a1_seed2": {
+     "method": "DDO-L2",
+     "seed": 2,
+     "acc": 97.00374531835206,
+     "ce": 0.6588895419117217
+    },
+    "PACS_p4_l2_a1_seed3": {
+     "method": "DDO-L2",
+     "seed": 3,
+     "acc": 98.12734082397004,
+     "ce": 0.7206767221515098
+    },
+    "PACS_hybridrand_isda_x1_seed1": {
+     "method": "DuPo-Rand",
+     "seed": 1,
+     "acc": 96.25468164794007,
+     "ce": 0.7838570812668246
+    },
+    "PACS_hybridrand_isda_x1_seed2": {
+     "method": "DuPo-Rand",
+     "seed": 2,
+     "acc": 96.62921348314607,
+     "ce": 0.6192962989378511
+    },
+    "PACS_hybridrand_isda_x1_seed3": {
+     "method": "DuPo-Rand",
+     "seed": 3,
+     "acc": 98.12734082397004,
+     "ce": 0.6947854717126053
+    }
+   },
+   "r128": {
+    "PACS_p4_dose_a0_seed1": {
+     "method": "CE-Only",
+     "seed": 1,
+     "acc": 95.1310861423221,
+     "ce": 0.7623872792676147
+    },
+    "PACS_p4_dose_a0_seed2": {
+     "method": "CE-Only",
+     "seed": 2,
+     "acc": 95.88014981273409,
+     "ce": 0.593795090578915
+    },
+    "PACS_p4_dose_a0_seed3": {
+     "method": "CE-Only",
+     "seed": 3,
+     "acc": 97.75280898876404,
+     "ce": 0.6294400218720739
+    },
+    "PACS_p4_dose_a1_seed1": {
+     "method": "DDO",
+     "seed": 1,
+     "acc": 95.50561797752809,
+     "ce": 0.8826225366485253
+    },
+    "PACS_p4_dose_a1_seed2": {
+     "method": "DDO",
+     "seed": 2,
+     "acc": 97.00374531835206,
+     "ce": 0.710459905617246
+    },
+    "PACS_p4_dose_a1_seed3": {
+     "method": "DDO",
+     "seed": 3,
+     "acc": 98.87640449438203,
+     "ce": 0.7526847467886821
+    },
+    "PACS_p4_isda_lang_x1_seed1": {
+     "method": "DuPo-L",
+     "seed": 1,
+     "acc": 96.62921348314607,
+     "ce": 0.8208532440528441
+    },
+    "PACS_p4_isda_lang_x1_seed2": {
+     "method": "DuPo-L",
+     "seed": 2,
+     "acc": 96.62921348314607,
+     "ce": 0.659874391020014
+    },
+    "PACS_p4_isda_lang_x1_seed3": {
+     "method": "DuPo-L",
+     "seed": 3,
+     "acc": 98.87640449438203,
+     "ce": 0.7115811694427376
+    },
+    "PACS_viscov_isda_x1_seed1": {
+     "method": "DuPo-V",
+     "seed": 1,
+     "acc": 97.00374531835206,
+     "ce": 0.8626066629359784
+    },
+    "PACS_viscov_isda_x1_seed2": {
+     "method": "DuPo-V",
+     "seed": 2,
+     "acc": 98.50187265917603,
+     "ce": 0.6678555949350421
+    },
+    "PACS_viscov_isda_x1_seed3": {
+     "method": "DuPo-V",
+     "seed": 3,
+     "acc": 98.50187265917603,
+     "ce": 0.7528183612037688
+    },
+    "PACS_hybrid_isda_x2_seed1": {
+     "method": "DuPo",
+     "seed": 1,
+     "acc": 96.62921348314607,
+     "ce": 0.9469795941413565
+    },
+    "PACS_hybrid_isda_x2_seed2": {
+     "method": "DuPo",
+     "seed": 2,
+     "acc": 97.75280898876404,
+     "ce": 0.7716722809866573
+    },
+    "PACS_hybrid_isda_x2_seed3": {
+     "method": "DuPo",
+     "seed": 3,
+     "acc": 98.50187265917603,
+     "ce": 0.8436936510636119
+    },
+    "PACS_p4_l2_a1_seed1": {
+     "method": "DDO-L2",
+     "seed": 1,
+     "acc": 95.50561797752809,
+     "ce": 0.851354134663214
+    },
+    "PACS_p4_l2_a1_seed2": {
+     "method": "DDO-L2",
+     "seed": 2,
+     "acc": 97.00374531835206,
+     "ce": 0.6932143307803722
+    },
+    "PACS_p4_l2_a1_seed3": {
+     "method": "DDO-L2",
+     "seed": 3,
+     "acc": 98.50187265917603,
+     "ce": 0.7308833090107093
+    },
+    "PACS_hybridrand_isda_x1_seed1": {
+     "method": "DuPo-Rand",
+     "seed": 1,
+     "acc": 95.88014981273409,
+     "ce": 0.8191569467608848
+    },
+    "PACS_hybridrand_isda_x1_seed2": {
+     "method": "DuPo-Rand",
+     "seed": 2,
+     "acc": 97.37827715355806,
+     "ce": 0.6426815647310978
+    },
+    "PACS_hybridrand_isda_x1_seed3": {
+     "method": "DuPo-Rand",
+     "seed": 3,
+     "acc": 97.75280898876404,
+     "ce": 0.7011140401890216
+    }
+   },
+   "r96": {
+    "PACS_p4_dose_a0_seed1": {
+     "method": "CE-Only",
+     "seed": 1,
+     "acc": 92.13483146067416,
+     "ce": 0.8096908969379096
+    },
+    "PACS_p4_dose_a0_seed2": {
+     "method": "CE-Only",
+     "seed": 2,
+     "acc": 97.75280898876404,
+     "ce": 0.6248955887355162
+    },
+    "PACS_p4_dose_a0_seed3": {
+     "method": "CE-Only",
+     "seed": 3,
+     "acc": 97.75280898876404,
+     "ce": 0.6507651225457923
+    },
+    "PACS_p4_dose_a1_seed1": {
+     "method": "DDO",
+     "seed": 1,
+     "acc": 93.63295880149813,
+     "ce": 0.9230816444654143
+    },
+    "PACS_p4_dose_a1_seed2": {
+     "method": "DDO",
+     "seed": 2,
+     "acc": 97.37827715355806,
+     "ce": 0.7450361501858029
+    },
+    "PACS_p4_dose_a1_seed3": {
+     "method": "DDO",
+     "seed": 3,
+     "acc": 98.12734082397004,
+     "ce": 0.7795098694076252
+    },
+    "PACS_p4_isda_lang_x1_seed1": {
+     "method": "DuPo-L",
+     "seed": 1,
+     "acc": 94.00749063670412,
+     "ce": 0.8627713092703945
+    },
+    "PACS_p4_isda_lang_x1_seed2": {
+     "method": "DuPo-L",
+     "seed": 2,
+     "acc": 97.37827715355806,
+     "ce": 0.6935432234060451
+    },
+    "PACS_p4_isda_lang_x1_seed3": {
+     "method": "DuPo-L",
+     "seed": 3,
+     "acc": 98.12734082397004,
+     "ce": 0.7372334226686856
+    },
+    "PACS_viscov_isda_x1_seed1": {
+     "method": "DuPo-V",
+     "seed": 1,
+     "acc": 95.50561797752809,
+     "ce": 0.9001039655021067
+    },
+    "PACS_viscov_isda_x1_seed2": {
+     "method": "DuPo-V",
+     "seed": 2,
+     "acc": 98.87640449438203,
+     "ce": 0.6962820903192298
+    },
+    "PACS_viscov_isda_x1_seed3": {
+     "method": "DuPo-V",
+     "seed": 3,
+     "acc": 98.50187265917603,
+     "ce": 0.7770325164223432
+    },
+    "PACS_hybrid_isda_x2_seed1": {
+     "method": "DuPo",
+     "seed": 1,
+     "acc": 96.25468164794007,
+     "ce": 0.9810679003540497
+    },
+    "PACS_hybrid_isda_x2_seed2": {
+     "method": "DuPo",
+     "seed": 2,
+     "acc": 98.12734082397004,
+     "ce": 0.799932015522589
+    },
+    "PACS_hybrid_isda_x2_seed3": {
+     "method": "DuPo",
+     "seed": 3,
+     "acc": 98.12734082397004,
+     "ce": 0.8686865188655782
+    },
+    "PACS_p4_l2_a1_seed1": {
+     "method": "DDO-L2",
+     "seed": 1,
+     "acc": 94.00749063670412,
+     "ce": 0.8919732597436798
+    },
+    "PACS_p4_l2_a1_seed2": {
+     "method": "DDO-L2",
+     "seed": 2,
+     "acc": 97.37827715355806,
+     "ce": 0.7275843816750058
+    },
+    "PACS_p4_l2_a1_seed3": {
+     "method": "DDO-L2",
+     "seed": 3,
+     "acc": 98.12734082397004,
+     "ce": 0.7569773241821747
+    },
+    "PACS_hybridrand_isda_x1_seed1": {
+     "method": "DuPo-Rand",
+     "seed": 1,
+     "acc": 94.38202247191012,
+     "ce": 0.8593523689870084
+    },
+    "PACS_hybridrand_isda_x1_seed2": {
+     "method": "DuPo-Rand",
+     "seed": 2,
+     "acc": 98.50187265917603,
+     "ce": 0.671795677156484
+    },
+    "PACS_hybridrand_isda_x1_seed3": {
+     "method": "DuPo-Rand",
+     "seed": 3,
+     "acc": 97.75280898876404,
+     "ce": 0.7259652355636996
+    }
+   },
+   "r64": {
+    "PACS_p4_dose_a0_seed1": {
+     "method": "CE-Only",
+     "seed": 1,
+     "acc": 93.25842696629213,
+     "ce": 0.8268524055623829
+    },
+    "PACS_p4_dose_a0_seed2": {
+     "method": "CE-Only",
+     "seed": 2,
+     "acc": 97.75280898876404,
+     "ce": 0.6246896808067065
+    },
+    "PACS_p4_dose_a0_seed3": {
+     "method": "CE-Only",
+     "seed": 3,
+     "acc": 96.62921348314607,
+     "ce": 0.6869766292500585
+    },
+    "PACS_p4_dose_a1_seed1": {
+     "method": "DDO",
+     "seed": 1,
+     "acc": 94.00749063670412,
+     "ce": 0.9386523528938436
+    },
+    "PACS_p4_dose_a1_seed2": {
+     "method": "DDO",
+     "seed": 2,
+     "acc": 98.50187265917603,
+     "ce": 0.7490880158956578
+    },
+    "PACS_p4_dose_a1_seed3": {
+     "method": "DDO",
+     "seed": 3,
+     "acc": 96.62921348314607,
+     "ce": 0.8223714649900515
+    },
+    "PACS_p4_isda_lang_x1_seed1": {
+     "method": "DuPo-L",
+     "seed": 1,
+     "acc": 94.7565543071161,
+     "ce": 0.8776123961259363
+    },
+    "PACS_p4_isda_lang_x1_seed2": {
+     "method": "DuPo-L",
+     "seed": 2,
+     "acc": 98.50187265917603,
+     "ce": 0.6957118002216468
+    },
+    "PACS_p4_isda_lang_x1_seed3": {
+     "method": "DuPo-L",
+     "seed": 3,
+     "acc": 97.37827715355806,
+     "ce": 0.7774296449811271
+    },
+    "PACS_viscov_isda_x1_seed1": {
+     "method": "DuPo-V",
+     "seed": 1,
+     "acc": 96.62921348314607,
+     "ce": 0.918681341164121
+    },
+    "PACS_viscov_isda_x1_seed2": {
+     "method": "DuPo-V",
+     "seed": 2,
+     "acc": 99.25093632958801,
+     "ce": 0.7030468772859609
+    },
+    "PACS_viscov_isda_x1_seed3": {
+     "method": "DuPo-V",
+     "seed": 3,
+     "acc": 97.37827715355806,
+     "ce": 0.8122028250819289
+    },
+    "PACS_hybrid_isda_x2_seed1": {
+     "method": "DuPo",
+     "seed": 1,
+     "acc": 95.88014981273409,
+     "ce": 0.998838388964478
+    },
+    "PACS_hybrid_isda_x2_seed2": {
+     "method": "DuPo",
+     "seed": 2,
+     "acc": 98.50187265917603,
+     "ce": 0.8058552831299742
+    },
+    "PACS_hybrid_isda_x2_seed3": {
+     "method": "DuPo",
+     "seed": 3,
+     "acc": 97.37827715355806,
+     "ce": 0.9061192430360487
+    },
+    "PACS_p4_l2_a1_seed1": {
+     "method": "DDO-L2",
+     "seed": 1,
+     "acc": 94.38202247191012,
+     "ce": 0.9065136284417428
+    },
+    "PACS_p4_l2_a1_seed2": {
+     "method": "DDO-L2",
+     "seed": 2,
+     "acc": 98.50187265917603,
+     "ce": 0.7314131947492393
+    },
+    "PACS_p4_l2_a1_seed3": {
+     "method": "DDO-L2",
+     "seed": 3,
+     "acc": 95.88014981273409,
+     "ce": 0.7986339897698678
+    },
+    "PACS_hybridrand_isda_x1_seed1": {
+     "method": "DuPo-Rand",
+     "seed": 1,
+     "acc": 94.7565543071161,
+     "ce": 0.8774183180448267
+    },
+    "PACS_hybridrand_isda_x1_seed2": {
+     "method": "DuPo-Rand",
+     "seed": 2,
+     "acc": 97.75280898876404,
+     "ce": 0.6784601104393434
+    },
+    "PACS_hybridrand_isda_x1_seed3": {
+     "method": "DuPo-Rand",
+     "seed": 3,
+     "acc": 97.00374531835206,
+     "ce": 0.7630364921655548
+    }
+   },
+   "r48": {
+    "PACS_p4_dose_a0_seed1": {
+     "method": "CE-Only",
+     "seed": 1,
+     "acc": 91.01123595505618,
+     "ce": 0.9451827717184574
+    },
+    "PACS_p4_dose_a0_seed2": {
+     "method": "CE-Only",
+     "seed": 2,
+     "acc": 97.00374531835206,
+     "ce": 0.7387993058908299
+    },
+    "PACS_p4_dose_a0_seed3": {
+     "method": "CE-Only",
+     "seed": 3,
+     "acc": 91.01123595505618,
+     "ce": 0.7898915037233731
+    },
+    "PACS_p4_dose_a1_seed1": {
+     "method": "DDO",
+     "seed": 1,
+     "acc": 93.25842696629213,
+     "ce": 1.0386773155869615
+    },
+    "PACS_p4_dose_a1_seed2": {
+     "method": "DDO",
+     "seed": 2,
+     "acc": 96.25468164794007,
+     "ce": 0.8581948155320985
+    },
+    "PACS_p4_dose_a1_seed3": {
+     "method": "DDO",
+     "seed": 3,
+     "acc": 91.76029962546816,
+     "ce": 0.920917296677493
+    },
+    "PACS_p4_isda_lang_x1_seed1": {
+     "method": "DuPo-L",
+     "seed": 1,
+     "acc": 92.88389513108615,
+     "ce": 0.9845432467228464
+    },
+    "PACS_p4_isda_lang_x1_seed2": {
+     "method": "DuPo-L",
+     "seed": 2,
+     "acc": 96.25468164794007,
+     "ce": 0.8110611019063085
+    },
+    "PACS_p4_isda_lang_x1_seed3": {
+     "method": "DuPo-L",
+     "seed": 3,
+     "acc": 91.38576779026218,
+     "ce": 0.8803241172533357
+    },
+    "PACS_viscov_isda_x1_seed1": {
+     "method": "DuPo-V",
+     "seed": 1,
+     "acc": 95.88014981273409,
+     "ce": 1.0209482028689725
+    },
+    "PACS_viscov_isda_x1_seed2": {
+     "method": "DuPo-V",
+     "seed": 2,
+     "acc": 98.87640449438203,
+     "ce": 0.8082706294256203
+    },
+    "PACS_viscov_isda_x1_seed3": {
+     "method": "DuPo-V",
+     "seed": 3,
+     "acc": 92.50936329588015,
+     "ce": 0.9134547772925444
+    },
+    "PACS_hybrid_isda_x2_seed1": {
+     "method": "DuPo",
+     "seed": 1,
+     "acc": 94.38202247191012,
+     "ce": 1.0967777552229634
+    },
+    "PACS_hybrid_isda_x2_seed2": {
+     "method": "DuPo",
+     "seed": 2,
+     "acc": 98.12734082397004,
+     "ce": 0.9087830732824204
+    },
+    "PACS_hybrid_isda_x2_seed3": {
+     "method": "DuPo",
+     "seed": 3,
+     "acc": 91.76029962546816,
+     "ce": 1.002449750007315
+    },
+    "PACS_p4_l2_a1_seed1": {
+     "method": "DDO-L2",
+     "seed": 1,
+     "acc": 94.00749063670412,
+     "ce": 1.0064108630691129
+    },
+    "PACS_p4_l2_a1_seed2": {
+     "method": "DDO-L2",
+     "seed": 2,
+     "acc": 96.62921348314607,
+     "ce": 0.8429168815469921
+    },
+    "PACS_p4_l2_a1_seed3": {
+     "method": "DDO-L2",
+     "seed": 3,
+     "acc": 91.38576779026218,
+     "ce": 0.899702722213688
+    },
+    "PACS_hybridrand_isda_x1_seed1": {
+     "method": "DuPo-Rand",
+     "seed": 1,
+     "acc": 92.13483146067416,
+     "ce": 0.9871999904904026
+    },
+    "PACS_hybridrand_isda_x1_seed2": {
+     "method": "DuPo-Rand",
+     "seed": 2,
+     "acc": 97.75280898876404,
+     "ce": 0.7845048654391971
+    },
+    "PACS_hybridrand_isda_x1_seed3": {
+     "method": "DuPo-Rand",
+     "seed": 3,
+     "acc": 89.88764044943821,
+     "ce": 0.8673861500029261
+    }
+   }
+  }
+ }
+}

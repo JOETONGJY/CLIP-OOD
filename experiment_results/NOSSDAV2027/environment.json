@@ -1,0 +1,26 @@
+{
+ "python": "3.10.19",
+ "torch": "2.9.1+cu126",
+ "cuda": "12.6",
+ "cudnn": 91002,
+ "gpu": "NVIDIA GeForce RTX 4060",
+ "gpu_total_mb": 8188,
+ "driver": "617.14",
+ "clip_sha16": "b8cca3fd41ae0c99",
+ "git": {
+  "commit": "e53e9c663358bb07f9b3ef297b689a7ffc028fb5",
+  "dirty": true,
+  "tracked_dirty": false,
+  "dirty_files": [
+   "?? experiment_results/NOSSDAV2027/",
+   "?? nossdav_build_conditions.py",
+   "?? nossdav_common.py",
+   "?? nossdav_e1_tables.py",
+   "?? nossdav_e3_efficiency.py",
+   "?? nossdav_e4_rate_accuracy.py",
+   "?? nossdav_e5_bandwidth.py",
+   "?? nossdav_eval_conditions.py",
+   "?? nossdav_figures.py"
+  ]
+ }
+}
