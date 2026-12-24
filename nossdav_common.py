@@ -230,6 +230,22 @@ def resolve_heads(ds):
 def recorded_target_accs(ds):
     """既有 target_eval json 里的逐 run target_acc (等价性闸门 a 的对照值)。
     返回 {run_name: acc}。"""
+    if ds in ("LADV", "LADA"):
+        # 通用扫描: 五个目录下含该数据集名的 target_eval json (两种命名顺序都匹配:
+        # P4 系为 {ds}_target_eval.json, VisCov/Hybrid 系为 target_eval_{ds}.json), 按 run 名合并
+        import glob  # noqa: PLC0415
+        out = {}
+        seen = set()
+        for pat in ("P4-CrossDataset", "P4-L2", "VisCov-ISDA", "Hybrid-ISDA", "HybridRand-ISDA"):
+            files = glob.glob(os.path.join(_EXP, pat, f"*{ds}*target_eval*.json")) + \
+                glob.glob(os.path.join(_EXP, pat, f"*target_eval*{ds}*.json"))
+            for p in sorted(set(files)):
+                if p in seen:
+                    continue
+                seen.add(p)
+                for run, v in _load_json(p)["heads"].items():
+                    out[run] = float(v["target_acc"])
+        return out
     files = {
         "PACS": {
             "CE-Only": "P4-CrossDataset/PACS_target_eval.json",

@@ -159,11 +159,13 @@ def main():
                     if worst_b > 0.1:
                         return 3
                     results["gate_b_max_diff_pp"] = worst_b
-                    # 闸门 c: 均值对照 (提示)
-                    for m in METHOD_ORDER:
-                        accs = [res[r]["acc"] for r in heads_map[m]["runs"]]
-                        print(f"[gate-c {ds}] {m:9s} mean {sum(accs)/len(accs):6.2f}  "
-                              f"unified {EXPECTED_UNIFIED[ds][m]:6.2f}")
+                    # 闸门 c: 均值对照 (提示; LADV/LADA 无 unified 快照则跳过)
+                    un = EXPECTED_UNIFIED.get(ds)
+                    if un:
+                        for m in METHOD_ORDER:
+                            accs = [res[r]["acc"] for r in heads_map[m]["runs"]]
+                            print(f"[gate-c {ds}] {m:9s} mean {sum(accs)/len(accs):6.2f}  "
+                                  f"unified {un[m]:6.2f}")
                 results.setdefault(split, {})[cond] = res
 
                 meta_p = cp.replace(".pt", "_meta.npz")

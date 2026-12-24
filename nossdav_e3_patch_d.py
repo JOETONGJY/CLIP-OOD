@@ -37,7 +37,9 @@ def stats(ms):
 def main():
     import clip  # noqa: PLC0415
     from eval_heads_targets import HeadEvaluator  # noqa: PLC0415
+    from nossdav_build_conditions import gpu_exclusive_or_die  # noqa: PLC0415
 
+    gpu_exclusive_or_die(False)   # 补丁的全部价值 = 干净 GPU 重测; 无独占守卫则失去意义 (审查 major)
     p = os.path.join(OUT, "e3_efficiency.json")
     d = json.load(open(p, encoding="utf-8"))
     device = torch.device("cuda")

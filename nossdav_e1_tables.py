@@ -86,9 +86,11 @@ def write_tables(ds, conds, low_set, out_dir, tag):
     for m in METHOD_ORDER:
         vals = [mm_acc(m, c) for c in conds]
         avg = float(np.mean([mm_acc(m, c) for c in core_conds]))
-        low = float(np.mean([mm_acc(m, c) for c in core_conds if c in low_set]))
-        avg_tbl[m], low_tbl[m] = avg, low
-        L.append(f"| {m} | " + " | ".join(f"{v:.2f}" for v in vals) + f" | **{avg:.2f}** | **{low:.2f}** |")
+        low_list = [mm_acc(m, c) for c in core_conds if c in low_set]
+        low = float(np.mean(low_list)) if low_list else float("nan")
+        avg_tbl[m], low_tbl[m] = avg, (None if np.isnan(low) else low)
+        low_cell = "NA" if np.isnan(low) else f"**{low:.2f}**"
+        L.append(f"| {m} | " + " | ".join(f"{v:.2f}" for v in vals) + f" | **{avg:.2f}** | {low_cell} |")
     with open(os.path.join(out_dir, f"{tag}_main_{ds}.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(L) + "\n")
 

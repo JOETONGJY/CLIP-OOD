@@ -179,7 +179,7 @@ def build_one(ds, split, cond, batch, workers, smoke, overwrite):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--dataset", required=True, choices=["PACS", "CUB"])
+    ap.add_argument("--dataset", required=True, choices=["PACS", "CUB", "LADV", "LADA"])
     ap.add_argument("--conditions", nargs="*", default=condition_names(),
                     help="条件名; 也可用 --phase2_conditions 整组传入")
     ap.add_argument("--phase2_conditions", action="store_true",
