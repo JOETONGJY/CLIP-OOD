@@ -23,6 +23,11 @@ OUT_DIR = os.path.join("experiment_results", "NOSSDAV2027")
 
 SEEDS = [1, 2, 3]
 JPEG_QUALITIES = [95, 85, 75, 60, 50, 40, 30, 20, 10]
+# Phase 2 密集质量轴 (protocol.md v1.2 P2-B): 与 JPEG_QUALITIES 合成 5 步全网格
+DENSE_JPEG_ADDED = [5, 15, 25, 35, 45, 55, 65, 70, 80, 90]
+DENSE_JPEG_QUALITIES = sorted(JPEG_QUALITIES + DENSE_JPEG_ADDED)
+JOINT_JPEG = [95, 75, 50, 30, 10]
+JOINT_RES = [384, 256, 160, 96]
 RES_SHORTS = [512, 384, 256, 224, 160, 128, 96, 64, 48]
 CORE_METHODS = ["CE-Only", "DDO", "DuPo-L", "DuPo-V", "DuPo"]
 EXTRA_METHODS = ["DDO-L2", "DuPo-Rand"]
@@ -39,10 +44,23 @@ def condition_names():
     return out
 
 
+def dense_jpeg_names():
+    return [f"q{q}" for q in DENSE_JPEG_QUALITIES]
+
+
+def joint_names():
+    return [f"q{q}_r{r}" for q in JOINT_JPEG for r in JOINT_RES]
+
+
 def cond_kind(name):
-    """'clean' -> ('clean', None); 'q75' -> ('jpeg', 75); 'r96' -> ('res', 96)."""
+    """'clean' -> ('clean', None); 'q75' -> ('jpeg', 75); 'r96' -> ('res', 96);
+    'q75_r256' -> ('jpegres', (75, 256)) (先降采样再 JPEG, P2-B 联合配置)。"""
     if name == "clean":
         return "clean", None
+    if "_r" in name:
+        q_part, r_part = name.split("_r", 1)
+        if q_part.startswith("q") and q_part[1:].isdigit() and r_part.isdigit():
+            return "jpegres", (int(q_part[1:]), int(r_part))
     if name.startswith("q"):
         return "jpeg", int(name[1:])
     if name.startswith("r"):

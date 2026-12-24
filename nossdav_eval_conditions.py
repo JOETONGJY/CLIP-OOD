@@ -74,12 +74,21 @@ def eval_head_on(s, loader, device):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dataset", choices=DATASETS)
-    ap.add_argument("--conditions", nargs="*", default=condition_names())
+    ap.add_argument("--conditions", nargs="*", default=condition_names(),
+                    help="默认 = Phase 1 条件; 密集/联合轴完成后用 --phase2_conditions")
+    ap.add_argument("--phase2_conditions", action="store_true",
+                    help="评估 P2-B 全集 (密集 19 档 + 20 联合; 不含 clean)")
     ap.add_argument("--splits", nargs="*", default=["target_test", "source_test", "heldout_val"])
     ap.add_argument("--gate", action="store_true", help="只跑闸门 a (既有缓存复算)")
     ap.add_argument("--seeds", type=int, nargs="*", default=SEEDS)
     ap.add_argument("--smoke", action="store_true")
     a = ap.parse_args()
+    if a.phase2_conditions:
+        from nossdav_common import dense_jpeg_names, joint_names  # noqa: PLC0415
+        dense, joint = dense_jpeg_names(), joint_names()
+        assert len(dense) == 19 and len(joint) == 20
+        a.conditions = dense + joint
+        print(f"[phase2] 评估条件全集: {len(dense)} 密集 + {len(joint)} 联合")
     os.makedirs(PRED_DIR, exist_ok=True)
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")

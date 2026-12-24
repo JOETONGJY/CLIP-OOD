@@ -38,8 +38,9 @@ from PIL import Image  # noqa: E402
 from torch.utils.data import DataLoader, Dataset  # noqa: E402
 
 from nossdav_common import (CACHE_DIR, CLIP_PATH, RES_SHORTS, JPEG_QUALITIES,  # noqa: E402
-                            condition_names, cond_kind, downscale_short, jpeg_roundtrip,
-                            load_split_list, n_concepts, sha256_file)
+                            condition_names, cond_kind, dense_jpeg_names, joint_names,
+                            downscale_short, jpeg_roundtrip, load_split_list, n_concepts,
+                            sha256_file)
 from run_status import git_info  # noqa: E402
 
 
@@ -77,6 +78,12 @@ class ConditionDataset(Dataset):
         n_bytes, down = -1.0, 0.0
         if self.kind == "jpeg":
             data, img = jpeg_roundtrip(img, self.param)
+            n_bytes = float(len(data))
+        elif self.kind == "jpegres":
+            q, r = self.param
+            img, was = downscale_short(img, r)
+            down = 1.0 if was else 0.0
+            data, img = jpeg_roundtrip(img, q)
             n_bytes = float(len(data))
         elif self.kind == "res":
             img, was = downscale_short(img, self.param)
@@ -119,9 +126,13 @@ def build_one(ds, split, cond, batch, workers, smoke, overwrite):
         with open(json_path, encoding="utf-8") as f:
             old = json.load(f)
         if old.get("fingerprint") == fp:
-            print(f"[skip] {ds}/{split}/{cond}{suf} 已存在且指纹一致")
-            return 0.0
-        print(f"[redo] {ds}/{split}/{cond}{suf} 指纹不一致 ({old.get('fingerprint')} != {fp}), 重建")
+            # 跳过路径复验特征 sha (审查 minor: 防 新特征+旧字节元数据 的静默配对)
+            if old.get("feat_sha256") == sha256_file(feat_path):
+                print(f"[skip] {ds}/{split}/{cond}{suf} 已存在且指纹一致")
+                return 0.0
+            print(f"[redo] {ds}/{split}/{cond}{suf} feat_sha256 与 meta 不符, 重建")
+        else:
+            print(f"[redo] {ds}/{split}/{cond}{suf} 指纹不一致 ({old.get('fingerprint')} != {fp}), 重建")
     if overwrite and os.path.exists(feat_path):
         os.remove(feat_path)
 
@@ -150,7 +161,9 @@ def build_one(ds, split, cond, batch, workers, smoke, overwrite):
     torch.save({"feats": feats, "labels": labels,
                 "attrs": torch.zeros(n, cfg["k_attrs"])}, tmp)
     os.replace(tmp, feat_path)
-    np.savez_compressed(npz_path, metas=metas.numpy())
+    tmpn = npz_path + ".tmp.npz"   # np.savez_compressed 对非 .npz 后缀会自动追加扩展名
+    np.savez_compressed(tmpn, metas=metas.numpy())
+    os.replace(tmpn, npz_path)
     meta_json = {"created": time.strftime("%Y-%m-%d %H:%M:%S"), "dataset": ds, "split": split,
                  "cond": cond, "smoke": bool(smoke), "fingerprint": fp, "config": cfg,
                  "feat_sha256": sha256_file(feat_path), "elapsed_seconds": round(time.time() - t0, 1),
@@ -167,7 +180,10 @@ def build_one(ds, split, cond, batch, workers, smoke, overwrite):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dataset", required=True, choices=["PACS", "CUB"])
-    ap.add_argument("--conditions", nargs="*", default=condition_names())
+    ap.add_argument("--conditions", nargs="*", default=condition_names(),
+                    help="条件名; 也可用 --phase2_conditions 整组传入")
+    ap.add_argument("--phase2_conditions", action="store_true",
+                    help="Phase 2 P2-B 全集: 密集质量轴 (19 档) + 20 个联合配置 (不含 clean)")
     ap.add_argument("--splits", nargs="*", default=["target_test", "source_test", "heldout_val"])
     ap.add_argument("--batch", type=int, default=64)
     ap.add_argument("--workers", type=int, default=4)
@@ -175,6 +191,13 @@ def main():
     ap.add_argument("--overwrite", action="store_true")
     ap.add_argument("--allow_shared_gpu", action="store_true")
     a = ap.parse_args()
+
+    if a.phase2_conditions:
+        dense, joint = dense_jpeg_names(), joint_names()
+        assert len(dense) == 19 and len(joint) == 20, \
+            f"P2-B 清单异常: dense={len(dense)} joint={len(joint)} (应为 19/20)"
+        a.conditions = dense + joint
+        print(f"[phase2] 条件全集: {len(dense)} 密集档 + {len(joint)} 联合 = {len(a.conditions)}")
 
     for c in a.conditions:
         cond_kind(c)  # 提前报错

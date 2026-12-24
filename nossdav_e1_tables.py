@@ -46,7 +46,8 @@ def paired_bootstrap(z, runs_a, runs_b, rng):
     n = diffs.shape[1]
     mean = 100.0 * float(diffs.mean())
     idx = rng.integers(0, n, size=(BOOT_N, n))
-    boot = 100.0 * diffs[:, idx].mean(axis=1).mean(axis=0)
+    # (R,N) × idx (B,N) → (R,B,N): 先图像维 axis=2 求每重采样均值 (R,B), 再种子维 axis=0 (B,)
+    boot = 100.0 * diffs[:, idx].mean(axis=2).mean(axis=0)
     lo, hi = np.percentile(boot, [2.5, 97.5])
     per_seed = [100.0 * float(d.mean()) for d in diffs]
     return mean, float(lo), float(hi), int(sum(1 for d in per_seed if d > 0)), per_seed
@@ -169,6 +170,8 @@ def write_tables(ds, conds, low_set, out_dir, tag):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--datasets", nargs="*", default=DATASETS)
+    ap.add_argument("--dense", action="store_true",
+                    help="额外产出 tables/{ds}_e1dense_summary.json (clean+密集质量轴+联合配置, 供 E4b/E5)")
     a = ap.parse_args()
     e1_conds = ["clean"] + [f"q{q}" for q in JPEG_QUALITIES]
     e2_conds = ["clean"] + [f"r{s}" for s in RES_SHORTS]
@@ -180,6 +183,10 @@ def main():
                      os.path.join(OUT_DIR, "E1_jpeg"), "e1")
         write_tables(ds, e2_conds, {"r128", "r96", "r64", "r48"},
                      os.path.join(OUT_DIR, "E2_resolution"), "e2")
+        if a.dense:
+            from nossdav_common import dense_jpeg_names, joint_names  # noqa: PLC0415
+            dense_conds = ["clean"] + dense_jpeg_names() + joint_names()
+            write_tables(ds, dense_conds, set(), os.path.join(OUT_DIR, "tables"), "e1dense")
     return 0
 
 
