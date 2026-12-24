@@ -28,9 +28,14 @@ def test_replay():
             dr.replay("X",root,False)
             with (root/"X.csv").open() as f:
                 rows = list(csv.DictReader(f))
-            assert len(rows)==48*6*4
+            # 策略集扩为 8 (original/q75/budget/DRAT + 4 内部消融), 外审正式实验要求
+            strategies = {r["strategy"] for r in rows}
+            assert strategies == {"original","q75","budget","DRAT",
+                                  "DRAT_nc","DRAT_na","DRAT_nk","DRAT_q"}
+            assert len(rows)==48*6*len(strategies)
             assert all(float(r["eff_pct"])==100-float(r["miss_pct"]) for r in rows)
             assert any(float(r["miss_pct"])>0 for r in rows)
+            assert all(float(r["client_overhead_ms"])>0 for r in rows if r["strategy"]=="DRAT")
     finally:
         dr.ROOT=old
 
