@@ -1,43 +1,85 @@
-target_pp,target_acc,method,B_min_median_kb,B_min_lo,B_min_hi,saving_vs_ddo_mean_pct,saving_lo,saving_hi,infeasible_frac,note
-0,56.20,DuPo,5.13,4.11,6.60,26.5,13.0,37.7,0.0170,
-0,56.20,DDO,6.60,5.47,6.60,0.0,0.0,0.0,0.4685, (survivor-conditional)
-0,56.20,CE-Only,nan,nan,nan,NA,NA,NA,1.0000, (survivor-conditional)
-0,56.20,DuPo+JPEGAug,4.94,4.11,6.60,29.3,17.7,37.7,0.0040,
-0,56.20,DDO+JPEGAug,6.60,6.60,10.79,-6.6,-68.8,0.0,0.8765, (survivor-conditional)
-0,56.20,CE+JPEGAug,nan,nan,nan,NA,NA,NA,1.0000, (survivor-conditional)
-0.5,55.70,DuPo,4.61,3.66,6.60,29.3,13.0,44.5,0.0040,
-0.5,55.70,DDO,6.60,5.13,6.60,0.0,0.0,0.0,0.2885, (survivor-conditional)
-0.5,55.70,CE-Only,nan,nan,nan,NA,NA,NA,1.0000, (survivor-conditional)
-0.5,55.70,DuPo+JPEGAug,4.61,3.66,6.60,31.9,19.9,44.5,0.0020,
-0.5,55.70,DDO+JPEGAug,6.60,5.74,11.27,-7.2,-70.7,0.0,0.7150, (survivor-conditional)
-0.5,55.70,CE+JPEGAug,nan,nan,nan,NA,NA,NA,1.0000, (survivor-conditional)
-1,55.20,DuPo,4.61,3.66,5.74,31.4,16.8,44.5,0.0005,
-1,55.20,DDO,6.60,4.94,6.60,0.0,0.0,0.0,0.1290,
-1,55.20,CE-Only,nan,nan,nan,NA,NA,NA,1.0000, (survivor-conditional)
-1,55.20,DuPo+JPEGAug,4.11,3.66,5.43,33.7,19.9,44.5,0.0000,
-1,55.20,DDO+JPEGAug,6.60,5.13,8.10,-8.1,-33.6,0.0,0.4980, (survivor-conditional)
-1,55.20,CE+JPEGAug,nan,nan,nan,NA,NA,NA,1.0000, (survivor-conditional)
-2,54.20,DuPo,3.66,3.21,4.94,31.6,19.9,44.5,0.0000,
-2,54.20,DDO,5.13,4.61,6.60,0.0,0.0,0.0,0.0120,
-2,54.20,CE-Only,nan,nan,nan,NA,NA,NA,1.0000, (survivor-conditional)
-2,54.20,DuPo+JPEGAug,3.66,3.16,4.94,33.0,19.9,44.5,0.0000,
-2,54.20,DDO+JPEGAug,6.60,4.94,6.60,-11.1,-33.6,0.0,0.1320,
-2,54.20,CE+JPEGAug,nan,nan,nan,NA,NA,NA,1.0000, (survivor-conditional)
-3,53.20,DuPo,3.66,3.16,4.11,29.6,16.8,44.5,0.0000,
-3,53.20,DDO,4.94,4.11,6.60,0.0,0.0,0.0,0.0000,
-3,53.20,CE-Only,nan,nan,nan,NA,NA,NA,1.0000, (survivor-conditional)
-3,53.20,DuPo+JPEGAug,3.21,3.16,4.11,30.9,19.9,44.5,0.0000,
-3,53.20,DDO+JPEGAug,5.13,4.11,6.60,-8.8,-33.6,0.0,0.0100,
-3,53.20,CE+JPEGAug,nan,nan,nan,NA,NA,NA,1.0000, (survivor-conditional)
-5,51.20,DuPo,3.16,2.79,3.21,19.6,1.7,33.2,0.0000,
-5,51.20,DDO,3.66,3.16,4.61,0.0,0.0,0.0,0.0000,
-5,51.20,CE-Only,6.60,6.60,6.60,-108.8,-108.8,-108.8,0.9990, (survivor-conditional)
-5,51.20,DuPo+JPEGAug,3.16,2.79,3.21,20.6,1.7,34.9,0.0000,
-5,51.20,DDO+JPEGAug,4.11,3.21,5.13,-5.3,-27.9,9.4,0.0000,
-5,51.20,CE+JPEGAug,6.60,6.60,6.60,-103.6,-108.8,-60.5,0.9350, (survivor-conditional)
-10,46.20,DuPo,2.10,2.10,2.10,14.8,0.0,24.9,0.0000,
-10,46.20,DDO,2.79,2.10,2.79,0.0,0.0,0.0,0.0000,
-10,46.20,CE-Only,5.13,4.11,6.60,-118.3,-173.8,-77.0,0.0040,
-10,46.20,DuPo+JPEGAug,2.10,2.10,2.10,14.9,0.0,24.9,0.0000,
-10,46.20,DDO+JPEGAug,2.79,2.10,3.16,-14.4,-33.1,0.0,0.0000,
-10,46.20,CE+JPEGAug,4.94,3.66,5.74,-88.4,-144.7,-47.3,0.0000,
+anchor_mode,target_pp,method,B_min_median_kb,B_min_lo,B_min_hi,saving_vs_ddo_mean_pct,saving_lo,saving_hi,infeasible_frac,note
+fixed,0,DuPo,5.13,4.11,6.60,26.5,13.0,37.7,0.0170,
+fixed,0,DDO,6.60,5.47,6.60,0.0,0.0,0.0,0.4685, (survivor-conditional)
+fixed,0,CE-Only,nan,nan,nan,NA,NA,NA,1.0000, (survivor-conditional)
+fixed,0,DuPo+JPEGAug,4.94,4.11,6.60,29.3,17.7,37.7,0.0040,
+fixed,0,DDO+JPEGAug,6.60,6.60,10.79,-6.6,-68.8,0.0,0.8765, (survivor-conditional)
+fixed,0,CE+JPEGAug,nan,nan,nan,NA,NA,NA,1.0000, (survivor-conditional)
+fixed,0.5,DuPo,4.61,3.66,6.60,29.4,13.7,44.5,0.0020,
+fixed,0.5,DDO,6.60,5.13,6.60,0.0,0.0,0.0,0.2525, (survivor-conditional)
+fixed,0.5,CE-Only,nan,nan,nan,NA,NA,NA,1.0000, (survivor-conditional)
+fixed,0.5,DuPo+JPEGAug,4.61,3.66,6.60,32.1,19.9,44.5,0.0015,
+fixed,0.5,DDO+JPEGAug,6.60,5.67,11.27,-6.9,-70.7,0.0,0.7015, (survivor-conditional)
+fixed,0.5,CE+JPEGAug,nan,nan,nan,NA,NA,NA,1.0000, (survivor-conditional)
+fixed,1,DuPo,4.61,3.66,5.74,31.6,17.7,44.5,0.0000,
+fixed,1,DDO,6.60,4.94,6.60,0.0,0.0,0.0,0.1095,
+fixed,1,CE-Only,nan,nan,nan,NA,NA,NA,1.0000, (survivor-conditional)
+fixed,1,DuPo+JPEGAug,4.11,3.66,5.13,33.7,19.9,44.5,0.0000,
+fixed,1,DDO+JPEGAug,6.60,5.13,8.80,-8.4,-48.0,0.0,0.4690, (survivor-conditional)
+fixed,1,CE+JPEGAug,nan,nan,nan,NA,NA,NA,1.0000, (survivor-conditional)
+fixed,2,DuPo,3.66,3.21,4.94,31.7,19.9,44.5,0.0000,
+fixed,2,DDO,5.13,4.61,6.60,0.0,0.0,0.0,0.0075,
+fixed,2,CE-Only,nan,nan,nan,NA,NA,NA,1.0000, (survivor-conditional)
+fixed,2,DuPo+JPEGAug,3.66,3.16,4.61,32.9,19.9,44.5,0.0000,
+fixed,2,DDO+JPEGAug,6.60,4.94,6.60,-11.3,-33.6,0.0,0.1095,
+fixed,2,CE+JPEGAug,nan,nan,nan,NA,NA,NA,1.0000, (survivor-conditional)
+fixed,3,DuPo,3.66,3.16,4.11,29.6,18.6,44.5,0.0000,
+fixed,3,DDO,4.94,4.11,6.60,0.0,0.0,0.0,0.0000,
+fixed,3,CE-Only,nan,nan,nan,NA,NA,NA,1.0000, (survivor-conditional)
+fixed,3,DuPo+JPEGAug,3.21,3.16,4.11,30.9,19.9,44.5,0.0000,
+fixed,3,DDO+JPEGAug,5.13,4.11,6.60,-8.8,-33.6,0.0,0.0055,
+fixed,3,CE+JPEGAug,nan,nan,nan,NA,NA,NA,1.0000, (survivor-conditional)
+fixed,5,DuPo,3.16,2.79,3.21,19.3,1.7,33.2,0.0000,
+fixed,5,DDO,3.66,3.16,4.61,0.0,0.0,0.0,0.0000,
+fixed,5,CE-Only,12.03,6.87,12.03,-223.4,-280.6,-117.4,0.9985, (survivor-conditional)
+fixed,5,DuPo+JPEGAug,3.16,2.79,3.16,20.6,1.7,34.9,0.0000,
+fixed,5,DDO+JPEGAug,4.11,3.21,5.13,-5.6,-27.9,9.4,0.0000,
+fixed,5,CE+JPEGAug,6.60,6.60,11.27,-111.5,-253.6,-80.1,0.9300, (survivor-conditional)
+fixed,10,DuPo,2.10,2.10,2.10,14.7,0.0,24.9,0.0000,
+fixed,10,DDO,2.79,2.10,2.79,0.0,0.0,0.0,0.0000,
+fixed,10,CE-Only,5.13,4.11,6.60,-118.9,-173.8,-77.0,0.0030,
+fixed,10,DuPo+JPEGAug,2.10,2.10,2.10,14.7,0.0,24.9,0.0000,
+fixed,10,DDO+JPEGAug,2.79,2.10,3.16,-14.3,-33.1,0.0,0.0000,
+fixed,10,CE+JPEGAug,4.94,3.66,5.74,-88.4,-144.7,-47.3,0.0000,
+pair,0,DuPo,5.13,4.11,6.60,21.1,0.0,37.7,0.0000,
+pair,0,DDO,6.60,6.60,6.60,0.0,0.0,0.0,0.0000,
+pair,0,CE-Only,nan,nan,nan,NA,NA,NA,1.0000, (survivor-conditional)
+pair,0,DuPo+JPEGAug,4.94,4.11,6.60,24.5,0.0,37.7,0.0000,
+pair,0,DDO+JPEGAug,6.60,6.60,6.60,0.0,0.0,0.0,0.9995, (survivor-conditional)
+pair,0,CE+JPEGAug,nan,nan,nan,NA,NA,NA,1.0000, (survivor-conditional)
+pair,0.5,DuPo,4.94,4.11,5.74,27.2,13.0,37.7,0.0000,
+pair,0.5,DDO,6.60,6.60,6.60,0.0,0.0,0.0,0.0000,
+pair,0.5,CE-Only,nan,nan,nan,NA,NA,NA,1.0000, (survivor-conditional)
+pair,0.5,DuPo+JPEGAug,4.61,4.11,5.13,30.2,22.3,37.7,0.0000,
+pair,0.5,DDO+JPEGAug,6.60,6.60,14.41,-14.7,-118.3,0.0,0.9395, (survivor-conditional)
+pair,0.5,CE+JPEGAug,nan,nan,nan,NA,NA,NA,1.0000, (survivor-conditional)
+pair,1,DuPo,4.61,3.66,5.13,32.1,19.9,44.5,0.0000,
+pair,1,DDO,6.60,5.13,6.60,0.0,0.0,0.0,0.0000,
+pair,1,CE-Only,nan,nan,nan,NA,NA,NA,1.0000, (survivor-conditional)
+pair,1,DuPo+JPEGAug,4.11,3.66,5.13,34.8,22.3,44.5,0.0000,
+pair,1,DDO+JPEGAug,6.60,6.60,14.41,-8.2,-118.3,0.0,0.5005, (survivor-conditional)
+pair,1,CE+JPEGAug,nan,nan,nan,NA,NA,NA,1.0000, (survivor-conditional)
+pair,2,DuPo,3.66,3.21,4.61,32.3,19.9,44.5,0.0000,
+pair,2,DDO,5.74,4.94,6.60,0.0,0.0,0.0,0.0000,
+pair,2,CE-Only,nan,nan,nan,NA,NA,NA,1.0000, (survivor-conditional)
+pair,2,DuPo+JPEGAug,3.66,3.21,4.11,33.3,19.9,44.5,0.0000,
+pair,2,DDO+JPEGAug,6.60,5.13,6.60,-12.0,-33.6,0.0,0.0010,
+pair,2,CE+JPEGAug,nan,nan,nan,NA,NA,NA,1.0000, (survivor-conditional)
+pair,3,DuPo,3.66,3.16,4.11,29.1,20.5,37.3,0.0000,
+pair,3,DDO,4.94,4.61,5.74,0.0,0.0,0.0,0.0000,
+pair,3,CE-Only,nan,nan,nan,NA,NA,NA,1.0000, (survivor-conditional)
+pair,3,DuPo+JPEGAug,3.21,3.16,3.66,30.5,20.5,38.4,0.0000,
+pair,3,DDO+JPEGAug,5.13,4.61,6.60,-8.7,-33.6,0.0,0.0000,
+pair,3,CE+JPEGAug,nan,nan,nan,NA,NA,NA,1.0000, (survivor-conditional)
+pair,5,DuPo,3.16,2.79,3.16,19.1,1.7,32.1,0.0000,
+pair,5,DDO,3.66,3.16,4.61,0.0,0.0,0.0,0.0000,
+pair,5,CE-Only,nan,nan,nan,NA,NA,NA,1.0000, (survivor-conditional)
+pair,5,DuPo+JPEGAug,3.16,2.79,3.16,20.1,1.7,32.1,0.0000,
+pair,5,DDO+JPEGAug,4.11,3.21,4.94,-5.6,-27.9,10.8,0.0000,
+pair,5,CE+JPEGAug,6.60,6.60,11.27,-101.5,-250.4,-60.5,0.9820, (survivor-conditional)
+pair,10,DuPo,2.10,2.10,2.10,15.6,0.0,24.9,0.0000,
+pair,10,DDO,2.79,2.10,2.79,0.0,0.0,0.0,0.0000,
+pair,10,CE-Only,5.13,4.94,6.60,-115.7,-173.8,-77.0,0.0000,
+pair,10,DuPo+JPEGAug,2.10,2.10,2.10,15.6,0.0,24.9,0.0000,
+pair,10,DDO+JPEGAug,2.79,2.10,3.16,-13.7,-33.1,0.0,0.0000,
+pair,10,CE+JPEGAug,4.94,3.66,5.43,-87.7,-144.7,-36.5,0.0000,

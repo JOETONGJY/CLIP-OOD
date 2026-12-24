@@ -5,10 +5,13 @@
 
 ## 0. 一句话结论
 
-外审七问全部有数据答案: **JPEG-Aug 不能替代 DuPo (高精度区增强臂多数 N/A 或更贵, 且只覆盖
-质量轴不覆盖分辨率轴); 接近 DDO-clean 的精度要求下 DuPo 仍省 22–65%; 联合配置让 PACS 节省
-显性化; S2 失效已被量化分解, S3/S4 消除不可行格但留下 6–11pp 与 Oracle 的差距 —— DRAT
-(逐图字节预测) 的收益空间被精确量化, 建议立项 (方案书见 E6_extension/phase2_investigation.md)。**
+外审七问全部有数据答案: **JPEG-Aug 不能替代 DuPo (最强外部对照 DDO+JPEGAug 在高精度区
+更贵或不可达; 自身扩展 DuPo+JPEGAug 与 DuPo 同字节、仅增精度头寸, 字节节省为 0); 接近
+DDO-clean 的精度要求下 DuPo 节省显著 (pair 口径 Δ=1pp: CUB +32.1% [19.9,44.5],
+LADV +33.4% [11.5,46.4], PACS +22.3%, LADA +18.4% —— 后两者 CI 含零, 因配置粒度同 tie);
+联合配置让 PACS 节省显性化; S2 失效已量化分解, S3/S4 消除不可行格但留 6–11pp Oracle 差距
+—— DRAT (逐图字节预测) 收益空间被精确量化, 建议立项
+(方案书见 E6_extension/phase2_investigation.md)。**
 
 ## 1. P2-A JPEG-Aug 对照 (审稿生死题)
 
@@ -27,11 +30,16 @@ CUB CE 48.46→49.90 / DDO 56.20→(56.20+Δ) / DuPo 57.93→58+。增强不损�
 | DuPo+JPEGAug | **89.27** | **89.10** | 88.92 | **88.93** |
 
 - DuPo+JPEGAug 对 DDO+JPEGAug 保持 +1.2~1.6pp —— **简单 JPEG 增强不能替代 DuPo**。
-- 互补性: 增强臂在低目标区 (CE 锚) 达标更容易, 但在 DDO-clean 锚的高精度区, 增强臂多数
-  N/A 或更贵 (e4b_targets_{ds}.md)。
-- **意外发现 (论文论点)**: JPEG-Aug 只覆盖质量轴、不覆盖分辨率轴 —— PACS DDO-clean 锚
-  Δ=0/0.5/1/2 下, 无增强 DuPo 用联合配置 (q50_r160 / q30_r160) 比最强增强臂还省 23–30%。
-  "语言+视觉联合扰动对质量与分辨率两类退化都鲁棒; 单一 JPEG 增强不具备这种全覆盖性"。
+- 互补性: 增强臂在低目标区 (CE 锚) 达标更容易, 但在 DDO-clean 锚的高精度区, 外部增强臂
+  (DDO+JPEGAug / CE+JPEGAug) 多数 N/A 或更贵 (e4b_targets_{ds}.md)。
+- **必须区分两类对照 (GPT 外审问题 1 修正)**:
+  (a) 最强**外部**对照 = DDO+JPEGAug —— DuPo 相对其节省显著 (PACS Δ=0: DuPo 4.51KB vs
+      DDO+JPEGAug 7.35KB → +38.6%); (b) **自身扩展** = DuPo+JPEGAug —— 与 DuPo 同字节
+      同配置达标 (4.51KB, 实际 acc 88.51 vs 88.36), 字节节省 0%, 增强带来的是精度头寸
+      而非更低传输成本。论文表述不得把自身扩展计入"超过最强增强"。
+- **意外发现 (论文论点)**: JPEG-Aug 只覆盖质量轴、不覆盖分辨率轴 —— 高精度目标下无增强
+  DuPo 用联合配置 (q50_r160 / q30_r160) 达标, 而 DuPo+JPEGAug 在这些联合退化点上并无
+  优势。"语言+视觉联合扰动对质量与分辨率两类退化都鲁棒; 单一 JPEG 增强不具备这种全覆盖性"。
 - 训练成本增量: 每 run 4–37 s (100 ep), 18 run 合计 ~20 分钟 GPU —— 审稿人问的"为什么不加
   增强"可以用这组数据直接回答。
 
@@ -52,9 +60,16 @@ r∈{384,256,160,96}), PACS/CUB 全 3 子集, LADV/LADA Phase-1 轴 19 条件 ×
 
 - **Phase 1 "PACS 离散节省为零"已被联合配置彻底解决**: DDO-clean 目标处 +65.1%
   (DuPo q50_r160 4.51KB 达 88.36 vs DDO 需 q80 12.89KB); 赢家配置全部是 q_r 联合组合。
-- bootstrap (B=2000, 逐图重采样后重选): CUB DDO-clean 锚 DuPo 节省 **26.5% [13.0, 37.7]**,
-  infeasible 仅 1.7%; DDO 自身 46.9% 重采样不可行 (survivor-conditional 已标注)。
-- vs 最强 JPEG-Aug: 高精度区无增强 DuPo ≥ 最强增强臂 (增强臂在联合退化下无优势)。
+- bootstrap (B=2000, 逐图重采样后重选) 双口径 (GPT 外审问题 2 修正; e4b_bootstrap_{ds}.csv):
+  - **pair 口径 (每次重采样重算 DDO 锚, 外审建议) Δ=1pp**: CUB **+32.1% [19.9, 44.5]**、
+    LADV **+33.4% [11.5, 46.4]** —— CI 不含零; PACS +22.3% [0, 53.0]、LADA +18.4% [0, 43.2]
+    —— 均值为正但 CI 含零, 原因是部分重采样里 DuPo 与 DDO 落到同一最低字节配置 (粒度 tie),
+    节省恰为 0。DDO 在自身锚处不可行率 0 (pair 口径消除了 fixed 口径 33–47% 的 survivor 偏倚)。
+  - **fixed 口径 (Phase 1 原口径, 保留)**: CUB +26.5% [13.0, 37.7] / PACS +49.1% [0, 82.2] /
+    LADV +31.0% [11.5, 41.9] / LADA +14.3% [0, 43.2] —— PACS/LADA 含零与 DDO 锚 survivor
+    偏倚有关, 引用时优先使用 pair 口径。
+- vs 最强 JPEG-Aug: 高精度区无增强 DuPo ≥ 最强增强臂 (增强臂在联合退化下无优势);
+  vs 自身扩展 DuPo+JPEGAug 字节节省为 0 (见 §1 两类对照)。
 
 ## 3. P2-D/E S2 失效分析 + S3/S4
 
@@ -80,8 +95,9 @@ r∈{384,256,160,96}), PACS/CUB 全 3 子集, LADV/LADA Phase-1 轴 19 条件 ×
 
 1. DuPO 能否战胜针对性 JPEG-Aug? **能**: 增强不能替代 (高精度区增强臂 N/A/更贵), 互补
    有限 (等精度口径下无增强 DuPo 已是最优), 且增强对分辨率轴退化无效。
-2. 接近 DDO-clean 精度要求下是否仍省? **是**: CUB +22.3~44.5%, PACS +23.3~65.1%,
-   LADV +18.7~34.1% (bootstrap CI 见 e4b_bootstrap_{ds}.csv)。
+2. 接近 DDO-clean 精度要求下是否仍省? **是**: pair 口径 Δ=1pp 节省 CUB +32.1% [19.9,44.5]、
+   LADV +33.4% [11.5,46.4] (CI 不含零); PACS +22.3% [0,53.0]、LADA +18.4% [0,43.2] (均值为正,
+   CI 含零源于配置粒度 tie); 逐 seed 与 fixed 口径见 e4b_bootstrap_{ds}.csv。
 3. PACS 和新增数据集是否支持相同结论? PACS 支持 (联合配置后); LADA 强支持; LADV 精度
    顺序 DuPo-V≈DuPo>DDO, 等精度节省仍然成立 (vs DDO)。
 4. S2 主要问题? 源域平均字节对目标域体积高估 (LADV/LADA 达 2–4×) + 优化目标错位 +
@@ -94,12 +110,25 @@ r∈{384,256,160,96}), PACS/CUB 全 3 子集, LADV/LADA Phase-1 轴 19 条件 ×
 
 ## 6. 遗留与诚实声明
 
-- aug 三臂的密集/联合轴逐图 npz 未补评 (eval_aug 在密集编码前运行) — E4b 对增强臂有
-  覆盖 WARN; 补评 (GPU ~15 分钟) 后"最强增强臂"在联合配置上的覆盖更完整, 预计不改变结论
-  (增强臂在联合退化下更贵的模式已在已覆盖点位一致出现)。
+- 增强臂与 DuPo 的对照必须区分外部 (DDO+JPEGAug/CE+JPEGAug) 与自身扩展 (DuPo+JPEGAug);
+  "超过最强增强"的说法仅对外部对照成立, 对自身扩展字节节省为 0 (精度头寸为正)。
+- bootstrap 节省的 CI 具有条件性: pair 口径消除了 DDO 锚的 survivor 偏倚, 但配置粒度 tie
+  仍使 PACS/LADA 的部分重采样节省恰为 0 (CI 含零); 引用时以 Δ=1/2 的 pair 口径为主,
+  并附 infeasible_frac。
 - LADV DuPo-V 微弱领先已如实保留; DuPo 仍是 4 数据集中 3 个的第一。
-- E3 计时: PACS/CUB batch 32/64 受显存压力污染已标注; LADV/LADA 为 E3-lite (仅 E5 依赖项)。
+- E3 计时: PACS/CUB batch 32/64 受显存压力污染已标注; LADV/LADA 为 E3-lite
+  (v2 修正: 源图解码移出计时窗口、median 口径、独占守卫; t_enc 含一次解码为四数据集
+  一致口径, 幅度 ~0.1-0.3ms)。
 - DRAT 为方案书, 未实验; 真实网络验证未实施 (方案见 phase2_investigation.md §2)。
+
+## 7. 修订记录 (phase2_summary)
+
+- 2026-12-24 v1: 初版。
+- 2026-12-24 v1.1: GPT 外审两点修正 —— (1) 区分"最强外部对照"与"自身扩展", 撤回
+  "无增强 DuPo 比最强增强臂省 23–30%"的过时表述 (该数字来自增强臂密集/联合覆盖补齐前
+  的部分覆盖表; 补评后 DuPo+JPEGAug 与 DuPo 同字节, 节省 0%); (2) bootstrap 增加
+  pair 口径 (逐重采样 DDO 锚) 与 Δ=1/2 可达性更好的目标, 保留 fixed 口径并标注
+  survivor 条件性。
 
 ## 7. 产物清单
 

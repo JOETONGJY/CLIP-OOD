@@ -222,3 +222,7 @@ S2 判不可行但实际存在有效配置的清单。
 - 2026-12-24 v1.2: GPT 外审批准 Phase 2, 冻结 P2-A~P2-F 附录 (JPEG-Aug 三臂/
   密集质量轴/联合配置/E4b 高目标/S3/S4/失效分析/扩展调查), 此后才允许 Phase 2
   训练与编码。
+- 2026-12-24 v1.3: GPT 外审复核后修订 E4b 统计口径 —— bootstrap 增加 pair 模式
+  (每次重采样重算 DDO clean 锚, 消除 fixed 口径在 Δ=0 处 33–47% 的 DDO survivor
+  不可行偏倚), fixed 口径保留并标注 survivor 条件性; 对照分类强化为"最强外部对照
+  (DDO+JPEGAug/CE+JPEGAug)"与"自身扩展 (DuPo+JPEGAug)"两级, 不得混用。

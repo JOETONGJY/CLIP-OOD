@@ -174,12 +174,14 @@ def main():
                         md.append(f"| {d} | {target:.2f} | {m} | {b:.2f} | {c} | {acc:.2f} | {sv} | {sv2} |")
             md.append("")
 
-        # ---- bootstrap: DDO-clean 锚, 重采样后重选 (配对同批 idx) ----
-        brows = ["target_pp,target_acc,method,B_min_median_kb,B_min_lo,B_min_hi,"
+        # ---- bootstrap: DDO-clean 锚两种口径 (protocol v1.2 P2-C; GPT 外审修订) ----
+        # fixed: 目标 = DDO clean 点估计 − Δ (原口径; Δ=0 处 DDO 自身有 survivor 不可行偏倚)
+        # pair:  目标_j = DDO 第 j 次重采样的 clean 均值 − Δ (每次重采样重算锚点; DDO 在自身
+        #        锚处恒可行, 节省 CI 不被 survivor 偏倚污染 —— 外审建议口径)
+        brows = ["anchor_mode,target_pp,method,B_min_median_kb,B_min_lo,B_min_hi,"
                  "saving_vs_ddo_mean_pct,saving_lo,saving_hi,infeasible_frac,note"]
         if a.boot > 0:
             rng = np.random.default_rng(a.boot_seed)
-            targets = [anchor["DDO"] - d for d in DDO_DELTAS]
             mats = {}      # (m, c) -> (S, N) float32
             missing = []
             for m in [x for x in a.boot_methods if x in methods]:
@@ -203,55 +205,65 @@ def main():
             if base_key not in mats:
                 print(f"[e4b] [拒绝] {base_key[0]} 的 clean npz 缺失, 无法确定样本数")
                 continue
-            for target in targets:
-                n = mats[base_key].shape[1]
-                bmins = {m: [] for m in a.boot_methods if (m, "clean") in mats}
-                infeas = {m: 0 for m in bmins}
-                done = 0
-                for chunk in range(0, a.boot, 250):
-                    bsz = min(250, a.boot - chunk)
-                    idx = rng.integers(0, n, size=(bsz, n))
-                    for m in bmins:
-                        accb = {}
-                        for c in conds:
-                            g = mats.get((m, c))
-                            if g is None:
-                                continue
-                            # (S,N) × idx (bsz,N) → (S,bsz,N): 先对图像维 axis=2 求每重采样均值得 (S,bsz),
-                            # 再对 seeds 维 axis=0 得 (bsz,) = 每重采样的 3-seed 均值精度;
-                            # ×100 与 summary json 的百分数口径对齐 (单位一致性审查修正)
-                            accb[c] = 100.0 * g[:, idx].mean(axis=2).mean(axis=0)
-                            assert accb[c].shape == (bsz,), f"bootstrap 形状回归: {m}/{c}"
-                            assert 0.0 <= accb[c].max() <= 100.0, f"bootstrap acc 越界: {m}/{c}"
-                        kbs = np.array([kb[c] for c in accb])
-                        accm = np.stack(list(accb.values()))                # (C, bsz)
-                        feas = (accm >= target).any(axis=0)                 # (bsz,)
-                        kbmat = np.where((accm >= target), kbs[:, None], np.inf)
-                        bmin = kbmat.min(axis=0)                            # (bsz,)
-                        bmin[~np.isfinite(bmin)] = np.nan
-                        bmins[m].append(bmin)
-                        infeas[m] += int((~feas).sum())
-                    done += bsz
-                dd = np.concatenate(bmins["DDO"]) if "DDO" in bmins and bmins["DDO"] else None
-                for m in bmins:
-                    arr = np.concatenate(bmins[m])
-                    fin = arr[~np.isnan(arr)]
-                    inf_frac = infeas[m] / float(a.boot)
-                    survivor_note = " (survivor-conditional)" if inf_frac > 0.2 else ""
-                    if dd is not None and m != "DDO":
-                        pair = 100.0 * (dd - arr) / dd
-                        pair = pair[~np.isnan(pair)]
-                        lo, hi = np.percentile(pair, [2.5, 97.5]) if len(pair) else (np.nan, np.nan)
-                        sv = (f"{np.mean(pair):.1f}", f"{lo:.1f}", f"{hi:.1f}") if len(pair) else ("NA", "NA", "NA")
-                    elif m == "DDO":
-                        sv = ("0.0", "0.0", "0.0")
-                    else:
-                        sv = ("NA", "NA", "NA")
-                    med = np.nanmedian(fin) if len(fin) else np.nan
-                    plo, phi = (np.nanpercentile(fin, [2.5, 97.5]) if len(fin) else (np.nan, np.nan))
-                    brows.append(f"{anchor['DDO'] - target:g},"
-                                 f"{target:.2f},{m},{med:.2f},{plo:.2f},{phi:.2f},"
-                                 f"{sv[0]},{sv[1]},{sv[2]},{inf_frac:.4f},{survivor_note}")
+            bmethods = [m for m in a.boot_methods if (m, "clean") in mats]
+            n = mats[base_key].shape[1]
+            # 第一遍: 逐 chunk 累积每方法每条件的重采样精度向量 (B,) —— 之后所有模式共享同一批 idx
+            acc_res = {m: {} for m in bmethods}
+            for chunk in range(0, a.boot, 250):
+                bsz = min(250, a.boot - chunk)
+                idx = rng.integers(0, n, size=(bsz, n))
+                for m in bmethods:
+                    for c in conds:
+                        g = mats.get((m, c))
+                        if g is None:
+                            continue
+                        # (S,N) × idx (bsz,N) → (S,bsz,N): 先图像维 axis=2 得 (S,bsz), 再 seeds 维 axis=0 得 (bsz,);
+                        # ×100 与 summary json 百分数口径对齐 (单位一致性审查修正)
+                        v = 100.0 * g[:, idx].mean(axis=2).mean(axis=0)
+                        assert v.shape == (bsz,), f"bootstrap 形状回归: {m}/{c}"
+                        assert 0.0 <= v.max() <= 100.0, f"bootstrap acc 越界: {m}/{c}"
+                        acc_res[m].setdefault(c, []).append(v)
+            accm, kbm, cnd = {}, {}, {}
+            for m in bmethods:
+                acc_res[m] = {c: np.concatenate(v) for c, v in acc_res[m].items()}  # 摊平 chunk 列表 → (B,)
+                assert all(len(v) == a.boot for v in acc_res[m].values()), f"{m} 重采样长度不一致"
+                cnd[m] = [c for c in conds if c in acc_res[m]]
+                accm[m] = np.stack([acc_res[m][c] for c in cnd[m]])      # (C, B)
+                kbm[m] = np.array([kb[c] for c in cnd[m]])
+
+            def bmin_dist(m, tgt_vec):
+                """逐重采样最低字节达标配置; 不可行=NaN。返回 (bmin (B,), infeasible 数)。"""
+                feas = (accm[m] >= tgt_vec[None, :]).any(axis=0)
+                kbmat = np.where((accm[m] >= tgt_vec[None, :]), kbm[m][:, None], np.inf)
+                b = kbmat.min(axis=0)
+                b[~np.isfinite(b)] = np.nan
+                return b, int((~feas).sum())
+
+            clean_i = cnd["DDO"].index("clean")
+            anchor_vec = accm["DDO"][clean_i]                             # 逐重采样 DDO clean
+            for mode in ("fixed", "pair"):
+                for dlt in DDO_DELTAS:
+                    tgt_vec = np.full(a.boot, anchor["DDO"] - dlt) if mode == "fixed" else anchor_vec - dlt
+                    dd_b, dd_inf = bmin_dist("DDO", tgt_vec)
+                    for m in bmethods:
+                        b, inf = bmin_dist(m, tgt_vec)
+                        inf_frac = inf / float(a.boot)
+                        note = " (survivor-conditional)" if inf_frac > 0.2 else ""
+                        if m == "DDO":
+                            sv = ("0.0", "0.0", "0.0")
+                        else:
+                            pair = 100.0 * (dd_b - b) / dd_b
+                            pair = pair[~np.isnan(pair)]
+                            if len(pair):
+                                lo, hi = np.percentile(pair, [2.5, 97.5])
+                                sv = (f"{np.mean(pair):.1f}", f"{lo:.1f}", f"{hi:.1f}")
+                            else:
+                                sv = ("NA", "NA", "NA")
+                        fin = b[~np.isnan(b)]
+                        med = np.nanmedian(fin) if len(fin) else np.nan
+                        plo, phi = (np.nanpercentile(fin, [2.5, 97.5]) if len(fin) else (np.nan, np.nan))
+                        brows.append(f"{mode},{dlt:g},{m},{med:.2f},{plo:.2f},{phi:.2f},"
+                                     f"{sv[0]},{sv[1]},{sv[2]},{inf_frac:.4f},{note}")
         with open(os.path.join(OUT, f"e4b_targets_{ds}.csv"), "w", encoding="utf-8") as f:
             f.write("\n".join(rows) + "\n")
         with open(os.path.join(OUT, f"e4b_targets_{ds}.md"), "w", encoding="utf-8") as f:
