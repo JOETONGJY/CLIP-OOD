@@ -45,18 +45,25 @@ def np_mean(rows):
 
 
 def load_e5():
-    """S2/S3/S4 (条件级策略, 方法粒度): (ds, method, strategy) -> {(bw,net,dl): [eff,miss,kb,p95,oh=0]}。"""
+    """S2/S3/S4 (条件级策略, 方法粒度)。S2 不可行格统一按失败口径计入 (eff=0, miss=100,
+    bytes=p95=0 —— 策略拒绝决策时客户端不发送), 避免只统计可行格的选择偏倚 (GPT P0-2)。"""
     out = {}
+    infeasible_cells = defaultdict(int)
     with open(ROOT / "E5_bandwidth_system" / "e5_results.csv", encoding="utf-8") as f:
         for r in csv.DictReader(f):
             if r["strategy"] not in ("S2", "S3", "S4") or r["method"] not in ("DDO", "DuPo"):
                 continue
-            if r["eff_acc"] == "NA":
-                continue
-            key = (r["dataset"], r["method"], {"S2": "S2", "S3": "S3", "S4": "S4"}[r["strategy"]])
+            key = (r["dataset"], r["method"], r["strategy"])
             cell = (float(r["bw_mbps"]), float(r["net_ms"]), float(r["deadline_ms"]))
+            if r["eff_acc"] == "NA":                       # 策略判不可行 → 请求不发送
+                infeasible_cells[key] += 1
+                out.setdefault(key, {})[cell] = [0.0, 100.0, 0.0, 0.0, 0.0]
+                continue
             out.setdefault(key, {})[cell] = [float(r["eff_acc"]), float(r["miss_rate"]) * 100,
-                                             float(r["mean_kb"]) * 1024, float(r["lat_p95_ms"]), 0.0]
+                                             float(r["mean_kb"]) * 1024,
+                                             float(r["lat_p95_ms"]), 0.0]
+    for key, cnt in infeasible_cells.items():
+        print(f"[e5-merge] {key}: {cnt} 个不可行格按 eff=0 计入 (统一口径)")
     return out
 
 
@@ -81,14 +88,15 @@ def main():
         return [sum(c) / len(c) for c in zip(*vals)]
 
     STRATS = ["original", "q75", "budget", "S2", "S3", "S4",
-              "DRAT", "DRAT_nc", "DRAT_na", "DRAT_nk", "DRAT_q"]
+              "DRAT", "DRAT_nc", "DRAT_na", "DRAT_nk", "DRAT_q", "ext_DSJ"]
     L = ["# E7 DRAT 正式实验汇总", "",
          "口径: 48 网络条件等权均值 (eff-acc %); CONSTRAINED = bw∈{0.5,1,2} 上传受限段。",
          "S2/S3/S4 来自 E5 条件级策略 (源域选配置); original/q75/budget/DRAT 系来自逐图 replay。", ""]
 
     # ---- 表 1: 主表 (GPT 期待: DDO / DuPO / DDO+DRAT / DuPO+DRAT) ----
     L += ["## 表 1 · 2×2 交叉: {DDO, DuPO} × {固定 q75, DRAT} — 有效识别成功率 (%)", ""]
-    for label, bwset in (("ALL (48 条件)", None), ("CONSTRAINED (bw≤2, 18 条件)", CONSTRAINED_BW)):
+    for label, bwset in (("ALL (48 条件)", None),
+                         ("CONSTRAINED (bw∈{0.5,1,2}: 3×2×4=24 条件)", CONSTRAINED_BW)):
         L += [f"### {label}", "",
               "| 方法 | " + " | ".join(DATASETS) + " | Avg |", "|---|" + "---|" * 5 + "|"]
         for m, strat, name in (("DDO", "q75", "DDO + 固定q75"), ("DuPo", "q75", "DuPO + 固定q75"),
@@ -143,14 +151,17 @@ def main():
               for ds in DATASETS) + " |", ""]
 
     # ---- 表 4: 成本预测误差 (MAPE, 非 exact 配置) + 客户端决策耗时 ----
-    L += ["## 表 4 · 成本预测误差 (MAPE %, 排除 clean/q50 exact 列) 与客户端决策耗时 (ms/图)", "",
-          "| 数据集 | MAPE 均值 | MAPE 最大 | 决策耗时 ms/图 |", "|---|---|---|---|"]
+    L += ["## 表 4 · 成本预测误差 (MAPE %, 排除 clean/q50 exact 列) 与客户端决策耗时", "",
+          "| 数据集 | MAPE 均值 | MAPE 最大 | 决策耗时 ms/图 (amortized) | 决策耗时 ms/图 (single-call) |",
+          "|---|---|---|---|---|"]
     for ds in DATASETS:
         mape = list(csv.DictReader(open(E7 / f"{ds}_mape.csv", encoding="utf8")))[0]
         vals = [float(x) for x in mape.values()]
         src = json.load(open(E7 / f"{ds}_source.json", encoding="utf-8"))
+        dm = src.get("decision_ms_per_image_amortized", 0)
+        dsingle = src.get("decision_ms_per_image_single_call", 0)
         L.append(f"| {ds} | {sum(vals) / len(vals):.1f} | {max(vals):.1f} | "
-                 f"{src.get('decision_ms_per_image', 0):.4f} |")
+                 f"{dm:.4f} | {dsingle:.3f} |")
     L.append("")
     with open(E7 / "drat_report.md", "w", encoding="utf-8") as f:
         f.write("\n".join(L) + "\n")

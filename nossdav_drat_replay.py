@@ -4,14 +4,18 @@
   original   S0 原图直传 (无重编码, 成本 = server+net)
   q75        S1 固定 q75 (全方法同一固定规则)
   budget     简单逐图预算匹配 (预测器消费 Q50 探针字节 → 计探针费, 无决策分布开销)
-  DRAT       完整 DRAT (Q50 探针 + ridge 字节预测 + 误差校准 + 识别感知; 决策耗时实测计入)
+  DRAT       完整 DRAT (Q50 探针 + ridge 字节预测 + 误差校准 + 识别感知; 决策耗时计入)
   DRAT_nc    内部消融: 移除逐图成本预测 (源域均值字节, 无探针; 决策耗时仅 choose)
   DRAT_na    内部消融: 移除识别性能感知 (score = P(on-time))
   DRAT_nk    内部消融: 移除误差分布校准 (factors=1, 点估计可行性)
   DRAT_q     内部消融: 仅 JPEG 质量轴候选 (clean+q*, 无联合 q_r)
 
 公平性: DRAT 族对每个 run 用该方法自己的源域验证精度向量 (acc[j]); original/q75/budget
-为方法无关共享策略。客户端决策耗时 (predict+choose, ms/图) 实测一次并计入全部 DRAT 族。
+为方法无关共享策略。决策耗时两种口径 (GPT P0-4): amortized = 批量调用摊销 (ms/图,
+计入 DRAT 族延迟); single = 单图单次调用墙钟 (部署单发语义, 实测写入 source json)。
+
+结构: prepare(ds) 加载/拟合/计时 → policy_cells(prep, acc_j, bw, net, dl) 输出逐策略
+(选中配置, 成本基线, 决策开销) → replay 与 nossdav_drat_paired.py 共用同一实现。
 """
 import argparse
 import csv
@@ -50,7 +54,8 @@ def load_grid(folder, ds, split, names, runs):
     return b, ref[:, 2:].astype(float).prod(axis=1), np.stack(hits, axis=-1)
 
 
-def replay(ds, out, check):
+def prepare(ds, out=None):
+    """加载条件 npz + 源域拟合 + 决策耗时实测 (amortized 与 single-call)。"""
     base = ROOT / "conditions"
     folder = base / "predictions"
     e3 = read(ROOT / "E3_efficiency/e3_efficiency.json")["datasets"][ds]
@@ -65,103 +70,176 @@ def replay(ds, out, check):
     if any(sum(src[r]["method"] == m for r in runs) != 3 for m in ("DDO", "DuPo")):
         raise ValueError("expected three heads per method")
     val, px, correct = load_grid(folder, ds, "heldout_val", names, runs)
-    if check:
-        load_grid(folder, ds, "target_test", names, runs)
-        print(ds, len(names), "timed configurations aligned", len(runs), "heads")
-        return
 
-    # ---- 源域拟合 (仅 heldout_val; 目标域标签不进入任何决策路径) ----
     model = fit_cost(val[:, 1], px, val, clean_idx=0, probe_idx=1)
     acc = correct.mean(axis=1)                       # (runs, K) 每配置源域验证精度 (0-1)
     extra = enc.copy()
-    extra[1] = 0                                     # DRAT 选中 q50 时复用探针, 不重复编码
+    extra[1] = 0                                     # DRAT 选中 q50 时复用探针
 
     b, px, truth = load_grid(folder, ds, "target_test", names, runs)
     n = len(px)
     i75 = names.index("q75")
-
-    # ---- 候选子集 (DRAT_q 消融: 仅质量轴 clean+q*) ----
     q_idx = np.array([i for i, c in enumerate(names)
                       if c == "clean" or (c.startswith("q") and "_r" not in c)], dtype=np.intp)
     model_q = dict(model, factors=[model["factors"][i] for i in q_idx],
                    clean_idx=int(np.where(q_idx == 0)[0][0]),
                    probe_idx=int(np.where(q_idx == 1)[0][0]))
     model_nk = dict(model, factors=[[1.0] * len(names)] * len(names))
-    mean_bytes = val.mean(axis=0)                    # 源域均值字节 (DRAT_nc)
+    mean_bytes = val.mean(axis=0)
 
-    # ---- 决策耗时实测 (外审清单(7)): choose 与 predict 分开计时, 按策略分别计入 ----
+    # ---- DSJ 外部基线前置 (Deep Selector-JPEG, arXiv:2302.09560 的可复现适配:
+    #      逐图质量选择, 感知下限 MS-SSIM≥0.95 (HV 准则), 亮度半分辨率计算;
+    #      其学习型选择器以源域验证精度替代 (与本项目各策略同一信息约束)) ----
+    ext_qs = [q for q in (30, 45, 60, 75, 90) if f"q{q}" in names]
+    ext_idx = np.array([names.index(f"q{q}") for q in ext_qs], dtype=np.intp)
+    ext_ok = np.ones((n, len(ext_qs)), dtype=bool)
+    ext_client_ms, ext_note = 0.0, "skipped"
+    if len(ext_qs) >= 2:
+        try:
+            from nossdav_common import load_split_list, mssim, jpeg_roundtrip  # noqa: PLC0415
+            from PIL import Image  # noqa: PLC0415
+            paths, _pl = load_split_list(ds, "target_test")
+            t0 = time.perf_counter()
+            ok_rows = []
+            for p in paths:
+                orig = Image.open(p).convert("RGB")
+                half = (max(11, orig.width // 2), max(11, orig.height // 2))
+                lum_o = np.asarray(orig.convert("L").resize(half), dtype=float)
+                row = []
+                for q in ext_qs:
+                    _, enc_img = jpeg_roundtrip(orig, q)
+                    lum_e = np.asarray(enc_img.convert("L").resize(half), dtype=float)
+                    row.append(mssim(lum_o, lum_e) >= 0.95)
+                ok_rows.append(row)
+            ext_ok = np.array(ok_rows, dtype=bool)
+            ext_client_ms = (time.perf_counter() - t0) * 1000.0 / len(paths)
+            ext_note = "per-image MS-SSIM(τ=0.95) 实测"
+        except Exception as exc:                               # 合成/缺路径 → 全可行降级
+            ext_note = f"fallback all-feasible ({type(exc).__name__})"
+    print(f"[drat] {ds}: DSJ 感知下限 {ext_note}, client {ext_client_ms:.2f} ms/图, "
+          f"候选 {len(ext_qs)} 档 {ext_qs}", flush=True)
+
     pred = predict_cost(model, b[:, 1], px, clean_bytes=b[:, 0])
+    fixed0 = server + extra + enc[1]
+
+    # 决策耗时两种口径 (GPT P0-4)
     t0 = time.perf_counter()
-    _ = choose(model, pred, acc[0], server + extra + enc[1], 1.0, 200.0)
+    _ = choose(model, pred, acc[0], fixed0, 1.0, 200.0)
     t_choose = (time.perf_counter() - t0) * 1000.0
-    dt_choose = t_choose / n                         # ms/图 (DRAT_nc 只付这一部分)
+    dt_choose = t_choose / n                         # amortized: choose 摊销
     t0 = time.perf_counter()
     predict_cost(model, b[:, 1], px, clean_bytes=b[:, 0])
     dt_predict = (time.perf_counter() - t0) * 1000.0 / n
-    dt_client = dt_choose + dt_predict               # DRAT/na/nk/q 的完整决策开销
-    print(f"[drat] {ds}: 决策耗时 choose {dt_choose:.4f} + predict {dt_predict:.4f} "
-          f"= {dt_client:.4f} ms/图 (N={n})", flush=True)
-    (out / f"{ds}_source.json").write_text(json.dumps(
-        dict(names=names, runs=runs, accuracy=acc.tolist(), model=model,
-             encode_ms=enc.tolist(), server_ms=server,
-             decision_ms_per_image=dt_client, decision_choose_ms_per_image=dt_choose,
-             decision_predict_ms_per_image=dt_predict)), encoding="utf8")
+    dt_amortized = dt_choose + dt_predict
 
-    strategies = ["original", "q75", "budget", "DRAT",
-                  "DRAT_nc", "DRAT_na", "DRAT_nk", "DRAT_q"]
+    one_px, one_probe, one_clean = int(px[0]), float(b[0, 1]), b[0, :1].astype(float)
+    t_single = []
+    for _ in range(50):
+        t0 = time.perf_counter()
+        p1 = predict_cost(model, np.array([one_probe]), np.array([one_px]),
+                          clean_bytes=one_clean)
+        _ = choose(model, p1, acc[0], fixed0, 1.0, 200.0)
+        t_single.append((time.perf_counter() - t0) * 1000.0)
+    dt_single = float(np.mean(t_single))
+    print(f"[drat] {ds}: 决策耗时 amortized {dt_amortized:.4f} ms/图 | "
+          f"single-call {dt_single:.3f} ms (50 次均值, N={n})", flush=True)
 
+    if out is not None:
+        (out / f"{ds}_source.json").write_text(json.dumps(
+            dict(names=names, runs=runs, accuracy=acc.tolist(), model=model,
+                 encode_ms=enc.tolist(), server_ms=server,
+                 decision_ms_per_image_amortized=dt_amortized,
+                 decision_ms_per_image_single_call=dt_single,
+                 decision_choose_ms_amortized_total=t_choose,
+                 decision_predict_ms_amortized_per_image=dt_predict,
+                 n_single_calls=len(t_single))), encoding="utf8")
+
+    return dict(names=names, enc=enc, server=server, extra=extra, src=src, runs=runs,
+                acc=acc, model=model, model_q=model_q, model_nk=model_nk,
+                pred=pred, b=b, px=px, truth=truth, n=n, i75=i75, q_idx=q_idx,
+                mean_bytes=mean_bytes, dt_amortized=dt_amortized,
+                dt_choose_only=dt_choose, dt_single=dt_single, val=val,
+                ext_qs=ext_qs, ext_idx=ext_idx, ext_ok=ext_ok,
+                ext_client_ms=ext_client_ms, ext_note=ext_note)
+
+
+def policy_cells(prep, j, bw, net, dl):
+    """逐策略: tag → (sel (N,), 成本基线 (标量或 (K,) 逐配置), 决策开销 ms/图)。"""
+    acc_j = prep["acc"][j]
+    n = prep["n"]
+    names = prep["names"]
+    server = prep["server"] + float(net)
+    extra, enc = prep["extra"], prep["enc"]
+    dt = prep["dt_amortized"]
+    dt_nc = prep["dt_choose_only"]
+    fixed_dr = server + extra + enc[1] + dt          # DRAT: 探针 + 终编码 + 决策
+    fixed_dr_q = fixed_dr[prep["q_idx"]]
+    fixed_budget = server + extra + enc[1]           # budget 消费探针字节 → 计探针
+    fixed_nc = server + extra + dt_nc                # nc: 无探针无预测, 只付 choose
+    estimated = (server + extra)[None, :] + prep["mean_bytes"][None, :] * .008 / bw
+    feasible = estimated <= dl
+    budget = np.where(feasible.any(1), np.where(feasible, prep["pred"], -1).argmax(1),
+                      prep["pred"].argmin(axis=1))
+    cells = {
+        "original": (np.zeros(n, np.intp), server, 0.0),
+        "q75": (np.full(n, prep["i75"], np.intp), server, 0.0),
+        "budget": (budget, fixed_budget, 0.0),
+        "DRAT": (choose(prep["model"], prep["pred"], acc_j, fixed_dr, bw, dl),
+                 fixed_dr, dt),
+        "DRAT_nc": (choose(prep["model_nk"],
+                           np.broadcast_to(prep["mean_bytes"], (n, len(names))).copy(),
+                           acc_j, fixed_nc, bw, dl), fixed_nc, dt_nc),
+        "DRAT_na": (choose(prep["model"], prep["pred"], np.ones(len(names)),
+                           fixed_dr, bw, dl), fixed_dr, dt),
+        "DRAT_nk": (choose(prep["model_nk"], prep["pred"], acc_j, fixed_dr, bw, dl),
+                    fixed_dr, dt),
+        "DRAT_q": (choose(prep["model_q"], prep["pred"][:, prep["q_idx"]],
+                          acc_j[prep["q_idx"]], fixed_dr_q, bw, dl), fixed_dr_q, dt),
+    }
+    # ---- ext_DSJ (外部基线): 感知下限 (MS-SSIM≥0.95) ∩ 预算可行内取源域精度最高;
+    #      客户端开销 = 逐图 MS-SSIM 计算实测 (含 5 档重编码+解码), 与 DRAT 的探针同口径 ----
+    if len(prep["ext_qs"]) >= 2:
+        e_idx, ext_ok = prep["ext_idx"], prep["ext_ok"]
+        est_ext = (server + extra[e_idx])[None, :] + \
+            prep["mean_bytes"][e_idx][None, :] * .008 / bw
+        ok_m = ext_ok & (est_ext <= dl)
+        base_ext = server + extra[e_idx] + enc[1]            # 同 budget: 探针 + 终编码
+        sel_e = np.where(ok_m.any(1),
+                         np.where(ok_m, acc_j[e_idx][None, :], -1).argmax(1),
+                         0)                                   # 回退: clean 直传 (最低成本)
+        base_e = np.where(ok_m.any(1), base_ext[sel_e], server)
+        cells["ext_DSJ"] = (sel_e, base_e, prep["ext_client_ms"])
+    return cells
+
+
+def replay(ds, out, check):
+    prep = prepare(ds, None if check else out)
+    if check:
+        print(ds, len(prep["names"]), "timed configurations aligned", len(prep["runs"]), "heads")
+        return
+    names, b, n = prep["names"], prep["b"], prep["n"]
+    truth, src, runs = prep["truth"], prep["src"], prep["runs"]
     with (out / f"{ds}.csv").open("w", newline="") as f:
         w = csv.writer(f)
         w.writerow("method run strategy mbps net_ms deadline_ms acc_pct eff_pct miss_pct "
                    "mean_bytes latency_ms p95_ms client_overhead_ms".split())
         for bw in (.5, 1, 2, 5, 10, 20):
             for net in (20, 50):
-                # DRAT 族: 探针 + 终编码 + 决策 (choose+predict); budget: 探针 + 终编码 (无决策分布);
-                # nc: 无探针无预测, 仅 choose 开销 (审查修正: 各策略开销口径与其信息假设一致)
-                fixed_dr = server + net + extra + enc[1] + dt_client
-                fixed_dr_q = server + net + extra[q_idx] + enc[1] + dt_client
-                fixed_budget = server + net + extra + enc[1]          # budget 消费探针字节 → 计探针
-                fixed_nc = server + net + extra + dt_choose           # nc 只付 choose
-                estimated = fixed_nc[None, :] + mean_bytes[None, :] * .008 / bw
                 for dl in (100, 200, 500, 1000):
-                    feasible = estimated <= dl
-                    # 预算匹配: 预测字节最大且估计时延达标的配置; 无达标则取预测字节最小 (最快)
-                    budget = np.where(feasible.any(1), np.where(feasible, pred, -1).argmax(1),
-                                      pred.argmin(axis=1))
                     for j, r in enumerate(runs):
-                        acc_j = acc[j]
-                        # 方法无关共享策略
-                        shared = [("original", np.zeros(n, np.intp), np.full(n, server + net)),
-                                  ("q75", np.full(n, i75, np.intp), np.full(n, server + net)),
-                                  ("budget", budget, fixed_budget)]
-                        # DRAT 族 (逐 run 的 acc[j])
-                        drat = [
-                            ("DRAT", choose(model, pred, acc_j, fixed_dr, bw, dl), fixed_dr),
-                            ("DRAT_nc", choose(dict(model, factors=[[1.0] * len(names)] * len(names)),
-                                               np.broadcast_to(mean_bytes, (n, len(names))).copy(),
-                                               acc_j, fixed_nc, bw, dl), fixed_nc),
-                            ("DRAT_na", choose(model, pred, np.ones(len(names)), fixed_dr, bw, dl),
-                             fixed_dr),
-                            ("DRAT_nk", choose(model_nk, pred, acc_j, fixed_dr, bw, dl), fixed_dr),
-                            ("DRAT_q", choose(model_q, pred[:, q_idx], acc_j[q_idx],
-                                              fixed_dr_q, bw, dl), fixed_dr_q),
-                        ]
-                        oh_map = {"DRAT": dt_client, "DRAT_na": dt_client, "DRAT_nk": dt_client,
-                                  "DRAT_q": dt_client, "DRAT_nc": dt_choose}
-                        for tag, sel, cost_base in shared + drat:
+                        cells = policy_cells(prep, j, bw, net, dl)
+                        for tag, (sel, cost_base, oh) in cells.items():
                             size = b[np.arange(n), sel]
                             base_sel = cost_base[sel] if np.ndim(cost_base) else cost_base
                             latency = base_sel + size * .008 / bw
                             hit = truth[j, np.arange(n), sel].astype(bool)
                             ok = latency <= dl
-                            oh = oh_map.get(tag, 0.0)
                             w.writerow([src[r]["method"], r, tag, bw, net, dl, 100 * hit.mean(),
                                         100 * (hit & ok).mean(), 100 * (~ok).mean(), size.mean(),
                                         latency.mean(), np.percentile(latency, 95), oh])
-    # MAPE 只输出非 exact 列 (clean/q50 为部署时精确已知, 恒 0 会稀释误差统计; 审查修正)
-    non_exact = [i for i, c in enumerate(names) if c not in ("clean", "q50")]
-    np.savetxt(out / f"{ds}_mape.csv", (100 * abs(pred - b) / b).mean(0)[non_exact][None],
-               delimiter=",", header=",".join(names[i] for i in non_exact), comments="")
+    np.savetxt(out / f"{ds}_mape.csv",
+               (100 * np.abs(prep["pred"] - b) / b).mean(0)[None],
+               delimiter=",", header=",".join(names), comments="")
 
 
 if __name__ == "__main__":

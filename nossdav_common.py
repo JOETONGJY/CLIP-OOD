@@ -273,6 +273,43 @@ def recorded_target_accs(ds):
     return out
 
 
+def mssim(a, b):
+    """MS-SSIM (Wang et al. 2003), 5 尺度 11×11 高斯 (σ=1.5), 输入 2D 亮度 [0,255]。
+    numpy 实现 (环境无 scipy); 供 DSJ 外部基线的感知下限使用。"""
+    import numpy as np  # noqa: PLC0415
+    weights = [0.0448, 0.2856, 0.3001, 0.2363, 0.1333]
+    g1 = np.exp(-np.arange(-5, 6) ** 2 / (2 * 1.5 ** 2))
+    g1 = g1 / g1.sum()
+    win = np.outer(g1, g1)
+    K1, K2, L = 0.01, 0.03, 255.0
+    C1, C2 = (K1 * L) ** 2, (K2 * L) ** 2
+
+    def filt(x):
+        from numpy.lib.stride_tricks import sliding_window_view
+        pad = np.pad(x, 5, mode="reflect")
+        tmp = sliding_window_view(pad, 11, axis=1) @ g1          # 行向可分: (H, W)
+        pad2 = np.pad(tmp, 5, mode="reflect")
+        return sliding_window_view(pad2, 11, axis=0) @ g1        # 列向可分
+
+    vals = []
+    x, y = a.astype(float), b.astype(float)
+    for lv in range(5):
+        mx, my = filt(x), filt(y)
+        sx2 = filt(x * x) - mx ** 2
+        sy2 = filt(y * y) - my ** 2
+        sxy = filt(x * y) - mx * my
+        ssim_map = ((2 * mx * my + C1) * (2 * sxy + C2)) / ((mx ** 2 + my ** 2 + C1) * (sx2 + sy2 + C2))
+        cs = (2 * sxy + C2) / (sx2 + sy2 + C2)
+        vals.append(cs.mean() ** weights[lv] if lv < 4 else ssim_map.mean() ** weights[lv])
+        if lv < 4:
+            h, w = x.shape
+            h2, w2 = h - h % 2, w - w % 2
+            xe, ye = x[:h2, :w2], y[:h2, :w2]
+            x = (xe[::2, ::2] + xe[1::2, ::2] + xe[::2, 1::2] + xe[1::2, 1::2]) / 4.0
+            y = (ye[::2, ::2] + ye[1::2, ::2] + ye[::2, 1::2] + ye[1::2, 1::2]) / 4.0
+    return float(np.prod(vals))
+
+
 # 统一口径均值 (unified_main.md, 审计快照; 只用于打印对照, 不作判定)
 EXPECTED_UNIFIED = {
     "PACS": {"CE-Only": 85.73, "DDO": 87.27, "DDO-L2": 87.37, "DuPo-L": 87.01,
