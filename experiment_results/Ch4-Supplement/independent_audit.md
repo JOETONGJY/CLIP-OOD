@@ -19,7 +19,7 @@ JSON 重算) 对交付物执行任务书 §8 的 10 项检查。**全部 PASS, �
 
 ## 审计员 2 · 统计口径 (检查 4-8)
 
-- **检查 4 确定性不重复计数**: unified_main.md 注 3 声明 X3 Alone 计一次; 底账核实
+- **检查 4 确定性不重复计数**: unified_main.md 注 3 声明 DUCD w/o Adapter 计一次; 底账核实
   paired_alone 六数据集 5 seeds 逐位相同; 机制核实 (frozen(r,r), 无检查点); A/B/C 无
   确定性当多样本迹象。跨文件强一致: B4 ≡ C8 ≡ E(1×) ≡ A(α=0.5) ≡ ref paired_free,
   290 个 (ds,seed,split) 格行级差 0.0。
@@ -47,8 +47,8 @@ JSON 重算) 对交付物执行任务书 §8 的 10 项检查。**全部 PASS, �
 
 | 级别 | 内容 | 处置 |
 |---|---|---|
-| 轻微 | X3 管线代码 (run_joint_readout.py / model/reference_head.py 等) 在 git 中 untracked, "同代码"主张只能依赖 mtime + 逐位复现 | **本提交已将全部管线文件纳入版本控制**, 问题消除 |
-| 说明 | C 表"最强非 X3 (X1 81.20)"限定于 C 表 13 方法; reference_summary 的 paired_linear_pair (81.77) 不在 C 方法集 | 引用时不把 C 表标签读成全局最优 (已在 D2 报告口径中注意) |
+| 轻微 | DUCD 管线代码 (run_joint_readout.py / model/reference_head.py 等) 在 git 中 untracked, "同代码"主张只能依赖 mtime + 逐位复现 | **本提交已将全部管线文件纳入版本控制**, 问题消除 |
+| 说明 | C 表"最强非 DUCD (X1 81.20)"限定于 C 表 13 方法; reference_summary 的 paired_linear_pair (81.77) 不在 C 方法集 | 引用时不把 C 表标签读成全局最优 (已在 D2 报告口径中注意) |
 | 说明 | E "1× = 最优平台中心": 严格 argmax 为角路 0.25× (82.3395 vs 82.3329, 差 0.007pp 在噪声内) | "平台中心"措辞准确, 保留; 论文中不写"1× 最优"只写"平台" |
 | WARN | Ch3-Supplement/unified_main.md (此前批次产物) 的 GFM 分隔行有尾部空单元格 | 非本次交付物; 建议第三章批次后续修正 |
 | WARN | F 与 bench 的绝对墙钟 rel_diff=1.36 (跨会话环境漂移) | F results.json 已如实标注"非硬闸"; 相对开销比一致 (1.34 vs 1.31) |

@@ -1,4 +1,4 @@
-# Task B 前置: X3 二阶统计的实际数学实现审查
+# Task B 前置: DUCD 二阶统计的实际数学实现审查
 
 2026-12-23。逐行对照 `model/reference_head.py` / `model/joint_readout.py` / `model/concept_metric.py`
 与调用方 `run_joint_readout.evaluate`（reference 分支，control='paired'）。本文档是 Task B 消融
@@ -73,7 +73,7 @@ X3  = s_o + s_a                   # 等权融合（α=0.5）
 推论：各消融变体之间**整体尺度不进入比较**；唯一需要控制的尺度量是**统计部分相对正则项的
 权重**（λ/K 相对统计部分迹的比例）。因此 Task B 的变体把"统计部分"统一迹归一到 **2**
 （与完整 Ŝ+D̂ 同迹）：引理保证给定"统计:正则比例"后整体尺度不改变预测，迹归一的作用是
-使所有变体（含 B4）的该比例与正式 X3 严格一致，从而变体间唯一自由变量 = 统计矩阵的
+使所有变体（含 B4）的该比例与正式 DUCD 严格一致，从而变体间唯一自由变量 = 统计矩阵的
 方向结构。
 
 边界：引理在数值保护项（迹与 norm2 的 1e-10 钳位、F.normalize 的 1e-12 eps）不绑定的实际
@@ -90,7 +90,7 @@ X3  = s_o + s_a                   # 等权融合（α=0.5）
 | B1 | Within Only | `2·(S/tr(S))` | 只保留类内散布（去掉增强变化 D） |
 | B2 | Augmentation Only | `2·(D/tr(D))` | 只保留增强变化统计（去掉类内散布 S） |
 | B3 | Diagonal | `diag(Σ̂)` | 保留两类统计信息但去掉概念间非对角相关（迹自动=2） |
-| B4 | Full X3 | `Σ̂` | 完整二阶统计（= 正式方法） |
+| B4 | Full DUCD | `Σ̂` | 完整二阶统计（= 正式方法） |
 | B5 | Spectrum-matched Random | `Q Λ Qᵀ`，Λ = eig(Σ̂_B4)（B4 的迹=2 统计部分），Q = 随机正交基 | 同谱随机对照（DuPO-Rand 思想）：统计部分特征值全保留、方向全随机；3 个独立随机化种子 |
 
 每分支的完整矩阵与求解：
@@ -103,14 +103,14 @@ X3  = s_o + s_a                   # 等权融合（α=0.5）
   与 M_B4 严格相同，脚本内置谱一致性断言（eig 最大相对偏差 < 1e-9）。
   **注意 Λ 必须取自统计部分 Σ̂_B4（迹=2），不得取自已含正则的完整 M_B4，否则正则被计入两次。**
 
-融合、输入构造、检查点、划分、目标域与正式 X3 完全一致。
+融合、输入构造、检查点、划分、目标域与正式 DUCD 完全一致。
 
 ## 7. 等价性断言（脚本内置，任何一条失败即中止不写产物）
 
 0. **概念构造断言**：B 脚本直接复用 `run_ch4_candidates.projectors`（官方 Adapter 还原）与
    `normalize(f) @ E.T`（同 evaluate 的 pair()）构造两路概念；另断言自算的角路中心
    （raw_0[train_core].mean(0)）与官方 `ReferenceHead.center` 逐位一致（防概念构造漂移）。
-1. **B4 ≡ 官方 X3**：同一 (ds, seed) 下，先拟合官方 `ReferenceHead(control='paired')`，再用本
+1. **B4 ≡ 官方 DUCD**：同一 (ds, seed) 下，先拟合官方 `ReferenceHead(control='paired')`，再用本
    脚本的 B4 路径组装两路矩阵。B4 的组装**逐算子复刻官方实现**（within/change 的视图累加顺序、
    迹归一 clamp、`m.diagonal().add_(strength/K)`、`torch.linalg.solve`、角度路 `w/norm2.sqrt()`），
    因此断言保持逐位：角度路/距离路 argmax 逐位相同 + 融合后 argmax 逐位相同；另记录逐样本融合

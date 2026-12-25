@@ -24,12 +24,12 @@
 | DuPo (本文三章) | 57.93 ± 0.37 (4×) | 88.10 ± 1.86 (2×) | 68.79 ± 0.45 (2×) | 87.42 ± 0.17 (1×) | 81.45 ± 0.36 (2×) | **76.74** | unified_main.md 统一口径 (3 种子均值, R_joint)
 | Base (本地原头 I0) (本文四章) | 55.47 | 85.21 | 68.21 | 85.87 | 81.17 | **75.18** | codex_ch4_five.json I0_base (五种子均值)
 | Free (本文四章) | 61.71 | 91.34 | 68.77 | 85.13 | 81.57 | **77.70** | reference_summary.json (五种子均值)
-| X3 Alone (本文四章) | 64.23 | 94.36 | 71.70 | 88.32 | 82.84 | **80.29** | reference_summary.json (确定性解, 5 seeds 逐位相同, 计一次)
-| X3 + Free (本文四章) | 66.23 | 96.14 | 72.48 | 88.52 | 83.12 | **81.30** | reference_summary.json (五种子均值)
+| DUCD w/o Adapter (本文四章) | 64.23 | 94.36 | 71.70 | 88.32 | 82.84 | **80.29** | reference_summary.json (确定性解, 5 seeds 逐位相同, 计一次)
+| DUCD (Ours) (本文四章) | 66.23 | 96.14 | 72.48 | 88.52 | 83.12 | **81.30** | reference_summary.json (五种子均值)
 
 注 1: 表 I 的五集平均对五数据集等权; 文献行与本文行的训练划分/增强协议不同, 差值不能直接归因于模块 (见各章边界声明)。第三章行的五集平均为 unified_main.md 原值 (未舍入均值); 从展示格重算可能与原值差 0.01 (舍入)。
 注 2 (转抄差异, inventory.md §6 裁决②): 论文表3 的 LaBo+DDO 行 PACS=89.90 与 Ch4 文档已核实的 LanCE 原文 PACS=89.75 存在转抄差异; 本主表统一采用 89.75 (上表 LaBo + DDO 行已按此填写, 五集平均相应为 77.00)。
-注 3: X3 Alone 为确定性方法 (两路均读原始概念, 不依赖检查点), 5 个训练种子逐位相同, 按单一样本计数; Base/Free/X3+Free 为训练量, 各计 5 seeds。
+注 3: DUCD w/o Adapter 为确定性方法 (两路均读原始概念, 不依赖检查点), 5 个训练种子逐位相同, 按单一样本计数; Base/Free/DUCD (Ours) 为训练量, 各计 5 seeds。
 
 ## 表 II · 第四章六数据集完整表
 
@@ -38,10 +38,10 @@
 | LanCE 原文 (文献[13]) | 59.60 | 87.66 | 80.00 | 68.01 | 89.75 | 83.64 | 78.11 |
 | Base (本地原头 I0) | 55.47 | 85.87 | 81.17 | 68.21 | 85.21 | 80.47 | **76.07** |
 | Free | 61.71 | 85.13 | 81.57 | 68.77 | 91.34 | 83.30 | **78.64** |
-| X3 Alone | 64.23 | 88.32 | 82.84 | 71.70 | 94.36 | 87.34 | **81.47** |
-| X3 + Free | 66.23 | 88.52 | 83.12 | 72.48 | 96.14 | 87.50 | **82.33** |
+| DUCD w/o Adapter | 64.23 | 88.32 | 82.84 | 71.70 | 94.36 | 87.34 | **81.47** |
+| DUCD (Ours) | 66.23 | 88.52 | 83.12 | 72.48 | 96.14 | 87.50 | **82.33** |
 
-- X3 + Free 相对 LanCE 原文: **+4.22 pp**; 相对 Free: +3.70 pp; 相对 X3 Alone: +0.87 pp; 相对 Base: +6.27 pp。
+- DUCD (Ours) 相对 LanCE 原文: **+4.22 pp**; 相对 Free: +3.70 pp; 相对 DUCD w/o Adapter: +0.87 pp; 相对 Base: +6.27 pp。
 - DuPO (第三章) 行: 见表 I 的 DuPo 行 (五数据集口径); OfficeHome 无 DuPO 结果, 不参与六集表。
 
 ## 表 III · 文献基线的 OfficeHome 列说明
@@ -55,7 +55,7 @@
 | 复现闸门 | repro_default.json | 逐种子 0 偏差 |
 | A 融合权重 | A_fusion_weight/summary.md | α=0.5 = 扫描最优 |
 | B 统计消融 | B_statistics_ablation/summary.md | 完整 82.33 / 对角 53.54 / 同谱随机 53.0–54.6 (3 种子) |
-| C 分类头对比 | C_classifier_comparison/summary.md | X3 vs 普通双路融合 +7.46 |
+| C 分类头对比 | C_classifier_comparison/summary.md | DUCD vs 普通双路融合 +7.46 |
 | D 解释性 | D_interpretability/summary.md | 决策集中于原始概念维 (干预证据) |
 | E 正则敏感 | E_regularization/summary.md | 1× = 最优平台中心 |
 | F 成本 | F_efficiency/summary.md | 见其 summary |
