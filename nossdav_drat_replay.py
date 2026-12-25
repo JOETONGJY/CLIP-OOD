@@ -200,21 +200,20 @@ def policy_cells(prep, j, bw, net, dl):
                           acc_j[prep["q_idx"]], fixed_dr_q, bw, dl), fixed_dr_q, dt),
     }
     # ---- ext_DSJ (Adapted DSJ 外部基线): 感知下限 MS-SSIM≥0.95 ∩ 预算可行;
-    #      客户端开销 = 逐图 MS-SSIM 计算 (含全部候选重编码+解码), 同 DRAT 探针口径 ----
+    #      客户端开销 = ext_client_ms (逐图 MS-SSIM 计算, 含全部候选重编码+解码) 计入延迟;
+    #      DSJ 无 Q50 探针 (enc[1] 不计); 回退 clean 时 MS-SSIM 计算已发生 (计入) ----
     if len(prep["ext_qs"]) >= 2:
         e_idx, ext_ok = prep["ext_idx"], prep["ext_ok"]
-        est_ext = (server + extra[e_idx])[None, :] + \
+        dsj_client = prep["ext_client_ms"]
+        est_ext = (server + dsj_client) + \
             prep["mean_bytes"][e_idx][None, :] * .008 / bw
         ok_m = ext_ok & (est_ext <= dl)
-        # 选中候选 → 映射回全局候选索引 (sel 供 b/truth 索引)
-        sel_e_global = e_idx[np.where(ok_m, acc_j[e_idx][None, :], -1).argmax(1)]
-        sel_e_global = np.where(ok_m.any(1), sel_e_global, 0)   # 回退: clean (全局索引 0)
-        # 成本基线: 逐配置数组 (server + 探针 + 该配置的终编码) — replay 循环 sel 索引取值
-        base_ext = np.full(len(names), server)
-        for li, gi in enumerate(e_idx):
-            base_ext[gi] = server + extra[gi] + enc[1]          # 探针 + 终编码
-        base_ext[0] = server                                    # clean 回退: 无编码无探针
-        cells["ext_DSJ"] = (sel_e_global, base_ext, prep["ext_client_ms"])
+        sel_e = np.where(
+            ok_m.any(1),
+            e_idx[np.where(ok_m, acc_j[e_idx][None, :], -1).argmax(1)],
+            0)                                                    # 回退: clean (全局索引 0)
+        base_ext = np.full(len(names), server + dsj_client)       # 所有配置均计入 MS-SSIM 计算
+        cells["ext_DSJ"] = (sel_e, base_ext, dsj_client)
     return cells
 
 

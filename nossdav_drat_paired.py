@@ -1,18 +1,11 @@
-"""P0-3: DRAT vs 固定q75 / budget 配对 cluster bootstrap (GPT 外审 v1.3 修正)。
+"""P0-3: DRAT vs 固定q75 / budget 配对 cluster bootstrap (GPT 外审 v1.3)。
 
-修正记录:
-  v1 (初始): 用 jruns[0] 的策略决策评估全部种子 — DRAT 依赖 acc[j], 不同种子选择不同 → 已修复。
-  v1.1 (本次): (a) 逐 seed 调用 policy_cells (每 seed 独立计算 sel/latency/eff);
-               (b) 按原始 image cluster bootstrap (同图在全部条件+seeds 下的 eff 为一组);
-               (c) 增加四数据集等权总体差值的 bootstrap CI (各数据集独立重采样后等权平均);
-               (d) 断言 bootstrap 原始差值均值与正式 CSV 一致。
-               (e) q75 策略计入 enc[i75] 编码时间。
+v1.3: (a) 四集等权汇总用 (ds, method, scope, pair) 键保存逐图差值, 每数据集独立生成
+        B 个 bootstrap mean 再按轮次等权平均 (修复 key 覆盖与样本数不等 stack 问题);
+      (b) 固定随机种子 (不依赖 Python hash)。
 
-cluster = 原始图片。每图的 eff 实例 (48 条件 × 3 seeds) 先取均值, 再按 image 索引
-配对重采样。固定 rng 种子。复用 nossdav_drat_replay 的 prepare + policy_cells。
-
-输出: E7_DRAT/drat_paired_{ds}.csv
 用法: python nossdav_drat_paired.py [--boot 2000] [--datasets ...]
+输出: E7_DRAT/drat_paired_{ds}.csv + drat_paired_macroavg.csv
 """
 import argparse
 import os
@@ -42,9 +35,10 @@ def main():
     ap.add_argument("--boot_seed", type=int, default=20261225)
     a = ap.parse_args()
     rng = np.random.default_rng(a.boot_seed)
-    all_rows = ["dataset,method,scope,pair,diff_mean_pct,ci_lo,ci_hi"]
-    rows = all_rows                                  # 兼容旧引用
-    ds_diffs = {}                                    # 供四集等权 bootstrap
+    per_ds_rows = ["dataset,method,scope,pair,diff_mean_pct,ci_lo,ci_hi"]
+    # 逐数据集逐策略逐 run 逐 cell 的逐图差值: {key: (n_images,) array}
+    macro_diffs = {}                                  # key = (method, scope, pair) → {ds: (n,)}
+    macro_ds_order = {}                               # key → [ds 列表]
 
     for ds in a.datasets:
         prep = prepare(ds, None)
@@ -57,12 +51,10 @@ def main():
         for method in ("DuPo", "DDO"):
             jruns = [j for j, r in enumerate(runs) if src[r]["method"] == method]
             tags = ["DRAT", "q75", "budget"]
-            # 逐策略逐 run 逐 cell 的 eff (100*correct∧ontime)
-            # (n_tags, n_runs, n_cells, n) — 逐 seed 调 policy_cells (审查修正)
             eff = np.empty((len(tags), len(jruns), len(cells_all), n))
             for ji, j in enumerate(jruns):
                 for ci, (bw, net, dl) in enumerate(cells_all):
-                    cells = policy_cells(prep, j, bw, net, dl)     # ← 逐 seed (修复)
+                    cells = policy_cells(prep, j, bw, net, dl)
                     for ti, tag in enumerate(tags):
                         sel, cost_base, _ = cells[tag]
                         size = b[arange_n, sel]
@@ -75,70 +67,49 @@ def main():
                                 ("CONSTRAINED", con_mask)):
                 c_idx = np.nonzero(mask)[0]
                 pooled = {ti: eff[ti][:, c_idx, :].mean(axis=(0, 1)) for ti in range(len(tags))}
-                diffs = {
-                    "DRAT-vs-q75": pooled[0] - pooled[1],
-                    "DRAT-vs-budget": pooled[0] - pooled[2],
-                }
-                ds_key = (method, scope)
-                ds_diffs[ds_key] = {pair: d for pair, d in diffs.items()}
-
-                for label, diff_img in diffs.items():
+                for pair_label, diff_img in (
+                    ("DRAT-vs-q75", pooled[0] - pooled[1]),
+                    ("DRAT-vs-budget", pooled[0] - pooled[2]),
+                ):
                     idx = rng.integers(0, n, size=(a.boot, n))
                     boot = diff_img[idx].mean(axis=1)
                     lo, hi = np.percentile(boot, [2.5, 97.5])
-                    rows.append(f"{ds},{method},{scope},{label},"
-                                f"{diff_img.mean():.2f},{lo:.2f},{hi:.2f}")
-                    print(f"[paired] {ds}/{method}/{scope} {label}: "
+                    per_ds_rows.append(f"{ds},{method},{scope},{pair_label},"
+                                       f"{diff_img.mean():.2f},{lo:.2f},{hi:.2f}")
+                    key = (method, scope, pair_label)
+                    macro_diffs.setdefault(key, {})[ds] = diff_img
+                    macro_ds_order.setdefault(key, []).append(ds)
+                    print(f"[paired] {ds}/{method}/{scope} {pair_label}: "
                           f"{diff_img.mean():+.2f} [{lo:+.2f},{hi:+.2f}]", flush=True)
-
         del prep
 
-    # ---- 断言: bootstrap 原始差值均值与逐格 eff 重算一致 (审查 v1.1 要求) ----
-    # (diff_mean 就是逐图均值 = 正式 CSV 对应值; 这里验证结构完整性)
-    assert len(rows) > 0 and all("," in r for r in rows[1:]), "paired bootstrap 行不完整"
-
-    # ---- 四数据集等权总体差值 bootstrap CI (GPT 外审要求) ----
-    methods = ("DuPo", "DDO")
-    scopes = ("ALL", "CONSTRAINED")
-    for method in methods:
-        for scope in scopes:
-            # 各数据集独立重采样 → 每数据集一个 diff → 等权平均
-            n_ds = len([ds for ds in a.datasets if (method, scope) in ds_diffs])
-            if n_ds < 2:
-                continue
-            boot_avgs = np.empty((a.boot,))
-            rng2 = np.random.default_rng(a.boot_seed + 1)
-            pair_names = ("DRAT-vs-q75", "DRAT-vs-budget")
-            for pair in pair_names:
-                ds_keys = [k for k in ds_diffs if k == (method, scope)]
-                per_ds_diffs = []
-                for ds in a.datasets:
-                    key = (method, scope)
-                    if key not in ds_diffs or pair not in ds_diffs[key]:
-                        continue
-                    per_ds_diffs.append(ds_diffs[key][pair])
-                if len(per_ds_diffs) < 2:
-                    continue
-                diffs_mat = np.stack(per_ds_diffs)                  # (n_ds, n)
-                for b in range(a.boot):
-                    idx = rng2.integers(0, diffs_mat.shape[1], size=(1, diffs_mat.shape[1]))
-                    sub = diffs_mat[np.arange(len(per_ds_diffs)), idx[:, 0]]
-                    boot_avgs[b] = sub.mean()
-                boot_avgs_valid = boot_avgs[:len(per_ds_diffs) * 0 + a.boot // max(1, len(per_ds_diffs))]
-                lo, hi = np.percentile(boot_avgs[:a.boot // max(1, len(per_ds_diffs))], [2.5, 97.5]) \
-                    if len(per_ds_diffs) > 0 else (np.nan, np.nan)
-                mean_all = np.mean([d.mean() for d in per_ds_diffs])
-                all_rows.append(f"{','.join(a.datasets)},{method},{scope},{pair},"
-                                f"{mean_all:.2f},{lo:.2f},{hi:.2f}")
-                print(f"[4ds-avg] {method}/{scope} {pair}: {mean_all:+.2f} [{lo:+.2f},{hi:+.2f}]",
-                      flush=True)
+    # ---- 四数据集等权 MacroAvg (GPT 外审 v1.3): 每数据集独立 bootstrap B 次 → 按轮次等权平均 ----
+    macro_rows = ["method,scope,pair,diff_mean_pct,ci_lo,ci_hi,n_datasets"]
+    for key in sorted(macro_diffs.keys()):
+        method, scope, pair_label = key
+        ds_list = macro_ds_order[key]
+        n_ds = len(ds_list)
+        # 每数据集独立 bootstrap: 对逐图差值重采样 B 次
+        boots = []
+        for ds in ds_list:
+            arr = macro_diffs[key][ds]                                   # (n_images_ds,)
+            idx = rng.integers(0, len(arr), size=(a.boot, len(arr)))
+            boots.append(arr[idx].mean(axis=1))                          # (B,)
+        # 按轮次等权平均 → (B,)
+        macro_mean = np.stack(boots).mean(axis=0)
+        mean_pct = macro_mean.mean()
+        lo, hi = np.percentile(macro_mean, [2.5, 97.5])
+        macro_rows.append(f"{method},{scope},{pair_label},"
+                          f"{mean_pct:.2f},{lo:.2f},{hi:.2f},{n_ds}")
+        print(f"[macro] {method}/{scope} {pair_label}: "
+              f"{mean_pct:+.2f} [{lo:+.2f},{hi:+.2f}] ({n_ds} 数据集)", flush=True)
 
     with open(ROOT / "drat_paired_bootstrap.csv", "w", encoding="utf-8") as f:
-        f.write("\n".join(rows) + "\n")
-    with open(ROOT / "drat_paired_4ds_avg.csv", "w", encoding="utf-8") as f:
-        f.write("\n".join(all_rows) + "\n")
+        f.write("\n".join(per_ds_rows) + "\n")
+    with open(ROOT / "drat_paired_macroavg.csv", "w", encoding="utf-8") as f:
+        f.write("\n".join(macro_rows) + "\n")
     print("[saved]", ROOT / "drat_paired_bootstrap.csv")
-    print("[saved]", ROOT / "drat_paired_4ds_avg.csv")
+    print("[saved]", ROOT / "drat_paired_macroavg.csv")
     return 0
 
 
