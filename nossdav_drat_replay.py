@@ -176,7 +176,7 @@ def policy_cells(prep, j, bw, net, dl):
     fixed_dr_q = fixed_dr[prep["q_idx"]]
     fixed_budget = server + extra + enc[1]           # budget 消费探针字节 → 计探针
     fixed_nc = server + extra + dt_nc                # nc: 无探针无预测, 只付 choose
-    estimated = (server + extra)[None, :] + prep["mean_bytes"][None, :] * .008 / bw
+    estimated = fixed_budget[None, :] + prep["pred"] * .008 / bw
     feasible = estimated <= dl
     budget = np.where(feasible.any(1), np.where(feasible, prep["pred"], -1).argmax(1),
                       prep["pred"].argmin(axis=1))

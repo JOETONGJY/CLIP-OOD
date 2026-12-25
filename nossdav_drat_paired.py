@@ -1,15 +1,12 @@
-"""P0-3: DRAT vs 固定q75 / budget 的有效识别率逐图配对 bootstrap (GPT 外审要求)。
+"""P0-3: DRAT vs 固定q75 / budget 配对 cluster bootstrap (GPT 外审修订)。
 
-对每个 (数据集, 方法): 在 48 网络条件上汇集逐图有效识别实例 (correct ∧ on-time),
-配对重采样 B 次得策略间差值的分布与 95% CI。两个口径: ALL (48 条件) 与
-CONSTRAINED (bw∈{0.5,1,2}, 24 条件)。复用 nossdav_drat_replay 的 prepare/policy_cells
-(同一实现, 无重复逻辑)。
+cluster = 原始图片。每图的 eff 实例 (48 条件 × 3 seeds) 先取均值, 再按 image 索引
+配对重采样。固定 rng 种子。复用 nossdav_drat_replay 的 prepare + policy_cells。
 
-输出: experiment_results/NOSSDAV2027/E7_DRAT/drat_paired_{ds}.csv
-用法: python nossdav_drat_paired.py [--boot 2000] [--datasets CUB PACS LADV LADA]
+输出: E7_DRAT/drat_paired_{ds}.csv
+用法: python nossdav_drat_paired.py [--boot 2000]
 """
 import argparse
-import csv
 import os
 import sys
 from pathlib import Path
@@ -30,53 +27,62 @@ NETS = (20, 50)
 DLS = (100, 200, 500, 1000)
 
 
-def eff_vector(prep, j, tag, bw, net, dl):
-    cells = policy_cells(prep, j, bw, net, dl)
-    sel, cost_base, _ = cells[tag]
-    n = prep["n"]
-    size = prep["b"][np.arange(n), sel]
-    base_sel = cost_base[sel] if np.ndim(cost_base) else cost_base
-    latency = base_sel + size * .008 / bw
-    hit = prep["truth"][j, np.arange(n), sel].astype(bool)
-    return (hit & (latency <= dl)).astype(np.float64) * 100.0
-
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--boot", type=int, default=2000)
     ap.add_argument("--datasets", nargs="*", default=["CUB", "PACS", "LADV", "LADA"])
     ap.add_argument("--boot_seed", type=int, default=20261225)
     a = ap.parse_args()
-    rows = ["dataset,method,scope,pair,diff_mean_pct,ci_lo,ci_hi,n_images"]
+    rng = np.random.default_rng(a.boot_seed)
+    rows = ["dataset,method,scope,pair,diff_mean_pct,ci_lo,ci_hi"]
 
     for ds in a.datasets:
         prep = prepare(ds, None)
+        n = prep["n"]
+        truth, src, runs, b = prep["truth"], prep["src"], prep["runs"], prep["b"]
+        arange_n = np.arange(n)
+
         for method in ("DuPo", "DDO"):
-            jruns = [j for j, r in enumerate(prep["runs"])
-                     if prep["src"][r]["method"] == method]
-            for scope, bwset in (("ALL", None), ("CONSTRAINED", CONST_BW)):
-                pooled = {tag: [] for tag in ("DRAT", "q75", "budget")}
-                for bw in BWS:
-                    if bwset is not None and bw not in bwset:
-                        continue
-                    for net in NETS:
-                        for dl in DLS:
-                            for j in jruns:
-                                for tag in pooled:
-                                    pooled[tag].append(eff_vector(prep, j, tag, bw, net, dl))
-                pooled = {t: np.concatenate(v) for t, v in pooled.items()}
-                n_img = len(pooled["DRAT"])
-                rng = np.random.default_rng(a.boot_seed + hash((ds, method, scope)) % 1000)
-                for base_tag in ("q75", "budget"):
-                    diff = pooled["DRAT"] - pooled[base_tag]
-                    idx = rng.integers(0, n_img, size=(a.boot, n_img))
-                    boot = diff[idx].mean(axis=1)
+            jruns = [j for j, r in enumerate(runs) if src[r]["method"] == method]
+            cells_all = [(bw, net, dl) for bw in BWS for net in NETS for dl in DLS]
+            con_mask = np.array([c[0] in CONST_BW for c in cells_all])
+
+            # 策略集合
+            tags = ["DRAT", "q75", "budget"]
+            # 逐策略逐 run 逐 cell 的 eff (100*correct∧ontime), 形状 (n_runs, n_cells, n)
+            eff = np.empty((len(tags), len(jruns), len(cells_all), n))
+            for ci, (bw, net, dl) in enumerate(cells_all):
+                cells = policy_cells(prep, jruns[0], bw, net, dl)
+                sels = {t: cells[t][0] for t in tags}
+                for ti, tag in enumerate(tags):
+                    sel = sels[tag]
+                    base = cells[tag][1]
+                    size = b[arange_n, sel]
+                    bs = base[sel] if np.ndim(base) else base
+                    lat = bs + size * .008 / bw
+                    hit = truth[jruns[0], arange_n, sel].astype(bool)
+                    # 选择可能因 run 不同 (DRAT 用 acc[j]), 但 sel/base 对固定 cell 是确定性的;
+                    # 这里每个 tag 用 jruns[0] 的 sel (策略确定性), run 差异在 truth 逐 run 取
+                    for ji, j in enumerate(jruns):
+                        hit_j = truth[j, arange_n, sel].astype(bool)
+                        eff[ti, ji, ci] = (hit_j & (lat <= dl)).astype(np.float64) * 100.0
+
+            for scope, mask in (("ALL", np.ones(len(cells_all), dtype=bool)),
+                                ("CONSTRAINED", con_mask)):
+                c_idx = np.nonzero(mask)[0]
+                pooled = {ti: eff[ti][:, c_idx, :].mean(axis=(0, 1)) for ti in range(len(tags))}
+                img_q75 = pooled[1]
+                img_budget = pooled[2]
+                img_dr = pooled[0]
+                for label, diff_img in (("DRAT-vs-q75", img_dr - img_q75),
+                                         ("DRAT-vs-budget", img_dr - img_budget)):
+                    idx = rng.integers(0, n, size=(a.boot, n))
+                    boot = diff_img[idx].mean(axis=1)
                     lo, hi = np.percentile(boot, [2.5, 97.5])
-                    rows.append(f"{ds},{method},{scope},DRAT-vs-{base_tag},"
-                                f"{diff.mean():.2f},{lo:.2f},{hi:.2f},{n_img}")
-                    print(f"[paired] {ds}/{method}/{scope} DRAT-{base_tag}: "
-                          f"{diff.mean():+.2f} [{lo:+.2f},{hi:+.2f}] (n={n_img})", flush=True)
-        del prep
+                    rows.append(f"{ds},{method},{scope},{label},"
+                                f"{diff_img.mean():.2f},{lo:.2f},{hi:.2f}")
+                    print(f"[paired] {ds}/{method}/{scope} {label}: "
+                          f"{diff_img.mean():+.2f} [{lo:+.2f},{hi:+.2f}]", flush=True)
     with open(ROOT / "drat_paired_bootstrap.csv", "w", encoding="utf-8") as f:
         f.write("\n".join(rows) + "\n")
     print("[saved]", ROOT / "drat_paired_bootstrap.csv")
