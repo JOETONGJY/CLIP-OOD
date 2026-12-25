@@ -164,31 +164,34 @@ def prepare(ds, out=None):
 
 
 def policy_cells(prep, j, bw, net, dl):
-    """逐策略: tag → (sel (N,), 成本基线 (标量或 (K,) 逐配置), 决策开销 ms/图)。"""
+    """逐策略: tag → (sel (N,) 全局候选索引, 成本基线 (标量或 (K,) 逐配置), 决策开销 ms/图)。"""
     acc_j = prep["acc"][j]
     n = prep["n"]
     names = prep["names"]
     server = prep["server"] + float(net)
     extra, enc = prep["extra"], prep["enc"]
     dt = prep["dt_amortized"]
-    dt_nc = prep["dt_choose_only"]
+    dt_choose = prep["dt_choose_only"]
+
+    extra_nc = enc.copy()                            # nc: 无探针复用, Q50 编码全额计费
     fixed_dr = server + extra + enc[1] + dt          # DRAT: 探针 + 终编码 + 决策
     fixed_dr_q = fixed_dr[prep["q_idx"]]
     fixed_budget = server + extra + enc[1]           # budget 消费探针字节 → 计探针
-    fixed_nc = server + extra + dt_nc                # nc: 无探针无预测, 只付 choose
+    fixed_nc = server + extra_nc + dt_choose         # nc: 无探针, Q50 等配置全额编码
     estimated = fixed_budget[None, :] + prep["pred"] * .008 / bw
     feasible = estimated <= dl
     budget = np.where(feasible.any(1), np.where(feasible, prep["pred"], -1).argmax(1),
                       prep["pred"].argmin(axis=1))
+    i75 = prep["i75"]
     cells = {
         "original": (np.zeros(n, np.intp), server, 0.0),
-        "q75": (np.full(n, prep["i75"], np.intp), server, 0.0),
+        "q75": (np.full(n, i75, np.intp), server + enc[i75], 0.0),  # 编码时间计入
         "budget": (budget, fixed_budget, 0.0),
         "DRAT": (choose(prep["model"], prep["pred"], acc_j, fixed_dr, bw, dl),
                  fixed_dr, dt),
         "DRAT_nc": (choose(prep["model_nk"],
                            np.broadcast_to(prep["mean_bytes"], (n, len(names))).copy(),
-                           acc_j, fixed_nc, bw, dl), fixed_nc, dt_nc),
+                           acc_j, fixed_nc, bw, dl), fixed_nc, dt_choose),
         "DRAT_na": (choose(prep["model"], prep["pred"], np.ones(len(names)),
                            fixed_dr, bw, dl), fixed_dr, dt),
         "DRAT_nk": (choose(prep["model_nk"], prep["pred"], acc_j, fixed_dr, bw, dl),
@@ -196,19 +199,22 @@ def policy_cells(prep, j, bw, net, dl):
         "DRAT_q": (choose(prep["model_q"], prep["pred"][:, prep["q_idx"]],
                           acc_j[prep["q_idx"]], fixed_dr_q, bw, dl), fixed_dr_q, dt),
     }
-    # ---- ext_DSJ (外部基线): 感知下限 (MS-SSIM≥0.95) ∩ 预算可行内取源域精度最高;
-    #      客户端开销 = 逐图 MS-SSIM 计算实测 (含 5 档重编码+解码), 与 DRAT 的探针同口径 ----
+    # ---- ext_DSJ (Adapted DSJ 外部基线): 感知下限 MS-SSIM≥0.95 ∩ 预算可行;
+    #      客户端开销 = 逐图 MS-SSIM 计算 (含全部候选重编码+解码), 同 DRAT 探针口径 ----
     if len(prep["ext_qs"]) >= 2:
         e_idx, ext_ok = prep["ext_idx"], prep["ext_ok"]
         est_ext = (server + extra[e_idx])[None, :] + \
             prep["mean_bytes"][e_idx][None, :] * .008 / bw
         ok_m = ext_ok & (est_ext <= dl)
-        base_ext = server + extra[e_idx] + enc[1]            # 同 budget: 探针 + 终编码
-        sel_e = np.where(ok_m.any(1),
-                         np.where(ok_m, acc_j[e_idx][None, :], -1).argmax(1),
-                         0)                                   # 回退: clean 直传 (最低成本)
-        base_e = np.where(ok_m.any(1), base_ext[sel_e], server)
-        cells["ext_DSJ"] = (sel_e, base_e, prep["ext_client_ms"])
+        # 选中候选 → 映射回全局候选索引 (sel 供 b/truth 索引)
+        sel_e_global = e_idx[np.where(ok_m, acc_j[e_idx][None, :], -1).argmax(1)]
+        sel_e_global = np.where(ok_m.any(1), sel_e_global, 0)   # 回退: clean (全局索引 0)
+        # 成本基线: 逐配置数组 (server + 探针 + 该配置的终编码) — replay 循环 sel 索引取值
+        base_ext = np.full(len(names), server)
+        for li, gi in enumerate(e_idx):
+            base_ext[gi] = server + extra[gi] + enc[1]          # 探针 + 终编码
+        base_ext[0] = server                                    # clean 回退: 无编码无探针
+        cells["ext_DSJ"] = (sel_e_global, base_ext, prep["ext_client_ms"])
     return cells
 
 

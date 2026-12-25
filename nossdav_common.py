@@ -286,22 +286,30 @@ def mssim(a, b):
 
     def filt(x):
         from numpy.lib.stride_tricks import sliding_window_view
-        pad = np.pad(x, 5, mode="reflect")
-        tmp = sliding_window_view(pad, 11, axis=1) @ g1          # 行向可分: (H, W)
-        pad2 = np.pad(tmp, 5, mode="reflect")
-        return sliding_window_view(pad2, 11, axis=0) @ g1        # 列向可分
+        # 可分离: 行向和列向分别 1D 卷积, 各 pad (win-1)//2 保持输出与输入同尺寸
+        pad_c = np.pad(x, ((0, 0), (5, 5)), mode="reflect")       # 列向
+        tmp = sliding_window_view(pad_c, 11, axis=1) @ g1         # (H, W)
+        pad_r = np.pad(tmp, ((5, 5), (0, 0)), mode="reflect")     # 行向
+        return sliding_window_view(pad_r, 11, axis=0) @ g1        # (H, W)
 
     vals = []
     x, y = a.astype(float), b.astype(float)
-    for lv in range(5):
+    d = min(x.shape)
+    max_scale = 1
+    while d >= 11 and max_scale < 5:
+        max_scale += 1
+        d //= 2
+    ws = np.array(weights[:max_scale], dtype=float)
+    ws = ws / ws.sum()                                # 归一化权重
+    for lv in range(max_scale):
         mx, my = filt(x), filt(y)
         sx2 = filt(x * x) - mx ** 2
         sy2 = filt(y * y) - my ** 2
         sxy = filt(x * y) - mx * my
         ssim_map = ((2 * mx * my + C1) * (2 * sxy + C2)) / ((mx ** 2 + my ** 2 + C1) * (sx2 + sy2 + C2))
         cs = (2 * sxy + C2) / (sx2 + sy2 + C2)
-        vals.append(cs.mean() ** weights[lv] if lv < 4 else ssim_map.mean() ** weights[lv])
-        if lv < 4:
+        vals.append(cs.mean() ** ws[lv] if lv < max_scale - 1 else ssim_map.mean() ** ws[lv])
+        if lv < max_scale - 1:
             h, w = x.shape
             h2, w2 = h - h % 2, w - w % 2
             xe, ye = x[:h2, :w2], y[:h2, :w2]
