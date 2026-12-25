@@ -11,9 +11,11 @@
 
 计数口径: 每个单元格 = 方法 × (带宽, 网络时延, deadline); 平局 = 有效成功率舍入到 0.01pp 后相等 (逐 seed 未舍入配对比较见 predictions npz)。
 
+- PACS: 胜 59 / 平 0 / 负 277
+- CUB: 胜 183 / 平 63 / 负 90
 - LADV: 胜 8 / 平 9 / 负 242
 - LADA: 胜 16 / 平 0 / 负 229
-- 合计: 胜 24 / 平 9 / 负 471
+- 合计: 胜 266 / 平 72 / 负 838
 
 ## A 体积估计偏差 (val mean bytes ÷ target mean bytes)
 
@@ -67,7 +69,7 @@
 
 ## C 平均延迟 vs P95 尾部
 
-S2 选中配置上 mean latency ≤ deadline 但 P95 > deadline 的格数: 0 (明细见 e5c_cells.csv 末列 p95_gt_deadline)。
+S2 选中配置上 mean latency ≤ deadline 但 P95 > deadline 的格数: 63 (明细见 e5c_cells.csv 末列 p95_gt_deadline)。
 
 ## E 优化目标错位 (S4 − S2 的逐格 eff 差, S4 对齐目标仍只用品源域信息)
 
